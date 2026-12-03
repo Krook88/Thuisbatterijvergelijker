@@ -46,6 +46,7 @@
 .uitleganimatie[hidden]{display:none}
 .uitleganimatie .ua-podium{display:grid;aspect-ratio:4/5;padding:var(--ruimte-14)}
 .uitleganimatie .ua-wacht{margin:auto;font-size:var(--tekst-15);color:var(--kleur-tekst-licht)}
+.uitleganimatie .ua-balk{box-sizing:border-box;min-height:69px;border-top:1px solid var(--kleur-rand)}
 @container (min-width: 560px){.uitleganimatie .ua-podium{aspect-ratio:16/9;padding:var(--ruimte-20)}}
 `;
 
@@ -144,7 +145,7 @@
     /* Meteen de ruimte vasthouden, zodat de pagina niet verspringt als de
        animatie later binnenkomt. */
     const houder = figuur.querySelector(".ua-houder");
-    houder.innerHTML = `<div class="ua-podium"><p class="ua-wacht">De animatie wordt geladen.</p></div><div class="ua-balk" hidden></div>`;
+    houder.innerHTML = `<div class="ua-podium"><p class="ua-wacht">De animatie wordt geladen.</p></div><div class="ua-balk"></div>`;
     figuur.setAttribute("role", "region");
     figuur.setAttribute("tabindex", "-1");
 

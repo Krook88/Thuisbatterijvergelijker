@@ -23,7 +23,7 @@
 .uitleganimatie .ua-tekst{margin:0;font-size:var(--tekst-19);line-height:1.5;color:var(--kleur-inkt)}
 .uitleganimatie .ua-cta{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:var(--ruimte-10) var(--ruimte-20);border-radius:var(--radius-klein);background:var(--kleur-primair);color:var(--kleur-wit);font-size:var(--tekst-17);font-weight:700;text-decoration:none}
 .uitleganimatie .ua-cta[hidden]{display:none}
-.uitleganimatie .ua-balk{display:flex;align-items:center;gap:var(--ruimte-6);padding:var(--ruimte-10) var(--ruimte-14);border-top:1px solid var(--kleur-rand)}
+.uitleganimatie .ua-balk{box-sizing:border-box;min-height:69px;display:flex;align-items:center;gap:var(--ruimte-6);padding:var(--ruimte-10) var(--ruimte-14);border-top:1px solid var(--kleur-rand)}
 .uitleganimatie .ua-knop{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--kleur-inkt);background:transparent;border:0;border-radius:50%;cursor:pointer}
 .uitleganimatie .ua-knop svg{width:24px;height:24px}
 .uitleganimatie .ua-knop:hover:not(:disabled){background:var(--kleur-achtergrond)}
