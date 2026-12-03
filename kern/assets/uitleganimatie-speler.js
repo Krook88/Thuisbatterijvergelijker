@@ -64,7 +64,7 @@
     return String(w).replace(".", ",");
   }
   const vul = (tekst, g) => tekst.replace(/\{(\w+):(\w+)\}/g, (_, n, s) => (n in g ? vorm(g[n], s) : _));
-  const vast = (x) => x.replace(/'s /g, "'s ");
+  const vast = (x) => x.replace(/'s /g, "'s\u00a0").replace(/€ /g, "€\u00a0").replace(/\u2212 /g, "\u2212\u00a0");
 
   /* ---------------------------------------------------------------- tekenen
      Hulpjes voor de definities. Alles is SVG in gebruikerseenheden; kleuren
