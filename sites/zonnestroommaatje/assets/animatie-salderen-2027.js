@@ -175,7 +175,7 @@
     },
     {
       duur: 6, toon: ["decor", "zon", "huis", "draad", "meter", "mast", "hand"],
-      tekst: "Het is alsof je stroom uitleent aan het net. 's Avonds krijg je hem gratis terug.",
+      tekst: "Het is alsof je stroom uitleent aan het net. 's Avonds haal je diezelfde hoeveelheid weer terug.",
       beeld(d, h, laag) {
         strook(h, laag, { route: [[172, UIT], [MAST, UIT]], van: "groen", aantal: 1, duur: 2200, start: 300, herhaal: false });
         h.zicht(d.zon, 0, 2700);
@@ -240,7 +240,7 @@
       href: { batterijmaatje: "rekenmodule.html", standaard: "https://batterijmaatje.nl/rekenmodule.html" },
     },
     bron: 'Bron: <a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid, salderingsregeling</a> (einde salderen per 1 januari 2027, terugleververgoeding tot 2030). Rekenvoorbeeld, aannames: {stroomprijs:euro} per kWh voor stroom van het net en netto {teruglever:euro} per kWh terug bij een vast of variabel contract, vergoeding min terugleverkosten. Dat zijn de standaardwaarden van de rekenmodule.',
-    tekstversie: "Overdag maken je zonnepanelen vaak meer stroom dan je gebruikt, en dat deel gaat het net op. 's Avonds haal je stroom van het net. Tot en met 2026 mag je die twee tegen elkaar wegstrepen; dat heet salderen, en het werkt alsof je stroom uitleent en gratis terugkrijgt. Vanaf 1 januari 2027 stopt dat. Je krijgt dan een terugleververgoeding van minstens de helft van de kale stroomprijs (tot 2030), en na terugleverkosten blijft daar vaak {teruglever:centwoord} cent per kWh van over, terwijl je voor stroom van het net zo'n {stroomprijs:cent} cent betaalt. Een thuisbatterij bewaart je stroom voor de avond, maar kost geld en raakt in de winter vaak niet vol, dus reken eerst uit of hij voor jou loont.",
+    tekstversie: "Overdag maken je zonnepanelen vaak meer stroom dan je gebruikt, en dat deel gaat het net op. 's Avonds haal je stroom van het net. Tot en met 2026 mag je die twee tegen elkaar wegstrepen; dat heet salderen, en het werkt alsof je stroom uitleent en later weer terughaalt. Vanaf 1 januari 2027 stopt dat. Je krijgt dan een terugleververgoeding van minstens de helft van de kale stroomprijs (tot 2030), en na terugleverkosten blijft daar vaak {teruglever:centwoord} cent per kWh van over, terwijl je voor stroom van het net zo'n {stroomprijs:cent} cent betaalt. Een thuisbatterij bewaart je stroom voor de avond, maar kost geld en raakt in de winter vaak niet vol, dus reken eerst uit of hij voor jou loont.",
     scene,
     stappen,
   };
