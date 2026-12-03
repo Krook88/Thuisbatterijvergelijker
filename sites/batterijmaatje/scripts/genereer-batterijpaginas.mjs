@@ -1889,6 +1889,8 @@ ${NAV_HTML}
 
   <p class="intro">Bij een dynamisch contract betaal je per kwartier de prijs van de stroombeurs. Een batterij verdient dan op twee manieren, met zonnestroom die je 's avonds gebruikt en met stroom die hij inkoopt als die goedkoop is. In mijn rekenvoorbeeld levert de batterij daardoor ${eur(pvDyn.r.totaal - pvVast.r.totaal)} per jaar meer op dan met een vast contract.</p>
 
+  ${animatieHtml(animatie("dynamisch-laden-ontladen"))}
+
 ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
   <p>${v.antwoord}</p>`).join("\n\n")}
 
@@ -1945,6 +1947,7 @@ ${zelfHybride.length ? `  <p>Ook deze ${zelfHybride.length} hybride batterijen s
 
 ${VOET_HTML}
 
+${UITLEGANIMATIE_JS}
 <script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
 </body>
 </html>
