@@ -50,11 +50,17 @@
   /* Getallen in tekst: {naam:vorm}. Dezelfde vormen gebruikt de snippet in
      de HTML (data-getal / data-vorm), zodat de tekstversie meeloopt. */
   const TELWOORD = ["nul", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien"];
+  const duizend = (n) => String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   function vorm(w, soort) {
     const cent = Math.round(w * 100);
     if (soort === "cent") return String(cent);
     if (soort === "centwoord") return TELWOORD[cent] || String(cent);
     if (soort === "euro") return "€ " + w.toFixed(2).replace(".", ",");
+    if (soort === "euroheel") return (w < 0 ? "\u2212 " : "") + "€ " + duizend(Math.round(w));
+    if (soort === "heel") return (w < 0 ? "\u2212" : "") + duizend(Math.round(w));
+    if (soort === "komma") return w.toFixed(1).replace(".", ",");
+    if (soort === "procent") return String(Math.round(w * 100));
+    if (soort === "omlaag") return String(Math.floor(w));
     return String(w).replace(".", ",");
   }
   const vul = (tekst, g) => tekst.replace(/\{(\w+):(\w+)\}/g, (_, n, s) => (n in g ? vorm(g[n], s) : _));
@@ -299,8 +305,33 @@
       if (s.dataset.getal in getallen) s.textContent = vorm(getallen[s.dataset.getal], s.dataset.vorm);
     });
 
+    /* De tekstkolom krijgt de hoogte van de langste stap, zodat het beeld
+       niet op en neer springt als de tekst van lengte wisselt. */
+    const woord = podium.querySelector(".ua-woord");
+    let breedte = 0;
+    function maatTekst() {
+      if (podium.clientWidth === breedte) return;
+      breedte = podium.clientWidth;
+      woord.style.minHeight = "";
+      woord.style.alignSelf = "start";
+      let max = 0;
+      def.stappen.forEach((stap) => {
+        tekst.textContent = vast(vul(stap.tekst, getallen));
+        cta.hidden = !(stap.cta && def.cta);
+        if (!cta.hidden) cta.textContent = def.cta.tekst;
+        max = Math.max(max, woord.offsetHeight);
+      });
+      woord.style.alignSelf = "";
+      woord.style.minHeight = max + "px";
+      const nu = def.stappen[nr];
+      tekst.textContent = vast(vul(nu.tekst, getallen));
+      cta.hidden = !(nu.cta && def.cta);
+      if (!cta.hidden) cta.textContent = def.cta.tekst;
+    }
     toon(0);
     zet(false);
+    maatTekst();
+    if ("ResizeObserver" in window) new ResizeObserver(maatTekst).observe(podium);
     /* Pas afspelen als hij voor minstens de helft in beeld is, en één keer.
        Tot dan staat stap 1 stil op zijn begin. */
     if (beweging && "IntersectionObserver" in window) {
@@ -312,6 +343,7 @@
 
 
   self.UitleganimatieSpeler = {
+    vorm,
     bouw(figuur, def, getallen, site) {
       SITE = site;
       if (!document.getElementById("ua-stijl")) {

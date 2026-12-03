@@ -21,10 +21,11 @@
  * animatie bijna in beeld is.
  *
  * Getallen. Een getal dat kan veranderen staat niet in de definitie maar komt
- * uit assets/rekenkern.js, dezelfde bron als de rekenmodule. De definitie
- * geeft per getal alleen aan waar het staat en wat het nu is (terugval);
- * scripts/uitleganimatie.test.mjs faalt zodra die terugval afwijkt van de
- * rekenkern, zodat animatie en rekenmodule nooit iets anders zeggen.
+ * uit assets/rekenkern.js, dezelfde bron als de rekenmodule, of uit
+ * data/animatie-getallen.json (prijzen uit de vergelijker, het rekenvoorbeeld
+ * van de rekenmodule). De definitie geeft per getal alleen aan waar het staat;
+ * scripts/uitleganimatie.test.mjs faalt zodra een terugval of een pagina
+ * afwijkt van die bron, zodat animatie en site nooit iets anders zeggen.
  *
  * Sites. Een definitie noemt de sites waar hij mag verschijnen. Staat de
  * figure op een andere site, dan blijft hij verborgen.
@@ -101,17 +102,35 @@
     return pad.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
   }
 
-  async function getallenVoor(def) {
+  /* De getallen van een animatie. Vier soorten bron (zie
+     docs/uitleganimaties.md): een pad in de rekenkern (uit) of een som
+     erover (som), allebei met een getoetste terugval; een pad in
+     data/animatie-getallen.json (data); of een som over de andere getallen (van). */
+  async function getallenVoor(def, figuur) {
     const uit = {};
-    const nodig = Object.keys(def.getallen || {});
-    for (const k of nodig) uit[k] = def.getallen[k].terugval;
-    if (!nodig.length) return uit;
-    const kern = await rekenkern();
-    if (!kern) return uit;
-    for (const k of nodig) {
-      const w = opPad(kern, def.getallen[k].uit);
-      if (typeof w === "number" && isFinite(w)) uit[k] = w;
+    const specs = Object.entries(def.getallen || {});
+    for (const [k, s] of specs) if ("terugval" in s) uit[k] = s.terugval;
+    if (specs.some(([, s]) => "uit" in s || "som" in s)) {
+      const kern = await rekenkern();
+      if (kern) {
+        for (const [k, s] of specs) {
+          let w;
+          try { w = "uit" in s ? opPad(kern, s.uit) : "som" in s ? s.som(kern) : undefined; } catch (e) { w = undefined; }
+          if (typeof w === "number" && isFinite(w)) uit[k] = w;
+        }
+      }
     }
+    /* Getallen uit data/animatie-getallen.json zet de snippet zelf op de
+       figure, zodat ze altijd gelijk zijn aan de tekst op dezelfde pagina. */
+    if (specs.some(([, s]) => "data" in s)) {
+      const data = JSON.parse(figuur.dataset.getallen || "{}");
+      for (const [k, s] of specs) {
+        if (!("data" in s)) continue;
+        if (data[k] == null) throw new Error("getal ontbreekt: " + k);
+        uit[k] = data[k];
+      }
+    }
+    for (const [k, s] of specs) if ("van" in s) uit[k] = s.van(uit);
     return uit;
   }
 
@@ -134,7 +153,7 @@
         await Promise.all([laad("uitleganimatie-speler.js"), laad("animatie-" + id + ".js")]);
         const def = (self.Uitleganimaties || {})[id];
         if (!def || !self.UitleganimatieSpeler) throw new Error("geen definitie voor " + id);
-        self.UitleganimatieSpeler.bouw(figuur, def, await getallenVoor(def), SITE);
+        self.UitleganimatieSpeler.bouw(figuur, def, await getallenVoor(def, figuur), SITE);
       } catch (e) {
         houder.innerHTML = `<p class="ua-zonderjs">De animatie kon niet laden. De tekstversie staat hieronder.</p>`;
       }

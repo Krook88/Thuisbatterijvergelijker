@@ -19,6 +19,7 @@ import { zetVoorladenOveral } from "./voorladen.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
 import { dealOverzicht, BLACK_FRIDAY, CYBER_MONDAY } from "./black-friday.mjs";
+import { definitie as animatie, snippet as animatieHtml, getallenData as animatieData, GETALLEN_BESTAND as ANIMATIE_GETALLEN } from "../../../scripts/animatie-html.mjs";
 
 // Dezelfde prijslogica en iconen als de browser gebruikt, zodat een
 // batterijpagina nooit een ander bedrag of ander icoon toont dan de vergelijker.
@@ -1346,6 +1347,14 @@ function kostenTabel(rijen) {
   </div>`;
 }
 
+/* Van-tot voor een compleet systeem, inclusief installatie waar dat hoort.
+   Ook de uitleganimatie "Drie manieren van aansluiten" toont deze bedragen. */
+function compleet(lijst) {
+  const van = lijst.filter((b) => b.totaalprijs_van_eur).map((b) => b.totaalprijs_van_eur);
+  const tot = lijst.filter((b) => b.totaalprijs_van_eur).map((b) => b.totaalprijs_tot_eur || b.totaalprijs_van_eur);
+  return van.length ? { van: Math.min(...van), tot: Math.max(...tot), aantal: van.length } : null;
+}
+
 function kostenPagina() {
   const rijen = KLASSEN
     .map((klasse) => ({ klasse, lijst: data.batterijen.filter((b) => b.capaciteit_kwh >= klasse.van && b.capaciteit_kwh < klasse.tot) }))
@@ -1357,11 +1366,6 @@ function kostenPagina() {
   const perKwhStekker = mediaan(stekker.map((b) => perKwhInclBtw(b)));
   const perKwhVast = mediaan(vast.map((b) => perKwhInclBtw(b)));
 
-  const compleet = (lijst) => {
-    const van = lijst.filter((b) => b.totaalprijs_van_eur).map((b) => b.totaalprijs_van_eur);
-    const tot = lijst.filter((b) => b.totaalprijs_van_eur).map((b) => b.totaalprijs_tot_eur || b.totaalprijs_van_eur);
-    return van.length ? { van: Math.min(...van), tot: Math.max(...tot), aantal: van.length } : null;
-  };
   const compleetStekker = compleet(stekker);
   const compleetVast = compleet(vast);
   const zonderCompleet = data.batterijen.filter((b) => !b.totaalprijs_van_eur).length;
@@ -2185,6 +2189,31 @@ for (const cfg of OVERZICHTEN) {
   writeFileSync(resolve(ROOT, cfg.bestand), overzichtsPagina(cfg), "utf8");
 }
 console.log(`${OVERZICHTEN.length} overzichtspagina's gegenereerd (Home Assistant, Homey)`);
+
+/* Getallen voor de uitleganimaties die uit de vergelijker komen. Ze staan in
+   data/animatie-getallen.json naast getallen die met de hand worden
+   bijgehouden; alleen het deel "vergelijker" schrijft deze generator, en
+   alleen als er iets verandert (de datum is die van de laatste wijziging). */
+{
+  const stekker = data.batterijen.filter((b) => b.type === "plug-in");
+  const vast = data.batterijen.filter((b) => b.type !== "plug-in");
+  const s = compleet(stekker), v = compleet(vast);
+  const max = (l) => Math.max(...l.map((b) => b.capaciteit_kwh).filter((x) => Number.isFinite(x)));
+  if (s && v) {
+    const nieuw = {
+      stekkerCompleetVan: s.van, stekkerCompleetTot: s.tot,
+      vastCompleetVan: v.van, vastCompleetTot: v.tot,
+      maxKwhStekker: max(stekker), maxKwhVast: max(vast),
+    };
+    const alle = animatieData();
+    const oud = alle.vergelijker || {};
+    if (Object.keys(nieuw).some((k) => oud[k] !== nieuw[k])) {
+      alle.vergelijker = { _bron: oud._bron, datum: VANDAAG, ...nieuw };
+      writeFileSync(ANIMATIE_GETALLEN, JSON.stringify(alle, null, 2) + "\n", "utf8");
+    }
+  }
+}
+const UITLEGANIMATIE_JS = `<script src="/assets/uitleganimatie.js?v=${ASSET_VERSIE}" defer></script>`;
 
 writeFileSync(resolve(ROOT, STEKKER_BESTAND), stekkerPagina(), "utf8");
 console.log(`${STEKKER_BESTAND} gegenereerd (${data.batterijen.filter((b) => b.type === "plug-in").length} stekkerbatterijen)`);

@@ -1,0 +1,55 @@
+{
+  "_uitleg": "Getallen voor de uitleganimaties die niet uit de rekenkern komen. Zie docs/uitleganimaties.md. 'vergelijker' schrijft genereer-batterijpaginas.mjs elke dag; de rest staat ook op een pagina, en scripts/uitleganimatie.test.mjs houdt ze daartegen.",
+  "vergelijker": {
+    "_bron": "Eigen prijsdata, dezelfde berekening als wat-kost-een-thuisbatterij.html. Wordt dagelijks bijgewerkt door sites/batterijmaatje/scripts/genereer-batterijpaginas.mjs.",
+    "datum": "2026-12-03",
+    "stekkerCompleetVan": 445,
+    "stekkerCompleetTot": 3650,
+    "vastCompleetVan": 5000,
+    "vastCompleetTot": 13000,
+    "maxKwhStekker": 8,
+    "maxKwhVast": 15.27
+  },
+  "rekenvoorbeeld": {
+    "_bron": "rekenmodule.html, 'Rekenvoorbeeld: gezin met zonnepanelen en een plug-in batterij'.",
+    "prijs": 1299,
+    "capaciteit": 4.6,
+    "besparing": 218,
+    "tvtMidden": 6.3,
+    "tvtLaag": 4,
+    "tvtHoog": 16
+  },
+  "voorbeelddag": {
+    "_bron": "uitleg.html, prijsgrafiek bij 'Vast of dynamisch contract'. Illustratieve dag, prijs per kWh inclusief belastingen, per uur vanaf 0:00.",
+    "prijzen": [
+      0.22,
+      0.2,
+      0.18,
+      0.17,
+      0.17,
+      0.19,
+      0.24,
+      0.29,
+      0.31,
+      0.27,
+      0.22,
+      0.18,
+      0.15,
+      0.14,
+      0.15,
+      0.18,
+      0.24,
+      0.32,
+      0.38,
+      0.41,
+      0.37,
+      0.31,
+      0.27,
+      0.24
+    ]
+  },
+  "storing": {
+    "_bron": "Netbeheer Nederland, Betrouwbaarheid van elektriciteitsnetten, resultaten 2024 (zoals op uitleg.html).",
+    "minutenPerJaar": 24
+  }
+}
