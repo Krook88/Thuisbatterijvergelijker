@@ -5,7 +5,8 @@ Korte animaties die één ding uitleggen, gebouwd uit de storyboards in
 
 | Bestand | Wat |
 | --- | --- |
-| `kern/assets/uitleganimatie.js` | de speler: knoppen, timing, laden, getallen, sitecontrole, stijl |
+| `kern/assets/uitleganimatie.js` | klein laadscript: houdt de ruimte vast, laadt speler, definitie en rekenkern pas vlak voor beeld |
+| `kern/assets/uitleganimatie-speler.js` | de speler: knoppen, timing, tekenhulpjes, sitecontrole, stijl |
 | `kern/assets/animatie-<id>.js` | één animatie: tekst per stap, duur, tekening, getallen, bron, tekstversie |
 | `scripts/animatie-html.mjs` | maakt de HTML-snippet voor op de pagina |
 | `scripts/uitleganimatie.test.mjs` | proeven, lopen mee in `npm test` |
