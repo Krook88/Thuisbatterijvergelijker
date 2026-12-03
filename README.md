@@ -387,9 +387,11 @@ van de 30 dagen vóór de verlaging.
 | `kern/scripts/black-friday.mjs` | de inhoud van de Black Friday-pagina: echte deals, schijnkortingen, wat duurder is, de uitleg en een checklist |
 | `kern/scripts/dealcheck.test.mjs` | de proeven bij het oordeel |
 
-De pagina's (`black-friday-thuisbatterij.html`, `black-friday-zonnepanelen.html`,
-`black-friday-warmtepomp.html`) worden door de generator van elke site
-geschreven en zijn dus na elke dagelijkse prijsrun bij. Een daling onder de
+De pagina's (`black-friday-zonnepanelen.html`, `black-friday-warmtepomp.html`)
+worden door de generator van elke site geschreven en zijn dus na elke
+dagelijkse prijsrun bij. Batterijmaatje heeft geen Black Friday-pagina meer
+(december 2026); het oude adres verwijst door naar
+`wat-kost-een-thuisbatterij.html`. Het dealblokje op de productpagina's blijft. Een daling onder de
 2% telt niet (`DEAL_DREMPEL`), en met minder dan 14 gemeten dagen in het
 venster doet de toets geen uitspraak.
 

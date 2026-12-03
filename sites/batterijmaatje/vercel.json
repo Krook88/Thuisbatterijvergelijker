@@ -29,6 +29,11 @@
       "permanent": false
     },
     {
+      "source": "/black-friday-thuisbatterij.html",
+      "destination": "/wat-kost-een-thuisbatterij.html",
+      "permanent": true
+    },
+    {
       "source": "/batterij/deye-rw-m61-set.html",
       "destination": "/index.html",
       "permanent": true
