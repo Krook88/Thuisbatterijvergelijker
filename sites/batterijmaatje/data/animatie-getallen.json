@@ -14,10 +14,10 @@
     "_bron": "rekenmodule.html, 'Rekenvoorbeeld: gezin met zonnepanelen en een plug-in batterij'.",
     "prijs": 1299,
     "capaciteit": 4.6,
-    "besparing": 218,
-    "tvtMidden": 6.3,
+    "besparing": 196,
+    "tvtMidden": 7,
     "tvtLaag": 4,
-    "tvtHoog": 16
+    "tvtHoog": 19
   },
   "voorbeelddag": {
     "_bron": "uitleg.html, prijsgrafiek bij 'Vast of dynamisch contract'. Illustratieve dag, prijs per kWh inclusief belastingen, per uur vanaf 0:00.",

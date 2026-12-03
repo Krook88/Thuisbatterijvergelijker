@@ -22,7 +22,7 @@
   "use strict";
 
   const VERLIES = 0.98;          // 2% capaciteitsverlies per jaar, zoals de verlooptabel
-  const JAREN = 18;
+  const JAREN = 20;
   const BALK = { onder: 196, hoog: 120 };  // balkjes: bodem en hoogte van de hoogste
   const MID = [70, 195, 320];               // midden van de drie balkjes
   const VLAK = { links: 60, rechts: 370, nul: 150, euro: 0.05 }; // lijngrafiek
@@ -130,7 +130,8 @@
 
     d.garantie = el("g");
     el("line", { x1: X(10), y1: 30, x2: X(10), y2: 222, stroke: kleur("vast"), "stroke-width": 3, "stroke-dasharray": "7 5" }, d.garantie);
-    label(X(10) - 8, 26, "garantie 10 jaar", { "text-anchor": "end", fill: kleur("vast"), "font-weight": 700 }, d.garantie);
+    label(X(10) + 8, 26, "garantie", { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700 }, d.garantie);
+    label(X(10) + 8, 50, "10 jaar", { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700 }, d.garantie);
 
     return d;
   }
@@ -153,7 +154,7 @@
   const stappen = [
     {
       duur: 6, toon: ["huis", "kaartVerbruik", "kaartPanelen", "contract"],
-      tekst: "Een rekenvoorbeeld: een gezin met 10 zonnepanelen. Het gebruikt {jaarverbruik:heel} kWh stroom per jaar.",
+      tekst: "Neem als rekenvoorbeeld een gezin met 10 zonnepanelen. Het gebruikt {jaarverbruik:heel} kWh stroom per jaar.",
       beeld(d, h) {
         h.beweeg(d.kaartVerbruik, { opacity: 0, transform: "translateX(30px)" }, { opacity: 1, transform: "translateX(0)" }, { vertraging: 600 });
         h.beweeg(d.kaartPanelen, { opacity: 0, transform: "translateX(30px)" }, { opacity: 1, transform: "translateX(0)" }, { vertraging: 1500 });
@@ -250,8 +251,8 @@
       tekst: "Vul je eigen getallen in",
       href: { batterijmaatje: "#rekenformulier", standaard: "https://batterijmaatje.nl/rekenmodule.html" },
     },
-    bron: "Rekenvoorbeeld, aannames: {jaarverbruik:heel} kWh verbruik, {opwek:heel} kWh zonnestroom per jaar, waarvan {eigenVerbruik:kaal}% direct zelf gebruikt; stroom {stroomprijs:euro} per kWh, teruglevering {tlvDyn:euro} per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. Garantie: de meeste batterijen in de vergelijker geven 10 jaar of meer (<a href=\"uitleg.html\">uitleg</a>).",
-    tekstversie: "Een rekenvoorbeeld: een gezin met 10 zonnepanelen gebruikt {jaarverbruik:heel} kWh stroom per jaar en heeft een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n {zonder:euroheel} per jaar, omdat teruggeleverde stroom nog maar {tlvDyn:cent} cent per kWh oplevert. Met een batterij van {capaciteit:komma} kWh daalt dat naar zo'n {met:euroheel}, een besparing van {besparing:euroheel} per jaar. De batterij kost {prijs:euroheel}; in het middenscenario is dat na ruim {tvtMidden:omlaag} jaar terugverdiend, maar met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Leg dat naast de garantie van meestal 10 jaar: ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.",
+    bron: "Rekenvoorbeeld, aannames: {jaarverbruik:heel} kWh verbruik, {opwek:heel} kWh zonnestroom per jaar, waarvan {eigenVerbruik:kaal}% direct zelf gebruikt; stroom {stroomprijs:euro} per kWh, teruglevering {tlvDyn:euro} per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. De meeste batterijen in de vergelijker hebben 10 jaar garantie of meer (<a href=\"uitleg.html\">uitleg</a>).",
+    tekstversie: "In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen {jaarverbruik:heel} kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n {zonder:euroheel} per jaar, omdat teruggeleverde stroom nog maar {tlvDyn:cent} cent per kWh oplevert. Met een batterij van {capaciteit:komma} kWh daalt dat naar zo'n {met:euroheel}, een besparing van {besparing:euroheel} per jaar. De batterij kost {prijs:euroheel}; in het middenscenario is dat na ruim {tvtMidden:omlaag} jaar terugverdiend, maar met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Leg dat naast de garantie van meestal 10 jaar. Ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.",
     scene,
     stappen,
   };

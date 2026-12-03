@@ -104,6 +104,14 @@ test("animatie-getallen.json klopt met de pagina's", () => {
   assert.match(rm, new RegExp(`${vorm(r.capaciteit, "komma")} kWh voor ${vorm(r.prijs, "euroheel")}`), "rekenvoorbeeld: prijs of capaciteit");
   assert.match(rm, new RegExp(`Totale besparing</td><td class="bedrag">≈ € ${r.besparing}<`), "rekenvoorbeeld: besparing");
   assert.match(rm, new RegExp(`ongeveer ${r.tvtLaag} tot ${r.tvtHoog} jaar</b>, met ${vorm(r.tvtMidden, "komma")} jaar`), "rekenvoorbeeld: terugverdientijd");
+  /* En het rekenvoorbeeld zelf volgt de rekenkern: verandert daar een
+     standaard, dan moeten pagina en json mee. */
+  const invoer = { contract: "dynamisch", investering: r.prijs, capaciteit: r.capaciteit };
+  const uit = rekenkern.bereken(invoer), band = rekenkern.bandbreedte(invoer);
+  assert.equal(Math.round(uit.totaal), r.besparing, "rekenvoorbeeld: besparing wijkt af van de rekenkern");
+  assert.equal(Math.round(uit.terugverdientijd * 10) / 10, r.tvtMidden, "rekenvoorbeeld: middenscenario wijkt af van de rekenkern");
+  assert.equal(Math.round(band.laag), r.tvtLaag, "rekenvoorbeeld: vroegste terugverdientijd wijkt af");
+  assert.equal(Math.round(band.hoog), r.tvtHoog, "rekenvoorbeeld: laatste terugverdientijd wijkt af");
   const ui = lees("uitleg.html");
   d.voorbeelddag.prijzen.forEach((p, u) => {
     const uur = (x) => String(x).padStart(2, "0") + ":00";

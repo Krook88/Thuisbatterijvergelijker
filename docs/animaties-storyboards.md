@@ -108,7 +108,7 @@ Geschrapt of samengevoegd:
 - Terugleververgoeding tot 2030 minimaal 50% van het kale leveringstarief — bron: Rijksoverheid, zelfde pagina (nagekeken via zoekresultaat). Let op: ANBO-PCOB schrijft dat de precieze hoogte nog niet wettelijk is vastgelegd; **nalopen** op de Rijksoverheidspagina vóór publicatie.
 - € 0,30 per kWh (`stroomprijs`) — rekenvoorbeeld, aanname: standaardwaarde van de rekenmodule. **Variabel.** Recente gemiddelden liggen lager: € 0,25 (CBS via ANWB, juni 2026, https://www.anwb.nl/energie/wat-kost-1-kwh) en € 0,27 voor een nieuw variabel contract (Consumentenbond, juli 2026, https://www.consumentenbond.nl/energie-vergelijken/kwh-prijs). Zie de opmerking onderaan.
 - € 0,01 per kWh netto terug bij vast/variabel (`teruglever_netto_vast`) — rekenvoorbeeld, aanname: mediaan van wat leveranciers voor 2027 aankondigen, vergoeding min terugleverkosten (rekenmodule, `regelgeving.html`). **Variabel.**
-- Winter: in december maken panelen ongeveer 2% van hun jaaropbrengst, in juni rond 13% — bron: ANWB, https://www.anwb.nl/energie/zonnepanelen/wat-is-de-opbrengst-van-zonnepanelen; Weeronline. Niet als getal in beeld, alleen als beeld (weinig blokjes).
+- In december maken panelen ongeveer 2% van hun jaaropbrengst, in juni rond 13% — bron: ANWB, https://www.anwb.nl/energie/zonnepanelen/wat-is-de-opbrengst-van-zonnepanelen; Weeronline. Niet als getal in beeld, alleen als beeld (weinig blokjes).
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
 Overdag maken je zonnepanelen vaak meer stroom dan je gebruikt, en dat deel gaat het net op. 's Avonds haal je stroom van het net. Tot en met 2026 mag je die twee tegen elkaar wegstrepen; dat heet salderen, en het werkt alsof je stroom uitleent en later weer terughaalt. Vanaf 1 januari 2027 stopt dat. Je krijgt dan een terugleververgoeding van minstens de helft van de kale stroomprijs (tot 2030), en na terugleverkosten blijft daar vaak een cent per kWh van over, terwijl je voor stroom van het net zo'n 30 cent betaalt. Een thuisbatterij bewaart je stroom voor de avond, maar kost geld en raakt in de winter vaak niet vol, dus reken eerst uit of hij voor jou loont.
@@ -145,7 +145,7 @@ Overdag maken je zonnepanelen vaak meer stroom dan je gebruikt, en dat deel gaat
 - Warmtepomp: 6.000 tot 9.000 kWh per jaar in totaal — rekenvoorbeeld uit de rekenmodule; extra 1.400 (hybride) tot 3.000 kWh (all-electric) volgens de keuzehulp. Niet als getal in beeld.
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
-De maat van een thuisbatterij hangt af van twee dingen: hoeveel zonnestroom je overhoudt en hoeveel stroom je 's avonds en 's nachts gebruikt. Stroom meet je in kWh; een waterkoker die een uur aanstaat gebruikt er ongeveer 2. Een huishouden dat 2.900 kWh per jaar gebruikt, verbruikt buiten de zonuren zo'n 5,6 kWh per dag, en meer haalt een batterij er op een gewone dag niet uit. In de zomer hou je vaak veel meer zon over, in de winter veel minder. Een batterij van 10 kWh houdt bij dit verbruik elke dag zo'n 4 kWh over die je wel betaalt; kies daarom niet groter dan het kleinste van de twee, voor veel huizen 5 tot 8 kWh. Met een warmtepomp of elektrische auto gebruik je meer, en dan past een grotere batterij.
+De maat van een thuisbatterij hangt af van twee dingen, namelijk hoeveel zonnestroom je overhoudt en hoeveel stroom je 's avonds en 's nachts gebruikt. Stroom meet je in kWh; een waterkoker die een uur aanstaat gebruikt er ongeveer 2. Een huishouden dat 2.900 kWh per jaar gebruikt, verbruikt buiten de zonuren zo'n 5,6 kWh per dag, en meer haalt een batterij er op een gewone dag niet uit. In de zomer hou je vaak veel meer zon over, in de winter veel minder. Een batterij van 10 kWh houdt bij dit verbruik elke dag zo'n 4 kWh over die je wel betaalt; kies daarom niet groter dan het kleinste van de twee, voor veel huizen 5 tot 8 kWh. Met een warmtepomp of elektrische auto gebruik je meer, en dan past een grotere batterij.
 
 ---
 
@@ -159,26 +159,26 @@ De maat van een thuisbatterij hangt af van twee dingen: hoeveel zonnestroom je o
 ### Stappen
 | # | duur (s) | beeld (wat beweegt) | tekst in beeld (max 2 korte zinnen) |
 |---|---|---|---|
-| 1 | 6 | Huis met 10 panelen. Twee kaartjes schuiven in: "verbruik 2.900 kWh per jaar" en "panelen 3.500 kWh per jaar". Paars label "dynamisch contract". | Een rekenvoorbeeld: een gezin met 10 zonnepanelen. Het gebruikt 2.900 kWh stroom per jaar. |
+| 1 | 6 | Huis met 10 panelen. Twee kaartjes schuiven in: "verbruik 2.900 kWh per jaar" en "panelen 3.500 kWh per jaar". Paars label "dynamisch contract". | Neem als rekenvoorbeeld een gezin met 10 zonnepanelen. Het gebruikt 2.900 kWh stroom per jaar. |
 | 2 | 7 | Eerste balk "Nu, met salderen" blijft vrijwel plat, label "≈ € 0". Kleine noot: "zonder vaste kosten". | Nu streept het gezin teruglevering weg tegen verbruik. Voor de stroom zelf betaalt het bijna niets. |
 | 3 | 7 | Tweede balk "2027 zonder batterij" groeit rood tot € 433. | Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar. Teruggeleverde stroom brengt nog maar 5 cent per kWh op. |
-| 4 | 7 | Derde balk "2027 met batterij" groeit rood tot € 215. Het verschil met balk 2 licht groen op: "€ 218 per jaar". | Met een batterij van 4,6 kWh daalt dat naar zo'n € 215. Dat scheelt € 218 per jaar. |
-| 5 | 8 | Balken schuiven weg. Een lijn start rood op − € 1.299 en klimt per jaar met groene stapjes. Bij ruim 6 jaar gaat hij door de nul. | De batterij kost € 1.299. In het middenscenario heb je dat na ruim 6 jaar terug. |
-| 6 | 8 | Rond de lijn waaiert een lichte band open: vroegste kruising bij 4 jaar, laatste bij 16. Een verticale streep "garantie 10 jaar" verschijnt. | Met andere aannames is het 4 tot 16 jaar. Veel batterijen hebben 10 jaar garantie. |
+| 4 | 7 | Derde balk "2027 met batterij" groeit rood tot € 237. Het verschil met balk 2 licht groen op: "€ 196 per jaar". | Met een batterij van 4,6 kWh daalt dat naar zo'n € 237. Dat scheelt € 196 per jaar. |
+| 5 | 8 | Balken schuiven weg. Een lijn start rood op − € 1.299 en klimt per jaar met groene stapjes. Bij ruim 7 jaar gaat hij door de nul. | De batterij kost € 1.299. In het middenscenario heb je dat na ruim 7 jaar terug. |
+| 6 | 8 | Rond de lijn waaiert een lichte band open: vroegste kruising bij 4 jaar, laatste bij 19. Een verticale streep "garantie 10 jaar" verschijnt. | Met andere aannames is het 4 tot 19 jaar. Veel batterijen hebben 10 jaar garantie. |
 | 7 | 7 | De band rechts van de garantiestreep kleurt rood. Knop "Vul je eigen getallen in". | Ligt jouw uitkomst ver na die 10 jaar, dan is wachten of kleiner kiezen slimmer. Reken je eigen situatie hieronder uit. |
 
 ### Cijfers en bronnen
 - 2.900 kWh verbruik, 10 panelen, 3.500 kWh opwek, 30% direct eigen verbruik — rekenvoorbeeld, aanname: standaardwaarden rekenmodule (`jaarverbruik`, `opwek_per_paneel` 350, `direct_eigen_verbruik` 30%). Milieu Centraal noemt rond 30% direct eigen verbruik (zoals de rekenmodule vermeldt).
 - "≈ € 0" nu — rekenvoorbeeld, aanname: opwek (3.500) groter dan verbruik (2.900), dus met salderen valt de stroom zelf tegen nul weg; vaste leveringskosten, netbeheerkosten, heffingskorting en terugleverkosten tellen niet mee.
 - € 433 in 2027 zonder batterij — rekenvoorbeeld: afname 2.900 − 1.050 = 1.850 kWh × € 0,30 = € 555, min teruglevering 2.450 kWh × € 0,05 = € 122. Aannames: `stroomprijs` € 0,30, `teruglever_dynamisch` € 0,05.
-- € 218 besparing per jaar en € 215 met batterij — rekenvoorbeeld uit `rekenmodule.html`: € 164 zonnestroom opslaan (746 kWh), € 80 slim laden op uurprijzen, − € 26 standby. € 433 − € 218 = € 215.
+- € 196 besparing per jaar en € 237 met batterij — rekenvoorbeeld uit `rekenmodule.html` (bijgewerkt 3 december 2026 naar de rekenkern): € 151 zonnestroom opslaan (685 kWh), € 72 slim laden op uurprijzen, − € 26 standby. € 433 − € 196 = € 237.
 - € 1.299 voor 4,6 kWh (`voorbeeld_batterijprijs`, `voorbeeld_capaciteit`) — rekenvoorbeeld uit de rekenmodule. **Variabel.** Let op: dezelfde maat staat elders op de site al voor € 999. Laat de animatie dit getal uit hetzelfde bestand lezen als het rekenvoorbeeld, anders lopen ze uiteen.
-- 4 tot 16 jaar, middenscenario 6,3 jaar — rekenvoorbeeld uit de rekenmodule (ongunstige, midden- en gunstige set aannames, 2% capaciteitsverlies per jaar).
+- 4 tot 19 jaar, middenscenario 7,0 jaar — rekenvoorbeeld uit de rekenmodule (ongunstige, midden- en gunstige set aannames, 2% capaciteitsverlies per jaar).
 - 10 jaar garantie — bron: eigen data, 43 van 46 batterijen met bekende garantie geven 10 jaar of meer (`uitleg.html`). **Variabel** (aantallen).
 - Ter controle naast het voorbeeld: CE Delft / Vereniging Eigen Huis 6,5 tot 22 jaar (februari 2026, https://ce.nl), Berenschot 4 tot 12 jaar (2025). Niet in beeld; staat in de tekst eronder.
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
-Een rekenvoorbeeld: een gezin met 10 zonnepanelen gebruikt 2.900 kWh stroom per jaar en heeft een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar, omdat teruggeleverde stroom nog maar 5 cent per kWh oplevert. Met een batterij van 4,6 kWh daalt dat naar zo'n € 215, een besparing van € 218 per jaar. De batterij kost € 1.299; in het middenscenario is dat na ruim 6 jaar terugverdiend, maar met andere aannames is het 4 tot 16 jaar. Leg dat naast de garantie van meestal 10 jaar: ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.
+In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen 2.900 kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar, omdat teruggeleverde stroom nog maar 5 cent per kWh oplevert. Met een batterij van 4,6 kWh daalt dat naar zo'n € 237, een besparing van € 196 per jaar. De batterij kost € 1.299; in het middenscenario is dat na ruim 7 jaar terugverdiend, maar met andere aannames is het 4 tot 19 jaar. Leg dat naast de garantie van meestal 10 jaar. Ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.
 
 ---
 
@@ -240,7 +240,7 @@ Je zonnepanelen hangen aan een omvormer, die zonnestroom omzet in gewone stroom 
 - € 148 per jaar met dynamisch contract zonder panelen — rekenvoorbeeld uit `thuisbatterij-zonder-zonnepanelen.html` voor een batterij van 4,6 kWh: laden € 0,15, ontladen € 0,30 (`dyn_laadprijs`, `dyn_ontlaadwaarde`), 90% rendement, 10 W standby, 2.900 kWh verbruik. **Variabel.** Geen merknaam in beeld.
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
-Bij een vast contract kost stroom elk uur hetzelfde, in dit voorbeeld 30 cent per kWh. Bij een dynamisch contract verandert de prijs elk kwartier: midden op de dag en 's nachts is stroom goedkoop, rond etenstijd duur, en de prijzen voor morgen staan elke middag vast. Een slimme batterij laadt in de goedkope uren, met je eigen zonnestroom of goedkoop van het net, en levert in de dure uren aan je huis. In deze voorbeelddag is het verschil 27 cent per kWh, en een batterij van 5 kWh haalt daarmee grofweg een euro per dag; op veel dagen is het verschil kleiner en gaat zo'n 10 procent verloren bij laden en ontladen. Zonder zonnepanelen verdient een batterij alleen iets met een dynamisch contract; met een vast contract kost hij je alleen stroom, zo'n € 26 per jaar.
+Bij een vast contract kost stroom elk uur hetzelfde, in dit voorbeeld 30 cent per kWh. Bij een dynamisch contract verandert de prijs elk kwartier. Midden op de dag en 's nachts is stroom goedkoop, rond etenstijd duur, en de prijzen voor morgen staan elke middag vast. Een slimme batterij laadt in de goedkope uren, met je eigen zonnestroom of goedkoop van het net, en levert in de dure uren aan je huis. In deze voorbeelddag is het verschil 27 cent per kWh, en een batterij van 5 kWh haalt daarmee grofweg een euro per dag; op veel dagen is het verschil kleiner en gaat zo'n 10 procent verloren bij laden en ontladen. Zonder zonnepanelen verdient een batterij alleen iets met een dynamisch contract; met een vast contract kost hij je alleen stroom, zo'n € 26 per jaar.
 
 ---
 
@@ -269,7 +269,7 @@ Bij een vast contract kost stroom elk uur hetzelfde, in dit voorbeeld 30 cent pe
 - Gemiddeld ongeveer 24 minuten zonder stroom per aansluiting in 2024 (`storingsminuten`) — bron: Netbeheer Nederland, Betrouwbaarheid van elektriciteitsnetten, resultaten 2024, https://www.netbeheernederland.nl/sites/default/files/2025-04/03.02._betrouwbaarheid_van_elektriciteitsnetten_in_nederland_-_resultaten_2024.pdf (zoals vermeld op `uitleg.html`). **Variabel** (elk jaar nieuw rapport; de cijfers over 2025 zijn in april 2026 verschenen). **nalopen** en zo nodig bijwerken naar 2025.
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
-Normaal werkt een thuisbatterij samen met het stroomnet en vult hij aan wat je huis vraagt. Valt het net uit, dan schakelt een gewone batterij zichzelf meteen uit, ook als hij vol is. Dat is een veiligheidsregel: een monteur die het net repareert, mag geen stroom uit jouw huis krijgen. Bij de meeste stekkerbatterijen zit noodstroom in een stopcontact op het apparaat zelf, en alleen wat je daarin steekt blijft werken. Een vaste batterij kan met een aparte back-upkast een deel van je huis voeden; die kast plaatst de installateur, vaak tegen meerprijs. In Nederland zit je gemiddeld zo'n 24 minuten per jaar zonder stroom, dus noodstroom is fijn maar zelden een reden om een batterij te kopen.
+Normaal werkt een thuisbatterij samen met het stroomnet en vult hij aan wat je huis vraagt. Valt het net uit, dan schakelt een gewone batterij zichzelf meteen uit, ook als hij vol is. Dat is een veiligheidsregel, want een monteur die het net repareert, mag geen stroom uit jouw huis krijgen. Bij de meeste stekkerbatterijen zit noodstroom in een stopcontact op het apparaat zelf, en alleen wat je daarin steekt blijft werken. Een vaste batterij kan met een aparte back-upkast een deel van je huis voeden; die kast plaatst de installateur, vaak tegen meerprijs. In Nederland zit je gemiddeld zo'n 24 minuten per jaar zonder stroom, dus noodstroom is fijn maar zelden een reden om een batterij te kopen.
 
 ---
 
@@ -295,8 +295,8 @@ heeft, hoort de animatie díe te gebruiken.
 | `opwek_per_paneel` | 350 kWh per jaar | grootte, terugverdientijd | Standaard rekenmodule. |
 | `direct_eigen_verbruik` | 30% | terugverdientijd | Rekenmodule, verwijst naar Milieu Centraal. |
 | `voorbeeld_batterijprijs` / `voorbeeld_capaciteit` | € 1.299 / 4,6 kWh | terugverdientijd | Rekenvoorbeeld rekenmodule (dagprijs van hetzelfde model is nu lager). |
-| `voorbeeld_besparing` | € 218 per jaar (164 + 80 − 26) | terugverdientijd | Rekenvoorbeeld rekenmodule. |
-| `terugverdientijd_bereik` | 4 tot 16 jaar, midden 6,3 | terugverdientijd | Rekenvoorbeeld rekenmodule. |
+| `voorbeeld_besparing` | € 196 per jaar (151 + 72 − 26) | terugverdientijd | Rekenvoorbeeld rekenmodule. |
+| `terugverdientijd_bereik` | 4 tot 19 jaar, midden 7,0 | terugverdientijd | Rekenvoorbeeld rekenmodule. |
 | `zonder_panelen_vast` / `zonder_panelen_dynamisch` | − € 26 / € 148 per jaar | dynamisch | `thuisbatterij-zonder-zonnepanelen.html`. |
 | `prijs_stekker_compleet` | € 445 tot € 3.650 | aansluiten | Eigen prijsdata, 3 dec 2026. |
 | `prijs_installateur_compleet` | € 5.000 tot € 13.000 | aansluiten | Eigen prijsdata, 3 dec 2026. |
@@ -308,5 +308,5 @@ heeft, hoort de animatie díe te gebruiken.
 kWh, terwijl recente gemiddelden op € 0,25 tot € 0,27 liggen. Een animatie met
 € 0,30 naast een rekenmodule met € 0,30 is consistent, maar een lezer die de
 krant leest ziet een ander getal. Pas je `stroomprijs` aan, dan verschuiven de
-€ 433, € 218, € 26 en de terugverdientijd mee; daarom staan ze hierboven als
+€ 433, € 196, € 26 en de terugverdientijd mee; daarom staan ze hierboven als
 afgeleide en niet als losse getallen.

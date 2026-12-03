@@ -377,7 +377,7 @@ for (const site of teDoen) {
     /* Bronregels en tabellen tellen niet mee: daar is een dubbele punt een
        etiket ("Bronnen:", "Merk: Daikin") en nooit de stijlfiguur. */
     const romp = hoofdblok(html)
-      .replace(/<ul class="bron-lijst"[\s\S]*?<\/ul>|<p class="bron-lijst"[\s\S]*?<\/p>/g, " ")
+      .replace(/<ul class="bron-lijst"[\s\S]*?<\/ul>|<p class="(?:bron-lijst|ua-bron)"[\s\S]*?<\/p>/g, " ")
       .replace(/<table[\s\S]*?<\/table>/g, " ");
     for (const blok of romp.match(/<p\b[^>]*>[\s\S]*?<\/p>|<li\b[^>]*>[\s\S]*?<\/li>/g) || []) {
       for (const zin of zinnenIn(plat(blok))) {
