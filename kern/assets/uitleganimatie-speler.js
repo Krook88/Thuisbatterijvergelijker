@@ -23,13 +23,17 @@
 .uitleganimatie .ua-tekst{margin:0;font-size:var(--tekst-19);line-height:1.5;color:var(--kleur-inkt)}
 .uitleganimatie .ua-cta{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:var(--ruimte-10) var(--ruimte-20);border-radius:var(--radius-klein);background:var(--kleur-primair);color:var(--kleur-wit);font-size:var(--tekst-17);font-weight:700;text-decoration:none}
 .uitleganimatie .ua-cta[hidden]{display:none}
-.uitleganimatie .ua-balk{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ruimte-10);padding:var(--ruimte-14);border-top:1px solid var(--kleur-rand)}
-.uitleganimatie .ua-knop{min-height:44px;min-width:44px;padding:var(--ruimte-10) var(--ruimte-14);font:inherit;font-size:var(--tekst-17);font-weight:700;color:var(--kleur-inkt);background:var(--kleur-wit);border:2px solid var(--kleur-inkt);border-radius:var(--radius-klein);cursor:pointer}
-.uitleganimatie .ua-knop:disabled{opacity:.45;cursor:default}
+.uitleganimatie .ua-balk{display:flex;align-items:center;gap:var(--ruimte-6);padding:var(--ruimte-10) var(--ruimte-14);border-top:1px solid var(--kleur-rand)}
+.uitleganimatie .ua-knop{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--kleur-inkt);background:transparent;border:0;border-radius:50%;cursor:pointer}
+.uitleganimatie .ua-knop svg{width:24px;height:24px}
+.uitleganimatie .ua-knop:hover:not(:disabled){background:var(--kleur-achtergrond)}
+.uitleganimatie .ua-knop:disabled{opacity:.35;cursor:default}
 .uitleganimatie .ua-knop[hidden]{display:none}
-.uitleganimatie .ua-speel{background:var(--kleur-primair);border-color:var(--kleur-primair);color:var(--kleur-wit)}
+.uitleganimatie .ua-speel{width:48px;height:48px;background:var(--kleur-primair);color:var(--kleur-wit)}
+.uitleganimatie .ua-speel:hover:not(:disabled){background:var(--kleur-primair-donker)}
+.uitleganimatie .ua-speel svg{fill:currentColor}
 .uitleganimatie .ua-knop:focus-visible,.uitleganimatie .ua-cta:focus-visible,.uitleganimatie summary:focus-visible{outline:3px solid var(--kleur-primair);outline-offset:3px}
-.uitleganimatie .ua-voortgang{flex:1 1 100%;height:6px;background:var(--kleur-rand);border-radius:var(--radius-mini);overflow:hidden}
+.uitleganimatie .ua-voortgang{flex:1 1 auto;min-width:40px;height:6px;margin:0 var(--ruimte-6);background:var(--kleur-rand);border-radius:var(--radius-mini);overflow:hidden}
 .uitleganimatie .ua-voortgang span{display:block;height:100%;width:0;background:var(--kleur-primair)}
 .uitleganimatie .ua-bron{margin:0;padding:var(--ruimte-10) var(--ruimte-14) 0;font-size:var(--tekst-15);line-height:1.5;color:var(--kleur-tekst-licht)}
 .uitleganimatie .ua-tekstversie{padding:var(--ruimte-10) var(--ruimte-14) var(--ruimte-14)}
@@ -40,7 +44,6 @@
 @container (min-width: 560px){
   .uitleganimatie .ua-podium{aspect-ratio:16/9;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr);align-items:center;padding:var(--ruimte-20);gap:var(--ruimte-20)}
   .uitleganimatie .ua-woord{align-content:center}
-  .uitleganimatie .ua-voortgang{flex:1 1 120px}
 }
 `;
 
@@ -168,6 +171,18 @@
     };
   }
 
+  /* Bediening als een mediaspeler. Lijniconen uit Lucide (ISC); de knoppen
+     hebben een aria-label en een title, zodat de naam ook zonder icoon te
+     lezen is. */
+  const svgIcoon = (d, vol) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="${vol ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICOON = {
+    vorige: svgIcoon('<path d="M17.97 20.12a1 1 0 0 0 1.53-.85V4.73a1 1 0 0 0-1.53-.85L7.5 10.6a1.6 1.6 0 0 0 0 2.8z"/><path d="M4 21V3"/>'),
+    volgende: svgIcoon('<path d="M6.03 3.88a1 1 0 0 0-1.53.85v14.54a1 1 0 0 0 1.53.85L16.5 13.4a1.6 1.6 0 0 0 0-2.8z"/><path d="M20 3v18"/>'),
+    speel: svgIcoon('<path d="M6 4.6a1 1 0 0 1 1.5-.86l11.5 7.4a1 1 0 0 1 0 1.72L7.5 20.26A1 1 0 0 1 6 19.4z"/>', true),
+    pauze: svgIcoon('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>', true),
+    opnieuw: svgIcoon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+  };
+
   /* ------------------------------------------------------------- de speler */
   function bouw(figuur, def, getallen) {
     if (!(def.sites || ["batterijmaatje"]).includes(SITE)) {
@@ -186,11 +201,11 @@
       </div>`;
     const balk = figuur.querySelector(".ua-balk");
     balk.innerHTML = `
-      <button type="button" class="ua-knop ua-vorige">Vorige stap</button>
-      <button type="button" class="ua-knop ua-speel">Afspelen</button>
-      <button type="button" class="ua-knop ua-volgende">Volgende stap</button>
-      <button type="button" class="ua-knop ua-opnieuw">Opnieuw</button>
-      <div class="ua-voortgang" aria-hidden="true"><span></span></div>`;
+      <button type="button" class="ua-knop ua-vorige" aria-label="Vorige stap" title="Vorige stap">${ICOON.vorige}</button>
+      <button type="button" class="ua-knop ua-speel" aria-label="Afspelen" title="Afspelen">${ICOON.speel}</button>
+      <button type="button" class="ua-knop ua-volgende" aria-label="Volgende stap" title="Volgende stap">${ICOON.volgende}</button>
+      <div class="ua-voortgang" aria-hidden="true"><span></span></div>
+      <button type="button" class="ua-knop ua-opnieuw" aria-label="Opnieuw" title="Opnieuw">${ICOON.opnieuw}</button>`;
     balk.hidden = false;
 
     const svg = document.createElementNS(NS, "svg");
@@ -244,8 +259,9 @@
     function zet(aan) {
       if (aan && nr === n - 1 && t >= def.stappen[nr].duur) toon(0);
       loopt = aan && beweging;
-      speel.textContent = loopt ? "Pauze" : "Afspelen";
-      speel.setAttribute("aria-pressed", String(loopt));
+      speel.innerHTML = loopt ? ICOON.pauze : ICOON.speel;
+      speel.setAttribute("aria-label", loopt ? "Pauze" : "Afspelen");
+      speel.title = loopt ? "Pauze" : "Afspelen";
       /* Tijdens het afspelen niet elke stap voorlezen; wie zelf bladert, hoort
          de nieuwe tekst wel. */
       tekst.setAttribute("aria-live", loopt ? "off" : "polite");

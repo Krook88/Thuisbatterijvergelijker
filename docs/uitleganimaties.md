@@ -52,8 +52,9 @@ de tekstversie op de pagina is wat een zoekmachine leest.
   verspringen). De definitie en de rekenkern komen pas binnen 300 pixels van
   beeld. Start pas als de animatie voor de helft in beeld is, één keer, zonder
   geluid. Aan het eind blijft het laatste beeld staan.
-- Knoppen: Vorige stap, Afspelen/Pauze, Volgende stap, Opnieuw (minstens
-  44 bij 44 pixels), pijltjestoetsen werken ook. Pauze bevriest het beeld; wie
+- Bediening op één regel, als een mediaspeler: vorige, afspelen/pauze,
+  volgende, voortgangsbalk, opnieuw. Iconknoppen van 44 pixels (afspelen 48),
+  met een aria-label en een title voor de naam. Pijltjestoetsen werken ook. Pauze bevriest het beeld; wie
   dan zelf bladert, ziet de stap bewegen maar gaat niet vanzelf door.
 - `prefers-reduced-motion`: geen beweging, geen Afspelen; elke stap is een
   stilstaand eindbeeld.
