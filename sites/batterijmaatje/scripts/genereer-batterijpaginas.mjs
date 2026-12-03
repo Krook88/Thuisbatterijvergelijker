@@ -1267,6 +1267,7 @@ ${NAV_HTML}
   </ul>
 
   <h2>Hybride of AC-gekoppeld?</h2>
+  ${animatieHtml(animatie("aansluiting-drie-soorten"))}
   <ul>
     <li><b>Hybride</b> past als je zonnepanelen nog geen omvormer hebben, of als je omvormer aan vervanging toe is. Eén hybride omvormer stuurt dan de panelen en de batterij aan. Een batterij werkt alleen met een hybride omvormer van hetzelfde merk, of van een merk dat de fabrikant goedkeurt.</li>
     <li><b>AC-gekoppeld</b> past als je een goed werkende omvormer hebt. De batterij krijgt een eigen omvormer en hangt ernaast, zonder dat je bestaande installatie verandert.</li>
@@ -1278,6 +1279,7 @@ ${NAV_HTML}
 
 ${VOET_HTML}
 
+${UITLEGANIMATIE_JS}
 <script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
 </body>
 </html>
