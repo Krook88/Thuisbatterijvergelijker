@@ -1,10 +1,16 @@
 {
-  "bijgewerkt": "2026-12-03",
+  "bijgewerkt": "2026-12-04",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-03",
       "soort": "onbereikbaar",
       "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: fetch failed",
+      "bevestigd": true
+    },
+    "onbereikbaar|solax-triple-power-t58|Alma Solar": {
+      "sinds": "2026-12-04",
+      "soort": "onbereikbaar",
+      "tekst": "solax-triple-power-t58 @ Alma Solar: fetch failed",
       "bevestigd": false
     },
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
@@ -37,40 +43,40 @@
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 → €1599 (+128%)",
       "bevestigd": true
     },
+    "te controleren|tsun-solartrunk-msu2000|MediaMarkt": {
+      "sinds": "2026-12-04",
+      "soort": "te controleren",
+      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €1049 → €749 (-29%)",
+      "bevestigd": false
+    },
     "verouderd|aeg-solarcube-48|richtprijs": {
       "sinds": "2026-10-29",
       "soort": "verouderd",
-      "tekst": "aeg-solarcube-48 @ richtprijs: €1449 (56 dagen)",
+      "tekst": "aeg-solarcube-48 @ richtprijs: €1449 (57 dagen)",
       "bevestigd": true
     },
     "verouderd|aeg-solarcube-pro|aegthuisbatterij.nl (oktober 2026)": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "aeg-solarcube-pro @ aegthuisbatterij.nl (oktober 2026): €1799 (30 dagen)",
-      "bevestigd": true
-    },
-    "verouderd|dyness-powerbox-g2|Zonnige Winkel": {
-      "sinds": "2026-12-02",
-      "soort": "verouderd",
-      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (55 dagen)",
+      "tekst": "aeg-solarcube-pro @ aegthuisbatterij.nl (oktober 2026): €1799 (31 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (30 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (31 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (21 dagen)",
-      "bevestigd": false
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (22 dagen)",
+      "bevestigd": true
     },
     "verouderd|zendure-solarflow-hyper-2000|Zendure": {
       "sinds": "2026-08-16",
       "soort": "verouderd",
-      "tekst": "zendure-solarflow-hyper-2000 @ Zendure: €850 (140 dagen)",
+      "tekst": "zendure-solarflow-hyper-2000 @ Zendure: €850 (141 dagen)",
       "bevestigd": true
     },
     "zonder bron|aeg-solarcube-48|?": {
@@ -84,18 +90,6 @@
       "soort": "zonder bron",
       "tekst": "jackery-homepower-2000-ultra: €669 van ?, geen bron-URL",
       "bevestigd": true
-    },
-    "zonder prijs|aeg-solarcube-48|AH Voordeelshop": {
-      "sinds": "2026-11-11",
-      "soort": "geweigerd",
-      "tekst": "aeg-solarcube-48 @ AH Voordeelshop: HTTP 403",
-      "bevestigd": true
-    },
-    "zonder prijs|homewizard-plug-in-battery|HomeWizard shop": {
-      "sinds": "2026-12-03",
-      "soort": "zonder bedrag",
-      "tekst": "homewizard-plug-in-battery @ HomeWizard shop: geen leesbaar bedrag",
-      "bevestigd": false
     }
   }
 }
