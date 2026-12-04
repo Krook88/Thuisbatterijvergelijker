@@ -18,18 +18,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261203o" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261203o" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261203o">
-  <script src="assets/dagmaat.js?v=20261203o" defer></script>
-  <script src="assets/prijs.js?v=20261203o" defer></script>
-  <script src="assets/oordeel.js?v=20261203o" defer></script>
-  <script src="assets/rekenkern.js?v=20261203o" defer></script>
-  <script src="assets/terugverdiengrafiek.js?v=20261203o" defer></script>
-  <script src="assets/delen.js?v=20261203o" defer></script>
-  <script src="assets/rekenmodule.js?v=20261203o" defer></script>
-  <script src="assets/nav.js?v=20261203o" defer></script>
-  <script src="assets/uitleganimatie.js?v=20261203o" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261204b" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261204b" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261204b">
+  <script src="assets/dagmaat.js?v=20261204b" defer></script>
+  <script src="assets/prijs.js?v=20261204b" defer></script>
+  <script src="assets/oordeel.js?v=20261204b" defer></script>
+  <script src="assets/rekenkern.js?v=20261204b" defer></script>
+  <script src="assets/terugverdiengrafiek.js?v=20261204b" defer></script>
+  <script src="assets/delen.js?v=20261204b" defer></script>
+  <script src="assets/rekenmodule.js?v=20261204b" defer></script>
+  <script src="assets/nav.js?v=20261204b" defer></script>
+  <script src="assets/uitleganimatie.js?v=20261204b" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -53,7 +53,7 @@
   </style>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261203o"></script>
+  <script defer src="/assets/teller.js?v=20261204b"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -407,8 +407,8 @@
     <p>Stel: een gezin verbruikt 2.900 kWh stroom per jaar, heeft 10 zonnepanelen (opwek 3.500 kWh per jaar, waarvan 30% direct zelf gebruikt), een dynamisch energiecontract, en koopt een Marstek Venus E van 4,6 kWh voor € 1.299. Die batterij past bij dit verbruik (het gezin maakt de inhoud elke avond en nacht op); bij een veel grotere batterij zou het model de opbrengst begrenzen en waarschuwen. Met de standaardwaarden van deze module ziet de rekensom er zo uit:</p>
     <figure class="uitleganimatie" data-animatie="terugverdientijd-balkjes" data-getallen="{&quot;besparing&quot;:196,&quot;prijs&quot;:1299,&quot;capaciteit&quot;:4.6,&quot;tvtMidden&quot;:7,&quot;tvtLaag&quot;:4,&quot;tvtHoog&quot;:19}" aria-label="Animatie: Terugverdientijd in balkjes">
     <div class="ua-houder"><p class="ua-zonderjs">Hier staat een korte animatie. Zonder javascript lees je hem hieronder als tekst.</p></div>
-    <p class="ua-bron">Rekenvoorbeeld, aannames: <span data-getal="jaarverbruik" data-vorm="heel">2.900</span> kWh verbruik, <span data-getal="opwek" data-vorm="heel">3.500</span> kWh zonnestroom per jaar, waarvan <span data-getal="eigenVerbruik" data-vorm="kaal">30</span>% direct zelf gebruikt; stroom <span data-getal="stroomprijs" data-vorm="euro">€ 0,30</span> per kWh, teruglevering <span data-getal="tlvDyn" data-vorm="euro">€ 0,05</span> per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. De meeste batterijen in de vergelijker hebben 10 jaar garantie of meer (<a href="uitleg.html">uitleg</a>).</p>
-    <details class="ua-tekstversie"><summary>Lees als tekst</summary><p>In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen <span data-getal="jaarverbruik" data-vorm="heel">2.900</span> kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n <span data-getal="zonder" data-vorm="euroheel">€ 433</span> per jaar, omdat teruggeleverde stroom nog maar <span data-getal="tlvDyn" data-vorm="cent">5</span> cent per kWh oplevert. Met een batterij van <span data-getal="capaciteit" data-vorm="komma">4,6</span> kWh daalt dat naar zo'n <span data-getal="met" data-vorm="euroheel">€ 237</span>, een besparing van <span data-getal="besparing" data-vorm="euroheel">€ 196</span> per jaar. De batterij kost <span data-getal="prijs" data-vorm="euroheel">€ 1.299</span>; in het middenscenario is dat na ruim <span data-getal="tvtMidden" data-vorm="omlaag">7</span> jaar terugverdiend, maar met andere aannames is het <span data-getal="tvtLaag" data-vorm="heel">4</span> tot <span data-getal="tvtHoog" data-vorm="heel">19</span> jaar. Leg dat naast de garantie van meestal 10 jaar. Ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.</p></details>
+    <p class="ua-bron">Rekenvoorbeeld, aannames: <span data-getal="jaarverbruik" data-vorm="heel">2.900</span> kWh verbruik, <span data-getal="opwek" data-vorm="heel">3.500</span> kWh zonnestroom per jaar, waarvan <span data-getal="eigenVerbruik" data-vorm="kaal">30</span>% direct zelf gebruikt; stroom <span data-getal="stroomprijs" data-vorm="euro">€ 0,30</span> per kWh, teruglevering <span data-getal="tlvDyn" data-vorm="euro">€ 0,05</span> per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. Verwachte levensduur 10 tot 15 jaar: in metingen bij huishoudens verloren thuisbatterijen 2 tot 3 procentpunt capaciteit per jaar (<a href="https://www.nature.com/articles/s41560-024-01620-9">RWTH Aachen, Nature Energy 2024</a>), de <a href="https://www.consumentenbond.nl/zonnepanelen/thuisbatterij">Consumentenbond</a> gaat uit van gemiddeld 15 jaar. Garantie is meestal 10 jaar, dat is een ondergrens en geen levensduur (<a href="uitleg.html#waarom-toch">uitleg</a>).</p>
+    <details class="ua-tekstversie"><summary>Lees als tekst</summary><p>In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen <span data-getal="jaarverbruik" data-vorm="heel">2.900</span> kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n <span data-getal="zonder" data-vorm="euroheel">€ 433</span> per jaar, omdat teruggeleverde stroom nog maar <span data-getal="tlvDyn" data-vorm="cent">5</span> cent per kWh oplevert. Met een batterij van <span data-getal="capaciteit" data-vorm="komma">4,6</span> kWh daalt dat naar zo'n <span data-getal="met" data-vorm="euroheel">€ 237</span>, een besparing van <span data-getal="besparing" data-vorm="euroheel">€ 196</span> per jaar. De batterij kost <span data-getal="prijs" data-vorm="euroheel">€ 1.299</span>; in het middenscenario is dat na ruim <span data-getal="tvtMidden" data-vorm="omlaag">7</span> jaar terugverdiend, maar met andere aannames is het <span data-getal="tvtLaag" data-vorm="heel">4</span> tot <span data-getal="tvtHoog" data-vorm="heel">19</span> jaar. Een thuisbatterij gaat naar verwachting 10 tot 15 jaar mee; de garantie van meestal 10 jaar is een ondergrens. Ligt jouw uitkomst na die 15 jaar, dan verdien je hem waarschijnlijk niet terug.</p></details>
   </figure>
     <div class="schuifbaar">
     <table class="vergelijk-tabel compact">

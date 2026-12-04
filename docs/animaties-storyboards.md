@@ -38,7 +38,7 @@ patroon als de batterijclip (scènes, hoofdstukknoppen, stilstaand eindbeeld bij
 |---|---|
 | Homepage (`index.html`) | Filter "Hoe hij aansluit" noemt stekker, AC-gekoppeld en hybride zonder beeld. Banner "salderen stopt" zegt niet wát er verandert. FAQ "hoe groot" gebruikt "het kleinste van (a) en (b)": abstract. FAQ noodstroom: "plug-in valt juist uit" is tegen-intuïtief. |
 | Keuzehulp (`advies.html`) | Het advies over de maat ("niet groter dan het kleinste van zomeroverschot en avondverbruik") is een rekenregel met twee onzichtbare hoeveelheden. Vermogen (kW) en opslag (kWh) lopen door elkaar. |
-| Terugverdientijd (`rekenmodule.html`) | Bereik "4 tot 16 jaar" met middenscenario 6,3 voelt als slordigheid. Verband tussen salderen, terugleververgoeding en de besparing is een tabel. Garantie 10 jaar naast de uitkomst leggen gebeurt alleen in tekst. |
+| Terugverdientijd (`rekenmodule.html`) | Bereik "4 tot 16 jaar" met middenscenario 6,3 voelt als slordigheid. Verband tussen salderen, terugleververgoeding en de besparing is een tabel. De uitkomst naast de levensduur leggen gebeurt alleen in tekst. |
 | Uitleg (`uitleg.html`) | Goed gevuld, met clip en prijsgrafiek. De prijsgrafiek is statisch: je ziet de prijzen, niet wat de batterij op elk uur dóét. Day-ahead tegenover onbalans is lastig maar niche. |
 | Regels & subsidies (`regelgeving.html`) | Punt 1 (salderen) is de belangrijkste en de meest abstracte: "wegstrepen", "kale leveringstarief", "minimaal 50%" en "netto een cent" in één alinea. Nettarieven 2029 zijn een ontwerp; nog geen animatie waard. |
 | Batterij met stekker | "800 W op een gewone groep", P1-meter en "noodstroom is iets anders dan je denkt" zijn drie begrippen achter elkaar. |
@@ -60,7 +60,7 @@ de homepage) en de kopgroep-zoektermen.
 |---|---|---|---|
 | 1 | Salderen nu en vanaf 2027 | `regelgeving.html` (ook `nu-kopen-of-wachten.html`) | "Wegstrepen" is een boekhoudbegrip; pas als je blokjes ziet verdwijnen en daarna een prijskaartje krijgen, snap je waarom eigen gebruik meer waard wordt. |
 | 2 | Welke grootte past | `advies.html` (ook homepage-FAQ) | De regel "het kleinste van twee" gaat over twee hoeveelheden die je niet ziet; twee bakjes naast een batterij maken dat in één blik duidelijk. |
-| 3 | Terugverdientijd in balkjes | `rekenmodule.html` | Drie jaarrekeningen en een bereik van 4 tot 16 jaar zijn een vergelijking die je moet zien, met de garantie ernaast. |
+| 3 | Terugverdientijd in balkjes | `rekenmodule.html` | Drie jaarrekeningen en een bereik van 4 tot 16 jaar zijn een vergelijking die je moet zien, met de levensduur ernaast. |
 | 4 | Drie manieren van aansluiten | `thuisbatterij-met-installateur.html` (ook stekkerpagina, homepagefilter) | Waar de batterij in het systeem zit, is een kwestie van stromen en plaatsen; dat lees je niet uit "AC-gekoppeld". |
 | 5 | Dynamisch contract: goedkoop laden, duur gebruiken | `thuisbatterij-dynamisch-contract.html` (ook `uitleg.html`, zonder-panelenpagina) | De prijs verandert over de dag; je moet de batterij zien laden en ontladen op de juiste uren om het verdienmodel te snappen. |
 | 6 | Noodstroom bij een storing | `uitleg.html` (ook stekkerpagina) | Dat een volle batterij bij een storing uitvalt, gelooft niemand zonder het te zien gebeuren. |
@@ -152,7 +152,7 @@ De maat van een thuisbatterij hangt af van twee dingen, namelijk hoeveel zonnest
 ## Animatie: Terugverdientijd in balkjes
 - id: terugverdientijd-balkjes
 - pagina: `rekenmodule.html` — plek: onder "Rekenvoorbeeld: gezin met zonnepanelen en een plug-in batterij", boven de tabel met de rekensom.
-- leervraag: Je snapt wat een batterij per jaar bespaart vanaf 2027, waarom de terugverdientijd een bereik is, en dat je die naast de garantie legt.
+- leervraag: Je snapt wat een batterij per jaar bespaart vanaf 2027, waarom de terugverdientijd een bereik is, en dat je die naast de verwachte levensduur legt, niet naast de garantie.
 - duur: 50 seconden
 - sites: alleen batterijmaatje
 
@@ -164,8 +164,8 @@ De maat van een thuisbatterij hangt af van twee dingen, namelijk hoeveel zonnest
 | 3 | 7 | Tweede balk "2027 zonder batterij" groeit rood tot € 433. | Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar. Teruggeleverde stroom brengt nog maar 5 cent per kWh op. |
 | 4 | 7 | Derde balk "2027 met batterij" groeit rood tot € 237. Het verschil met balk 2 licht groen op: "€ 196 per jaar". | Met een batterij van 4,6 kWh daalt dat naar zo'n € 237. Dat scheelt € 196 per jaar. |
 | 5 | 8 | Balken schuiven weg. Een lijn start rood op − € 1.299 en klimt per jaar met groene stapjes. Bij ruim 7 jaar gaat hij door de nul. | De batterij kost € 1.299. In het middenscenario heb je dat na ruim 7 jaar terug. |
-| 6 | 8 | Rond de lijn waaiert een lichte band open: vroegste kruising bij 4 jaar, laatste bij 19. Een verticale streep "garantie 10 jaar" verschijnt. | Met andere aannames is het 4 tot 19 jaar. Veel batterijen hebben 10 jaar garantie. |
-| 7 | 7 | De band rechts van de garantiestreep kleurt rood. Knop "Vul je eigen getallen in". | Ligt jouw uitkomst ver na die 10 jaar, dan is wachten of kleiner kiezen slimmer. Reken je eigen situatie hieronder uit. |
+| 6 | 8 | Rond de lijn waaiert een lichte band open: vroegste kruising bij 4 jaar, laatste bij 19. Een strook "levensduur 10 tot 15 jaar" verschijnt. | Met andere aannames is het 4 tot 19 jaar. Een thuisbatterij gaat naar verwachting 10 tot 15 jaar mee. |
+| 7 | 7 | De band rechts van de 15 jaar kleurt rood. Knop "Vul je eigen getallen in". | Ligt jouw uitkomst na die 15 jaar, dan verdien je hem waarschijnlijk niet terug. Reken je eigen situatie hieronder uit. |
 
 ### Cijfers en bronnen
 - 2.900 kWh verbruik, 10 panelen, 3.500 kWh opwek, 30% direct eigen verbruik — rekenvoorbeeld, aanname: standaardwaarden rekenmodule (`jaarverbruik`, `opwek_per_paneel` 350, `direct_eigen_verbruik` 30%). Milieu Centraal noemt rond 30% direct eigen verbruik (zoals de rekenmodule vermeldt).
@@ -174,11 +174,11 @@ De maat van een thuisbatterij hangt af van twee dingen, namelijk hoeveel zonnest
 - € 196 besparing per jaar en € 237 met batterij — rekenvoorbeeld uit `rekenmodule.html` (bijgewerkt 3 december 2026 naar de rekenkern): € 151 zonnestroom opslaan (685 kWh), € 72 slim laden op uurprijzen, − € 26 standby. € 433 − € 196 = € 237.
 - € 1.299 voor 4,6 kWh (`voorbeeld_batterijprijs`, `voorbeeld_capaciteit`) — rekenvoorbeeld uit de rekenmodule. **Variabel.** Let op: dezelfde maat staat elders op de site al voor € 999. Laat de animatie dit getal uit hetzelfde bestand lezen als het rekenvoorbeeld, anders lopen ze uiteen.
 - 4 tot 19 jaar, middenscenario 7,0 jaar — rekenvoorbeeld uit de rekenmodule (ongunstige, midden- en gunstige set aannames, 2% capaciteitsverlies per jaar).
-- 10 jaar garantie — bron: eigen data, 43 van 46 batterijen met bekende garantie geven 10 jaar of meer (`uitleg.html`). **Variabel** (aantallen).
+- Verwachte levensduur 10 tot 15 jaar — bron: veldmetingen RWTH Aachen (Nature Energy 2024, 2 à 3 procentpunt capaciteitsverlies per jaar) en Consumentenbond (gemiddeld 15 jaar); sluit aan op `uitleg.html#waarom-toch`. Garantie (meestal 10 jaar, 43 van 46 modellen) is een ondergrens, geen levensduur. **Vast** (herzien als nieuwe metingen verschijnen).
 - Ter controle naast het voorbeeld: CE Delft / Vereniging Eigen Huis 6,5 tot 22 jaar (februari 2026, https://ce.nl), Berenschot 4 tot 12 jaar (2025). Niet in beeld; staat in de tekst eronder.
 
 ### Tekstversie (voor wie niet kijkt / schermlezer)
-In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen 2.900 kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar, omdat teruggeleverde stroom nog maar 5 cent per kWh oplevert. Met een batterij van 4,6 kWh daalt dat naar zo'n € 237, een besparing van € 196 per jaar. De batterij kost € 1.299; in het middenscenario is dat na ruim 7 jaar terugverdiend, maar met andere aannames is het 4 tot 19 jaar. Leg dat naast de garantie van meestal 10 jaar. Ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.
+In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen 2.900 kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n € 433 per jaar, omdat teruggeleverde stroom nog maar 5 cent per kWh oplevert. Met een batterij van 4,6 kWh daalt dat naar zo'n € 237, een besparing van € 196 per jaar. De batterij kost € 1.299; in het middenscenario is dat na ruim 7 jaar terugverdiend, maar met andere aannames is het 4 tot 19 jaar. Een thuisbatterij gaat naar verwachting 10 tot 15 jaar mee; de garantie van meestal 10 jaar is een ondergrens. Ligt jouw uitkomst na die 15 jaar, dan verdien je hem waarschijnlijk niet terug.
 
 ---
 
@@ -301,7 +301,7 @@ heeft, hoort de animatie díe te gebruiken.
 | `prijs_stekker_compleet` | € 445 tot € 3.650 | aansluiten | Eigen prijsdata, 3 dec 2026. |
 | `prijs_installateur_compleet` | € 5.000 tot € 13.000 | aansluiten | Eigen prijsdata, 3 dec 2026. |
 | `max_kwh_stekker` / `max_kwh_vast` | 8 / 15,27 kWh | aansluiten | Eigen data, 3 dec 2026. |
-| `garantie_jaren` | 10 jaar (43 van 46 modellen) | terugverdientijd | Eigen data, `uitleg.html`. |
+| `levensduur_jaren` | 10 tot 15 jaar | terugverdientijd | RWTH Aachen (Nature Energy 2024), Consumentenbond. Garantie (meestal 10 jaar) is een ondergrens. |
 | `storingsminuten` | ± 24 minuten per jaar (2024) | noodstroom | Netbeheer Nederland, resultaten 2024. |
 
 **Eén punt om te beslissen vóór de bouw.** De site rekent overal met € 0,30 per

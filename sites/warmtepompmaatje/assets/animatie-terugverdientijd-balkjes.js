@@ -13,6 +13,9 @@
  * verlooptabel (2% capaciteitsverlies per jaar). De rand van de band is de
  * jaarlijkse besparing waarbij de lijn op de vroegste en laatste kruising
  * door de nul gaat; dat zijn geen eigen getallen.
+ *
+ * Levensduur, niet garantie: de strook van 10 tot 15 jaar is de verwachte
+ * levensduur (zie de bron). Garantie is meestal 10 jaar en is een ondergrens.
  */
 (function (root, maak) {
   const def = maak();
@@ -26,6 +29,7 @@
   const BALK = { onder: 196, hoog: 120 };  // balkjes: bodem en hoogte van de hoogste
   const MID = [70, 195, 320];               // midden van de drie balkjes
   const VLAK = { links: 60, rechts: 370, nul: 150, euro: 0.05 }; // lijngrafiek
+  const LEVENSDUUR = [10, 15];   // verwachte levensduur in jaren, zie bron
 
   /* Opgeteld bespaard na t jaar, met verlies per jaar. */
   const bespaard = (perJaar, t) => perJaar * (1 - Math.pow(VERLIES, t)) / (1 - VERLIES);
@@ -97,8 +101,9 @@
     const defs = el("defs");
     const knip = el("clipPath", { id: "ua-knip-tvt" }, defs);
     el("rect", { x: VLAK.links, y: 0, width: VLAK.rechts - VLAK.links, height: 222 }, knip);
-    const naGarantie = el("clipPath", { id: "ua-knip-tvt-na" }, defs);
-    el("rect", { x: X(10), y: 0, width: VLAK.rechts - X(10), height: 222 }, naGarantie);
+    const [L0, L1] = LEVENSDUUR;
+    const naLevensduur = el("clipPath", { id: "ua-knip-tvt-na" }, defs);
+    el("rect", { x: X(L1), y: 0, width: VLAK.rechts - X(L1), height: 222 }, naLevensduur);
 
     d.assen = el("g");
     el("line", { x1: VLAK.links, y1: Y(0), x2: VLAK.rechts, y2: Y(0), stroke: inkt, "stroke-width": 2 }, d.assen);
@@ -128,10 +133,11 @@
     el("circle", { cx: X(g.tvtMidden), cy: Y(0), r: 6, fill: kleur("groen"), stroke: inkt, "stroke-width": 2 }, d.kruising);
     label(X(g.tvtMidden) + 10, Y(0) + 28, "ruim " + h.getal("tvtMidden", "omlaag") + " jaar", { "text-anchor": "start", "font-weight": 700, fill: kleur("groen-tekst") }, d.kruising);
 
-    d.garantie = el("g");
-    el("line", { x1: X(10), y1: 30, x2: X(10), y2: 222, stroke: kleur("vast"), "stroke-width": 3, "stroke-dasharray": "7 5" }, d.garantie);
-    label(X(10) + 8, 26, "garantie", { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700 }, d.garantie);
-    label(X(10) + 8, 50, "10 jaar", { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700 }, d.garantie);
+    d.levensduur = el("g");
+    el("rect", { x: X(L0), y: 58, width: X(L1) - X(L0), height: 164, fill: kleur("vast"), "fill-opacity": ".14" }, d.levensduur);
+    for (const t of LEVENSDUUR) el("line", { x1: X(t), y1: 58, x2: X(t), y2: 222, stroke: kleur("vast"), "stroke-width": 3, "stroke-dasharray": "7 5" }, d.levensduur);
+    label(X(L0) + 8, 26, "levensduur", { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700, stroke: "#fff", "stroke-width": 6, "paint-order": "stroke" }, d.levensduur);
+    label(X(L0) + 8, 50, `${L0} tot ${L1} jaar`, { "text-anchor": "start", fill: kleur("vast"), "font-weight": 700, stroke: "#fff", "stroke-width": 6, "paint-order": "stroke" }, d.levensduur);
 
     return d;
   }
@@ -199,18 +205,18 @@
       },
     },
     {
-      duur: 8, toon: ["band", "bandLabels", ...LIJN, "garantie"],
-      tekst: "Met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Veel batterijen hebben 10 jaar garantie.",
+      duur: 8, toon: ["band", "bandLabels", ...LIJN, "levensduur"],
+      tekst: "Met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Een thuisbatterij gaat naar verwachting 10 tot 15 jaar mee.",
       beeld(d, h) {
         d._lijn.style.strokeDashoffset = "0";
         h.beweeg(d.band, { opacity: 0, transform: "scaleY(.2)" }, { opacity: 1, transform: "scaleY(1)" }, { vertraging: 300, duur: 1600 });
         verschijn(h, d.bandLabels, 1600);
-        verschijn(h, d.garantie, 3600);
+        verschijn(h, d.levensduur, 3600);
       },
     },
     {
-      duur: 7, toon: ["band", "bandRood", "bandLabels", ...LIJN, "garantie"], cta: true,
-      tekst: "Ligt jouw uitkomst ver na die 10 jaar, dan is wachten of kleiner kiezen slimmer. Reken je eigen situatie hieronder uit.",
+      duur: 7, toon: ["band", "bandRood", "bandLabels", ...LIJN, "levensduur"], cta: true,
+      tekst: "Ligt jouw uitkomst na die 15 jaar, dan verdien je hem waarschijnlijk niet terug. Reken je eigen situatie hieronder uit.",
       beeld(d, h) {
         d._lijn.style.strokeDashoffset = "0";
         verschijn(h, d.bandRood, 600);
@@ -251,8 +257,8 @@
       tekst: "Vul je eigen getallen in",
       href: { batterijmaatje: "#rekenformulier", standaard: "https://batterijmaatje.nl/rekenmodule.html" },
     },
-    bron: "Rekenvoorbeeld, aannames: {jaarverbruik:heel} kWh verbruik, {opwek:heel} kWh zonnestroom per jaar, waarvan {eigenVerbruik:kaal}% direct zelf gebruikt; stroom {stroomprijs:euro} per kWh, teruglevering {tlvDyn:euro} per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. De meeste batterijen in de vergelijker hebben 10 jaar garantie of meer (<a href=\"uitleg.html\">uitleg</a>).",
-    tekstversie: "In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen {jaarverbruik:heel} kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n {zonder:euroheel} per jaar, omdat teruggeleverde stroom nog maar {tlvDyn:cent} cent per kWh oplevert. Met een batterij van {capaciteit:komma} kWh daalt dat naar zo'n {met:euroheel}, een besparing van {besparing:euroheel} per jaar. De batterij kost {prijs:euroheel}; in het middenscenario is dat na ruim {tvtMidden:omlaag} jaar terugverdiend, maar met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Leg dat naast de garantie van meestal 10 jaar. Ligt jouw uitkomst ver daarna, dan is wachten of een kleinere batterij slimmer.",
+    bron: "Rekenvoorbeeld, aannames: {jaarverbruik:heel} kWh verbruik, {opwek:heel} kWh zonnestroom per jaar, waarvan {eigenVerbruik:kaal}% direct zelf gebruikt; stroom {stroomprijs:euro} per kWh, teruglevering {tlvDyn:euro} per kWh bij een dynamisch contract; vaste leverings- en netbeheerkosten tellen niet mee. Besparing, prijs en terugverdientijd komen uit het rekenvoorbeeld hieronder, met 2% capaciteitsverlies per jaar. Verwachte levensduur 10 tot 15 jaar: in metingen bij huishoudens verloren thuisbatterijen 2 tot 3 procentpunt capaciteit per jaar (<a href=\"https://www.nature.com/articles/s41560-024-01620-9\">RWTH Aachen, Nature Energy 2024</a>), de <a href=\"https://www.consumentenbond.nl/zonnepanelen/thuisbatterij\">Consumentenbond</a> gaat uit van gemiddeld 15 jaar. Garantie is meestal 10 jaar, dat is een ondergrens en geen levensduur (<a href=\"uitleg.html#waarom-toch\">uitleg</a>).",
+    tekstversie: "In dit rekenvoorbeeld gebruikt een gezin met 10 zonnepanelen {jaarverbruik:heel} kWh stroom per jaar en heeft het een dynamisch contract. Nu, met salderen, betaalt het voor de stroom zelf bijna niets. Vanaf 2027 kost dezelfde stroom zo'n {zonder:euroheel} per jaar, omdat teruggeleverde stroom nog maar {tlvDyn:cent} cent per kWh oplevert. Met een batterij van {capaciteit:komma} kWh daalt dat naar zo'n {met:euroheel}, een besparing van {besparing:euroheel} per jaar. De batterij kost {prijs:euroheel}; in het middenscenario is dat na ruim {tvtMidden:omlaag} jaar terugverdiend, maar met andere aannames is het {tvtLaag:heel} tot {tvtHoog:heel} jaar. Een thuisbatterij gaat naar verwachting 10 tot 15 jaar mee; de garantie van meestal 10 jaar is een ondergrens. Ligt jouw uitkomst na die 15 jaar, dan verdien je hem waarschijnlijk niet terug.",
     scene,
     stappen,
   };
