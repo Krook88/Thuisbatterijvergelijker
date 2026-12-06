@@ -120,6 +120,23 @@
   function zetWinkels(w) {
     winkels = w && typeof w === "object" ? w : {};
   }
+  /* Commissielink uit de centrale parameter van de winkel (winkels[naam].
+     affiliate_param, bv. "sca_ref=..."), achter de gewone productlink: met "?"
+     of, als de url al een "?" heeft, met "&". Staat de parameter er al in, dan
+     blijft de url zoals hij is. Zo hoeft bij een nieuwe of gewijzigde
+     productlink alleen `url` aangepast te worden. Een aanbieding met een
+     eigen affiliate_url houdt die. */
+  function affiliateUrl(a) {
+    if (!a) return "";
+    if (a.affiliate_url) return a.affiliate_url;
+    const w = winkels[a.winkel];
+    if (!w || !w.affiliate || !w.affiliate_param || !a.url) return "";
+    const param = String(w.affiliate_param).replace(/^[?&]/, "");
+    const [basis, anker] = String(a.url).split("#");
+    if (basis.split(/[?&]/).slice(1).includes(param)) return a.url;
+    return basis + (basis.includes("?") ? (/[?&]$/.test(basis) ? "" : "&") : "?") + param + (anker !== undefined ? "#" + anker : "");
+  }
+
   function winkelInfoHtml(a) {
     const w = a && winkels[a.winkel];
     if (!w) return "";
@@ -678,6 +695,7 @@
     koopRel,
     zetWinkels,
     winkelInfoHtml,
+    affiliateUrl,
     opPrijs,
     DISCLOSURE,
     totaalprijsTekst,

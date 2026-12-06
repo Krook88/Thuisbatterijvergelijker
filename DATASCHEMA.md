@@ -41,7 +41,7 @@ hoogste niveau en één lijst met producten:
 | `laatst_bijgewerkt` | `"JJJJ-MM-DD"` | Wordt door `update-prices.mjs` op vandaag gezet als er die dag minstens één aanbieding bevestigd is (en op batterijmaatje niet bij `--alleen`). `verse-data.mjs --streng` faalt als deze datum meer dan 2 dagen oud is. |
 | `toelichting` | tekst | Uitleg die op de site onder de lijst verschijnt. |
 | `merk_logos` | object `{merknaam: pad}` | Alleen bij batterijen en panelen; nu leeg. Zie `assets/logos/MERKBELEID.md` van die site voordat hier iets in komt. |
-| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `logo` (pad, nog niet getoond), `affiliate` (bool), `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `label` en `retour` staan op de site bij de winkel (`Kaart.winkelInfoHtml`); ze beïnvloeden de volgorde niet. |
+| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `vestiging`, `logo` (pad of `null`, nog niet getoond; zonder logo staat de naam als tekst), `affiliate` (bool), `affiliate_platform`, `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `affiliate_param` is de enige plek van de referralcode: heeft een aanbieding van zo'n winkel geen eigen `affiliate_url`, dan zet de generator `url` + `?`/`&` + `affiliate_param` erin (`Kaart.affiliateUrl`), in de pagina's en in `data/site/`. `label` en `retour` staan op de site bij de winkel (`Kaart.winkelInfoHtml`); ze beïnvloeden de volgorde niet. |
 | `batterijen` / `warmtepompen` / `panelen` / `omvormers` | lijst | De producten. |
 
 **`id`.** Kleine letters, cijfers en koppeltekens (`marstek-venus-e-3`). Het
@@ -107,7 +107,7 @@ wel in welke velden ze lezen (zie de laatste kolom).
 | `prijs_route` | `"gekozen variant"`, `"bij variant"`, of een naam uit de vaste volgorde (`"structured data"`, `"json in de pagina"`, `"meta-tag"`, `"prijsveld in de pagina"`, `"zichtbare tekst"`) | nee | Dwingt één uitleesroute af voor deze winkel. Alleen nodig als de vaste volgorde aantoonbaar het verkeerde bedrag pakt. **Werkt nu alleen op batterijmaatje**: de prijsscripts van de andere twee sites geven dit veld niet door. | batterijmaatje |
 | `prijs_variant` | tekst | bij `"bij variant"` | De tekst die op de pagina vlak vóór het juiste bedrag staat ("9,2 kWh", "Powerness Express"). Het eerste bedrag binnen 60 tekens erna is de prijs. | batterijmaatje |
 | `ean` | tekst (13 cijfers) | nee | Alleen bij bol.com. Wordt door de prijsupdate één keer opgezocht en bewaard; niet met de hand invullen. | alle (`kern/scripts/bol.mjs`), nieuwe-modellen |
-| `affiliate_url` | tekst | nee | Commissielink. De knop gebruikt deze; de prijscontrole altijd `url`. | batterijmaatje |
+| `affiliate_url` | tekst | nee | Commissielink. De knop gebruikt deze; de prijscontrole altijd `url`. Mag ontbreken als de winkel in `winkels` een `affiliate_param` heeft: dan maakt de generator hem uit `url`. | batterijmaatje |
 
 **Uitleesroutes.** `kern/scripts/prijs-uitlezen.mjs` probeert zonder
 `prijs_route` deze volgorde: structured data, json in de pagina, meta-tag,
@@ -167,6 +167,7 @@ Afgekeurde beelden staan in `scripts/afgewezen-fotos.json`, elk met een reden.
 | `capaciteit_nominaal_kwh` | getal | 23/57 | De bruto pakketmaat, als die naast de bruikbare bekend is. Komt ook in de paginatekst, omdat winkels op die maat verkopen. |
 | `uitbreidbaar_tot_kwh` | getal of `null` | 57/57 | `null` = niet uitbreidbaar of onbekend. Volgt dezelfde maat als `capaciteit_kwh`. |
 | `maten` | lijst | 45/61 | De maten waarin je hetzelfde systeem koopt, oplopend: `{kwh, nominaal_kwh?, opbouw?, prijs_eur?, prijs_datum?}`. `kwh` volgt dezelfde maat als `capaciteit_kwh`, en `capaciteit_kwh` staat er zelf in (de maat waar de prijs van de regel bij hoort). `prijs_eur` alleen uit een bron, nooit vermenigvuldigd. Voedt het capaciteitsfilter, de maten op de kaart en de tabel *Verkrijgbare maten*. Bewaakt door `scripts/dataschema.mjs`. |
+| `uitbreidingen` | lijst | 8/65 | Losse uitbreidingsaccu's die alleen op deze batterij (of reeks) passen: `{naam, kwh, max_per_unit?, aanbiedingen}`. Geen eigen product: de batterijpagina toont ze onder *Uitbreiding los kopen*, met de winkels op prijs. `aanbiedingen` volgt deel 2 en wordt door `update-prices.mjs` net zo nagelopen (in het logboek als `<id>+<accu>`); ze tellen niet mee voor de kopprijs. Bewaakt door `scripts/dataschema.mjs`. |
 | `vermogen_kw` | getal of `null` | 57/57 | Ontlaadvermogen. |
 | `vermogen_conditie` | tekst | 52/57 | `"continu"` (14), `"max"` (16: piek of off-grid maximum), `"stopcontact"` (8: de 800 W-grens van een gedeelde groep), `"vaste-aansluiting"` (2: het volle vermogen pas na een vaste aansluiting door een installateur, in het stopcontact 800 W), `"onbekend"` (12). Ontbreekt waar `vermogen_kw` `null` is. |
 | `vermogen_bron` | tekst | 39/57 | Waar de conditie op gebaseerd is; komt in de tooltip. |

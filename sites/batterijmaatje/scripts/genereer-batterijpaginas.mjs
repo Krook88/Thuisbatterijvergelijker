@@ -116,6 +116,18 @@ const ASSET_VERSIE = assetVersie();
 const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
 // Label en retourvoorwaarden per winkel (data.winkels), voor de kaarten en de winkeltabel.
 Kaart.zetWinkels(data.winkels);
+/* Commissielinks uit de centrale affiliate_param van de winkel (data.winkels).
+   In data/batterijen.json staat bij zo'n aanbieding alleen de gewone `url`;
+   hier komt de affiliate_url erbij, voor de pagina's én data/site/batterijen.json.
+   Een aanbieding die al een eigen affiliate_url heeft, houdt die. */
+for (const b of data.batterijen || []) {
+  for (const a of [...(b.aanbiedingen || []), ...(b.uitbreidingen || []).flatMap((u) => u.aanbiedingen || [])]) {
+    if (a && !a.affiliate_url) {
+      const link = Kaart.affiliateUrl(a);
+      if (link) a.affiliate_url = link;
+    }
+  }
+}
 
 /* Alleen batterijen met een prijs die in de afgelopen 14 weken bevestigd is
    staan op de site; zie kern/scripts/zichtbaar.mjs. Vanaf hier ziet het hele
@@ -170,6 +182,37 @@ const eur2 = (n) => "€\u00a0" + Number(n).toLocaleString("nl-NL", { minimumFra
    kost als die prijs bekend is, en welk deel van een gemiddelde dag hij dekt.
    Een prijs per maat staat er alleen als hij uit een bron komt; anders een
    streepje, geen geschatte vermenigvuldiging. */
+/* Losse uitbreidingsaccu's (batterij.uitbreidingen): geen eigen product in de
+   vergelijker, wel een regel op de pagina van de batterij waar ze op passen,
+   met de winkels op prijs. Een losse accu naast complete batterijen zetten zou
+   de vergelijking scheef trekken; hier zie je wat het kost om later op te
+   schalen. De prijzen loopt de dagelijkse prijscheck net zo na. */
+function uitbreidingenHtml(b) {
+  const lijst = (b.uitbreidingen || []).filter((u) => (u.aanbiedingen || []).some((a) => a && a.url && !Prijs.nietLeverbaar(a) && typeof a.prijs_eur === "number"));
+  if (!lijst.length) return "";
+  const rijen = [];
+  for (const u of lijst) {
+    for (const a of Kaart.opPrijs(u.aanbiedingen.filter((x) => x && x.url && !Prijs.nietLeverbaar(x) && typeof x.prijs_eur === "number"))) {
+      const prijs = Prijs.vergelijkPrijs(a);
+      rijen.push(`<tr><td>${esc(u.naam)}</td><td class="getal">${nl(u.kwh)} kWh</td><td><a href="${esc(Kaart.koopUrl(a))}" target="_blank" rel="${Kaart.koopRel(a)}">${esc(Kaart.winkelNaam(a))}</a>${Kaart.winkelInfoHtml(a)}</td><td class="getal"><b>${eur(prijs)}</b></td><td class="getal">${eur(Math.round(prijs / u.kwh))}</td><td>${a.datum ? esc(datumKort(a.datum)) : ""}</td></tr>`);
+    }
+  }
+  const uitleg = lijst.map((u) => `${esc(u.naam)} voegt ${nl(u.kwh)} kWh toe${u.max_per_unit ? `, tot ${u.max_per_unit} per unit` : ""}`).join("; ");
+  const commissie = lijst.some((u) => u.aanbiedingen.some((a) => a && a.affiliate_url));
+  return `<h2 id="uitbreiding">Uitbreiding los kopen</h2>
+  <p>Begin je met één unit, dan kun je later opslag bijkopen. ${uitleg}. Zo'n accu past alleen op batterijen uit dezelfde reeks en staat daarom niet als eigen batterij in de vergelijker.</p>
+  <div class="tabel-blok">
+  <table class="data-tabel">
+    <thead><tr><th>Uitbreiding</th><th class="getal">Extra opslag</th><th>Winkel</th><th class="getal">Prijs</th><th class="getal">Per kWh</th><th>Gecontroleerd</th></tr></thead>
+    <tbody>
+      ${rijen.join("\n      ")}
+    </tbody>
+  </table>
+  </div>
+  <p class="datum-stempel">Prijzen incl. btw, zonder verzendkosten; de prijs op de website van de winkel is altijd leidend.</p>${commissie ? `\n  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>` : ""}
+`;
+}
+
 const datumKort = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 function matenTabelHtml(b) {
   const m = Prijs.maten(b);
@@ -715,6 +758,7 @@ ${NAV_HTML}
   <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/uitleg.html#woordenlijst">woordenlijst</a>.</p>
 
   ${matenTabelHtml(b)}
+  ${uitbreidingenHtml(b)}
   <h2>Past hij op een gemiddelde dag?</h2>
   ${Kaart.dagmaatUitlegHtml(b)}
 

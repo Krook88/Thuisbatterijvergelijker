@@ -223,6 +223,45 @@ Reichelt € 549). Vaak is dat met 0% Duitse btw, en dat telt hier niet. StromZo
 levert in de EU, ook naar Nederland, voor € 478, maar dat is een buitenlandse
 webwinkel. Wacht op een NL-bron; de modellenzoeker meldt hem zolang.
 
+### Jackery SolarVault 3 Pro, Marstek Venus E Max, SigenMate 2700 Ultra — opgenomen 6 december 2026
+
+Aangedragen via Batterij Buddy (de winkel verkoopt ze, wij hadden ze niet).
+Specificaties van de fabrikantpagina's, gelezen met de werkstroom *Wat staat
+er op een winkelpagina* op 6 december 2026.
+
+- **Jackery SolarVault 3 Pro**: eigen regel, net als Pro Max en Pro Max AC.
+  2,52 kWh, uitbreidbaar met BP2500 tot 15,12 kWh, 4 MPPT samen 4.000 W,
+  "tot 800 W/1.200 W" naar het net (met voetnoot), 1.200 W noodstroom, IP65,
+  10 jaar. Geen aantal cycli gevonden. Prijzen: Batterij Buddy € 799, Jackery NL € 729 (meta-tag; de pagina zelf
+  noemt € 1.149 adviesprijs). Op die pagina leest de gewone route € 159 of € 609
+  (accessoires en BP2500), dus `prijs_route: "meta-tag"` is nodig.
+- **Marstek Venus E Max**: eigen regel, geen maat van de Venus E 3.0 (andere
+  kast, 314 Ah-cellen, 3,6 kW). 10,05 kWh bruto bij Batterij Buddy, Marstek
+  noemt "10 kWh" en 90% ontladingsdiepte; ik reken 9,04 kWh bruikbaar.
+  Tegenstrijdig bij Marstek zelf: de landingspagina zegt 3,6 kW op een aparte
+  groep, de winkelpagina "tot 3 kW". Levering begin januari 2027. Marstek.nl: "vanaf € 2.474". Homey en Home
+  Assistant: de bestaande koppelingen noemen de Max niet, dus `null`.
+- **Sigenergy SigenMate 2700 Ultra**: 2,688 kWh, 800 W nominaal naar het net,
+  1.400 W noodstroom (0 ms), 4 MPPT 4.000 W, 6.000 cycli, IP66, 10 jaar.
+  Tegenstrijdig: Sigenergy noemt uitbreiden tot 18,8 kWh per unit, Batterij
+  Buddy "tot 2 stuks" BAT 2700 (8,04 kWh). Ik volg de fabrikant. Homey: de
+  Sigenergy-app noemt de SigenStor, niet de SigenMate; Home Assistant niet
+  gevonden. Beide `null`.
+
+Uitbreidingsaccu's (BP2500, AB3000L, BAT 2700, BP5000, BP7000) zijn geen eigen
+regel: veld `uitbreidingen` bij de batterij, zie DATASCHEMA.md.
+
+Foto's opgehaald op 6 december 2026 (takken `claude/productfotos-46` en `-47`,
+alleen de drie nieuwe bestanden overgenomen). Bij de Venus E Max een
+reclamebalkje ("Officieel Geautoriseerde Marstek Distributeur") met de
+achtergrondkleur weggewerkt; het sfeerbeeld van marstek.nl staat in
+`scripts/afgewezen-fotos.json`.
+
+Nog te doen: andere winkels
+voor de SigenMate (Multi Solar, Stralend Groen). De Sigenergy-winkel
+toont op de productpagina een set van € 2.447; de fabriekscontrole houdt die
+buiten de marge, maar meldt hem elke dag als te controleren.
+
 ### Nog niet uitgezocht
 
 `Growatt SPH5000 + 15,3 kWh` — een set van omvormer en batterij. De winkeltitel

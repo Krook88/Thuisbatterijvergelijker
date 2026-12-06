@@ -480,6 +480,17 @@ async function main() {
       if (await updateAanbieding(batterij, aanbieding)) wijzigingen++;
       await new Promise((r) => setTimeout(r, 1500)); // beleefde pauze tussen requests
     }
+    /* Losse uitbreidingsaccu's (batterij.uitbreidingen): dezelfde controle per
+       aanbieding, onder een eigen naam (<id>+<accu>), zodat de meldingen en de
+       sprongcontrole ze niet met de batterij zelf verwarren. Ze tellen niet
+       mee voor de kopprijs van de batterij. */
+    for (const u of batterij.uitbreidingen || []) {
+      const alsProduct = { id: `${batterij.id}+${u.naam.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, merk: batterij.merk, model: u.naam, aanbiedingen: u.aanbiedingen };
+      for (const aanbieding of u.aanbiedingen || []) {
+        if (await updateAanbieding(alsProduct, aanbieding)) wijzigingen++;
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
     if (await probeerFabrikant(batterij)) wijzigingen++;
     /* Een batterij zonder bruikbare aanbieding toont de richtprijs, en die
        hoort dus ook gecontroleerd te worden.

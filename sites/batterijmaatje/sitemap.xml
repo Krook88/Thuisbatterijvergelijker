@@ -26,19 +26,19 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/regelgeving.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/beste-thuisbatterij-home-assistant.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/beste-thuisbatterij-homey.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50,31 +50,31 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/thuisbatterij-met-installateur.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/wat-kost-een-thuisbatterij.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/nu-kopen-of-wachten.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/thuisbatterij-zonder-zonnepanelen.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/thuisbatterij-dynamisch-contract.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/over-ons.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -104,7 +104,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/steun.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -410,13 +410,13 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/dysun-flexvolt-one-lv.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/dysun-flexvolt-one-hv.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -434,6 +434,24 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/hoymiles-hibattery-1920-ac.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/batterij/jackery-solarvault-3-pro.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/batterij/marstek-venus-e-max.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/batterij/sigenergy-sigenmate-2700-ultra.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>

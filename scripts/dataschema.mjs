@@ -173,6 +173,21 @@ export function controleerBestand(data, { site, lijst }) {
         if (grootste && typeof p.uitbreidbaar_tot_kwh === "number" && grootste.kwh > p.uitbreidbaar_tot_kwh + 0.01) meld("maten: grootste maat is groter dan uitbreidbaar_tot_kwh");
       }
     }
+    // Losse uitbreidingsaccu's bij een batterij (DATASCHEMA.md). Geen eigen
+    // product: ze staan als regel bij de batterij waar ze op passen, met eigen
+    // aanbiedingen die de prijscheck net zo naloopt.
+    if (site === "batterijmaatje" && "uitbreidingen" in p) {
+      const VELDEN = new Set(["naam", "kwh", "max_per_unit", "aanbiedingen"]);
+      if (!Array.isArray(p.uitbreidingen)) meld("uitbreidingen is geen lijst");
+      else for (const u of p.uitbreidingen) {
+        if (!u || typeof u.naam !== "string" || !u.naam.trim()) { meld("uitbreidingen: naam ontbreekt"); continue; }
+        for (const k of Object.keys(u)) if (!VELDEN.has(k)) meld(`uitbreidingen ${u.naam}: onbekend veld "${k}"`);
+        if (!(typeof u.kwh === "number" && u.kwh > 0)) meld(`uitbreidingen ${u.naam}: kwh is geen positief getal`);
+        if ("max_per_unit" in u && !(Number.isInteger(u.max_per_unit) && u.max_per_unit > 0)) meld(`uitbreidingen ${u.naam}: max_per_unit is geen positief geheel getal`);
+        if (!Array.isArray(u.aanbiedingen)) { meld(`uitbreidingen ${u.naam}: aanbiedingen is geen lijst`); continue; }
+        for (const o of u.aanbiedingen) for (const t of controleerAanbieding(o, site)) meld(`uitbreidingen ${u.naam} @ ${o?.winkel ?? "aanbieding"}: ${t}`);
+      }
+    }
     for (const [veld, waarden] of Object.entries(vast)) {
       if (veld in p && p[veld] !== null && !waarden.includes(p[veld])) meld(`${veld} heeft een onbekende waarde (${JSON.stringify(p[veld])})`);
     }

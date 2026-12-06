@@ -54,14 +54,14 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261206b" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261206b" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261206b">
+  <link rel="preload" href="/assets/maatlat.css?v=20261206c" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261206c" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261206c">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261206b"></script>
+  <script defer src="/assets/teller.js?v=20261206c"></script>
 </head>
 <body>
 
@@ -208,6 +208,7 @@
   <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/uitleg.html#woordenlijst">woordenlijst</a>.</p>
 
   
+  
   <h2>Past hij op een gemiddelde dag?</h2>
   <div class="dagmaat-uitleg" data-capaciteit="6" data-bevestigd="0" data-batterij="aeg-solarcube-pro">
       <b class="dagmaat-kop">5,4 kWh tegenover een dagbehoefte van 5,6 kWh</b>
@@ -258,7 +259,7 @@
        algemeen, maar niet voor deze lijst - en dan hoort hij hier niet te
        staan. Nu telt de alinea wat er werkelijk in de gegevens staat, zodat
        hij niet stil kan verouderen. -->
-  <p class="datum-stempel">Volledig zelfvoorzienend (van het net af) is in Nederland vrijwel nooit haalbaar, want zonnepanelen leveren in de winter te weinig. Noodstroom is iets anders, want daarbij blijft een deel van je huis werken tijdens een storing. Van de 55 batterijen hier kunnen er 28 dat uit zichzelf, 14 alleen met extra hardware erbij en 2 helemaal niet; bij 11 heb ik het niet kunnen vaststellen.</p>
+  <p class="datum-stempel">Volledig zelfvoorzienend (van het net af) is in Nederland vrijwel nooit haalbaar, want zonnepanelen leveren in de winter te weinig. Noodstroom is iets anders, want daarbij blijft een deel van je huis werken tijdens een storing. Van de 58 batterijen hier kunnen er 31 dat uit zichzelf, 14 alleen met extra hardware erbij en 2 helemaal niet; bij 11 heb ik het niet kunnen vaststellen.</p>
 
   <h2>Goed om te weten</h2><p>Compacter dan de gewone SolarCube en met meer vermogen, namelijk 800 W standaard, 1.500 W in de premiumstand en tot 3.000 W op een eigen groep. Met 54 kg is hij wel zwaar. Over uitbreiden spreekt de pagina zichzelf tegen. Bovenaan staat dat het tot 14,4 kWh kan, in de vragen onderaan dat de Pro niet uitbreidbaar is. Tot dat duidelijk is, laat ik uitbreidbaarheid leeg. Ook over de levensduur staan er twee verhalen, &quot;onbeperkt aantal laadcycli&quot; en &quot;10 jaar garantie of 6.000 laadcycli&quot;. Dat laatste gaat mogelijk over de gewone SolarCube.</p>
 
@@ -282,10 +283,10 @@
 <!-- dagmaat.js hertekent het blok "Past hij op een gemiddelde dag?" met het
      jaarverbruik dat de bezoeker eerder invulde, en laat het veld daarin
      werken. Het heeft geen ander bestand nodig. -->
-<script src="/assets/dagmaat.js?v=20261206b" defer></script>
-<script src="/assets/delen.js?v=20261206b" defer></script>
-<script src="/assets/prijsgrafiek.js?v=20261206b" defer></script>
-<script src="/assets/prijsalarm.js?v=20261206b" defer></script>
-<script src="/assets/nav.js?v=20261206b" defer></script>
+<script src="/assets/dagmaat.js?v=20261206c" defer></script>
+<script src="/assets/delen.js?v=20261206c" defer></script>
+<script src="/assets/prijsgrafiek.js?v=20261206c" defer></script>
+<script src="/assets/prijsalarm.js?v=20261206c" defer></script>
+<script src="/assets/nav.js?v=20261206c" defer></script>
 </body>
 </html>
