@@ -37,6 +37,16 @@
       "source": "/batterij/deye-rw-m61-set.html",
       "destination": "/index.html",
       "permanent": true
+    },
+    {
+      "source": "/batterij/zendure-solarflow-hyper-2000.html",
+      "destination": "/thuisbatterij-met-stekker.html",
+      "permanent": true
+    },
+    {
+      "source": "/vergelijk/ecoflow-stream-ac-pro-vs-zendure-solarflow-hyper-2000.html",
+      "destination": "/batterij/ecoflow-stream-ac-pro.html",
+      "permanent": true
     }
   ],
   "headers": [

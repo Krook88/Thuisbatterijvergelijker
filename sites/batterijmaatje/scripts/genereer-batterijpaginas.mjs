@@ -1906,7 +1906,6 @@ const VERGELIJKINGEN_ALLE = [
   { a: "marstek-venus-e-3", b: "marstek-venus-c-768" },
   { a: "tesla-powerwall-3", b: "sigenergy-sigenstor-8kwh" },
   { a: "ecoflow-stream-ac-pro", b: "anker-solix-solarbank-3-pro" },
-  { a: "ecoflow-stream-ac-pro", b: "zendure-solarflow-hyper-2000" },
   { a: "huawei-luna2000-10", b: "byd-battery-box-hvm-11" },
   { a: "zendure-solarflow-4000-mix-ac", b: "zendure-solarflow-3000-mix-ac" },
   // Eigen titel: gezocht wordt op "solaredge thuisbatterij (prijs)" en
