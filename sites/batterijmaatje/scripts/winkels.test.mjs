@@ -57,7 +57,8 @@ test("in data/site/batterijen.json heeft elke link van een winkel met affiliate_
   for (const [naam, w] of Object.entries(data.winkels || {})) {
     if (!w.affiliate || !w.affiliate_param) continue;
     for (const b of data.batterijen || []) {
-      for (const a of (b.aanbiedingen || []).filter((x) => x && x.winkel === naam)) {
+      const alle = [...(b.aanbiedingen || []), ...(b.uitbreidingen || []).flatMap((u) => u.aanbiedingen || [])];
+      for (const a of alle.filter((x) => x && x.winkel === naam)) {
         const link = a.affiliate_url || "";
         assert.equal(link.split(w.affiliate_param).length - 1, 1, `${b.id} @ ${naam}: ${link}`);
         assert.equal((link.match(/\?/g) || []).length, 1, `${b.id} @ ${naam}: ${link}`);
@@ -81,6 +82,8 @@ test("Batterij Buddy: elke prijs_variant leest de prijs van de eigen variant", a
   const verwacht = {
     "marstek-venus-e-mini": 659,
     "marstek-venus-e-3": 1149,
+    "marstek-venus-e-max": 2399,
+    "jackery-solarvault-3-pro": 799,
     "jackery-solarvault-3-pro-max-ac": 899,
     "jackery-solarvault-3-pro-max": 1139,
     "zendure-solarflow-2400-ac-plus": 899,
@@ -98,4 +101,28 @@ test("Batterij Buddy: elke prijs_variant leest de prijs van de eigen variant", a
     }
   }
   assert.equal(gezien, Object.keys(verwacht).length);
+});
+
+/* De uitbreidingenpagina van Batterij Buddy toont alle losse accu's onder
+   elkaar, elk met "alleen te gebruiken met <batterij>" vlak voor de prijs. */
+test("Batterij Buddy: elke uitbreiding leest de eigen prijs van de uitbreidingenpagina", async () => {
+  const { prijsBijVariant } = await import("./prijs-uitlezen.mjs");
+  const blok = (past, prijs) => `<div><p>Past op ${past}</p><p>Alleen te gebruiken met ${past}</p><p>. Twijfelt u? <a>Bel ons</a>.</p><p>€ ${prijs} incl. btw</p></div>`;
+  const pagina = [
+    blok("Jackery SolarVault 3", "609"), blok("Zendure SolarFlow 2400 AC+ / 2400 Pro", "669"),
+    blok("SigenMate 2700 Ultra", "999"), blok("Anker SOLIX Solarbank Max AC", "1.699"),
+    blok("Anker SOLIX Solarbank 4 E5000 Pro", "1.349"),
+  ].join("");
+  const verwacht = { "Jackery SolarVault BP2500": 609, "Zendure AB3000L": 669, "SigenMate BAT 2700": 999, "Anker SOLIX BP7000": 1699, "Anker SOLIX BP5000": 1349 };
+  const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
+  let gezien = 0;
+  for (const b of data.batterijen) {
+    for (const u of b.uitbreidingen || []) {
+      for (const a of u.aanbiedingen.filter((x) => x.winkel === "Batterij Buddy")) {
+        assert.equal(prijsBijVariant(pagina, { variant: a.prijs_variant }), verwacht[u.naam], `${b.id}: ${u.naam}`);
+        gezien += 1;
+      }
+    }
+  }
+  assert.equal(gezien, 8);
 });
