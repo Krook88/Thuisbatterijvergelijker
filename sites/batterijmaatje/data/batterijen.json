@@ -3023,7 +3023,7 @@
               "prijs_eur": 3957,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "16,8 kwh"
+              "prijs_variant": "werkdagen 16,8 kwh"
             }
           ]
         }
@@ -3121,7 +3121,7 @@
               "prijs_eur": 940,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "4.24 kwh (2×)"
+              "prijs_variant": "4.24 kwh (2×) -"
             }
           ]
         },
@@ -3135,7 +3135,7 @@
               "prijs_eur": 1390,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "6.36 kwh (3×)"
+              "prijs_variant": "6.36 kwh (3×) -"
             }
           ]
         },
@@ -3149,7 +3149,7 @@
               "prijs_eur": 1790,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "8.48 kwh (4×)"
+              "prijs_variant": "8.48 kwh (4×) -"
             }
           ]
         }
@@ -3446,7 +3446,7 @@
               "prijs_eur": 3807,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "16,8 kwh"
+              "prijs_variant": "werkdagen 16,8 kwh"
             }
           ]
         }
@@ -3611,7 +3611,7 @@
               "prijs_eur": 3369,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "15,12 kwh"
+              "prijs_variant": "aanvraag 15,12 kwh"
             }
           ]
         }
@@ -3785,7 +3785,7 @@
               "prijs_eur": 3790,
               "datum": "2026-12-06",
               "prijs_route": "bij variant",
-              "prijs_variant": "15,12 kwh"
+              "prijs_variant": "werkdagen 15,12 kwh"
             }
           ]
         }
