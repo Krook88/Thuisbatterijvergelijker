@@ -49,10 +49,18 @@ export function zinnen(html) {
   const tekst = html
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
+    // Een kop, alinea of lijstregel is een eigen zin, ook zonder punt erachter:
+    // anders plakt de regel "bedragen volgens de stand van november 2026" aan
+    // een volgende zin met "verwacht" en lijkt het een verlopen verwachting.
+    .replace(/<\/?(?:p|h[1-6]|li|div|section|article|header|footer|nav|main|aside|td|th|dt|dd|br|summary|details|figcaption)\b[^>]*>/gi, " \u0000 ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ");
-  return tekst.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(€])/);
+  return tekst
+    .split("\u0000")
+    .flatMap((blok) => blok.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(€])/))
+    .map((z) => z.trim())
+    .filter(Boolean);
 }
 
 /**

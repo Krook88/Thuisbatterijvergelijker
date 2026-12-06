@@ -39,3 +39,14 @@ test("een maand zonder verwachting erbij is gewoon een datum", () => {
 test("een punt in een modelnaam of bedrag breekt de zin niet", () => {
   assert.equal(zinnen("<p>De Venus E 3.0 kost € 1.199 en is leverbaar. Hij is wit.</p>").length, 2);
 });
+
+test("een datumregel in een eigen blok plakt niet aan de volgende zin", () => {
+  const html = "<p class=\"bijgewerkt\">Laatst bijgewerkt op 28 november 2026 · bedragen volgens de stand van november 2026</p>"
+    + "<h2>Kort antwoord</h2><p>Ja, maar verwacht er voor de verwarming niet te veel van.</p>";
+  assert.equal(verlopenVerwachtingen(html, new Date(2026, 11, 6)).length, 0);
+});
+
+test("binnen één blok wordt een verlopen verwachting nog steeds gevonden", () => {
+  const html = "<div><p>Eerste leveringen verwacht <strong>eind november 2026</strong>.</p></div>";
+  assert.equal(verlopenVerwachtingen(html, new Date(2026, 11, 6)).length, 1);
+});
