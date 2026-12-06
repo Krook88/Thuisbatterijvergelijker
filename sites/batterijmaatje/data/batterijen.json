@@ -4687,7 +4687,11 @@
           "nominaal_kwh": 30.14,
           "opbouw": "3 units"
         }
-      ]
+      ],
+      "afbeelding": "assets/producten/marstek-venus-e-max.webp",
+      "afbeelding_bron": "foto: Marstek",
+      "afbeelding_herkomst": "https://www.marstek.nl/wp-content/uploads/2026/07/Tekengebied-3-copy-21-1.png",
+      "afbeelding_via": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/"
     },
     {
       "id": "sigenergy-sigenmate-2700-ultra",
