@@ -3610,7 +3610,9 @@
             "runs": 13
           },
           "niet_leverbaar": true,
-          "niet_leverbaar_door": "prijs wijkt af"
+          "niet_leverbaar_door": "prijs wijkt af",
+          "prijs_route": "bij variant",
+          "prijs_variant": "6 kWh"
         }
       ],
       "totaalprijs_van_eur": 1799,
