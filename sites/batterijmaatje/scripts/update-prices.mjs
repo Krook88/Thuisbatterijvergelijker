@@ -453,6 +453,15 @@ async function updateRichtprijs(batterij) {
     btw_inbegrepen: batterij.btw_inbegrepen,
     prijs_controle: batterij.prijs_controle,
   };
+  // Wijst de richtprijs naar dezelfde pagina als een aanbieding met een eigen
+  // route, dan leest hij die route ook. Anders pakt hij op een pagina met
+  // capaciteitsvarianten het verkeerde bedrag: de AEG Solarcube Pro gaf zo de
+  // 3 kWh-prijs (€918) voor de 6 kWh-richtprijs.
+  const zelfdePagina = (batterij.aanbiedingen || []).find((a) => a.url === batterij.prijs_bron_url && a.prijs_route);
+  if (zelfdePagina) {
+    bron.prijs_route = zelfdePagina.prijs_route;
+    bron.prijs_variant = zelfdePagina.prijs_variant;
+  }
   if (!controleerbaar(bron)) {
     // Alleen melden als er iets te bewaken valt: een product zonder prijs kan
     // geen verouderde prijs tonen, en een prijs die als mensenwerk is
