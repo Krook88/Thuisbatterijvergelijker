@@ -64,14 +64,14 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261206c" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261206c" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261206c">
+  <link rel="preload" href="/assets/maatlat.css?v=20261206e" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261206e" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261206e">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261206c"></script>
+  <script defer src="/assets/teller.js?v=20261206e"></script>
 </head>
 <body>
 
@@ -219,21 +219,21 @@
   <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/uitleg.html#woordenlijst">woordenlijst</a>.</p>
 
   <h2 id="maten">Verkrijgbare maten</h2>
-  <p>De Marstek Venus D koop je in 6 maten. In de vergelijker staat hij als één regel, met de prijs van de 2,56 kWh.</p>
+  <p>De Marstek Venus D koop je in 6 maten. In de vergelijker staat hij als één regel met de prijs van de 2,56 kWh; daar kun je ook een andere maat kiezen.</p>
   <div class="tabel-blok">
   <table class="data-tabel maten-tabel">
     <thead><tr><th class="getal">Capaciteit</th><th>Opbouw</th><th class="getal">Prijs</th><th class="getal">Per kWh</th><th class="getal">Dekt van een dag</th></tr></thead>
     <tbody>
-      <tr class="maat-deze"><td class="getal">2,56 kWh <small>(prijs hierboven)</small></td><td>1 module</td><td class="getal">€ 994</td><td class="getal">€ 388</td><td class="getal">41%</td></tr>
-      <tr><td class="getal">5,12 kWh</td><td>2 modules</td><td class="getal">&ndash;</td><td class="getal">&ndash;</td><td class="getal">83%</td></tr>
-      <tr><td class="getal">7,68 kWh</td><td>3 modules</td><td class="getal">&ndash;</td><td class="getal">&ndash;</td><td class="getal">hele dag</td></tr>
-      <tr><td class="getal">10,24 kWh</td><td>4 modules</td><td class="getal">&ndash;</td><td class="getal">&ndash;</td><td class="getal">hele dag</td></tr>
-      <tr><td class="getal">12,8 kWh</td><td>5 modules</td><td class="getal">&ndash;</td><td class="getal">&ndash;</td><td class="getal">hele dag</td></tr>
-      <tr><td class="getal">15,36 kWh</td><td>6 modules</td><td class="getal">&ndash;</td><td class="getal">&ndash;</td><td class="getal">hele dag</td></tr>
+      <tr class="maat-deze"><td class="getal">2,56 kWh</td><td>1 module</td><td class="getal"><b>€ 994</b><br><small>prijs hierboven</small></td><td class="getal">€ 388</td><td class="getal">41%</td></tr>
+      <tr><td class="getal">5,12 kWh</td><td>2 modules</td><td class="getal"><b><a href="https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh" target="_blank" rel="noopener">€ 1.515</a></b><br><small>bij Multi Solar, 6 dec 2026</small></td><td class="getal">€ 296</td><td class="getal">83%</td></tr>
+      <tr><td class="getal">7,68 kWh</td><td>3 modules</td><td class="getal"><b><a href="https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh" target="_blank" rel="noopener">€ 2.028</a></b><br><small>bij Multi Solar, 6 dec 2026</small></td><td class="getal">€ 264</td><td class="getal">hele dag</td></tr>
+      <tr><td class="getal">10,24 kWh</td><td>4 modules</td><td class="getal"><b><a href="https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh" target="_blank" rel="noopener">€ 2.509</a></b><br><small>bij Multi Solar, 6 dec 2026</small></td><td class="getal">€ 245</td><td class="getal">hele dag</td></tr>
+      <tr><td class="getal">12,8 kWh</td><td>5 modules</td><td class="getal"><b><a href="https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh" target="_blank" rel="noopener">€ 2.989</a></b><br><small>bij Multi Solar, 6 dec 2026</small></td><td class="getal">€ 234</td><td class="getal">hele dag</td></tr>
+      <tr><td class="getal">15,36 kWh</td><td>6 modules</td><td class="getal"><b><a href="https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh" target="_blank" rel="noopener">€ 3.429</a></b><br><small>bij Multi Solar, 6 dec 2026</small></td><td class="getal">€ 223</td><td class="getal">hele dag</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="datum-stempel">Een streepje bij de prijs betekent dat ik voor die maat geen winkelprijs heb; vraag hem na bij de winkel of installateur. "Dekt van een dag" rekent met 2.900 kWh per jaar en ongeveer 90% bruikbaar.</p>
+  <p class="datum-stempel">"Dekt van een dag" rekent met 2.900 kWh per jaar en ongeveer 90% bruikbaar.</p>
 
   
   <h2>Past hij op een gemiddelde dag?</h2>
@@ -310,10 +310,10 @@
 <!-- dagmaat.js hertekent het blok "Past hij op een gemiddelde dag?" met het
      jaarverbruik dat de bezoeker eerder invulde, en laat het veld daarin
      werken. Het heeft geen ander bestand nodig. -->
-<script src="/assets/dagmaat.js?v=20261206c" defer></script>
-<script src="/assets/delen.js?v=20261206c" defer></script>
-<script src="/assets/prijsgrafiek.js?v=20261206c" defer></script>
-<script src="/assets/prijsalarm.js?v=20261206c" defer></script>
-<script src="/assets/nav.js?v=20261206c" defer></script>
+<script src="/assets/dagmaat.js?v=20261206e" defer></script>
+<script src="/assets/delen.js?v=20261206e" defer></script>
+<script src="/assets/prijsgrafiek.js?v=20261206e" defer></script>
+<script src="/assets/prijsalarm.js?v=20261206e" defer></script>
+<script src="/assets/nav.js?v=20261206e" defer></script>
 </body>
 </html>

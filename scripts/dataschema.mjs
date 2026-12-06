@@ -155,7 +155,7 @@ export function controleerBestand(data, { site, lijst }) {
     // uitbreidbaar_tot_kwh: anders toont de kaart een maat die het filter niet
     // kent, of een prijs bij een uitvoering die niet bestaat.
     if (site === "batterijmaatje" && "maten" in p) {
-      const MAAT_VELDEN = new Set(["kwh", "nominaal_kwh", "opbouw", "prijs_eur", "prijs_datum"]);
+      const MAAT_VELDEN = new Set(["kwh", "nominaal_kwh", "opbouw", "prijs_eur", "prijs_datum", "aanbiedingen"]);
       if (!Array.isArray(p.maten) || p.maten.length < 2) meld("maten is geen lijst van minstens twee uitvoeringen");
       else {
         let vorige = 0;
@@ -167,6 +167,10 @@ export function controleerBestand(data, { site, lijst }) {
           if ("nominaal_kwh" in m && !(typeof m.nominaal_kwh === "number" && m.nominaal_kwh >= m.kwh)) meld(`maten: nominaal_kwh kleiner dan kwh bij ${m.kwh}`);
           if ("prijs_eur" in m && !(Number.isInteger(m.prijs_eur) && m.prijs_eur > 0)) meld(`maten: prijs_eur is geen positief geheel getal bij ${m.kwh}`);
           if ("prijs_datum" in m && !isDatum(m.prijs_datum)) meld(`maten: prijs_datum is geen JJJJ-MM-DD bij ${m.kwh}`);
+          if ("aanbiedingen" in m) {
+            if (!Array.isArray(m.aanbiedingen)) meld(`maten: aanbiedingen is geen lijst bij ${m.kwh}`);
+            else for (const o of m.aanbiedingen) for (const t of controleerAanbieding(o, site)) meld(`maten ${m.kwh} kWh @ ${o?.winkel ?? "aanbieding"}: ${t}`);
+          }
         }
         if (typeof p.capaciteit_kwh === "number" && !p.maten.some((m) => m && Math.abs(m.kwh - p.capaciteit_kwh) < 0.01)) meld("maten: capaciteit_kwh staat er niet tussen");
         const grootste = p.maten[p.maten.length - 1];

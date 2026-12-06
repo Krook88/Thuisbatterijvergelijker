@@ -500,6 +500,18 @@ async function main() {
         await new Promise((r) => setTimeout(r, 1500));
       }
     }
+    /* Andere maten van hetzelfde systeem (batterij.maten[].aanbiedingen): een
+       winkel die precies die maat verkoopt. Zelfde controle, onder
+       <id>@<kwh>, zodat de sprongcontrole de 10 kWh niet met de 5 kWh
+       vergelijkt. Ze tellen niet mee voor de kopprijs van de regel. */
+    for (const m of batterij.maten || []) {
+      if (!m || !Array.isArray(m.aanbiedingen) || !m.aanbiedingen.length) continue;
+      const alsProduct = { id: `${batterij.id}@${String(m.kwh).replace(".", ",")}kwh`, merk: batterij.merk, model: `${batterij.model} ${String(m.kwh).replace(".", ",")} kWh`, aanbiedingen: m.aanbiedingen };
+      for (const aanbieding of m.aanbiedingen) {
+        if (await updateAanbieding(alsProduct, aanbieding)) wijzigingen++;
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
     if (await probeerFabrikant(batterij)) wijzigingen++;
     /* Een batterij zonder bruikbare aanbieding toont de richtprijs, en die
        hoort dus ook gecontroleerd te worden.

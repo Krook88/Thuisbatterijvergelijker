@@ -225,6 +225,61 @@
     return Math.round(maat.prijs_eur / maat.kwh);
   }
 
+  /* Wat één maat kost, en waar dat bedrag vandaan komt. In deze volgorde:
+
+     "regel"        de maat waar de regel zelf bij hoort (capaciteit_kwh): de
+                    gewone beste prijs van de batterij;
+     "winkel"       een winkel die precies deze maat verkoopt (maat.aanbiedingen,
+                    door de dagelijkse prijscheck nagelopen), de goedkoopste;
+     "bron"         een met de hand ingevulde prijs uit een bron (maat.prijs_eur);
+     "samengesteld" de basisunit plus een aantal losse uitbreidingsaccu's
+                    (batterij.uitbreidingen), allebei met een eigen winkelprijs.
+                    Alleen als de maat precies uitkomt op een heel aantal accu's;
+                    een maat van 6,9 kWh bij accu's van 2,52 rekent hij niet.
+
+     Een samengestelde prijs is een optelsom van twee echte winkelprijzen, geen
+     geschatte vermenigvuldiging van de hele set. De bezoeker ziet dat er ook
+     zo bij staat. Geeft null als geen van vieren lukt. */
+  function maatPrijs(b, maat) {
+    if (!b || !maat || typeof maat.kwh !== "number") return null;
+    if (typeof b.capaciteit_kwh === "number" && Math.abs(maat.kwh - b.capaciteit_kwh) < 0.005) {
+      const a = beste(b);
+      const p = vergelijkPrijs(a);
+      return p ? { prijs: p, soort: "regel", aanbieding: a } : null;
+    }
+    const eigen = ((maat.aanbiedingen || [])).filter((a) => a && typeof a.prijs_eur === "number" && !nietLeverbaar(a));
+    if (eigen.length) {
+      const a = eigen.reduce((min, x) => (vergelijkPrijs(x) < vergelijkPrijs(min) ? x : min));
+      return { prijs: vergelijkPrijs(a), soort: "winkel", aanbieding: a };
+    }
+    if (Number.isFinite(maat.prijs_eur)) return { prijs: maat.prijs_eur, soort: "bron", datum: maat.prijs_datum || null };
+    const basis = vergelijkPrijs(beste(b));
+    if (!basis || typeof b.capaciteit_kwh !== "number") return null;
+    let goedkoopst = null;
+    for (const u of b.uitbreidingen || []) {
+      if (!u || !(u.kwh > 0)) continue;
+      const n = (maat.kwh - b.capaciteit_kwh) / u.kwh;
+      const heel = Math.round(n);
+      if (heel < 1 || Math.abs(n - heel) > 0.02) continue;
+      if (u.max_per_unit && heel > u.max_per_unit) continue;
+      const winkels = (u.aanbiedingen || []).filter((a) => a && typeof a.prijs_eur === "number" && !nietLeverbaar(a));
+      if (!winkels.length) continue;
+      const acc = winkels.reduce((min, x) => (vergelijkPrijs(x) < vergelijkPrijs(min) ? x : min));
+      const totaal = basis + heel * vergelijkPrijs(acc);
+      if (!goedkoopst || totaal < goedkoopst.prijs) {
+        goedkoopst = { prijs: totaal, soort: "samengesteld", aantal: heel, uitbreiding: u.naam, aanbieding: acc, basis };
+      }
+    }
+    return goedkoopst;
+  }
+
+  // Alle maten met hun prijs (of null), oplopend. Voor de tabel en de maatkeuze.
+  function matenMetPrijs(b) {
+    const m = maten(b);
+    if (!m) return null;
+    return m.map((x) => ({ maat: x, prijs: maatPrijs(b, x) }));
+  }
+
   // Een klein label achter de capaciteit. Bewust alleen bij wat vastgesteld is:
   // van de meeste modellen weten we het nog niet, en 39 waarschuwingen op 41
   // kaarten leest niemand meer - dan wordt het behang in plaats van een signaal.
@@ -416,6 +471,8 @@
     capaciteitInFilter,
     maatInFilter,
     maatPrijsPerKwh,
+    maatPrijs,
+    matenMetPrijs,
     vermogenLabel,
     vermogenLabelHtml,
     vermogenDektIets,
