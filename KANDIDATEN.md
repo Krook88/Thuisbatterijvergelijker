@@ -251,7 +251,13 @@ er op een winkelpagina* op 6 december 2026.
 Uitbreidingsaccu's (BP2500, AB3000L, BAT 2700, BP5000, BP7000) zijn geen eigen
 regel: veld `uitbreidingen` bij de batterij, zie DATASCHEMA.md.
 
-Nog te doen: foto's (werkstroom *Productfoto's ophalen*) en andere winkels
+Foto's opgehaald op 6 december 2026 (takken `claude/productfotos-46` en `-47`,
+alleen de drie nieuwe bestanden overgenomen). Bij de Venus E Max een
+reclamebalkje ("Officieel Geautoriseerde Marstek Distributeur") met de
+achtergrondkleur weggewerkt; het sfeerbeeld van marstek.nl staat in
+`scripts/afgewezen-fotos.json`.
+
+Nog te doen: andere winkels
 voor de SigenMate (Multi Solar, Stralend Groen). De Sigenergy-winkel
 toont op de productpagina een set van € 2.447; de fabriekscontrole houdt die
 buiten de marge, maar meldt hem elke dag als te controleren.
