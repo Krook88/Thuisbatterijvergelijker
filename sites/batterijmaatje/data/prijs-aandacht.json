@@ -7,12 +7,6 @@
       "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: fetch failed",
       "bevestigd": true
     },
-    "onbereikbaar|marstek-venus-c-768|Marstek.nl (officieel)": {
-      "sinds": "2026-12-06",
-      "soort": "onbereikbaar",
-      "tekst": "marstek-venus-c-768 @ Marstek.nl (officieel): HTTP 404",
-      "bevestigd": false
-    },
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
       "sinds": "2026-11-13",
       "soort": "onbereikbaar",
@@ -25,28 +19,28 @@
       "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): HTTP 404",
       "bevestigd": true
     },
-    "te controleren|aeg-solarcube-pro|aegthuisbatterij.nl (oktober 2026)": {
-      "sinds": "2026-11-06",
-      "soort": "te controleren",
-      "tekst": "aeg-solarcube-pro @ aegthuisbatterij.nl (oktober 2026): €1799 → €918 (-49%)",
-      "bevestigd": true
-    },
     "te controleren|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-11-18",
       "soort": "te controleren",
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 → €1599 (+128%)",
       "bevestigd": true
     },
+    "te controleren|marstek-venus-c-768|Marstek.nl (officieel)": {
+      "sinds": "2026-12-06",
+      "soort": "te controleren",
+      "tekst": "marstek-venus-c-768 @ Marstek.nl (officieel): €1950 → €549 (-72%)",
+      "bevestigd": false
+    },
+    "te controleren|tsun-solartrunk-msu2000|MediaMarkt": {
+      "sinds": "2026-12-06",
+      "soort": "te controleren",
+      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €1049 → €749 (-29%)",
+      "bevestigd": false
+    },
     "verouderd|aeg-solarcube-48|richtprijs": {
       "sinds": "2026-10-29",
       "soort": "verouderd",
       "tekst": "aeg-solarcube-48 @ richtprijs: €1449 (59 dagen)",
-      "bevestigd": true
-    },
-    "verouderd|aeg-solarcube-pro|aegthuisbatterij.nl (oktober 2026)": {
-      "sinds": "2026-11-24",
-      "soort": "verouderd",
-      "tekst": "aeg-solarcube-pro @ aegthuisbatterij.nl (oktober 2026): €1799 (33 dagen)",
       "bevestigd": true
     },
     "verouderd|dyness-powerbrick-plus|NKON": {
@@ -96,6 +90,12 @@
       "soort": "geweigerd",
       "tekst": "aeg-solarcube-48 @ AH Voordeelshop: HTTP 403",
       "bevestigd": true
+    },
+    "zonder prijs|dyness-powerbrick-plus|NKON": {
+      "sinds": "2026-12-06",
+      "soort": "geweigerd",
+      "tekst": "dyness-powerbrick-plus @ NKON: HTTP 403",
+      "bevestigd": false
     }
   }
 }

@@ -55,7 +55,7 @@
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel)",
-          "prijs_eur": 1199,
+          "prijs_eur": 1049,
           "url": "https://www.marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/",
           "datum": "2026-12-06"
         },
@@ -155,7 +155,12 @@
           "prijs_eur": 1950,
           "url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
           "datum": "2026-12-06",
-          "weg_sinds": "2026-12-06"
+          "afwijking": {
+            "prijs": 549,
+            "sinds": "2026-12-06",
+            "laatst": "2026-12-06",
+            "runs": 1
+          }
         }
       ],
       "totaalprijs_van_eur": 1950,
@@ -3208,7 +3213,7 @@
       "prijs_bron": "aegthuisbatterij.nl (oktober 2026)",
       "prijs_bron_url": "https://aegthuisbatterij.nl/products/aeg-solarcube-pro",
       "prijs_omvat": "incl. btw en P1-meter, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-11-03",
+      "prijs_datum": "2026-12-06",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-meter. Aan je bestaande zonnepanelen hoef je niets te doen.",
       "koppeling_gemak": 5,
@@ -3225,15 +3230,9 @@
           "winkel": "AEG thuisbatterij (officieel)",
           "prijs_eur": 1599,
           "url": "https://aegthuisbatterij.nl/products/aeg-solarcube-pro",
-          "datum": "2026-11-03",
-          "afwijking": {
-            "prijs": 918,
-            "sinds": "2026-11-23",
-            "laatst": "2026-12-06",
-            "runs": 13
-          },
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "prijs wijkt af"
+          "datum": "2026-12-06",
+          "prijs_route": "bij variant",
+          "prijs_variant": "6 kWh"
         }
       ],
       "totaalprijs_van_eur": 1799,
@@ -3600,8 +3599,8 @@
           "afwijking": {
             "prijs": 749,
             "sinds": "2026-12-04",
-            "laatst": "2026-12-04",
-            "runs": 1
+            "laatst": "2026-12-06",
+            "runs": 2
           },
           "niet_leverbaar": true,
           "niet_leverbaar_door": "prijs wijkt af"
