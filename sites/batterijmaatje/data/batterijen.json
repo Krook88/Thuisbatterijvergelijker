@@ -484,69 +484,6 @@
       ]
     },
     {
-      "id": "zendure-solarflow-hyper-2000",
-      "prijs_bron_url": "https://www.zendure.nl/products/solarflow-hyper-2000",
-      "merk": "Zendure",
-      "model": "SolarFlow Hyper 2000 (1,92 kWh)",
-      "capaciteit_kwh": 1.92,
-      "uitbreidbaar_tot_kwh": 5.76,
-      "vermogen_kw": 0.8,
-      "type": "plug-in",
-      "fase": "1-fase",
-      "richtprijs_eur": 850,
-      "prijs_omvat": "incl. btw, indicatieve basissetprijs, zelf te installeren",
-      "prijs_datum": "2026-07-16",
-      "prijs_bron": "Zendure",
-      "installatie": "zelf",
-      "zonnepanelen_koppeling": "Een hybride micro-omvormer: een MPPT van 1.800 W voor panelen die je er direct op aansluit, plus 800 W in en uit via het stopcontact. Hij stuurt op je huisverbruik via een Shelly Pro 3EM of P1-meting, naast je bestaande systeem.",
-      "koppeling_gemak": 4,
-      "homey": false,
-      "home_assistant": "Community-integraties beschikbaar via HACS (niet in detail geverifieerd)",
-      "dynamisch_contract": "Ja, slimme modi op dynamische tarieven in de app",
-      "app": "Zendure app",
-      "garantie_jaar": 10,
-      "cycli": 6000,
-      "opmerkingen": "Een stapelbaar systeem: met AB2000-accu's groeit hij door tot 5,76 kWh. Zendure heeft vaak een actiepagina lopen, regelmatig met een Shelly Pro 3EM erbij. Ondersteuning voor Homey heb ik niet gevonden. De prijs houd ik hier bewust met de hand bij: op de productpagina verschilt die per samenstelling (met of zonder AB2000-accu), en automatisch uitlezen zou dus een misleidend bedrag opleveren. Volgens vakmedia is de SolarFlow 2400 Pro (4 MPPT's) de opvolger; de Hyper 2000 is nog gewoon te koop.",
-      "product_url": "https://www.zendure.nl/products/solarflow-hyper-2000",
-      "aanbiedingen": [
-        {
-          "winkel": "bol.com",
-          "prijs_eur": 850,
-          "url": "https://www.bol.com/nl/nl/p/zendure-solarflow-ab2000x-thuisbatterij-hyper-2000-omvormer/9300000243337538/",
-          "affiliate_url": "https://partner.bol.com/click/click?p=1&t=url&s=1532448&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fzendure-solarflow-ab2000x-thuisbatterij-hyper-2000-omvormer%2F9300000243337538%2F&name=zendure-solarflow-hyper-2000&subid=batterijmaatje",
-          "datum": null,
-          "ean": "7440847461436",
-          "niet_leverbaar": true
-        }
-      ],
-      "totaalprijs_van_eur": 850,
-      "totaalprijs_tot_eur": null,
-      "totaalprijs_toelichting": "indicatieve setprijs incl. btw, zelf te installeren",
-      "noodstroom": false,
-      "noodstroom_uitleg": "Niet praktisch beschikbaar: de Hyper 2000 stopt bij een storing en de losse Zendure Off-Grid stekkerdoos lijkt uit de verkoop. De nieuwere SolarFlow 2400 AC-lijn heeft wel een off-grid stopcontact.",
-      "ip_klasse": "IP65",
-      "buiten_toelichting": "geldt voor de Hyper-unit; geschikt voor buiten",
-      "afbeelding": "assets/producten/zendure-solarflow-hyper-2000.webp",
-      "afbeelding_bron": "foto: Zendure",
-      "capaciteit_soort": "onbekend",
-      "vermogen_conditie": "stopcontact",
-      "vermogen_bron": "800 W is wat hij aan een gewoon stopcontact levert. Of hij op een eigen groep meer kan, verschilt per model; voor dit model heb ik daar geen opgave van.",
-      "maten": [
-        {
-          "kwh": 1.92,
-          "opbouw": "alleen de Hyper 2000"
-        },
-        {
-          "kwh": 3.84,
-          "opbouw": "+ 1× AB2000"
-        },
-        {
-          "kwh": 5.76,
-          "opbouw": "+ 2× AB2000"
-        }
-      ]
-    },
-    {
       "id": "zonneplan-nexus",
       "merk": "Zonneplan",
       "model": "Nexus (10 kWh)",
