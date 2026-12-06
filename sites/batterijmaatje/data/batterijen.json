@@ -4526,7 +4526,7 @@
       "vermogen_kw": 1.2,
       "type": "plug-in",
       "fase": "1-fase",
-      "richtprijs_eur": null,
+      "richtprijs_eur": 1149,
       "prijs_omvat": "incl. btw; de hoofdunit zonder uitbreidingsaccu en zonder panelen",
       "prijs_datum": "2026-12-06",
       "installatie": "zelf",
@@ -4542,6 +4542,13 @@
       "product_url": "https://nl.jackery.com/products/solarvault-3-pro",
       "aanbiedingen": [
         {
+          "winkel": "Jackery (officieel)",
+          "prijs_eur": 729,
+          "url": "https://nl.jackery.com/products/solarvault-3-pro",
+          "prijs_route": "meta-tag",
+          "datum": "2026-12-06"
+        },
+        {
           "winkel": "Batterij Buddy",
           "prijs_eur": 799,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
@@ -4550,8 +4557,8 @@
           "prijs_variant": "uitvoering Pro"
         }
       ],
-      "totaalprijs_van_eur": 799,
-      "totaalprijs_tot_eur": null,
+      "totaalprijs_van_eur": 729,
+      "totaalprijs_tot_eur": 1149,
       "totaalprijs_toelichting": "stekkerklaar, zelf te installeren; actieprijzen wisselen",
       "noodstroom": true,
       "noodstroom_uitleg": "Noodstroom tot 1.200 W voor aangesloten apparaten; de SolarVault 3-serie schakelt volgens Jackery binnen 20 ms om.",
@@ -4603,7 +4610,9 @@
             }
           ]
         }
-      ]
+      ],
+      "prijs_bron": "Jackery NL (december 2026)",
+      "prijs_bron_url": "https://nl.jackery.com/products/solarvault-3-pro"
     },
     {
       "id": "marstek-venus-e-max",
@@ -4632,6 +4641,13 @@
       "product_url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
       "aanbiedingen": [
         {
+          "winkel": "Marstek.nl (officieel)",
+          "prijs_eur": 2474,
+          "url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
+          "prijs_route": "zichtbare tekst",
+          "datum": "2026-12-06"
+        },
+        {
           "winkel": "Batterij Buddy",
           "prijs_eur": 2399,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
@@ -4641,7 +4657,7 @@
         }
       ],
       "totaalprijs_van_eur": 2399,
-      "totaalprijs_tot_eur": null,
+      "totaalprijs_tot_eur": 2474,
       "totaalprijs_toelichting": "zelf te installeren; voor 3,6 kW komt er een eigen groep bij",
       "noodstroom": true,
       "noodstroom_uitleg": "Noodstroomaansluiting tot 3,6 kVA continu (3,78 kVA piek, 60 s), omschakeling binnen 10 ms, voor de apparaten die erop aangesloten zijn. Voedt niet de hele huisinstallatie.",
