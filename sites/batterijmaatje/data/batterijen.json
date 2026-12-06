@@ -4612,7 +4612,11 @@
         }
       ],
       "prijs_bron": "Jackery NL (december 2026)",
-      "prijs_bron_url": "https://nl.jackery.com/products/solarvault-3-pro"
+      "prijs_bron_url": "https://nl.jackery.com/products/solarvault-3-pro",
+      "afbeelding": "assets/producten/jackery-solarvault-3-pro.webp",
+      "afbeelding_bron": "foto: Jackery",
+      "afbeelding_herkomst": "https://nl.jackery.com/cdn/shop/files/pro-1_c081746e-73e4-401e-a3e9-13422d6527e8.webp?v=1786533919&width=1125",
+      "afbeelding_via": "https://nl.jackery.com/products/solarvault-3-pro"
     },
     {
       "id": "marstek-venus-e-max",
@@ -4687,7 +4691,11 @@
           "nominaal_kwh": 30.14,
           "opbouw": "3 units"
         }
-      ]
+      ],
+      "afbeelding": "assets/producten/marstek-venus-e-max.webp",
+      "afbeelding_bron": "foto: Marstek",
+      "afbeelding_herkomst": "https://www.marstek.nl/wp-content/uploads/2026/07/%E7%8B%AC%E7%AB%8B%E7%AB%99%E4%B8%BB%E5%9B%BE6.jpg",
+      "afbeelding_via": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/"
     },
     {
       "id": "sigenergy-sigenmate-2700-ultra",
@@ -4777,7 +4785,11 @@
             }
           ]
         }
-      ]
+      ],
+      "afbeelding": "assets/producten/sigenergy-sigenmate-2700-ultra.webp",
+      "afbeelding_bron": "foto: Sigenergy",
+      "afbeelding_herkomst": "https://eu-store.sigenergy.com/cdn/shop/files/eu-sigenmate-main.png?v=1795675702&width=1200",
+      "afbeelding_via": "https://eu-store.sigenergy.com/en/products/sigenmate-2700-ultra"
     }
   ]
 }
