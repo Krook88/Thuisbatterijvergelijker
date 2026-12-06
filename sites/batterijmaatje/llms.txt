@@ -12,6 +12,7 @@
 
 ## Rekenen
 - [Terugverdientijd berekenen](https://batterijmaatje.nl/rekenmodule.html): bereken de terugverdientijd met en zonder dynamisch contract.
+- [Doorrekenen met je meterdata](https://batterijmaatje.nl/meterdata.html): laat elke thuisbatterij uur voor uur meedraaien op de export van je slimme meter; het bestand blijft in je browser.
 - [Wat kost een thuisbatterij?](https://batterijmaatje.nl/wat-kost-een-thuisbatterij.html): prijs en prijs per kWh per capaciteitsklasse, dagelijks bijgewerkt.
 - [Nu kopen of wachten?](https://batterijmaatje.nl/nu-kopen-of-wachten.html): wat er wel en niet verandert rond het einde van de saldering.
 - [Thuisbatterij zonder zonnepanelen](https://batterijmaatje.nl/thuisbatterij-zonder-zonnepanelen.html): per model wat een batterij met een dynamisch contract oplevert als je geen panelen hebt.
