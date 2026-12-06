@@ -7,6 +7,12 @@
       "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: fetch failed",
       "bevestigd": true
     },
+    "onbereikbaar|marstek-venus-c-768|Marstek.nl (officieel)": {
+      "sinds": "2026-12-06",
+      "soort": "onbereikbaar",
+      "tekst": "marstek-venus-c-768 @ Marstek.nl (officieel): HTTP 404",
+      "bevestigd": false
+    },
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
       "sinds": "2026-11-13",
       "soort": "onbereikbaar",
@@ -53,7 +59,7 @@
       "sinds": "2026-12-06",
       "soort": "verouderd",
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (21 dagen)",
-      "bevestigd": false
+      "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
@@ -89,12 +95,6 @@
       "sinds": "2026-12-05",
       "soort": "geweigerd",
       "tekst": "aeg-solarcube-48 @ AH Voordeelshop: HTTP 403",
-      "bevestigd": true
-    },
-    "zonder prijs|dyness-powerbrick-plus|NKON": {
-      "sinds": "2026-12-05",
-      "soort": "geweigerd",
-      "tekst": "dyness-powerbrick-plus @ NKON: HTTP 403",
       "bevestigd": true
     }
   }

@@ -86,7 +86,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1149,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "5,12 kWh",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -154,7 +154,8 @@
           "winkel": "Marstek.nl (officieel)",
           "prijs_eur": 1950,
           "url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
-          "datum": "2026-12-06"
+          "datum": "2026-12-06",
+          "weg_sinds": "2026-12-06"
         }
       ],
       "totaalprijs_van_eur": 1950,
@@ -1639,7 +1640,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
@@ -1748,7 +1749,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1849,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "3000 Mix AC+",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2447,7 +2448,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1029,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "2400 Pro",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2548,7 +2549,7 @@
         },
         {
           "winkel": "Marstek.nl",
-          "prijs_eur": 599,
+          "prijs_eur": 549,
           "url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
           "datum": "2026-12-06"
         }
@@ -2631,7 +2632,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 659,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "2,01 kWh",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2787,7 +2788,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "2400 AC+",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2902,7 +2903,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "Pro Max AC",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3014,7 +3015,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1139,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "prijs_route": "bij variant",
           "prijs_variant": "panelen Pro Max",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3131,7 +3132,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1799,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro",
-          "datum": "2026-12-03",
+          "datum": "2026-12-06",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
@@ -4271,7 +4272,7 @@
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel)",
-          "prijs_eur": 2474,
+          "prijs_eur": 2499,
           "url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
           "prijs_route": "zichtbare tekst",
           "datum": "2026-12-06"
