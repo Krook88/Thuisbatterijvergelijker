@@ -87,8 +87,8 @@
           "prijs_eur": 1149,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "5,12 kWh"
         }
       ],
       "totaalprijs_van_eur": 1299,
@@ -2030,9 +2030,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac",
-          "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Bedrag met de hand nagekeken op 3 december 2026 (geen productfeed). Batterij Buddy toont één pagina per reeks met een variantkeuze."
+          "datum": "2026-12-03"
         }
       ],
       "totaalprijs_van_eur": 2099,
@@ -2123,8 +2121,8 @@
           "prijs_eur": 1849,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "3000 Mix AC+"
         }
       ],
       "totaalprijs_van_eur": 1999,
@@ -2821,8 +2819,8 @@
           "prijs_eur": 1029,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "2400 Pro"
         }
       ],
       "totaalprijs_van_eur": 969,
@@ -2986,8 +2984,8 @@
           "prijs_eur": 659,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "2,01 kWh"
         }
       ],
       "totaalprijs_van_eur": 674,
@@ -3141,8 +3139,8 @@
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "2400 AC+"
         }
       ],
       "totaalprijs_van_eur": 849,
@@ -3237,8 +3235,8 @@
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "Pro Max AC"
         }
       ],
       "totaalprijs_van_eur": 789,
@@ -3330,8 +3328,8 @@
           "prijs_eur": 1139,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
           "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url."
+          "prijs_route": "bij variant",
+          "prijs_variant": "panelen Pro Max"
         }
       ],
       "totaalprijs_van_eur": 1089,
@@ -3427,9 +3425,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1799,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro",
-          "datum": "2026-12-03",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "Bedrag met de hand nagekeken op 3 december 2026 (geen productfeed). Batterij Buddy toont één pagina per reeks met een variantkeuze."
+          "datum": "2026-12-03"
         }
       ],
       "totaalprijs_van_eur": 1799,

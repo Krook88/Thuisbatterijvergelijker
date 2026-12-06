@@ -65,3 +65,37 @@ test("in data/site/batterijen.json heeft elke link van een winkel met affiliate_
     }
   }
 });
+
+/* Batterij Buddy heeft één pagina per reeks; de prijscheck leest de variant met
+   prijs_route "bij variant". De tekst hieronder is de zichtbare keuzelijst zoals
+   de pagina's hem op 6 december 2026 toonden (via de werkstroom "Wat staat er op
+   een winkelpagina"). Elke prijs_variant in de data moet hier de juiste prijs
+   opleveren - vooral "Pro Max", dat ook in "Pro Max AC" staat. */
+test("Batterij Buddy: elke prijs_variant leest de prijs van de eigen variant", async () => {
+  const { prijsBijVariant } = await import("./prijs-uitlezen.mjs");
+  const paginas = {
+    "marstek-venus-e": "<p>Kies uw batterij</p><div>2,01 kWh</div><div>€ 659</div><div>Venus E Mini</div><div>Aanbevolen start</div><div>5,12 kWh</div><div>€ 1.149</div><div>Venus E 3.0</div><div>10,05 kWh</div><div>€ 2.399</div><div>Venus E Max</div><p>Venus E 3.0 € 1.149,00 Verzending € 49,95</p>",
+    "jackery-solarvault-3": "<p>Kies uw uitvoering</p><div>Pro</div><div>€ 799</div><div>Met paneelingang</div><div>Pro Max AC</div><div>€ 899</div><div>Voor bestaande panelen</div><div>Pro Max</div><div>€ 1.139</div><div>Noodstroom 2.500 W</div>",
+    "zendure-solarflow": "<p>Kies uw uitvoering</p><div>Aanbevolen start</div><div>2400 AC+</div><div>€ 899</div><div>Voor bestaande panelen</div><div>2400 Pro</div><div>€ 1.029</div><div>Met paneelingang</div><div>3000 Mix AC+</div><div>€ 1.849</div><div>8 kWh, noodstroom</div>",
+  };
+  const verwacht = {
+    "marstek-venus-e-mini": 659,
+    "marstek-venus-e-3": 1149,
+    "jackery-solarvault-3-pro-max-ac": 899,
+    "jackery-solarvault-3-pro-max": 1139,
+    "zendure-solarflow-2400-ac-plus": 899,
+    "zendure-solarflow-2400-pro": 1029,
+    "zendure-solarflow-3000-mix-ac": 1849,
+  };
+  const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
+  let gezien = 0;
+  for (const b of data.batterijen) {
+    for (const a of (b.aanbiedingen || []).filter((x) => x.winkel === "Batterij Buddy" && x.prijs_route === "bij variant")) {
+      const reeks = a.url.split("/").pop();
+      assert.ok(paginas[reeks], `${b.id}: geen voorbeeldpagina voor ${reeks}`);
+      assert.equal(prijsBijVariant(paginas[reeks], { variant: a.prijs_variant }), verwacht[b.id], `${b.id} (${a.prijs_variant})`);
+      gezien += 1;
+    }
+  }
+  assert.equal(gezien, Object.keys(verwacht).length);
+});
