@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261124f");
-@import url("vergelijker.css?v=20261124f");
+@import url("maatlat.css?v=20261206b");
+@import url("vergelijker.css?v=20261206b");
 
 :root {
   --kleur-primair: #0f766e;
@@ -285,7 +285,7 @@ a { color: var(--kleur-primair); }
  *
  * Verschuift het menu van inhoud, dan verschuift dit getal mee. Daar waakt
  * scripts/menubreedte.mjs over. */
-@media (max-width: 879px) {
+@media (max-width: 1079px) {
   html.js .site-header .menu-knop { display: inline-flex; }
 
   html.js .site-header .hoofdnav {
