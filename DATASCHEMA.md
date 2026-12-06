@@ -41,7 +41,7 @@ hoogste niveau en één lijst met producten:
 | `laatst_bijgewerkt` | `"JJJJ-MM-DD"` | Wordt door `update-prices.mjs` op vandaag gezet als er die dag minstens één aanbieding bevestigd is (en op batterijmaatje niet bij `--alleen`). `verse-data.mjs --streng` faalt als deze datum meer dan 2 dagen oud is. |
 | `toelichting` | tekst | Uitleg die op de site onder de lijst verschijnt. |
 | `merk_logos` | object `{merknaam: pad}` | Alleen bij batterijen en panelen; nu leeg. Zie `assets/logos/MERKBELEID.md` van die site voordat hier iets in komt. |
-| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `logo` (pad, nog niet getoond), `affiliate` (bool), `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `label` en `retour` staan op de site bij de winkel (`Kaart.winkelInfoHtml`); ze beïnvloeden de volgorde niet. |
+| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `vestiging`, `logo` (pad of `null`, nog niet getoond; zonder logo staat de naam als tekst), `affiliate` (bool), `affiliate_platform`, `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `affiliate_param` is de enige plek van de referralcode: heeft een aanbieding van zo'n winkel geen eigen `affiliate_url`, dan zet de generator `url` + `?`/`&` + `affiliate_param` erin (`Kaart.affiliateUrl`), in de pagina's en in `data/site/`. `label` en `retour` staan op de site bij de winkel (`Kaart.winkelInfoHtml`); ze beïnvloeden de volgorde niet. |
 | `batterijen` / `warmtepompen` / `panelen` / `omvormers` | lijst | De producten. |
 
 **`id`.** Kleine letters, cijfers en koppeltekens (`marstek-venus-e-3`). Het
@@ -107,7 +107,7 @@ wel in welke velden ze lezen (zie de laatste kolom).
 | `prijs_route` | `"gekozen variant"`, `"bij variant"`, of een naam uit de vaste volgorde (`"structured data"`, `"json in de pagina"`, `"meta-tag"`, `"prijsveld in de pagina"`, `"zichtbare tekst"`) | nee | Dwingt één uitleesroute af voor deze winkel. Alleen nodig als de vaste volgorde aantoonbaar het verkeerde bedrag pakt. **Werkt nu alleen op batterijmaatje**: de prijsscripts van de andere twee sites geven dit veld niet door. | batterijmaatje |
 | `prijs_variant` | tekst | bij `"bij variant"` | De tekst die op de pagina vlak vóór het juiste bedrag staat ("9,2 kWh", "Powerness Express"). Het eerste bedrag binnen 60 tekens erna is de prijs. | batterijmaatje |
 | `ean` | tekst (13 cijfers) | nee | Alleen bij bol.com. Wordt door de prijsupdate één keer opgezocht en bewaard; niet met de hand invullen. | alle (`kern/scripts/bol.mjs`), nieuwe-modellen |
-| `affiliate_url` | tekst | nee | Commissielink. De knop gebruikt deze; de prijscontrole altijd `url`. | batterijmaatje |
+| `affiliate_url` | tekst | nee | Commissielink. De knop gebruikt deze; de prijscontrole altijd `url`. Mag ontbreken als de winkel in `winkels` een `affiliate_param` heeft: dan maakt de generator hem uit `url`. | batterijmaatje |
 
 **Uitleesroutes.** `kern/scripts/prijs-uitlezen.mjs` probeert zonder
 `prijs_route` deze volgorde: structured data, json in de pagina, meta-tag,

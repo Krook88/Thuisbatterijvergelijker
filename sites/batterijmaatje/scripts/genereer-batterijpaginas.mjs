@@ -116,6 +116,18 @@ const ASSET_VERSIE = assetVersie();
 const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
 // Label en retourvoorwaarden per winkel (data.winkels), voor de kaarten en de winkeltabel.
 Kaart.zetWinkels(data.winkels);
+/* Commissielinks uit de centrale affiliate_param van de winkel (data.winkels).
+   In data/batterijen.json staat bij zo'n aanbieding alleen de gewone `url`;
+   hier komt de affiliate_url erbij, voor de pagina's én data/site/batterijen.json.
+   Een aanbieding die al een eigen affiliate_url heeft, houdt die. */
+for (const b of data.batterijen || []) {
+  for (const a of b.aanbiedingen || []) {
+    if (a && !a.affiliate_url) {
+      const link = Kaart.affiliateUrl(a);
+      if (link) a.affiliate_url = link;
+    }
+  }
+}
 
 /* Alleen batterijen met een prijs die in de afgelopen 14 weken bevestigd is
    staan op de site; zie kern/scripts/zichtbaar.mjs. Vanaf hier ziet het hele

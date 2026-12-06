@@ -13,6 +13,19 @@
       "levertijd": "2-5 werkdagen",
       "retour": "14 dagen bedenktijd, €100 ophaalkosten per batterij",
       "proef_tot": "2027-02-10"
+    },
+    "Batterij Buddy": {
+      "id": "batterijbuddy",
+      "url": "https://mijnbatterijbuddy.nl",
+      "vestiging": "Breda",
+      "logo": null,
+      "affiliate": true,
+      "affiliate_platform": "UpPromote",
+      "affiliate_param": "sca_ref=12891111.9z4GoK4ECs0SA2",
+      "verzending": "€49,95 per bestelling",
+      "levertijd": "binnen 1 week",
+      "retour": "14 dagen bedenktijd, retourkosten voor de klant (tot ca. €90)",
+      "proef_tot": "2027-03-03"
     }
   },
   "batterijen": [
@@ -68,6 +81,15 @@
           "url": "https://voltbaas.nl/shop/marstek-venus-e-3.html",
           "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-3.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1149,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 1299,
@@ -1612,6 +1634,15 @@
           "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1899,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Bedrag met de hand nagekeken op 3 december 2026 (geen productfeed). Batterij Buddy toont één pagina per reeks met een variantkeuze.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 2099,
@@ -1696,6 +1727,15 @@
           "url": "https://voltbaas.nl/shop/zendure-solarflow-3000-mix-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-3000-mix-ac.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1849,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 1999,
@@ -2386,6 +2426,15 @@
           "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1029,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 969,
@@ -2543,6 +2592,15 @@
           "url": "https://voltbaas.nl/shop/marstek-venus-e-mini.html",
           "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-mini.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 659,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 674,
@@ -2690,6 +2748,15 @@
           "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 899,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 849,
@@ -2778,6 +2845,15 @@
           "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 899,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 789,
@@ -2863,6 +2939,15 @@
           "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
           "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1139,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Batterij Buddy heeft één pagina per reeks; de variant kies je op die pagina, dus de ronde kan niet zien welk bedrag bij dit model hoort. Bedrag met de hand nagekeken op 3 december 2026. Heeft de winkel later een eigen pagina voor deze variant, vul die dan in bij url.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 1089,
@@ -2953,6 +3038,15 @@
           "url": "https://voltbaas.nl/shop/anker-solix-solarbank-4-e5000-pro.html",
           "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-4-e5000-pro.html?ref=Batterijmaatje",
           "datum": "2026-12-06"
+        },
+        {
+          "winkel": "Batterij Buddy",
+          "prijs_eur": 1799,
+          "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro",
+          "datum": "2026-12-03",
+          "prijs_controle": "handmatig",
+          "prijs_controle_reden": "Bedrag met de hand nagekeken op 3 december 2026 (geen productfeed). Batterij Buddy toont één pagina per reeks met een variantkeuze.",
+          "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
       "totaalprijs_van_eur": 1799,
