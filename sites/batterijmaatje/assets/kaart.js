@@ -432,15 +432,73 @@
     return uit.length ? `<span class="regel-kenmerken">${uit.join("")}</span>` : "";
   }
 
+  /* Maatkeuze. Een systeem in meerdere maten staat als één regel in de
+     vergelijker (REDACTIE.md), met de prijs van de basismaat. Met deze keuze
+     zie je in dezelfde regel wat een andere maat kost en per kWh. De keuze
+     komt uit opties.maatKeuze ({id: kwh}); zonder keuze en met een
+     capaciteitsfilter de kleinste maat die in dat filter past, anders de
+     basismaat. Alleen maten met een prijs zijn te kiezen: een maat zonder
+     bedrag zou de regel leeg maken. */
+  function maatKeuze(b, o) {
+    const lijst = Prijs.matenMetPrijs(b);
+    if (!lijst) return null;
+    const metPrijs = lijst.filter((x) => x.prijs);
+    if (metPrijs.length < 2) return null;
+    const gewild = o && o.maatKeuze && o.maatKeuze[b.id];
+    let gekozen = typeof gewild === "number" ? metPrijs.find((x) => Math.abs(x.maat.kwh - gewild) < 0.005) : null;
+    if (!gekozen && o && o.capaciteitFilter) {
+      const f = Prijs.maatInFilter(b, o.capaciteitFilter);
+      if (f && f.kwh) gekozen = metPrijs.find((x) => Math.abs(x.maat.kwh - f.kwh) < 0.005) || null;
+    }
+    if (!gekozen) gekozen = metPrijs.find((x) => x.prijs.soort === "regel") || metPrijs[0];
+    return { lijst: metPrijs, gekozen, zonderPrijs: lijst.length - metPrijs.length };
+  }
+
+  function maatKeuzeHtml(b, k) {
+    if (!k) return "";
+    const opties = k.lijst.map((x) => {
+      const kwh = Math.round(x.maat.kwh * 100) / 100;
+      const sel = x === k.gekozen ? " selected" : "";
+      return `<option value="${kwh}"${sel}>${escapeHtml(nlKwh(kwh))}</option>`;
+    }).join("");
+    return `<label class="maat-keuze"><span class="visueel-verborgen">Maat van de ${escapeHtml(naamVan(b))}</span><select class="maat-select" data-id="${escapeHtml(b.id)}" title="Kies een maat: prijs en prijs per kWh passen zich aan">${opties}</select> kWh</label>${k.zonderPrijs ? `<small class="maten" title="Voor deze maten heb ik geen winkelprijs; zie de batterijpagina">+${k.zonderPrijs} ${k.zonderPrijs === 1 ? "maat" : "maten"} zonder prijs</small>` : ""}`;
+  }
+
+  // Bedrag, prijs per kWh, kooplink en winkelregel voor de gekozen maat.
+  // Bij de basismaat precies wat de regel al toonde.
+  function prijsVoorKeuze(b, k) {
+    const beste = Prijs.beste(b);
+    const basis = { beste, vergelijk: Prijs.vergelijkPrijs(beste), perKwh: Prijs.prijsPerKwh(b), kwh: b.capaciteit_kwh, winkelHtml: null, link: beste };
+    if (!k || k.gekozen.prijs.soort === "regel") return basis;
+    const p = k.gekozen.prijs;
+    const kwh = k.gekozen.maat.kwh;
+    const uit = { beste, vergelijk: p.prijs, perKwh: Math.round(p.prijs / kwh), kwh, link: null, winkelHtml: "" };
+    if (p.soort === "winkel" && p.aanbieding) {
+      uit.link = p.aanbieding;
+      uit.winkelHtml = `bij ${escapeHtml(winkelNaam(p.aanbieding))}${winkelInfoHtml(p.aanbieding)}`;
+    } else if (p.soort === "samengesteld") {
+      uit.link = beste;
+      const uitleg = `Basis ${eurFmt.format(p.basis)}${beste && beste.winkel ? ` bij ${winkelNaam(beste)}` : ""} plus ${p.aantal} × ${p.uitbreiding} à ${eurFmt.format(Prijs.vergelijkPrijs(p.aanbieding))} bij ${winkelNaam(p.aanbieding)}`;
+      uit.winkelHtml = `<span title="${escapeHtml(uitleg)}">samengesteld: basis + ${p.aantal}&times; ${escapeHtml(p.uitbreiding)}</span>`;
+    } else {
+      uit.winkelHtml = "prijs uit een bron, geen winkellink";
+    }
+    return uit;
+  }
+
   function regelHtml(b, opties, plek) {
     const o = opties || {};
-    const beste = Prijs.beste(b);
     // vergelijkPrijs neemt de aanbieding, niet de batterij - dezelfde aanroep
     // als in kaartHtml. Met het verkeerde argument komt er null uit en stond er
     // bij elke regel "Op aanvraag".
-    const vergelijk = Prijs.vergelijkPrijs(beste);
-    const perKwh = Prijs.prijsPerKwh(b);
-    const capaciteit = b.capaciteit_kwh ? `${String(b.capaciteit_kwh).replace(".", ",")} kWh${Prijs.maten(b) ? ` <small class="maten">${Prijs.maten(b).length} maten, tot ${nlKwh(Prijs.capaciteitBereik(b).max)}</small>` : ""}${maatInFilterHtml(b, o.capaciteitFilter)}` : "Onbekend";
+    const keuze = maatKeuze(b, o);
+    const k = prijsVoorKeuze(b, keuze);
+    const beste = k.link;
+    const vergelijk = k.vergelijk;
+    const perKwh = k.perKwh;
+    const capaciteit = keuze
+      ? maatKeuzeHtml(b, keuze)
+      : b.capaciteit_kwh ? `${String(b.capaciteit_kwh).replace(".", ",")} kWh${Prijs.maten(b) ? ` <small class="maten">${Prijs.maten(b).length} maten, tot ${nlKwh(Prijs.capaciteitBereik(b).max)}</small>` : ""}${maatInFilterHtml(b, o.capaciteitFilter)}` : "Onbekend";
     const score = koppelScore(b);
     const geselecteerd = (o.selectie || []).includes(b.id);
 
@@ -459,7 +517,7 @@
         </div>
         </div>
       </div>
-      <div class="regel-waarde cijfer" data-naam="Capaciteit"><span class="regel-label">Capaciteit</span>${capaciteit}${dagmaatHtml(b, o.verbruik)}</div>
+      <div class="regel-waarde cijfer" data-naam="Capaciteit"><span class="regel-label">Capaciteit</span>${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</div>
       <div class="regel-waarde cijfer" data-naam="Vermogen"><span class="regel-label">Vermogen</span>${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" : "Onbekend"}</div>
       <div class="regel-waarde cijfer" data-naam="Installatie"><span class="regel-label">Installatie</span>${b.installatie === "zelf" ? "Zelf" : "Installateur"}</div>
       <div class="regel-verloop" data-naam="Prijsverloop"><span class="regel-label">Prijsverloop 30 dagen</span>${PrijsGrafiek ? PrijsGrafiek.regelGrafiek(b.id) : ""}</div>
@@ -480,8 +538,8 @@
           ? `<a class="regel-bedrag cijfer" href="${escapeHtml(koopUrl(beste))}" target="_blank" rel="${koopRel(beste)}" aria-label="${escapeHtml(eurFmt.format(vergelijk))} bij ${escapeHtml(winkelNaam(beste) || "de winkel")}: naar de aanbieding van de ${escapeHtml(naamVan(b))}, opent in een nieuw tabblad">${eurFmt.format(vergelijk)}</a>`
           : `<span class="regel-bedrag cijfer${vergelijk !== null ? "" : " bedrag-onbekend"}">${vergelijk !== null ? eurFmt.format(vergelijk) : "Op aanvraag"}</span>`}
         ${perKwh ? `<span class="regel-per cijfer">${eurFmt.format(perKwh)} per kWh opslag</span>` : ""}
-        ${perOpgeslagenKwhTekst(b) ? `<span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</span>` : ""}
-        ${beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</span>` : ""}
+        ${k.winkelHtml === null && perOpgeslagenKwhTekst(b) ? `<span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</span>` : ""}
+        ${k.winkelHtml !== null ? (k.winkelHtml ? `<span class="regel-winkel">${k.winkelHtml}</span>` : "") : beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</span>` : ""}
         ${ouderdomHtml(b)}
         ${beste && beste.url ? "" : `<a class="regel-details" href="batterij/${encodeURIComponent(b.id)}.html" aria-label="Alle details van de ${escapeHtml(naamVan(b))}">details</a>`}
       </div>
@@ -588,13 +646,16 @@
 
   function kaartHtml(b, opties) {
     const o = opties || {};
-    const beste = Prijs.beste(b);
-    const korting = Prijs.heeftKorting(b);
-    const perKwh = Prijs.prijsPerKwh(b);
+    const keuze = maatKeuze(b, o);
+    const k = prijsVoorKeuze(b, keuze);
+    const andereMaat = k.winkelHtml !== null;
+    const beste = andereMaat ? k.link : Prijs.beste(b);
+    const korting = !andereMaat && Prijs.heeftKorting(b);
+    const perKwh = k.perKwh;
     // De prijs die groot in beeld komt is de vergelijkprijs incl. btw. Wijkt die
     // af van wat de winkel toont, dan staat de winkelprijs er zichtbaar bij.
-    const vergelijk = Prijs.vergelijkPrijs(beste);
-    const omgerekend = Prijs.isOmgerekend(beste);
+    const vergelijk = k.vergelijk;
+    const omgerekend = !andereMaat && Prijs.isOmgerekend(beste);
     const vanPrijs = Prijs.vanPrijs(b);
     // Prijzen excl. btw/installatie krijgen een nadrukkelijker waarschuwing,
     // zodat de kale winkelprijs geen verkeerd prijsbeeld geeft
@@ -602,7 +663,9 @@
     const typeLabel = { "plug-in": "Plug-in (stopcontact)", "ac-gekoppeld": "AC-gekoppeld", "hybride": "Hybride omvormer" }[b.type] || b.type;
     const geselecteerd = !!o.geselecteerd;
 
-    const capaciteit = b.capaciteit_kwh
+    const capaciteit = keuze
+      ? `${maatKeuzeHtml(b, keuze)}${Prijs.capaciteitLabelHtml(b)}`
+      : b.capaciteit_kwh
       ? `${String(b.capaciteit_kwh).replace(".", ",")} kWh${Prijs.capaciteitLabelHtml(b)}${matenHtml(b)}${maatInFilterHtml(b, o.capaciteitFilter)}`
       : "Onbekend";
 
@@ -623,7 +686,7 @@
       </div>
       ${fotoHtml(b)}
       <div class="kaart-specs">
-        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(b, o.verbruik)}</span></div>
+        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</span></div>
         <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#kw" title="Wat is vermogen (kW)? Lees de uitleg">Vermogen</a></span><span class="spec-waarde">${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" + Prijs.vermogenLabelHtml(b) : "Onbekend"}</span></div>
         <div class="spec"><span class="spec-label">Installatie</span><span class="spec-waarde">${b.installatie === "zelf" ? "Zelf (stopcontact)" : "Installateur"}</span></div>
         <div class="spec"><span class="spec-label">Garantie</span><span class="spec-waarde">${b.garantie_jaar ? b.garantie_jaar + " jaar" : "Onbekend"}</span></div>
@@ -657,20 +720,20 @@
       </div>
       <div class="kaart-prijs">
         <div class="prijs-blok">
-          ${vanPrijs ? `<div class="van-prijs">${eurFmt.format(vanPrijs)}</div>` : ""}
+          ${vanPrijs && !andereMaat ? `<div class="van-prijs">${eurFmt.format(vanPrijs)}</div>` : ""}
           <div class="prijs${vergelijk !== null ? "" : " prijs-onbekend"}">${vergelijk !== null ? eurFmt.format(vergelijk) : "Prijs op aanvraag"}</div>
           ${perKwh ? `<div class="prijs-per-kwh"${Prijs.capaciteitToelichting(b) ? ` title="Per kWh: ${Prijs.capaciteitToelichting(b)}"` : ""}>${eurFmt.format(perKwh)} per kWh opslag</div>` : ""}
-          ${perOpgeslagenKwhTekst(b) ? `<div class="prijs-per-kwh" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</div>` : ""}
+          ${!andereMaat && perOpgeslagenKwhTekst(b) ? `<div class="prijs-per-kwh" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</div>` : ""}
           ${ouderdomHtml(b)}
-          ${beste && beste.is_richtprijs ? `<div class="prijs-winkel">richtprijs; op dit moment geen winkel met deze batterij</div>` : beste && beste.winkel ? `<div class="prijs-winkel">bij ${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</div>` : ""}
+          ${andereMaat ? (k.winkelHtml ? `<div class="prijs-winkel">${k.winkelHtml}</div>` : "") : beste && beste.is_richtprijs ? `<div class="prijs-winkel">richtprijs; op dit moment geen winkel met deze batterij</div>` : beste && beste.winkel ? `<div class="prijs-winkel">bij ${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</div>` : ""}
           ${omgerekend ? `<div class="prijs-let-op">De winkel toont ${eurFmt.format(beste.prijs_eur)} <b>excl. btw</b>. Hierboven staat het bedrag incl. btw, zodat het te vergelijken is met de andere batterijen.</div>` : ""}
-          ${beste && beste.omvat && b.richtprijs_eur ? `<div class="prijs-let-op">Deze winkelprijs is <b>${escapeHtml(beste.omvat)}</b>; de richtprijs van ${eurFmt.format(b.richtprijs_eur)} dekt meer. Het verschil is dus geen korting.</div>` : ""}
+          ${!andereMaat && beste && beste.omvat && b.richtprijs_eur ? `<div class="prijs-let-op">Deze winkelprijs is <b>${escapeHtml(beste.omvat)}</b>; de richtprijs van ${eurFmt.format(b.richtprijs_eur)} dekt meer. Het verschil is dus geen korting.</div>` : ""}
           ${b.prijs_omvat ? `<div class="prijs-winkel prijs-dekt">${escapeHtml(b.prijs_omvat)}</div>` : ""}
-          <div class="prijs-winkel prijs-totaal${exclPrijs ? " nadruk" : ""}" title="${escapeHtml(b.totaalprijs_toelichting || "")}">
+          ${andereMaat ? "" : `<div class="prijs-winkel prijs-totaal${exclPrijs ? " nadruk" : ""}" title="${escapeHtml(b.totaalprijs_toelichting || "")}">
             ${beste && b.totaalprijs_van_eur === beste.prijs_eur && !b.totaalprijs_tot_eur
               ? `${Iconen.svg("ja")} Dit is de complete prijs, gebruiksklaar`
               : `Compleet gebruiksklaar (indicatie): <b>${totaalprijsTekst(b) || "op aanvraag"}</b>`}
-          </div>
+          </div>`}
         </div>
       </div>
       <div class="kaart-acties">

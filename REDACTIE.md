@@ -174,6 +174,14 @@ een batterij van 4,6 kWh die tot 13,8 kWh uitbreidt staat ook onder "groot",
 met erbij in welke maat. Eerst keek het filter alleen naar de basismaat, en
 stonden er onder "groot" 4 van de 61 modellen; nu 39.
 
+Per maat zoeken we een prijs in deze volgorde: een winkel die die maat zelf
+verkoopt (`maten[].aanbiedingen`, de prijscheck leest die mee), een bedrag uit
+een bron (`maten[].prijs_eur`), of de basismaat plus een los verkochte
+uitbreidingsaccu. Dat laatste heet op de site "samengesteld": het is een
+optelsom van twee winkelprijzen die je echt kunt betalen, geen
+vermenigvuldiging. Lukt geen van drieën, dan staat er een streepje. In de
+vergelijker kies je de maat per regel; prijs en prijs per kWh volgen die keuze.
+
 Let op de grens van deze regel: een opvolger is geen variant. De LUNA2000-S1
 heeft een andere modulemaat, andere behuizing en andere garantie dan de S0 die
 wij hebben - dat zijn twee systemen en dus twee regels.

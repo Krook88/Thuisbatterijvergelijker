@@ -121,7 +121,7 @@ Kaart.zetWinkels(data.winkels);
    hier komt de affiliate_url erbij, voor de pagina's én data/site/batterijen.json.
    Een aanbieding die al een eigen affiliate_url heeft, houdt die. */
 for (const b of data.batterijen || []) {
-  for (const a of [...(b.aanbiedingen || []), ...(b.uitbreidingen || []).flatMap((u) => u.aanbiedingen || [])]) {
+  for (const a of [...(b.aanbiedingen || []), ...(b.uitbreidingen || []).flatMap((u) => u.aanbiedingen || []), ...(b.maten || []).flatMap((m) => (m && m.aanbiedingen) || [])]) {
     if (a && !a.affiliate_url) {
       const link = Kaart.affiliateUrl(a);
       if (link) a.affiliate_url = link;
@@ -215,24 +215,47 @@ function uitbreidingenHtml(b) {
 
 const datumKort = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 function matenTabelHtml(b) {
-  const m = Prijs.maten(b);
-  if (!m || m.length < 2) return "";
+  const lijst = Prijs.matenMetPrijs(b);
+  if (!lijst || lijst.length < 2) return "";
+  const m = lijst.map((x) => x.maat);
   const bruikbaar = Prijs.capaciteitBevestigd(b);
   const metBruto = m.some((x) => typeof x.nominaal_kwh === "number" && Math.abs(x.nominaal_kwh - x.kwh) >= 0.005);
   const metOpbouw = m.some((x) => x.opbouw);
-  const basisPrijs = Prijs.beste(b) ? Prijs.vergelijkPrijs(Prijs.beste(b)) : null;
-  const rijen = m.map((x) => {
-    const deze = Math.abs(x.kwh - b.capaciteit_kwh) < 0.005;
-    const prijs = Number.isFinite(x.prijs_eur) ? x.prijs_eur : deze ? basisPrijs : null;
-    const perKwh = prijs ? Math.round(prijs / x.kwh) : null;
+  let samengesteld = false, metWinkel = false, metCommissie = false;
+  const rijen = lijst.map(({ maat: x, prijs: p }) => {
+    const deze = p && p.soort === "regel";
+    const perKwh = p ? Math.round(p.prijs / x.kwh) : null;
     const d = DagmaatMaten.bereken({ capaciteit: x.kwh, bevestigd: bruikbaar });
     const dag = d ? (d.over > 0 ? "hele dag" : `${Math.round(d.deel * 100)}%`) : "";
-    return `<tr${deze ? ' class="maat-deze"' : ""}><td class="getal">${nl(Math.round(x.kwh * 100) / 100)} kWh${deze ? " <small>(prijs hierboven)</small>" : ""}</td>${metBruto ? `<td class="getal">${typeof x.nominaal_kwh === "number" ? `${nl(x.nominaal_kwh)} kWh` : ""}</td>` : ""}${metOpbouw ? `<td>${esc(x.opbouw || "")}</td>` : ""}<td class="getal">${prijs ? eur(prijs) : "&ndash;"}${Number.isFinite(x.prijs_eur) && x.prijs_datum ? ` <small>(${esc(datumKort(x.prijs_datum))})</small>` : ""}</td><td class="getal">${perKwh ? eur(perKwh) : "&ndash;"}</td><td class="getal">${dag}</td></tr>`;
+    let prijsCel = "&ndash;", herkomst = "";
+    if (p) {
+      prijsCel = eur(p.prijs);
+      if (p.soort === "winkel" && p.aanbieding && p.aanbieding.url) {
+        metWinkel = true;
+        if (p.aanbieding.affiliate_url) metCommissie = true;
+        prijsCel = `<a href="${esc(Kaart.koopUrl(p.aanbieding))}" target="_blank" rel="${Kaart.koopRel(p.aanbieding)}">${eur(p.prijs)}</a>`;
+        herkomst = `bij ${esc(Kaart.winkelNaam(p.aanbieding))}${Kaart.winkelInfoHtml(p.aanbieding)}${p.aanbieding.datum ? `, ${esc(datumKort(p.aanbieding.datum))}` : ""}`;
+      } else if (p.soort === "samengesteld") {
+        samengesteld = true;
+        herkomst = `<span title="Basis ${esc(eur(p.basis))} plus ${p.aantal} &times; ${esc(p.uitbreiding)}">samengesteld</span>`;
+      } else if (p.soort === "bron") {
+        herkomst = p.datum ? esc(datumKort(p.datum)) : "";
+      } else if (deze) {
+        herkomst = "prijs hierboven";
+      }
+    }
+    return `<tr${deze ? ' class="maat-deze"' : ""}><td class="getal">${nl(Math.round(x.kwh * 100) / 100)} kWh</td>${metBruto ? `<td class="getal">${typeof x.nominaal_kwh === "number" ? `${nl(x.nominaal_kwh)} kWh` : ""}</td>` : ""}${metOpbouw ? `<td>${esc(x.opbouw || "")}</td>` : ""}<td class="getal"><b>${prijsCel}</b>${herkomst ? `<br><small>${herkomst}</small>` : ""}</td><td class="getal">${perKwh ? eur(perKwh) : "&ndash;"}</td><td class="getal">${dag}</td></tr>`;
   }).join("\n      ");
   const verder = b.uitbreidbaar_tot_kwh && b.uitbreidbaar_tot_kwh > m[m.length - 1].kwh + 0.005
     ? ` Met meer modules of torens kom je tot ${nl(b.uitbreidbaar_tot_kwh)} kWh.` : "";
+  const leeg = lijst.some((x) => !x.prijs);
+  const noten = [
+    samengesteld ? "Een samengestelde prijs is de goedkoopste prijs van de basisunit plus het aantal losse uitbreidingsaccu's tegen hun goedkoopste winkelprijs (zie <a href=\"#uitbreiding\">Uitbreiding los kopen</a>). Die kunnen bij verschillende winkels liggen." : "",
+    leeg ? "Een streepje bij de prijs betekent dat ik voor die maat geen winkelprijs heb; vraag hem na bij de winkel of installateur." : "",
+    `"Dekt van een dag" rekent met ${DagmaatMaten.VERBRUIK_STANDAARD.toLocaleString("nl-NL")} kWh per jaar${bruikbaar ? "" : " en ongeveer 90% bruikbaar"}.`,
+  ].filter(Boolean).join(" ");
   return `<h2 id="maten">Verkrijgbare maten</h2>
-  <p>De ${esc(b.merk)} ${esc(b.model.replace(/\s*\(.*\)\s*$/, ""))} koop je in ${m.length} maten. In de vergelijker staat hij als één regel, met de prijs van de ${nl(b.capaciteit_kwh)} kWh.${verder}</p>
+  <p>De ${esc(b.merk)} ${esc(b.model.replace(/\s*\(.*\)\s*$/, ""))} koop je in ${m.length} maten. In de vergelijker staat hij als één regel met de prijs van de ${nl(b.capaciteit_kwh)} kWh; daar kun je ook een andere maat kiezen.${verder}</p>
   <div class="tabel-blok">
   <table class="data-tabel maten-tabel">
     <thead><tr><th class="getal">${bruikbaar ? "Bruikbaar" : "Capaciteit"}</th>${metBruto ? '<th class="getal">Bruto</th>' : ""}${metOpbouw ? "<th>Opbouw</th>" : ""}<th class="getal">Prijs</th><th class="getal">Per kWh</th><th class="getal">Dekt van een dag</th></tr></thead>
@@ -241,7 +264,7 @@ function matenTabelHtml(b) {
     </tbody>
   </table>
   </div>
-  <p class="datum-stempel">Een streepje bij de prijs betekent dat ik voor die maat geen winkelprijs heb; vraag hem na bij de winkel of installateur. "Dekt van een dag" rekent met ${DagmaatMaten.VERBRUIK_STANDAARD.toLocaleString("nl-NL")} kWh per jaar${bruikbaar ? "" : " en ongeveer 90% bruikbaar"}.</p>
+  <p class="datum-stempel">${noten}</p>${metWinkel && metCommissie ? `\n  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>` : ""}
 `;
 }
 

@@ -16,6 +16,7 @@
     tabelSortKolom: null,
     tabelSortRichting: 1,
     vergelijkSelectie: [],
+    maatKeuze: {}, // per batterij de gekozen maat in kWh (de maatkeuze in de regel)
     filters: {
       zoek: "",
       type: "alle",
@@ -54,6 +55,7 @@
     geselecteerd: state.vergelijkSelectie.includes(b.id),
     verbruik: state.verbruik,
     capaciteitFilter: state.filters.capaciteit,
+    maatKeuze: state.maatKeuze,
   });
 
   // Alle prijsvergelijking loopt via assets/prijs.js, zodat de vergelijker, de
@@ -340,7 +342,7 @@
     if (!lijst.length) {
       doel.innerHTML = '<div class="leeg-melding">Geen batterijen gevonden met deze filters. Probeer een filter uit te zetten.</div>';
     } else if (state.weergave === "lijst") {
-      doel.innerHTML = Kaart.lijstHtml(lijst, { capaciteitFilter: state.filters.capaciteit, snel: true, alles: state.alles, selectie: state.vergelijkSelectie, verbruik: state.verbruik, groepeer: state.sortering === "koppel-score" });
+      doel.innerHTML = Kaart.lijstHtml(lijst, { capaciteitFilter: state.filters.capaciteit, snel: true, alles: state.alles, selectie: state.vergelijkSelectie, verbruik: state.verbruik, groepeer: state.sortering === "koppel-score", maatKeuze: state.maatKeuze });
     } else if (state.weergave === "kaarten") {
       doel.innerHTML = `<div class="kaarten-grid${!state.alles && lijst.length > 12 ? " ingeklapt" : ""}">${lijst.map(kaartHtml).join("")}</div>`
         + (!state.alles && lijst.length > 12 ? `<button type="button" class="toon-alle" data-toon-alle>Toon alle ${lijst.length} thuisbatterijen</button>` : "");
@@ -544,6 +546,17 @@
     });
 
     el("resultaten").addEventListener("change", (e) => {
+      // Een andere maat gekozen: de regel opnieuw opbouwen met de prijs van die
+      // maat, en de focus terug op dezelfde keuzelijst (anders springt hij
+      // voor wie met het toetsenbord werkt terug naar het begin van de pagina).
+      const maat = e.target.closest(".maat-select");
+      if (maat) {
+        state.maatKeuze[maat.dataset.id] = Number(maat.value);
+        render();
+        const terug = document.querySelector(`.maat-select[data-id="${CSS.escape(maat.dataset.id)}"]`);
+        if (terug) terug.focus();
+        return;
+      }
       const check = e.target.closest(".vergelijk-check");
       if (!check) return;
       const id = check.dataset.id;

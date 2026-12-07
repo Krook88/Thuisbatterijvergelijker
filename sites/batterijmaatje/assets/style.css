@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261206c");
-@import url("vergelijker.css?v=20261206c");
+@import url("maatlat.css?v=20261206e");
+@import url("vergelijker.css?v=20261206e");
 
 :root {
   --kleur-primair: #0f766e;
@@ -856,6 +856,7 @@ details.lees-meer[open] summary::after { content: " ▴"; }
 }
 .maten-tabel td.getal, .maten-tabel th.getal { text-align: right; }
 .maten-tabel tr.maat-deze td { font-weight: 600; }
+.maten-tabel td a { display: inline-block; min-height: 24px; line-height: 24px; }
 
 .prijs-let-op {
   margin-top: var(--ruimte-6);
@@ -2166,3 +2167,7 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
 .delen-vraag { font-weight: 600; color: var(--kleur-tekst); }
 .delen-knoppen { display: flex; flex-wrap: wrap; gap: var(--ruimte-10); }
 .delen [hidden] { display: none; }
+/* Maatkeuze in de regel en op de kaart: een systeem in meerdere maten staat
+   als één regel, en hier kies je welke maat de prijs toont. */
+.maat-keuze { display: block; white-space: nowrap; }
+.maat-select { max-width: 100%; min-height: 32px; padding: var(--ruimte-2) var(--ruimte-2) var(--ruimte-2) var(--ruimte-4); font: inherit; font-size: var(--tekst-15); font-weight: 600; border: 1px solid var(--kleur-rand); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); }

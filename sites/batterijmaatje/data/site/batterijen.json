@@ -1664,23 +1664,78 @@
         },
         {
           "kwh": 14,
-          "opbouw": "+ 1 module"
+          "opbouw": "+ 1 module",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
+              "prijs_eur": 3489,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "14 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 21,
-          "opbouw": "+ 2 modules"
+          "opbouw": "+ 2 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
+              "prijs_eur": 5109,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "21 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 28,
-          "opbouw": "+ 3 modules"
+          "opbouw": "+ 3 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
+              "prijs_eur": 6729,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "28 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 35,
-          "opbouw": "+ 4 modules"
+          "opbouw": "+ 4 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
+              "prijs_eur": 8339,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "35 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 42,
-          "opbouw": "+ 5 modules"
+          "opbouw": "+ 5 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
+              "prijs_eur": 9949,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "42 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         }
       ],
       "uitbreidingen": [
@@ -2051,23 +2106,118 @@
         },
         {
           "kwh": 5.12,
-          "opbouw": "2 modules"
+          "opbouw": "2 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
+              "prijs_eur": 1560,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "5,12 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Multi Solar",
+              "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
+              "prijs_eur": 1515,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "batterijmodules 5.12 kwh"
+            }
+          ]
         },
         {
           "kwh": 7.68,
-          "opbouw": "3 modules"
+          "opbouw": "3 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
+              "prijs_eur": 2046,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "7,68 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Multi Solar",
+              "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
+              "prijs_eur": 2028,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "batterijmodules 7.68 kwh"
+            }
+          ]
         },
         {
           "kwh": 10.24,
-          "opbouw": "4 modules"
+          "opbouw": "4 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
+              "prijs_eur": 2531,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "10,24 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Multi Solar",
+              "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
+              "prijs_eur": 2509,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "batterijmodules 10.24 kwh"
+            }
+          ]
         },
         {
           "kwh": 12.8,
-          "opbouw": "5 modules"
+          "opbouw": "5 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
+              "prijs_eur": 3017,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "12,8 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Multi Solar",
+              "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
+              "prijs_eur": 2989,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "batterijmodules 12.8 kwh"
+            }
+          ]
         },
         {
           "kwh": 15.36,
-          "opbouw": "6 modules"
+          "opbouw": "6 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
+              "prijs_eur": 3503,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "15,36 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Multi Solar",
+              "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
+              "prijs_eur": 3429,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "batterijmodules 15.36 kwh"
+            }
+          ]
         }
       ]
     },
@@ -2142,13 +2292,33 @@
           "kwh": 8.64,
           "nominaal_kwh": 9.6,
           "opbouw": "2 units",
-          "prijs_eur": 2549
+          "prijs_eur": 2549,
+          "aanbiedingen": [
+            {
+              "winkel": "AEG thuisbatterij (officieel)",
+              "url": "https://aegthuisbatterij.nl/products/aeg-as-bbl09/",
+              "prijs_eur": 2699,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "9.6 kwh"
+            }
+          ]
         },
         {
           "kwh": 12.96,
           "nominaal_kwh": 14.4,
           "opbouw": "3 units",
-          "prijs_eur": 3649
+          "prijs_eur": 3649,
+          "aanbiedingen": [
+            {
+              "winkel": "AEG thuisbatterij (officieel)",
+              "url": "https://aegthuisbatterij.nl/products/aeg-as-bbl09/",
+              "prijs_eur": 3899,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "14.4 kwh"
+            }
+          ]
         }
       ]
     },
@@ -2475,23 +2645,78 @@
         },
         {
           "kwh": 5.28,
-          "opbouw": "+ 1× AB3000L"
+          "opbouw": "+ 1× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
+              "prijs_eur": 1642,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "5,28 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 8.16,
-          "opbouw": "+ 2× AB3000L"
+          "opbouw": "+ 2× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
+              "prijs_eur": 2221,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "8,16 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 11.04,
-          "opbouw": "+ 3× AB3000L"
+          "opbouw": "+ 3× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
+              "prijs_eur": 2799,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "11,04 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 13.92,
-          "opbouw": "+ 4× AB3000L"
+          "opbouw": "+ 4× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
+              "prijs_eur": 3378,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "13,92 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 16.8,
-          "opbouw": "+ 5× AB3000L"
+          "opbouw": "+ 5× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
+              "prijs_eur": 3957,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "16,8 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
+            }
+          ]
         }
       ],
       "uitbreidingen": [
@@ -2580,15 +2805,45 @@
         },
         {
           "kwh": 4.24,
-          "opbouw": "2 accu's"
+          "opbouw": "2 accu's",
+          "aanbiedingen": [
+            {
+              "winkel": "SolarKopen",
+              "url": "https://solarkopen.nl/products/marstek-venus-a-incl-p1-meter",
+              "prijs_eur": 940,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "4.24 kwh (2×)"
+            }
+          ]
         },
         {
           "kwh": 6.36,
-          "opbouw": "3 accu's"
+          "opbouw": "3 accu's",
+          "aanbiedingen": [
+            {
+              "winkel": "SolarKopen",
+              "url": "https://solarkopen.nl/products/marstek-venus-a-incl-p1-meter",
+              "prijs_eur": 1390,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "6.36 kwh (3×)"
+            }
+          ]
         },
         {
           "kwh": 8.48,
-          "opbouw": "4 accu's"
+          "opbouw": "4 accu's",
+          "aanbiedingen": [
+            {
+              "winkel": "SolarKopen",
+              "url": "https://solarkopen.nl/products/marstek-venus-a-incl-p1-meter",
+              "prijs_eur": 1790,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "8.48 kwh (4×)"
+            }
+          ]
         }
       ]
     },
@@ -2821,23 +3076,78 @@
         },
         {
           "kwh": 5.28,
-          "opbouw": "+ 1× AB3000L"
+          "opbouw": "+ 1× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
+              "prijs_eur": 1492,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "5,28 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 8.16,
-          "opbouw": "+ 2× AB3000L"
+          "opbouw": "+ 2× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
+              "prijs_eur": 2071,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "8,16 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 11.04,
-          "opbouw": "+ 3× AB3000L"
+          "opbouw": "+ 3× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
+              "prijs_eur": 2649,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "11,04 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 13.92,
-          "opbouw": "+ 4× AB3000L"
+          "opbouw": "+ 4× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
+              "prijs_eur": 3228,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "13,92 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 16.8,
-          "opbouw": "+ 5× AB3000L"
+          "opbouw": "+ 5× AB3000L",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
+              "prijs_eur": 3807,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "16,8 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
+            }
+          ]
         }
       ],
       "zoeknamen": [
@@ -2938,23 +3248,78 @@
           "kwh": 5.04,
           "opbouw": "+ 1× BP2500",
           "prijs_eur": 1398,
-          "prijs_datum": "2026-10-07"
+          "prijs_datum": "2026-10-07",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
+              "prijs_eur": 1319,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "5,04 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 7.56,
-          "opbouw": "+ 2× BP2500"
+          "opbouw": "+ 2× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
+              "prijs_eur": 1829,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "7,56 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 10.08,
-          "opbouw": "+ 3× BP2500"
+          "opbouw": "+ 3× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
+              "prijs_eur": 2349,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "10,08 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 12.6,
-          "opbouw": "+ 4× BP2500"
+          "opbouw": "+ 4× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
+              "prijs_eur": 2849,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "12,6 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 15.12,
-          "opbouw": "+ 5× BP2500"
+          "opbouw": "+ 5× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
+              "prijs_eur": 3369,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "15,12 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
+            }
+          ]
         }
       ],
       "uitbreidingen": [
@@ -3048,23 +3413,94 @@
         },
         {
           "kwh": 5.04,
-          "opbouw": "+ 1× BP2500"
+          "opbouw": "+ 1× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
+              "prijs_eur": 1609,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "5,04 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Jackery (officieel)",
+              "url": "https://nl.jackery.com/products/solarvault-3-pro-max",
+              "prijs_eur": 1698,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "solarvault 3 pro max 5,04kwh"
+            }
+          ]
         },
         {
           "kwh": 7.56,
-          "opbouw": "+ 2× BP2500"
+          "opbouw": "+ 2× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
+              "prijs_eur": 2155,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "7,56 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "Jackery (officieel)",
+              "url": "https://nl.jackery.com/products/solarvault-3-pro-max",
+              "prijs_eur": 2307,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "solarvault 3 pro max 7,56kwh"
+            }
+          ]
         },
         {
           "kwh": 10.08,
-          "opbouw": "+ 3× BP2500"
+          "opbouw": "+ 3× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
+              "prijs_eur": 2700,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "10,08 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 12.6,
-          "opbouw": "+ 4× BP2500"
+          "opbouw": "+ 4× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
+              "prijs_eur": 3245,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "12,6 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 15.12,
-          "opbouw": "+ 5× BP2500"
+          "opbouw": "+ 5× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
+              "prijs_eur": 3790,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "15,12 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
+            }
+          ]
         }
       ],
       "uitbreidingen": [
@@ -3319,15 +3755,48 @@
         },
         {
           "kwh": 6.02,
-          "opbouw": "2 modules"
+          "opbouw": "2 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hyxi-halo.html",
+              "prijs_eur": 1339,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "kiest 6 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 9.03,
-          "opbouw": "3 modules"
+          "opbouw": "3 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hyxi-halo.html",
+              "prijs_eur": 1939,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "kiest 9 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 12.04,
-          "opbouw": "4 modules"
+          "opbouw": "4 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hyxi-halo.html",
+              "prijs_eur": 2539,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "kiest 12 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
+            }
+          ]
         },
         {
           "kwh": 15.05,
@@ -4000,15 +4469,72 @@
         },
         {
           "kwh": 8.04,
-          "opbouw": "2 modules"
+          "opbouw": "2 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
+              "prijs_eur": 1929,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "8,04 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "AboutWatt",
+              "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
+              "prijs_eur": 1990,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "8,04 kwh 2 modules"
+            }
+          ]
         },
         {
           "kwh": 12.06,
-          "opbouw": "3 modules"
+          "opbouw": "3 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
+              "prijs_eur": 2739,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "12,06 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "AboutWatt",
+              "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
+              "prijs_eur": 2835,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "12,06 kwh 3 modules"
+            }
+          ]
         },
         {
           "kwh": 16.08,
-          "opbouw": "4 modules"
+          "opbouw": "4 modules",
+          "aanbiedingen": [
+            {
+              "winkel": "Voltbaas",
+              "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
+              "prijs_eur": 3549,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "16,08 kwh",
+              "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
+            },
+            {
+              "winkel": "AboutWatt",
+              "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
+              "prijs_eur": 3685,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "16,08 kwh 4 modules"
+            }
+          ]
         }
       ]
     },
@@ -4199,7 +4725,17 @@
         },
         {
           "kwh": 5.04,
-          "opbouw": "+ 1× BP2500"
+          "opbouw": "+ 1× BP2500",
+          "aanbiedingen": [
+            {
+              "winkel": "Jackery (officieel)",
+              "url": "https://nl.jackery.com/products/solarvault-3-pro",
+              "prijs_eur": 1338,
+              "datum": "2026-12-06",
+              "prijs_route": "bij variant",
+              "prijs_variant": "solarvault 3 pro 5,04kwh"
+            }
+          ]
         },
         {
           "kwh": 7.56,
