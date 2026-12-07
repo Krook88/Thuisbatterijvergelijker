@@ -322,7 +322,7 @@
       waarschuwingen.push(`<b>Het ingevulde prijsverschil is optimistisch.</b> Laden voor ${eur2Fmt.format(i.laadprijs)} en ontladen tegen ${eur2Fmt.format(i.ontlaadwaarde)} betekent ${eur2Fmt.format(r.spread)} verschil per kWh, elke dag van het jaar. Beide bedragen zijn incl. belastingen en die zijn aan weerskanten gelijk, dus dat verschil is puur marktspread. Op een gemiddelde dag is die kleiner; verlaag de ontlaadwaarde of verhoog de laadprijs voor een realistischer beeld.`);
     }
     if (i.contract === "dynamisch" && r.opbrengstArb > 0) {
-      kanttekeningen.push("De opbrengst uit handel op uurprijzen is een schatting op basis van een vast gemiddeld prijsverschil; werkelijke spreads wisselen per dag en seizoen, en over stroom uit het net betaal je energiebelasting.");
+      kanttekeningen.push("De opbrengst uit handel op uurprijzen is een schatting op basis van een vast gemiddeld prijsverschil; werkelijke spreads wisselen per dag en seizoen. De som gaat ervan uit dat je de opgeslagen stroom zelf verbruikt; lever je netstroom terug, dan betaal je de energiebelasting twee keer, tenzij je leverancier dat vanaf 2027 corrigeert. Op 7 december 2026 had alleen Zonneplan dat toegezegd.");
     }
     /* Wie doet die handel? De som gaat ervan uit dat de batterij op goedkope
        uren laadt en op dure ontlaadt. Doet hij dat niet zelf, dan haal je dat
