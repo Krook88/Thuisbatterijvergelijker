@@ -1,6 +1,6 @@
 {
   "merk_logos": {},
-  "laatst_bijgewerkt": "2026-12-07",
+  "laatst_bijgewerkt": "2026-12-08",
   "toelichting": "Prijzen zijn indicatief en gebaseerd op openbaar vindbare winkel- en aanbiedersprijzen op de genoemde datum. De prijs op de website van de aanbieder is altijd leidend. Let op wat een prijs dekt (prijs_omvat): sommige prijzen zijn hardware-only of exclusief btw en installatie.",
   "winkels": {
     "Voltbaas": {
@@ -40,7 +40,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1299,
       "prijs_omvat": "incl. btw en P1-meter, zelf te installeren",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Je hoeft aan je bestaande panelen en omvormer niets te veranderen: de meegeleverde P1-meter ziet je overschot en de batterij laadt daarop. Via het stopcontact levert hij maximaal 800 W terug; wil je meer, dan moet hij vast op een aparte groep, en dan kan er 2,5 kW uit.",
       "koppeling_gemak": 5,
@@ -57,7 +57,7 @@
           "winkel": "Marstek.nl (officieel)",
           "prijs_eur": 1049,
           "url": "https://www.marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "bol.com",
@@ -73,20 +73,20 @@
           "prijs_eur": 999,
           "url": "https://thuisbatterij.nl/winkel/marstek-venus-e-versie-3/",
           "prijs_route": "gekozen variant",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1099,
           "url": "https://voltbaas.nl/shop/marstek-venus-e-3.html",
           "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-3.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1149,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "5,12 kWh",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -125,57 +125,6 @@
           "opbouw": "3 units"
         }
       ]
-    },
-    {
-      "id": "marstek-venus-c-768",
-      "merk": "Marstek",
-      "model": "Venus C 1.0 (7,68 kWh)",
-      "capaciteit_kwh": 7.68,
-      "uitbreidbaar_tot_kwh": null,
-      "vermogen_kw": 2.5,
-      "type": "plug-in",
-      "fase": "1-fase",
-      "richtprijs_eur": null,
-      "prijs_omvat": "incl. btw en P1-meter (aanbiedingsprijs), zelf te installeren",
-      "prijs_datum": "2026-12-06",
-      "installatie": "zelf",
-      "zonnepanelen_koppeling": "Hetzelfde principe als de Venus E: een P1-meter ziet je overschot en je huidige zonnepanelensysteem blijft ongemoeid. Houd er wel rekening mee dat teruglevering via het stopcontact op 800 W begrensd is.",
-      "koppeling_gemak": 5,
-      "homey": "Via community-app 'Marstek Energy Storage' (Homey Pro)",
-      "home_assistant": "Via HACS: lokale API-integratie (ondersteunt Venus C/D/E)",
-      "dynamisch_contract": true,
-      "app": "Marstek app",
-      "garantie_jaar": 10,
-      "cycli": 6000,
-      "opmerkingen": "Op dit moment de scherpste prijs per kWh in de lijst, dankzij een aanbieding bij Marstek.nl. Wat hij buiten die actie kost, heb ik niet kunnen bevestigen. De 1.950 euro is op 27 juli 2026 via meerdere bronnen opnieuw nagekeken. Kom je ergens 1.274 euro tegen: dat hoort bij de Venus E 4.0 zonder P1-meter, een ander model.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
-      "aanbiedingen": [
-        {
-          "winkel": "Marstek.nl (officieel)",
-          "prijs_eur": 1950,
-          "url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
-          "datum": "2026-12-06",
-          "afwijking": {
-            "prijs": 549,
-            "sinds": "2026-12-06",
-            "laatst": "2026-12-07",
-            "runs": 2
-          }
-        }
-      ],
-      "totaalprijs_van_eur": 1950,
-      "totaalprijs_tot_eur": null,
-      "totaalprijs_toelichting": "winkelprijs is compleet: incl. btw en P1-meter, zelf te installeren",
-      "noodstroom": "Backup-aansluiting op het apparaat (ca. 2,2 kW continu) volgens de NL-productpagina; specificaties verschillen per Venus C-variant, controleer dit bij de leverancier.",
-      "noodstroom_uitleg": "Backup-aansluiting op het apparaat (ca. 2,2 kW continu) volgens de NL-productpagina; specificaties verschillen per Venus C-variant, controleer dit bij de leverancier.",
-      "ip_klasse": "IP65",
-      "buiten_toelichting": "geschikt voor binnen en buiten",
-      "afbeelding": "assets/producten/marstek-venus-c-768.webp",
-      "afbeelding_bron": "foto: Marstek",
-      "capaciteit_soort": "nominaal",
-      "capaciteit_nominaal_kwh": 7.68,
-      "vermogen_conditie": "max",
-      "vermogen_bron": "Marstek geeft 800 W on-grid en 2500 W off-grid; dit getal is de off-grid maximumwaarde"
     },
     {
       "id": "sessy-5kwh",
@@ -255,7 +204,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1395,
       "prijs_omvat": "incl. btw, excl. HomeWizard P1-meter (ca. 35 euro, vereist)",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "De HomeWizard P1-meter leest je slimme meter uit, waarna de batterij op nul-op-de-meter stuurt en het overschot van je bestaande panelen opvangt. Stekker in het stopcontact en je bent klaar.",
       "koppeling_gemak": 5,
@@ -279,7 +228,7 @@
           "winkel": "HomeWizard shop",
           "prijs_eur": 1095,
           "url": "https://www.homewizard.com/shop/plug-in-battery/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1230,
@@ -347,8 +296,8 @@
           "afwijking": {
             "prijs": 1599,
             "sinds": "2026-11-16",
-            "laatst": "2026-12-07",
-            "runs": 21
+            "laatst": "2026-12-08",
+            "runs": 22
           },
           "niet_leverbaar": true,
           "niet_leverbaar_door": "prijs wijkt af"
@@ -415,7 +364,7 @@
       "prijs_omvat": "incl. btw, zelf te installeren",
       "prijs_bron": "Anker SOLIX (officieel, oktober 2026)",
       "prijs_bron_url": "https://www.ankersolix.com/nl/products/a17c5",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Twee manieren tegelijk: 4 MPPT-ingangen (tot 3.600 W) voor panelen die je er rechtstreeks op hangt, bijvoorbeeld op een balkon of klein dak, én tot 800 W AC-teruglevering via het stopcontact naast je bestaande systeem. Sturen doet hij op je slimme meter, gekoppeld in de app.",
       "koppeling_gemak": 4,
@@ -432,7 +381,7 @@
           "winkel": "Anker SOLIX (officieel)",
           "prijs_eur": 1299,
           "url": "https://www.ankersolix.com/nl/products/a17c5",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "bol.com",
@@ -641,7 +590,7 @@
       "richtprijs_eur": 6499,
       "richtprijs_btw_inbegrepen": false,
       "prijs_omvat": "excl. btw, incl. geïntegreerde 8 kW hybride omvormer, via Frank Energie incl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Een 5-in-1 systeem met een eigen hybride omvormer, waar je panelen rechtstreeks op kunnen. Heb je al zonnepanelen, dan hoeft je huidige omvormer er niet uit: via de Sigen Gateway hangt het systeem AC-gekoppeld ernaast en blijft alles gewoon draaien.",
       "koppeling_gemak": 4,
@@ -659,7 +608,7 @@
           "btw_inbegrepen": false,
           "prijs_eur": 6499,
           "url": "https://www.frankenergie.nl/nl/thuisbatterij/sigenergy/8-06-kwh-sigenergy-5-in-1-thuisbatterij-met-8-kw-omvormer-3-fase",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 7864,
@@ -731,7 +680,7 @@
       "fase_toelichting": "de volle 11,04 kW vraagt een zware 1-fase-aansluiting; op een gewone groep van 25 A is het circa 5,75 kW",
       "richtprijs_eur": 7497,
       "prijs_omvat": "alleen hardware; compleet geïnstalleerd incl. btw ca. 9.500 tot 11.500 euro",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "De omvormer zit erin, dus nieuwe panelen kun je er rechtstreeks (DC) op aansluiten. Heb je al een systeem, dan kan dat AC-zijdig naast de Powerwall blijven draaien. Plaatsen gaat altijd via een Tesla Certified Installer.",
       "koppeling_gemak": 2,
@@ -748,7 +697,7 @@
           "winkel": "ThuisbatterijNederland",
           "prijs_eur": 7400,
           "url": "https://thuisbatterijnederland.nl/product/tesla-powerwall-3/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 9500,
@@ -959,7 +908,7 @@
       "fase": "3-fase",
       "richtprijs_eur": 2990,
       "prijs_omvat": "alleen batterijmodules (2x 4,6 kWh); Home Hub-omvormer (ca. 1.500 tot 2.500 euro) en installatie komen erbij",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "prijs_bron": "Thuisbatterij Nederland",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen te combineren met een SolarEdge Home Hub- of StorEdge-omvormer, DC-gekoppeld. Heb je panelen van een ander merk, dan moet de omvormer eruit. Let op: ook een oudere SolarEdge-omvormer zonder batterij-interface volstaat niet.",
@@ -982,7 +931,7 @@
           "url": "https://thuisbatterijnederland.nl/product/solaredge-home-46-kwh-48v/",
           "prijs_route": "bij variant",
           "prijs_variant": "9,2 kWh",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "omvat": "twee modules van 4,6 kWh; excl. omvormer en installatie"
         }
       ],
@@ -1038,7 +987,7 @@
       "fase": "beide",
       "richtprijs_eur": 5508,
       "prijs_omvat": "alleen batterijmodules, incl. btw (4.552 euro excl. btw bij Groothandel Solar); excl. SUN2000-omvormer en installatie. Compleet geïnstalleerd ca. 7.500 tot 8.500 euro incl. btw",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "prijs_bron": "Groothandel Solar",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen te combineren met een Huawei SUN2000-omvormer, 1- of 3-fase, DC-gekoppeld. Bij panelen van een ander merk moet je zo'n SUN2000-omvormer toevoegen of ervoor in de plaats zetten. Mooi detail: de capaciteit is 100% bruikbaar (DoD).",
@@ -1057,7 +1006,7 @@
           "btw_inbegrepen": false,
           "prijs_eur": 4552,
           "url": "https://www.groothandelsolar.com/accu-systemen/huawei/huawei-luna2000-10-kwh",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 7500,
@@ -1113,7 +1062,7 @@
       "fase": "beide",
       "richtprijs_eur": 5113,
       "prijs_omvat": "alleen batterij; excl. hybride omvormer en installatie (compleet NL-systeem incl. omvormer en installatie ca. 4.400 tot 14.500 euro afhankelijk van capaciteit)",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "prijs_bron": "MG Solar Shop",
       "prijs_bron_url": "https://www.mg-solar-shop.com/lg-energy-solution-enblock-flex-12.9-kwh-batteriespeicher",
       "installatie": "installateur",
@@ -1241,7 +1190,7 @@
       "fase_toelichting": "met andere GoodWe-omvormers ook 3-fase",
       "richtprijs_eur": 1799,
       "prijs_omvat": "incl. btw; losse batterijmodule, hybride omvormer en installatie apart",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Koppelt aan de hybride omvormers van GoodWe zelf (ES-, EM- en SBP-serie). Heb je er al een hangen, dan is dit een logische uitbreiding; heb je een ander merk, dan komt er een omvormer bij of voor in de plaats.",
       "koppeling_gemak": 2,
@@ -1262,7 +1211,7 @@
           "btw_inbegrepen": false,
           "prijs_eur": 1487,
           "url": "https://www.groothandelsolar.com/accu-systemen/goodwe/goodwe-lynx-home-u-5-4-lv-bau5400-01-00p",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": null,
@@ -1346,9 +1295,9 @@
           "url": "https://www.alma-solarshop.nl/triple-power-batterij/1241-triple-power-batterij-58kwh-hoogspanning.html",
           "datum": "2026-12-06",
           "afwijking": {
-            "prijs": 2365,
-            "sinds": "2026-12-07",
-            "laatst": "2026-12-07",
+            "prijs": 2139,
+            "sinds": "2026-12-08",
+            "laatst": "2026-12-08",
             "runs": 1
           }
         }
@@ -1402,7 +1351,7 @@
       "richtprijs_eur": 1545,
       "richtprijs_btw_inbegrepen": false,
       "prijs_omvat": "prijs excl. btw; losse batterijmodule, omvormer en installatie apart",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Een laagspanningsmodule (51,2 V) die je koppelt aan een hybride omvormer van bijvoorbeeld Victron, Solis of GoodWe, en die je parallel kunt uitbreiden met extra modules. Veel batterij voor weinig geld, maar wat je ermee kunt bepaalt de omvormer.",
       "koppeling_gemak": 2,
@@ -1430,7 +1379,7 @@
           "btw_inbegrepen": false,
           "prijs_eur": 1650,
           "url": "https://thuisaccuwebshop.nl/product/dyness-powerbox-g2-1024-kwh/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 7000,
@@ -1547,7 +1496,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 5000,
       "prijs_omvat": "incl. btw, omvormer én installatie: compleet gebruiksklaar",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Je krijgt hem als compleet systeem met een Dura-i hybride omvormer (3,6 tot 5 kW), geplaatst door een erkende installateur. Hij kan naast je bestaande zonnepanelensysteem werken of ervoor in de plaats komen.",
       "koppeling_gemak": 3,
@@ -1564,7 +1513,7 @@
           "winkel": "Batterijenhuis",
           "prijs_eur": 5000,
           "url": "https://www.batterijenhuis.nl/duracell-thuisbatterij-5kwh-inclusief-installatie",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 5000,
@@ -1620,7 +1569,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 2499,
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-meter: aan je bestaande panelen en omvormer verandert er niets.",
       "koppeling_gemak": 5,
@@ -1638,20 +1587,20 @@
           "winkel": "Anker SOLIX (officieel)",
           "prijs_eur": 2499,
           "url": "https://www.ankersolix.com/nl/plug-and-play-thuisbatterij/thuisbatterij-a17e2",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1889,
           "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-max-ac?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
@@ -1676,7 +1625,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
               "prijs_eur": 3489,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "14 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
@@ -1691,7 +1640,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
               "prijs_eur": 5109,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "21 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
@@ -1706,7 +1655,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
               "prijs_eur": 6729,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "28 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
@@ -1721,7 +1670,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
               "prijs_eur": 8339,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "35 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
@@ -1736,7 +1685,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html",
               "prijs_eur": 9949,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "42 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html?ref=Batterijmaatje"
@@ -1754,7 +1703,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 1699,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Anker SOLIX Solarbank Max AC",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -1776,7 +1725,7 @@
       "prijs_bron": "Zendure (officieel, oktober 2026)",
       "prijs_bron_url": "https://www.zendure.nl/products/solarflow-3000-mix-ac",
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, dus je huidige zonnepanelensysteem blijft precies zoals het is.",
       "koppeling_gemak": 5,
@@ -1796,26 +1745,26 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 1999,
           "url": "https://www.zendure.nl/products/solarflow-3000-mix-ac",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Plugin-batterij.nl",
           "prijs_eur": 1745,
           "url": "https://plugin-batterij.nl/product/zendure-solarflow-3000-mix-ac-plug-in-thuisbatterij/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1739,
           "url": "https://voltbaas.nl/shop/zendure-solarflow-3000-mix-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-3000-mix-ac.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1849,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "3000 Mix AC+",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -1845,7 +1794,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 2399,
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "prijs_bron": "Zendure (officieel)",
       "prijs_bron_url": "https://www.zendure.nl/products/solarflow-4000-mix-ac",
       "installatie": "zelf",
@@ -1868,13 +1817,13 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 2399,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-ac",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "TechPunt",
           "prijs_eur": 2178,
           "url": "https://www.techpunt.nl/products/zendure-solarflow-4000-mix-ac",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 2359,
@@ -1899,7 +1848,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 2899,
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: naast AC-koppeling kun je er ook zonnepanelen rechtstreeks op aansluiten (MPPT, tot ongeveer 13 kW PV-invoer inclusief de AC-PV-ingang).",
       "koppeling_gemak": 4,
@@ -1920,7 +1869,7 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 2899,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-pro",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 2899,
@@ -1947,7 +1896,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1990,
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen, zodat je tot ongeveer 3.600 W aan panelen rechtstreeks kunt aansluiten.",
       "koppeling_gemak": 4,
@@ -1973,7 +1922,7 @@
           "winkel": "Thuisbatterij.io",
           "prijs_eur": 999,
           "url": "https://thuisbatterij.io/product/mova-lumegret-a4000/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1349,
@@ -2020,7 +1969,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 799,
       "prijs_omvat": "incl. btw, introductieprijs; stekkerklaar, excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, met een P1- of CT-meter. Je bestaande zonnepanelensysteem blijft ongemoeid.",
       "koppeling_gemak": 5,
@@ -2039,7 +1988,7 @@
           "prijs_eur": 749,
           "url": "https://thuisbatterij.nl/winkel/indevolt-solidflex-3000/",
           "prijs_route": "gekozen variant",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 799,
@@ -2065,7 +2014,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1299,
       "prijs_omvat": "incl. btw, stekkerklaar; excl. installatie; prijs afhankelijk van aantal modules",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen, goed voor ongeveer 4.000 W aan panelen die je er rechtstreeks op hangt.",
       "koppeling_gemak": 4,
@@ -2083,14 +2032,14 @@
           "winkel": "Multi Solar",
           "prijs_eur": 994,
           "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1075,
           "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
           "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1100,
@@ -2118,7 +2067,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
               "prijs_eur": 1560,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "5,12 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
@@ -2127,7 +2076,7 @@
               "winkel": "Multi Solar",
               "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
               "prijs_eur": 1515,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "batterijmodules 5.12 kwh"
             }
@@ -2141,7 +2090,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
               "prijs_eur": 2046,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "7,68 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
@@ -2150,7 +2099,7 @@
               "winkel": "Multi Solar",
               "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
               "prijs_eur": 2028,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "batterijmodules 7.68 kwh"
             }
@@ -2164,7 +2113,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
               "prijs_eur": 2531,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "10,24 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
@@ -2173,7 +2122,7 @@
               "winkel": "Multi Solar",
               "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
               "prijs_eur": 2509,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "batterijmodules 10.24 kwh"
             }
@@ -2187,7 +2136,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
               "prijs_eur": 3017,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "12,8 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
@@ -2196,7 +2145,7 @@
               "winkel": "Multi Solar",
               "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
               "prijs_eur": 2989,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "batterijmodules 12.8 kwh"
             }
@@ -2210,7 +2159,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/marstek-venus-d.html",
               "prijs_eur": 3503,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "15,36 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-d.html?ref=Batterijmaatje"
@@ -2219,7 +2168,7 @@
               "winkel": "Multi Solar",
               "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
               "prijs_eur": 3429,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "batterijmodules 15.36 kwh"
             }
@@ -2344,7 +2293,7 @@
       "richtprijs_eur": 1439,
       "prijs_bron": "My Green Energy (oktober 2026)",
       "prijs_omvat": "incl. btw, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, en hij werkt samen met onder meer de HomeWizard P1 en de Shelly 3EM Pro.",
       "koppeling_gemak": 5,
@@ -2362,7 +2311,7 @@
           "winkel": "My Green Energy",
           "prijs_eur": 1439,
           "url": "https://mygreenenergy.nl/product/sunpura-s4800-plug-play-thuisbatterij-met-stekker-48kwh/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1330,
@@ -2404,7 +2353,7 @@
       "richtprijs_eur": 1699,
       "prijs_bron": "adviesprijs incl. P1-meter (vakmedia/winkels, juli 2026)",
       "prijs_omvat": "incl. btw en P1-meter, zelf te installeren; laagste winkelprijs is exclusief P1-meter",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Net als de Venus E 3.0 werkt hij met elk bestaand zonnepanelensysteem: een P1-meter ziet je overschot en de batterij laadt daarop, via het stopcontact.",
       "koppeling_gemak": 5,
@@ -2423,7 +2372,7 @@
           "omvat": "vanafprijs; Marstek toont voor dit model een prijsklasse van 1.674 tot 4.999 euro incl. btw, afhankelijk van de gekozen capaciteit",
           "prijs_eur": 1699,
           "url": "https://www.marstek.nl/product/marstek-venus-e-4-0-plug-charge-thuisbatterij/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1274,
@@ -2449,7 +2398,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1699,
       "prijs_omvat": "incl. btw, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, dus je bestaande panelen en omvormer blijven zoals ze zijn. Panelen rechtstreeks aansluiten kan op dit model niet.",
       "koppeling_gemak": 5,
@@ -2467,14 +2416,14 @@
           "winkel": "EcoFlow (officieel)",
           "prijs_eur": 1399,
           "url": "https://nl.ecoflow.com/products/stream-ac-solar-battery",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Thuisbatterij.nl (pre-sale)",
           "prijs_eur": 1325,
           "url": "https://thuisbatterij.nl/winkel/ecoflow-stream-ac-5000/",
           "prijs_route": "gekozen variant",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "omvat": "actieprijs; de winkel noemt 1.699 als oorspronkelijke prijs."
         }
       ],
@@ -2514,7 +2463,7 @@
       "richtprijs_eur": 1799,
       "prijs_bron": "Stekker-batterij.nl en samduo.nl (oktober 2026)",
       "prijs_omvat": "incl. btw, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een AC-gekoppelde plug-in batterij: je bestaande zonnepanelensysteem blijft ongemoeid.",
       "koppeling_gemak": 5,
@@ -2531,13 +2480,13 @@
           "winkel": "Stekker-batterij.nl",
           "prijs_eur": 1699,
           "url": "https://stekker-batterij.nl/product/samduo-nex-e6000-6kwh/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "SAMDUO (officieel)",
           "prijs_eur": 1799,
           "url": "https://samduo.nl/products/e6000",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1999,
@@ -2564,7 +2513,7 @@
       "prijs_bron": "richtprijs uit prijsvergelijkingen (juli 2026); winkelprijzen lopen uiteen",
       "prijs_bron_url": "https://stekkerdeal.nl/products/voltdeer-sr5000/",
       "prijs_omvat": "incl. btw en P1-meter, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een AC-gekoppelde plug-in batterij met P1-meter, naast je bestaande zonnepanelensysteem. Aan je huidige installatie verandert er niets.",
       "koppeling_gemak": 5,
@@ -2603,7 +2552,7 @@
       "prijs_bron": "normale prijs bij Zendure (oktober 2026); actieprijzen wisselen",
       "prijs_bron_url": "https://www.zendure.nl/products/zendure-solarflow-2400-pro",
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde hybride omvormer; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen om panelen rechtstreeks aan te sluiten, tot ongeveer 3.000 W PV.",
       "koppeling_gemak": 4,
@@ -2620,20 +2569,20 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 969,
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-pro",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1063,
           "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1029,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "2400 Pro",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2661,7 +2610,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
               "prijs_eur": 1642,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "5,28 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
@@ -2676,7 +2625,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
               "prijs_eur": 2221,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "8,16 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
@@ -2691,7 +2640,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
               "prijs_eur": 2799,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "11,04 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
@@ -2706,7 +2655,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
               "prijs_eur": 3378,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "13,92 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
@@ -2721,7 +2670,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html",
               "prijs_eur": 3957,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "werkdagen 16,8 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html?ref=Batterijmaatje"
@@ -2739,7 +2688,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 669,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Zendure SolarFlow 2400 AC+ / 2400 Pro",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2761,7 +2710,7 @@
       "prijs_bron": "Marstek.nl en webshops (oktober 2026)",
       "prijs_bron_url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
       "prijs_omvat": "incl. btw; bij Marstek.nl en SolarKopen met P1-meter, bij Stralend Groen zonder verzendkosten van 72,60 euro",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride stekkerbatterij. Panelen sluit je rechtstreeks aan op vier MPPT-ingangen (tot 60 V), en via de P1-meter werkt hij ook naast een bestaand systeem.",
       "koppeling_gemak": 4,
@@ -2779,7 +2728,7 @@
           "winkel": "Stralend Groen",
           "prijs_eur": 445,
           "url": "https://www.stralendgroen.nl/product/marstek-venus-a/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "SolarKopen",
@@ -2793,7 +2742,7 @@
           "winkel": "Marstek.nl",
           "prijs_eur": 549,
           "url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 445,
@@ -2878,7 +2827,7 @@
       "prijs_bron": "Marstek.nl (oktober 2026)",
       "prijs_bron_url": "https://www.marstek.nl/product/marstek-venus-e-mini-plug-charge-thuisbatterij/",
       "prijs_omvat": "incl. btw; vanafprijs voor 2 kWh, de P1-meter is een keuze bij het bestellen",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld. Een P1-meter ziet je overschot en de batterij laadt daarop via het stopcontact. Aan je zonnepanelen verandert niets.",
       "koppeling_gemak": 5,
@@ -2896,7 +2845,7 @@
           "winkel": "Marstek.nl",
           "prijs_eur": 699,
           "url": "https://www.marstek.nl/product/marstek-venus-e-mini-plug-charge-thuisbatterij/",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "omvat": "vanafprijs; Marstek toont voor dit model een prijsklasse van 674 tot 1.999 euro incl. btw, afhankelijk van capaciteit en meter"
         },
         {
@@ -2904,13 +2853,13 @@
           "prijs_eur": 639,
           "url": "https://voltbaas.nl/shop/marstek-venus-e-mini.html",
           "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-mini.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 659,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "2,01 kWh",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -2955,7 +2904,7 @@
       "prijs_bron": "Zendure.nl (oktober 2026)",
       "prijs_bron_url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac",
       "prijs_omvat": "incl. btw; de hub met één AB3000X-accu, zonder P1-meter",
-      "prijs_datum": "2026-11-30",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Alleen AC-gekoppeld. Hij hangt aan het stopcontact en stuurt op een slimme meter. Je bestaande panelen en omvormer blijven zoals ze zijn.",
       "koppeling_gemak": 5,
@@ -2976,9 +2925,7 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 969,
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac",
-          "datum": "2026-11-30",
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "voorraad"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 969,
@@ -3036,7 +2983,7 @@
       "prijs_bron": "Zendure.nl (oktober 2026)",
       "prijs_bron_url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus",
       "prijs_omvat": "incl. btw; alleen de hoofdunit, met P1-meter 879 euro",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld voor een bestaande installatie. Hij hangt aan het stopcontact en stuurt op je slimme meter.",
       "koppeling_gemak": 5,
@@ -3053,20 +3000,20 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 849,
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 913,
           "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
           "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "2400 AC+",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/zendure-solarflow?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3100,7 +3047,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
               "prijs_eur": 1492,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "5,28 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
@@ -3115,7 +3062,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
               "prijs_eur": 2071,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "8,16 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
@@ -3130,7 +3077,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
               "prijs_eur": 2649,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "11,04 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
@@ -3145,7 +3092,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
               "prijs_eur": 3228,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "13,92 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
@@ -3160,7 +3107,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html",
               "prijs_eur": 3807,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "werkdagen 16,8 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/zendure-solarflow-2400-ac-plus.html?ref=Batterijmaatje"
@@ -3183,7 +3130,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 669,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Zendure SolarFlow 2400 AC+ / 2400 Pro",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3205,7 +3152,7 @@
       "prijs_bron": "Jackery NL (oktober 2026)",
       "prijs_bron_url": "https://nl.jackery.com/products/solarvault-3-pro-max-ac",
       "prijs_omvat": "incl. btw; de hoofdunit zonder uitbreidingsaccu",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-uitlezer; geschikt om naast een bestaande installatie te zetten.",
       "koppeling_gemak": 5,
@@ -3223,20 +3170,20 @@
           "prijs_eur": 789,
           "url": "https://nl.jackery.com/products/solarvault-3-pro-max-ac",
           "prijs_route": "meta-tag",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 784,
           "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 899,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "Pro Max AC",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3272,7 +3219,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
               "prijs_eur": 1319,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "5,04 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
@@ -3287,7 +3234,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
               "prijs_eur": 1829,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "7,56 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
@@ -3302,7 +3249,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
               "prijs_eur": 2349,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "10,08 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
@@ -3317,7 +3264,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
               "prijs_eur": 2849,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "12,6 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
@@ -3332,7 +3279,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html",
               "prijs_eur": 3369,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "aanvraag 15,12 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max-ac.html?ref=Batterijmaatje"
@@ -3350,7 +3297,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 609,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Jackery SolarVault 3",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3372,7 +3319,7 @@
       "prijs_bron": "Jackery NL (oktober 2026)",
       "prijs_bron_url": "https://nl.jackery.com/products/solarvault-3-pro-max",
       "prijs_omvat": "incl. btw; de hoofdunit zonder uitbreidingsaccu en zonder panelen",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride. Panelen sluit je rechtstreeks aan, en via het stopcontact en een P1-uitlezer werkt hij ook naast een bestaande installatie.",
       "koppeling_gemak": 4,
@@ -3390,20 +3337,20 @@
           "prijs_eur": 1089,
           "url": "https://nl.jackery.com/products/solarvault-3-pro-max",
           "prijs_route": "meta-tag",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1064,
           "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
           "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1139,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "panelen Pro Max",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3437,7 +3384,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
               "prijs_eur": 1609,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "5,04 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
@@ -3446,7 +3393,7 @@
               "winkel": "Jackery (officieel)",
               "url": "https://nl.jackery.com/products/solarvault-3-pro-max",
               "prijs_eur": 1698,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "solarvault 3 pro max 5,04kwh"
             }
@@ -3460,7 +3407,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
               "prijs_eur": 2155,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "7,56 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
@@ -3469,7 +3416,7 @@
               "winkel": "Jackery (officieel)",
               "url": "https://nl.jackery.com/products/solarvault-3-pro-max",
               "prijs_eur": 2307,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "solarvault 3 pro max 7,56kwh"
             }
@@ -3483,7 +3430,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
               "prijs_eur": 2700,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "10,08 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
@@ -3498,7 +3445,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
               "prijs_eur": 3245,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "12,6 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
@@ -3513,7 +3460,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html",
               "prijs_eur": 3790,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "werkdagen 15,12 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/jackery-solarvault-3-pro-max.html?ref=Batterijmaatje"
@@ -3531,7 +3478,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 609,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Jackery SolarVault 3",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3553,7 +3500,7 @@
       "prijs_bron": "mediaan van webshopprijzen over 90 dagen volgens StekkerDeal (oktober 2026)",
       "prijs_bron_url": "https://www.ankersolix.com/nl/plug-and-play-thuisbatterij/thuisbatterij-ae103",
       "prijs_omvat": "incl. btw; hoofdunit met 5 kWh, zonder extra accu",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride met vier MPPT-ingangen voor 4 tot 12 panelen (tot 5.000 W), en via een P1-meter ook naast een bestaand systeem.",
       "koppeling_gemak": 4,
@@ -3571,27 +3518,27 @@
           "winkel": "Anker SOLIX (officieel)",
           "prijs_eur": 1799,
           "url": "https://www.ankersolix.com/nl/products/ae103",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "zichtbare tekst"
         },
         {
           "winkel": "Techpunt",
           "prijs_eur": 1499,
           "url": "https://www.techpunt.nl/products/anker-solix-solarbank-4-e5000-pro",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 1899,
           "url": "https://voltbaas.nl/shop/anker-solix-solarbank-4-e5000-pro.html",
           "affiliate_url": "https://voltbaas.nl/shop/anker-solix-solarbank-4-e5000-pro.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 1799,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/anker-solix-solarbank-4-pro?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
@@ -3645,7 +3592,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 1349,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Anker SOLIX Solarbank 4 E5000 Pro",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -3667,7 +3614,7 @@
       "prijs_bron": "aegthuisbatterij.nl (oktober 2026)",
       "prijs_bron_url": "https://aegthuisbatterij.nl/products/aeg-solarcube-pro",
       "prijs_omvat": "incl. btw en P1-meter, stekkerklaar; excl. installatie",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-meter. Aan je bestaande zonnepanelen hoef je niets te doen.",
       "koppeling_gemak": 5,
@@ -3684,7 +3631,7 @@
           "winkel": "AEG thuisbatterij (officieel)",
           "prijs_eur": 1599,
           "url": "https://aegthuisbatterij.nl/products/aeg-solarcube-pro",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "6 kWh"
         }
@@ -3717,7 +3664,7 @@
       "prijs_bron": "webshops volgens StekkerDeal (oktober 2026)",
       "prijs_bron_url": "https://stekkerdeal.nl/products/hyxi-halo/",
       "prijs_omvat": "incl. btw; één module van 3 kWh",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, naast je bestaande zonnepanelen.",
       "koppeling_gemak": 5,
@@ -3735,21 +3682,21 @@
           "winkel": "Stekker-batterij.nl",
           "prijs_eur": 749,
           "url": "https://stekker-batterij.nl/product/hyxi-halo-3-kwh-opslag/",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "zichtbare tekst"
         },
         {
           "winkel": "Stralend Groen",
           "prijs_eur": 750,
           "url": "https://www.stralendgroen.nl/product/hyxi-halo-stekkerbatterij/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Voltbaas",
           "prijs_eur": 739,
           "url": "https://voltbaas.nl/shop/hyxi-halo.html",
           "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 749,
@@ -3779,7 +3726,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hyxi-halo.html",
               "prijs_eur": 1339,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "kiest 6 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
@@ -3794,7 +3741,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hyxi-halo.html",
               "prijs_eur": 1939,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "kiest 9 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
@@ -3809,7 +3756,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hyxi-halo.html",
               "prijs_eur": 2539,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "kiest 12 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hyxi-halo.html?ref=Batterijmaatje"
@@ -3916,7 +3863,7 @@
       "prijs_bron": "HEKO Solar (oktober 2026)",
       "prijs_bron_url": "https://hekosolar.com/products/plug-in-batterij-saga-5-5kwh",
       "prijs_omvat": "incl. btw; hoofdunit met twee batterijmodules, P1-dongle en kabels",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Via het stopcontact naast je bestaande installatie. Daarnaast heeft de hoofdunit vier MC4-ingangen, zodat je ook panelen direct kunt aansluiten.",
       "koppeling_gemak": 5,
@@ -3934,13 +3881,13 @@
           "winkel": "HEKO Solar (officieel)",
           "prijs_eur": 2649,
           "url": "https://hekosolar.com/products/plug-in-batterij-saga-5-5kwh",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "bol.com",
           "prijs_eur": 2649,
           "url": "https://www.bol.com/nl/nl/p/-/9300000279244703/",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "ean": "8721082352376"
         }
       ],
@@ -3996,7 +3943,7 @@
       "prijs_bron": "PEGO Stroomopslag (oktober 2026)",
       "prijs_bron_url": "https://www.stroomopslag.eu/product/23999616/pego-plug-play-stekker-batterij",
       "prijs_omvat": "incl. btw; basisset, de prijs loopt op met het aantal modules",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Via het stopcontact naast je bestaande installatie. De omvormermodule heeft ook drie MPPT-ingangen voor samen maximaal 3.300 Wp aan panelen.",
       "koppeling_gemak": 5,
@@ -4014,7 +3961,7 @@
           "winkel": "PEGO Stroomopslag (officieel)",
           "prijs_eur": 1195,
           "url": "https://www.stroomopslag.eu/product/23999616/pego-plug-play-stekker-batterij",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": 1195,
@@ -4064,7 +4011,7 @@
       "prijs_bron": "bol.com (oktober 2026)",
       "prijs_bron_url": "https://www.bol.com/nl/nl/p/-/9300000393483105/",
       "prijs_omvat": "incl. btw; één unit van 2 kWh met de TSUN Smart Meter",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Panelen sluit je direct op de unit aan, tot 2.800 W zonne-invoer verdeeld over vier panelen, zoals bij een balkonbatterij.",
       "koppeling_gemak": 4,
@@ -4088,7 +4035,7 @@
           "winkel": "bol.com",
           "prijs_eur": 800,
           "url": "https://www.bol.com/nl/nl/p/-/9300000393483105/",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "ean": "6976384101128"
         }
       ],
@@ -4138,7 +4085,7 @@
       "prijs_bron": "Wattuneed (oktober 2026)",
       "prijs_bron_url": "https://www.wattuneed.com/nl/lithium-zonnebatterijen/25980-accu-solaredge-home-battery-10-kwh-bat-10k1ps0b-01-0768563817625.html",
       "prijs_omvat": "incl. btw; één batterij, excl. omvormer en installatie; Wattuneed rekent er per batterij een recyclingbijdrage van 349,69 euro excl. btw bij",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen met een 1-fase SolarEdge-omvormer, DC-gekoppeld; batterij en omvormer praten draadloos met elkaar. Heb je een omvormer van een ander merk, dan is deze batterij geen optie.",
       "koppeling_gemak": 2,
@@ -4155,7 +4102,7 @@
           "winkel": "Wattuneed",
           "prijs_eur": 6824,
           "url": "https://www.wattuneed.com/nl/lithium-zonnebatterijen/25980-accu-solaredge-home-battery-10-kwh-bat-10k1ps0b-01-0768563817625.html",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": null,
@@ -4191,7 +4138,7 @@
       "prijs_bron": "NKON (oktober 2026)",
       "prijs_bron_url": "https://www.nkon.nl/dyness-powerbrick-plus-51-2v-16-07kwh-thuisbatterij.html",
       "prijs_omvat": "incl. btw (1.590,87 euro excl. btw); losse batterij, omvormer en installatie apart",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Een laagspanningsbatterij (51,2 V) voor een hybride omvormer. Dyness noemt onder meer Victron, Deye en APsystems als compatibel.",
       "koppeling_gemak": 2,
@@ -4216,7 +4163,7 @@
           "winkel": "Multi Solar",
           "prijs_eur": 1979,
           "url": "https://multi-solar.nl/products/dyness-powerbrick-plus-16-07-kwh-thuisbatterij-51-2v",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": null,
@@ -4404,7 +4351,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1199,
       "prijs_omvat": "incl. btw, stekkerklaar; excl. P1-meter",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld: hij gaat in het stopcontact naast je bestaande omvormer, van welk merk ook, en stuurt op een P1-meter (die van Hoymiles, of een Shelly of everHome EcoTracker). Panelen rechtstreeks aansluiten kan niet.",
       "koppeling_gemak": 5,
@@ -4422,13 +4369,13 @@
           "winkel": "AboutWatt",
           "prijs_eur": 1145,
           "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Elektramat",
           "prijs_eur": 1148,
           "url": "https://www.elektramat.nl/hoymiles-thuisbatterij-met-stekker-4-02-kwh-hb4020-ac/",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Homees",
@@ -4438,8 +4385,8 @@
           "afwijking": {
             "prijs": 399,
             "sinds": "2026-11-19",
-            "laatst": "2026-12-07",
-            "runs": 18
+            "laatst": "2026-12-08",
+            "runs": 19
           },
           "niet_leverbaar": true,
           "niet_leverbaar_door": "prijs wijkt af"
@@ -4449,7 +4396,7 @@
           "prijs_eur": 1119,
           "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
           "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": null,
@@ -4485,7 +4432,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
               "prijs_eur": 1929,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "8,04 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
@@ -4494,7 +4441,7 @@
               "winkel": "AboutWatt",
               "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
               "prijs_eur": 1990,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "8,04 kwh 2 modules"
             }
@@ -4508,7 +4455,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
               "prijs_eur": 2739,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "12,06 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
@@ -4517,7 +4464,7 @@
               "winkel": "AboutWatt",
               "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
               "prijs_eur": 2835,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "12,06 kwh 3 modules"
             }
@@ -4531,7 +4478,7 @@
               "winkel": "Voltbaas",
               "url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html",
               "prijs_eur": 3549,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "16,08 kwh",
               "affiliate_url": "https://voltbaas.nl/shop/hoymiles-hibattery-4020-ac.html?ref=Batterijmaatje"
@@ -4540,7 +4487,7 @@
               "winkel": "AboutWatt",
               "url": "https://aboutwatt.com/en-nl/products/hoymiles-hibattery-4020-ac",
               "prijs_eur": 3685,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "16,08 kwh 4 modules"
             }
@@ -4559,7 +4506,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1149,
       "prijs_omvat": "incl. btw, stekkerklaar met ingebouwde omvormer en 4 zonnepaneelingangen; excl. P1-meter",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: hij gaat in het stopcontact en heeft zelf 4 MPPT-ingangen voor samen tot 4.000 W aan panelen, dus een aparte omvormer is niet nodig. Heb je al panelen met een eigen omvormer, dan is de 4020 AC de logischere keus.",
       "koppeling_gemak": 4,
@@ -4575,10 +4522,10 @@
       "aanbiedingen": [
         {
           "winkel": "bol.com",
-          "prijs_eur": 1149,
+          "prijs_eur": 1296,
           "url": "https://www.bol.com/nl/nl/p/-/9300000402268931/",
           "affiliate_url": "https://partner.bol.com/click/click?p=1&t=url&s=1532448&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F-%2F9300000402268931%2F&name=hoymiles-hibattery-4020-x&subid=batterijmaatje",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "ean": "6975514334047"
         }
       ],
@@ -4633,7 +4580,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 478,
       "prijs_omvat": "stekkerklaar; excl. P1-meter; of de Nederlandse btw erin zit is niet vastgesteld",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld: hij gaat in het stopcontact naast je bestaande omvormer, van welk merk ook. Panelen rechtstreeks aansluiten kan niet.",
       "koppeling_gemak": 5,
@@ -4651,7 +4598,7 @@
           "winkel": "StromZone (levert vanuit het buitenland)",
           "prijs_eur": 527,
           "url": "https://stromzone.com/en/product/hoymiles-hibattery-1920-ac",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         }
       ],
       "totaalprijs_van_eur": null,
@@ -4687,7 +4634,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 1149,
       "prijs_omvat": "incl. btw; de hoofdunit zonder uitbreidingsaccu en zonder panelen",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride. Tot 4.000 W aan panelen sluit je rechtstreeks aan op vier MPPT-ingangen; via het stopcontact en een P1-uitlezer werkt hij ook naast een bestaande installatie.",
       "koppeling_gemak": 4,
@@ -4705,13 +4652,13 @@
           "prijs_eur": 729,
           "url": "https://nl.jackery.com/products/solarvault-3-pro",
           "prijs_route": "meta-tag",
-          "datum": "2026-12-07"
+          "datum": "2026-12-08"
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 799,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "uitvoering Pro",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/jackery-solarvault-3?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -4741,7 +4688,7 @@
               "winkel": "Jackery (officieel)",
               "url": "https://nl.jackery.com/products/solarvault-3-pro",
               "prijs_eur": 1338,
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "solarvault 3 pro 5,04kwh"
             }
@@ -4774,7 +4721,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 609,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met Jackery SolarVault 3",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -4801,7 +4748,7 @@
       "fase_toelichting": "één unit is 1-fase; met drie units kun je volgens Marstek over drie fasen verdelen",
       "richtprijs_eur": null,
       "prijs_omvat": "incl. btw, 1 unit, zelf te installeren",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld: hij laadt op het overschot dat een P1-meter ziet, dus aan je panelen en omvormer verandert niets. Op een gewoon stopcontact levert hij 800 W; voor 3,6 kW moet hij op een eigen groep.",
       "koppeling_gemak": 4,
@@ -4824,15 +4771,15 @@
           "afwijking": {
             "prijs": 549,
             "sinds": "2026-12-07",
-            "laatst": "2026-12-07",
-            "runs": 1
+            "laatst": "2026-12-08",
+            "runs": 2
           }
         },
         {
           "winkel": "Batterij Buddy",
           "prijs_eur": 2399,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "prijs_route": "bij variant",
           "prijs_variant": "10,05 kWh",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/marstek-venus-e?sca_ref=12891111.9z4GoK4ECs0SA2"
@@ -4886,7 +4833,7 @@
       "fase": "1-fase",
       "richtprijs_eur": null,
       "prijs_omvat": "incl. btw; de hoofdunit zonder uitbreidingsaccu en zonder meter",
-      "prijs_datum": "2026-12-07",
+      "prijs_datum": "2026-12-08",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride. Vier MPPT-ingangen voor samen 4.000 W aan panelen; naast een bestaande installatie werkt hij via het stopcontact en een slimme meter.",
       "koppeling_gemak": 4,
@@ -4903,7 +4850,7 @@
           "winkel": "Batterij Buddy",
           "prijs_eur": 1269,
           "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/sigenmate-2700",
-          "datum": "2026-12-07",
+          "datum": "2026-12-08",
           "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/sigenmate-2700?sca_ref=12891111.9z4GoK4ECs0SA2"
         }
       ],
@@ -4958,7 +4905,7 @@
               "winkel": "Batterij Buddy",
               "prijs_eur": 999,
               "url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen",
-              "datum": "2026-12-07",
+              "datum": "2026-12-08",
               "prijs_route": "bij variant",
               "prijs_variant": "te gebruiken met SigenMate 2700 Ultra",
               "affiliate_url": "https://mijnbatterijbuddy.nl/thuisbatterijen/uitbreidingen?sca_ref=12891111.9z4GoK4ECs0SA2"
