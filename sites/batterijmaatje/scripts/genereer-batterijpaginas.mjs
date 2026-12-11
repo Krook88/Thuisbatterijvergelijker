@@ -7,7 +7,7 @@
  * prijsupdate-workflow, zodat prijzen op de pagina's actueel blijven.
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -16,6 +16,7 @@ import { houdbaarTot } from "./prijs-houdbaarheid.mjs";
 import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrijs } from "./zichtbaar.mjs";
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
+import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
 
@@ -483,6 +484,15 @@ function winkelRijen(product) {
   }));
 }
 
+/* Tot 300 tekens, afgekapt na de laatste hele zin. Een harde knip liet
+   "Je bestaa" achter in wat Google als productomschrijving kan tonen. */
+function ldOmschrijving(tekst, maximum = 300) {
+  if (tekst.length <= maximum) return tekst;
+  const geknipt = tekst.slice(0, maximum);
+  const zin = Math.max(geknipt.lastIndexOf(". "), geknipt.lastIndexOf("? "), geknipt.lastIndexOf("! "));
+  return zin > maximum * 0.4 ? geknipt.slice(0, zin + 1) : kortOmschrijving(tekst, maximum);
+}
+
 function productLd(b) {
   // Prijs.geldigeAanbiedingen en niet een eigen filter: dat sluit ook de
   // aanbiedingen uit die de winkel niet meer voert. Die stonden hier wel in,
@@ -494,7 +504,7 @@ function productLd(b) {
     "@type": "Product",
     "name": `${volledigeNaam(b)}`,
     "brand": { "@type": "Brand", "name": b.merk },
-    "description": `${volledigeNaam(b)}: thuisbatterij van ${capaciteitInTekst(b)}. ${b.zonnepanelen_koppeling || ""}`.slice(0, 300),
+    "description": ldOmschrijving(`${volledigeNaam(b)}: thuisbatterij van ${capaciteitInTekst(b)}. ${b.zonnepanelen_koppeling || ""}`.trim()),
     "url": `${SITE}/batterij/${b.id}.html`,
   };
   if (b.afbeelding) {
@@ -725,9 +735,12 @@ ${NAV_HTML}
       <h1>${merkLogoHtml(b.merk)}${esc(volledigeNaam(b))}</h1>
       <p class="intro">${esc(typeLabel)} thuisbatterij van ${capaciteitInTekst(b)}${b.uitbreidbaar_tot_kwh ? `, uitbreidbaar tot ${nl(b.uitbreidbaar_tot_kwh)} kWh` : ""}. ${prijsZin(b)}</p>
     </div>
-    ${b.afbeelding
+    ${/* Geen loading="lazy": deze foto is op een telefoon het grootste
+         element in beeld (LCP). Lui laden liet de browser er pas om vragen
+         nadat de opmaak klaar was; gemeten op een trage 4G-verbinding kwam
+         hij daardoor een seconde na de tekst binnen. */ ""}${b.afbeelding
       ? `<div class="kaart-foto batterij-foto-groot">
-      <img src="/${esc(b.afbeelding.replace(/^\//, ""))}" alt="${esc(volledigeNaam(b))}" loading="lazy" decoding="async" width="900" height="600">
+      <img src="/${esc(b.afbeelding.replace(/^\//, ""))}" alt="${esc(volledigeNaam(b))}" fetchpriority="high" decoding="async" width="900" height="600">
       ${b.afbeelding_bron ? `<span class="foto-bron">${esc(b.afbeelding_bron)}</span>` : ""}
     </div>`
       : typeIllustratie(b.type)}
@@ -1941,6 +1954,7 @@ const VERGELIJKINGEN_ALLE = [
 ].map((v) => ({ ...v, slug: `${v.a}-vs-${v.b}` }));
 
 const batterijById = Object.fromEntries(data.batterijen.map((b) => [b.id, b]));
+const verborgenById = Object.fromEntries(VERBORGEN.map(({ product }) => [product.id, product]));
 // Een vergelijking met een batterij die er nu niet op staat, verdwijnt mee.
 const VERGELIJKINGEN_WEG = VERGELIJKINGEN_ALLE.filter((v) => !batterijById[v.a] || !batterijById[v.b]);
 const VERGELIJKINGEN = VERGELIJKINGEN_ALLE.filter((v) => batterijById[v.a] && batterijById[v.b]);
@@ -2177,7 +2191,7 @@ for (const v of VERGELIJKINGEN) {
 console.log(`${VERGELIJKINGEN.length} vergelijkingspagina's gegenereerd in /vergelijk/`);
 for (const v of VERGELIJKINGEN_WEG) {
   writeFileSync(resolve(ROOT, "vergelijk", `${v.slug}.html`), verborgenPagina(HTML_404, {
-    titel: "Vergelijking | Batterijmaatje.nl",
+    titel: `${[v.a, v.b].map((id) => (verborgenById[id] ? volledigeNaam(verborgenById[id]) : id)).join(" vs ")} | Batterijmaatje.nl`,
     kop: "Deze vergelijking staat er nu niet op",
     alineas: ["Een van de twee batterijen heeft op dit moment geen prijs die in de afgelopen 14 weken bij een winkel is bevestigd, en dan valt er niets eerlijks te vergelijken."],
     terug: { href: "/", tekst: "Naar de vergelijker" },
@@ -2461,10 +2475,21 @@ const vast = [
   { loc: `${SITE}/steun.html`, freq: "yearly", prio: "0.3" },
 ];
 
+/* De sitemap neemt elke pagina zonder noindex mee, ook een nieuwe die hier
+   niet genoemd is. De lijst hierboven zet alleen de volgorde en de prioriteit
+   voor de vaste pagina's; de rest krijgt een standaard die bij de map hoort.
+   Zie scripts/kruimelpad.mjs. */
+const vastVolgens = new Map(vast.map((u) => [u.loc, u]));
+const standaard = (rel) => rel.startsWith("batterij/") || rel.startsWith("vergelijk/")
+  ? { freq: "daily", prio: "0.7" }
+  : { freq: "weekly", prio: "0.6" };
+const gevonden = indexeerbarePaginas(ROOT)
+  .map((rel) => (rel === "index.html" ? `${SITE}/` : `${SITE}/${rel}`))
+  .filter((loc) => !vastVolgens.has(loc))
+  .sort();
 const urls = [
-  ...vast,
-  ...data.batterijen.map((b) => ({ loc: `${SITE}/batterij/${b.id}.html`, freq: "daily", prio: "0.7" })),
-  ...VERGELIJKINGEN.map((v) => ({ loc: `${SITE}/vergelijk/${v.slug}.html`, freq: "daily", prio: "0.7" })),
+  ...vast.filter((u) => u.loc === `${SITE}/` || existsSync(resolve(ROOT, u.loc.slice(SITE.length + 1)))),
+  ...gevonden.map((loc) => ({ loc, ...standaard(loc.slice(SITE.length + 1)) })),
 ];
 
 // Het statistiekscript op elke pagina, ook op de pagina's die hierboven niet
@@ -2476,6 +2501,9 @@ if (metTag) console.log(`statistiekscript op ${metTag} pagina('s) gezet`);
 // Preload-hints voor de @imports van style.css; zie kern/scripts/voorladen.mjs.
 const metHint = zetVoorladenOveral(ROOT);
 if (metHint) console.log(`preload-hints op ${metHint} pagina('s) gezet`);
+// Kruimelpad op elke onderliggende pagina; zie scripts/kruimelpad.mjs.
+const metKruimel = zetKruimelpadOveral(ROOT, SITE);
+if (metKruimel) console.log(`kruimelpad op ${metKruimel} pagina('s) gezet of bijgewerkt`);
 const lastmodVoor = lastmodMaker(ROOT, SITE, STAND_VOOR, VANDAAG);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${lastmodVoor(u.loc)}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n") +
