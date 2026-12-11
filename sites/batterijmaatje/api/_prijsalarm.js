@@ -27,6 +27,12 @@ const MAX_PER_ADRES = 10;
 // aantal mails per mailbox per dag; ruim daaronder blijven houdt de mailbox
 // voor gewone post bruikbaar.
 const MAX_MAILS_PER_RONDE = 200;
+// Staat de batterij van een alarm zo lang niet meer op de site, dan wordt
+// het alarm gewist. Een model dat even uit de lijst is (geen winkel, of in
+// afwachting van gegevens), komt meestal binnen een paar weken terug; na drie
+// maanden is het weg, en een adres bewaren voor een alarm dat nooit meer kan
+// afgaan, is meer dan nodig.
+const WEG_NA_DAGEN = 90;
 
 function lijktOpEmail(waarde) {
   const t = String(waarde || "").trim();
@@ -86,4 +92,22 @@ function teMelden(alarmen, batterijen, nu) {
   return uit;
 }
 
-module.exports = { BEVESTIG_BINNEN_S, MAX_PER_ADRES, MAX_MAILS_PER_RONDE, lijktOpEmail, alarmPrijs, nakijken, teMelden };
+/* Opruimen in de dagelijkse ronde. Een alarm waarvan de batterij niet meer
+   op de site staat, krijgt de datum waarop dat voor het eerst gezien werd
+   (wegSinds). Komt de batterij terug, dan gaat die datum er weer af. Is hij
+   WEG_NA_DAGEN dagen of langer weg, dan wordt het alarm gewist.
+   `vandaag` als JJJJ-MM-DD. */
+function opruimen(alarmen, batterijen, vandaag) {
+  const op = new Set((batterijen || []).map((b) => b.id));
+  const grens = new Date(Date.parse(`${vandaag}T12:00:00Z`) - WEG_NA_DAGEN * 86400000).toISOString().slice(0, 10);
+  const uit = { markeer: [], herstel: [], wissen: [] };
+  for (const a of alarmen || []) {
+    if (!a || !a.token) continue;
+    if (op.has(a.batterij)) { if (a.wegSinds) uit.herstel.push(a); continue; }
+    if (!a.wegSinds) uit.markeer.push(a);
+    else if (a.wegSinds <= grens) uit.wissen.push(a);
+  }
+  return uit;
+}
+
+module.exports = { BEVESTIG_BINNEN_S, MAX_PER_ADRES, MAX_MAILS_PER_RONDE, WEG_NA_DAGEN, lijktOpEmail, alarmPrijs, nakijken, teMelden, opruimen };

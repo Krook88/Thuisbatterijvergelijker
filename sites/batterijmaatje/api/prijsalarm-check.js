@@ -45,6 +45,17 @@ module.exports = async function handler(req, res) {
     const wees = alarmen.filter((a) => !a.email).map((a) => a.token);
     if (wees.length) await opdrachten([["SREM", "pa:actief", ...wees]]);
 
+    // Alarmen op een batterij die al WEG_NA_DAGEN dagen niet op de site
+    // staat, worden gewist; zie opruimen in api/_prijsalarm.js.
+    const vandaag = new Date().toISOString().slice(0, 10);
+    const ruim = PA.opruimen(alarmen.filter((a) => a.email), batterijen, vandaag);
+    const opdr = [
+      ...ruim.markeer.map((a) => ["HSET", `pa:${a.token}`, "wegSinds", vandaag]),
+      ...ruim.herstel.map((a) => ["HDEL", `pa:${a.token}`, "wegSinds"]),
+      ...ruim.wissen.flatMap((a) => [["DEL", `pa:${a.token}`], ["SREM", "pa:actief", a.token], ["SREM", `pa:adres:${a.email}`, a.token]]),
+    ];
+    if (opdr.length) await opdrachten(opdr);
+
     const lijst = PA.teMelden(alarmen.filter((a) => a.email), batterijen);
     const bode = Mail.postbode();
     let gemeld = 0;
@@ -85,7 +96,7 @@ module.exports = async function handler(req, res) {
         console.error("prijsalarm-check: mail mislukt voor", alarm.token, f.message);
       }
     }
-    return res.status(200).json({ alarmen: alarmen.length, gemeld });
+    return res.status(200).json({ alarmen: alarmen.length, gemeld, gewist: ruim.wissen.length });
   } catch (f) {
     console.error("prijsalarm-check:", f.message);
     return res.status(502).json({ fout: f.message });

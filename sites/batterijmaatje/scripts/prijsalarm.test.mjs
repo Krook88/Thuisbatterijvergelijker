@@ -117,12 +117,12 @@ test("aanmelden, bevestigen via de link, de ronde en afmelden", async () => {
     // De ronde: prijs ligt onder de drempel, dus één mail; een tweede ronde niet.
     r = antwoord();
     await ronde({ headers: {} }, r);
-    assert.deepEqual(r.lijf, { alarmen: 1, gemeld: 1 });
+    assert.deepEqual(r.lijf, { alarmen: 1, gemeld: 1, gewist: 0 });
     assert.match(mails[1].onderwerp, /Prijsalarm/);
     assert.match(mails[1].tekst, new RegExp(`afmelden=${token}`));
     r = antwoord();
     await ronde({ headers: {} }, r);
-    assert.deepEqual(r.lijf, { alarmen: 1, gemeld: 0 });
+    assert.deepEqual(r.lijf, { alarmen: 1, gemeld: 0, gewist: 0 });
 
     r = antwoord();
     await aanvraag({ method: "POST", headers: {}, body: { actie: "afmelden", token } }, r);
@@ -137,4 +137,19 @@ test("aanmelden, bevestigen via de link, de ronde en afmelden", async () => {
   } finally {
     process.chdir(cwd);
   }
+});
+
+test("opruimen: een alarm op een verdwenen batterij gaat na 90 dagen weg", () => {
+  const lijst = [batterij("a", 1000)];
+  const r = PA.opruimen([
+    { token: "t1", batterij: "a" },
+    { token: "t2", batterij: "a", wegSinds: "2026-10-01" },
+    { token: "t3", batterij: "weg" },
+    { token: "t4", batterij: "weg", wegSinds: "2026-08-22" },
+    { token: "t5", batterij: "weg", wegSinds: "2026-08-21" },
+  ], lijst, VANDAAG);
+  assert.deepEqual(r.herstel.map((a) => a.token), ["t2"]);
+  assert.deepEqual(r.markeer.map((a) => a.token), ["t3"]);
+  // 2026-11-19 min 90 dagen is 2026-08-21: op die dag of eerder weg, dan wissen.
+  assert.deepEqual(r.wissen.map((a) => a.token), ["t5"]);
 });

@@ -24,7 +24,9 @@
    Opslag in dezelfde Upstash Redis als de teller (api/_opslag.js):
      pa:<token>          hash: email, batterij, drempel, status, aangemaakt,
                          laatstGemeld (de prijs uit de laatste mail, zodat
-                         dezelfde prijs geen tweede mail geeft)
+                         dezelfde prijs geen tweede mail geeft), wegSinds
+                         (sinds wanneer de batterij niet meer op de site
+                         staat; na 90 dagen wordt het alarm gewist)
      pa:actief           set van tokens met status "actief"
      pa:adres:<email>    set van tokens per adres, voor de grens per adres
    Een onbevestigde aanmelding verloopt na twee dagen vanzelf.
