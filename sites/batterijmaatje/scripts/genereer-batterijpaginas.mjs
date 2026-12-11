@@ -18,6 +18,7 @@ import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
 import { salderingVolgensDatum } from "./saldering-na-2027.mjs";
+import { kiesParen } from "./paren.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
 
@@ -86,6 +87,15 @@ const deelbeeld = deelbeeldMaker(ROOT, SITE);
 // MAATJE_VANDAAG=2027-01-02 laat de generator rekenen alsof het die dag is;
 // alleen om datumafhankelijke tekst vooraf te bekijken.
 const VANDAAG = process.env.MAATJE_VANDAAG || new Date().toISOString().slice(0, 10);
+
+/* Fase 3 eerst als voorbeeld: alleen deze nieuwe pagina's worden gemaakt.
+   Zet op null om alle merk-, capaciteits-, aansluitings- en
+   vergelijkingspagina's te maken die de gegevens dragen. */
+const VOORBEELDEN = new Set([
+  "vergelijk/homewizard-plug-in-battery-vs-anker-solix-solarbank-3-pro.html",
+  "merk/marstek.html",
+  "aansluiting/3-fase.html",
+]);
 /* Het jaartal in een titel is een verskeurmerk: "(2026)" nodigt uit tot
    klikken zolang het 2026 is, en werkt op 1 januari tegen ons. Daarom komt het
    uit de kalender en niet uit de tekst - de dagelijkse prijsrun bouwt deze
@@ -1939,7 +1949,7 @@ ${VOET_HTML}
    herbouwd, zodat prijzen en scores actueel blijven.
    ------------------------------------------------------------------ */
 
-const VERGELIJKINGEN_ALLE = [
+const HANDMATIG = [
   { a: "sessy-5kwh", b: "homewizard-plug-in-battery" },
   { a: "marstek-venus-e-3", b: "sessy-5kwh" },
   { a: "marstek-venus-e-3", b: "homewizard-plug-in-battery" },
@@ -1955,6 +1965,34 @@ const VERGELIJKINGEN_ALLE = [
     titel: "SolarEdge thuisbatterij: 48V (3-fase) of 400V (1-fase)?",
     omschrijving: "Welke SolarEdge thuisbatterij past bij jouw omvormer? De 48V hoort bij een 3-fase Home Hub, de 400V bij 1-fase. Prijs per kWh en noodstroom naast elkaar.",
   },
+];
+
+/* De paren die de generator zelf kiest; zie scripts/paren.mjs. Eenmaal
+   gekozen blijven ze in data/vergelijk-paren.json staan, zodat een adres niet
+   verdwijnt als een prijs verschuift. */
+const PAREN_BESTAND = resolve(ROOT, "data/vergelijk-paren.json");
+const parenOpslag = existsSync(PAREN_BESTAND)
+  ? JSON.parse(readFileSync(PAREN_BESTAND, "utf8"))
+  : { toelichting: "Vergelijkingspagina's die de generator zelf koos (scripts/paren.mjs). Alleen aanvullen, niet weghalen: elk paar is een adres.", paren: [] };
+{
+  const hulp = {
+    perKwh: perKwhInclBtw,
+    koppelScore,
+    koppelBekend: (b) => [b.homey, b.home_assistant, b.dynamisch_contract].every((w) => w != null),
+    nood: (b) => vierwaardig(b.noodstroom).status,
+  };
+  const nieuw = kiesParen(data.batterijen, [...HANDMATIG, ...parenOpslag.paren], hulp)
+    .filter((p) => !VOORBEELDEN || VOORBEELDEN.has(`vergelijk/${p.a}-vs-${p.b}.html`));
+  if (nieuw.length) {
+    parenOpslag.paren.push(...nieuw.map((p) => ({ ...p, sinds: VANDAAG })));
+    writeFileSync(PAREN_BESTAND, JSON.stringify(parenOpslag, null, 2) + "\n", "utf8");
+    console.log(`${nieuw.length} nieuwe vergelijking(en) gekozen: ${nieuw.map((p) => `${p.a} vs ${p.b}`).join(", ")}`);
+  }
+}
+
+const VERGELIJKINGEN_ALLE = [
+  ...HANDMATIG,
+  ...parenOpslag.paren.map(({ a, b }) => ({ a, b, auto: true })),
 ].map((v) => ({ ...v, slug: `${v.a}-vs-${v.b}` }));
 
 const batterijById = Object.fromEntries(data.batterijen.map((b) => [b.id, b]));
@@ -2065,7 +2103,9 @@ ${NAV_HTML}
   <p class="datum-stempel"><a href="/">${Iconen.svg("pijl-links")} Alle thuisbatterijen vergelijken</a></p>
   <h1>${v.titel ? esc(v.titel) : `${esc(naam(A))} vs ${esc(naam(B))}`}</h1>
   <p class="datum-stempel">Prijzen dagelijks automatisch gecontroleerd · laatst op ${datumNL(data.laatst_bijgewerkt || VANDAAG)}</p>
-  <p>Twee veelvergeleken thuisbatterijen naast elkaar, op basis van dezelfde feiten als in mijn <a href="/">vergelijker</a>. Onder de tabel staan de belangrijkste verschillen op een rij. Vetgedrukt betekent: op dit punt objectief in het voordeel.</p>
+  <p>${v.auto
+    ? `Twee thuisbatterijen van hetzelfde type en met een vergelijkbare capaciteit (${nl(A.capaciteit_kwh)} en ${nl(B.capaciteit_kwh)} kWh) naast elkaar, op basis van dezelfde feiten als in mijn <a href="/">vergelijker</a>.`
+    : `Twee veelvergeleken thuisbatterijen naast elkaar, op basis van dezelfde feiten als in mijn <a href="/">vergelijker</a>.`} Onder de tabel staan de belangrijkste verschillen op een rij. Vetgedrukt betekent: op dit punt objectief in het voordeel.</p>
 
   <div class="tabel-blok los">
   <table class="data-tabel brede-tabel duel-tabel kolom-vast">
@@ -2124,6 +2164,295 @@ ${VOET_HTML}
 /* ------------------------------------------------------------------
    Pagina's schrijven
    ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+   Merk-, capaciteits- en aansluitingspagina's
+
+   Elke pagina is een doorsnede van dezelfde gegevens als de vergelijker, met
+   tekst die uit die doorsnede volgt: aantallen, prijs per kWh, Koppel-score,
+   noodstroom en aansluiting. Een doorsnede met te weinig modellen met een
+   prijs krijgt geen pagina, want dan valt er niets te vergelijken.
+
+   De tabel staat op prijs per kWh, en dat staat er ook bij. De volgorde van
+   de vergelijker zelf en de Koppel-score blijven zoals ze zijn.
+
+   Een pagina die er eenmaal is, verdwijnt niet stil: zakt een merk of klasse
+   onder de grens, dan wordt het een korte pagina met noindex (data/
+   doorsneden.json houdt bij welke er ooit waren).
+   ------------------------------------------------------------------ */
+
+const MIN_MERK = 2;
+const MIN_DOORSNEDE = 3;
+const slugVan = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const noodStatus = (b) => vierwaardig(b.noodstroom).status;
+const NOOD_KORT = { ja: "Ja", deels: "Met extra hardware", nee: "Nee", onbekend: "Onbekend" };
+const TYPE_KORT = { "plug-in": "Stekker", "hybride": "Hybride", "ac-gekoppeld": "AC-gekoppeld" };
+const faseTekst = (b) => (b.fase === "beide" ? "1- en 3-fase" : b.fase || "onbekend");
+const opsomming = (delen) => (delen.length > 1 ? `${delen.slice(0, -1).join(", ")} en ${delen.at(-1)}` : delen[0] || "");
+
+/** De cijfers van een doorsnede, in één keer uitgerekend. */
+function doorsnede(lijst) {
+  const metPrijs = lijst.filter((b) => perKwhInclBtw(b));
+  const prijzen = metPrijs.map((b) => Prijs.vergelijkPrijs(bestePrijs(b)));
+  const perKwh = metPrijs.map((b) => ({ b, p: perKwhInclBtw(b) })).sort((x, y) => x.p - y.p);
+  const caps = lijst.map((b) => b.capaciteit_kwh).filter(Boolean);
+  return {
+    lijst, metPrijs, perKwh,
+    aantal: lijst.length,
+    prijsMin: prijzen.length ? Math.min(...prijzen) : null,
+    prijsMax: prijzen.length ? Math.max(...prijzen) : null,
+    capMin: caps.length ? Math.min(...caps) : null,
+    capMax: caps.length ? Math.max(...caps) : null,
+    mediaanPerKwh: mediaan(perKwh.map((x) => x.p)),
+    goedkoopst: perKwh[0] || null,
+    koppelHoog: lijst.filter((b) => koppelScore(b) >= 5).length,
+    nood: { ja: lijst.filter((b) => noodStatus(b) === "ja").length, deels: lijst.filter((b) => noodStatus(b) === "deels").length, nee: lijst.filter((b) => noodStatus(b) === "nee").length, onbekend: lijst.filter((b) => noodStatus(b) === "onbekend").length },
+    stekker: lijst.filter((b) => b.installatie === "zelf").length,
+    vast: lijst.filter((b) => b.installatie !== "zelf").length,
+    bruto: lijst.filter((b) => b.capaciteit_soort !== "bruikbaar").length,
+  };
+}
+const ALLES = doorsnede(data.batterijen);
+
+/** Plek van een prijs per kWh tussen alle batterijen met een prijs (1 = goedkoopst). */
+const plekPerKwh = (p) => ALLES.perKwh.filter((x) => x.p < p).length + 1;
+
+function noodZin(d) {
+  const delen = [
+    `${d.nood.ja} van de ${d.aantal} ${d.nood.ja === 1 ? "levert" : "leveren"} noodstroom bij een stroomstoring`,
+    d.nood.deels && `${d.nood.deels} alleen met extra hardware`,
+    d.nood.nee && `${d.nood.nee} niet`,
+  ].filter(Boolean);
+  return `${opsomming(delen)}.${d.nood.onbekend ? ` Van ${d.nood.onbekend} heb ik het niet kunnen vaststellen.` : ""}`;
+}
+const alleN = (n) => (n === 2 ? "beide" : `alle ${n}`);
+const koppelZin = (d) => (d.koppelHoog
+  ? `${d.koppelHoog} van de ${d.aantal} ${d.koppelHoog === 1 ? "heeft" : "hebben"} een Koppel-score van 5 of 6 van de 6 punten.`
+  : `Geen van de ${d.aantal} haalt een Koppel-score van 5 of 6 van de 6 punten.`);
+const installatieZin = (d) => (d.vast === 0 ? `${alleN(d.aantal).replace(/^./, (c) => c.toUpperCase())} sluit je zelf aan met een stekker.`
+  : d.stekker === 0 ? `${alleN(d.aantal).replace(/^./, (c) => c.toUpperCase())} laat je plaatsen door een installateur.`
+  : `${d.stekker} sluit je zelf aan met een stekker, ${d.vast} laat je plaatsen door een installateur.`);
+
+function doorsnedeTabel(d) {
+  const rijen = [...d.lijst].sort((x, y) => (perKwhInclBtw(x) || Infinity) - (perKwhInclBtw(y) || Infinity));
+  return `<div class="tabel-blok los">
+  <table class="data-tabel brede-tabel overzicht-tabel kolom-vast">
+    <thead><tr>
+      <th>Batterij</th>
+      <th>Capaciteit</th>
+      <th>Beste prijs</th>
+      <th>Per kWh</th>
+      <th>Koppel-score</th>
+      <th>Noodstroom</th>
+      <th>Aansluiting</th>
+    </tr></thead>
+    <tbody>${rijen.map((b) => {
+      const beste = bestePrijs(b);
+      const p = perKwhInclBtw(b);
+      return `
+      <tr>
+        <td>${merkLogoHtml(b.merk)}<a href="/batterij/${esc(b.id)}.html"><b>${esc(volledigeNaam(b))}</b></a></td>
+        <td class="niet-afbreken">${nl(b.capaciteit_kwh)} kWh${Prijs.capaciteitLabelHtml(b)}</td>
+        <td class="niet-afbreken">${beste ? `<b>${eur(Prijs.vergelijkPrijs(beste))}</b><br><small>bij ${esc(Kaart.winkelNaam(beste))}</small>` : "op aanvraag"}</td>
+        <td class="niet-afbreken">${p ? eur(p) : "n.b."}</td>
+        <td class="niet-afbreken"><b>${koppelScore(b)}/6</b></td>
+        <td>${NOOD_KORT[noodStatus(b)]}</td>
+        <td>${esc(TYPE_KORT[b.type] || b.type)}, ${esc(faseTekst(b))}</td>
+      </tr>`;
+    }).join("")}</tbody>
+  </table>
+  </div>
+  <p class="datum-stempel">Gesorteerd op prijs per kWh opslag, incl. btw. Staat er "bruto" bij de capaciteit, dan geeft de fabrikant alleen de pakketmaat op en ligt de bruikbare maat lager. Prijzen dagelijks gecontroleerd, laatst op ${datumNL(data.laatst_bijgewerkt || VANDAAG)}.</p>`;
+}
+
+/** Vergelijkingspagina's waarin een van deze batterijen voorkomt. */
+function vergelijkLinks(lijst) {
+  const ids = new Set(lijst.map((b) => b.id));
+  const v = VERGELIJKINGEN.filter((x) => ids.has(x.a) || ids.has(x.b));
+  if (!v.length) return "";
+  return `<h2>Twee naast elkaar</h2>
+  <ul>
+    ${v.map((x) => `<li><a href="/vergelijk/${esc(x.slug)}.html">${esc(volledigeNaam(batterijById[x.a]))} of ${esc(volledigeNaam(batterijById[x.b]))}</a></li>`).join("\n    ")}
+  </ul>`;
+}
+
+function doorsnedePagina({ pad, titel, paginaTitel, omschrijving, kop, body, lijst }) {
+  const itemList = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": titel,
+    "itemListElement": [...lijst].sort((x, y) => (perKwhInclBtw(x) || Infinity) - (perKwhInclBtw(y) || Infinity)).map((b, i) => ({
+      "@type": "ListItem", "position": i + 1, "name": volledigeNaam(b), "url": `${SITE}/batterij/${b.id}.html`,
+    })),
+  }, null, 2);
+  return `<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(paginaTitel)}</title>
+  <meta name="description" content="${esc(omschrijving)}">
+  <link rel="canonical" href="${SITE}/${pad}">
+  <meta property="og:title" content="${esc(titel)}">
+  <meta property="og:description" content="${esc(omschrijving)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${SITE}/${pad}">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="${SITE}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Batterijmaatje.nl">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+${itemList}
+  </script>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/style.css?v=${ASSET_VERSIE}">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+</head>
+<body>
+
+${NAV_HTML}
+
+<main class="container leespagina">
+  <p class="datum-stempel"><a href="/">${Iconen.svg("pijl-links")} Alle thuisbatterijen vergelijken</a></p>
+  <h1>${esc(kop)}</h1>
+${body}
+
+  <h2>Verder rekenen</h2>
+  <ul>
+    <li>Welke maat past bij jouw verbruik? Doe de <a href="/advies.html">keuzehulp</a>.</li>
+    <li>Wat levert een van deze batterijen jou op? Reken het uit in de <a href="/rekenmodule.html">rekenmodule</a> of met je eigen meterdata in de <a href="/meterdata.html">meterdata-check</a>.</li>
+  </ul>
+
+  <div class="noot">Deze pagina wordt elke dag opnieuw opgebouwd uit dezelfde gegevens als de vergelijker. Er staat geen betaalde plaatsing op. De prijs en voorwaarden op de website van de winkel zijn altijd leidend.</div>
+</main>
+
+${VOET_HTML}
+
+<script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
+</body>
+</html>
+`;
+}
+
+/* Merkpagina: alleen voor een merk met minstens MIN_MERK modellen met een prijs. */
+function merkPagina(merk, lijst) {
+  const d = doorsnede(lijst);
+  const g = d.goedkoopst;
+  const types = Object.entries(lijst.reduce((t, b) => ({ ...t, [b.type]: (t[b.type] || 0) + 1 }), {}))
+    .map(([t, n]) => `${n} ${({ "plug-in": n === 1 ? "stekkerbatterij" : "stekkerbatterijen", "hybride": n === 1 ? "hybride batterij" : "hybride batterijen", "ac-gekoppeld": n === 1 ? "AC-gekoppelde batterij" : "AC-gekoppelde batterijen" })[t] || t}`);
+  const scores = lijst.map(koppelScore);
+  const garanties = lijst.map((b) => b.garantie_jaar).filter(Boolean);
+  const titel = `${merk} thuisbatterij: ${d.aantal} modellen vergeleken`;
+  const body = `  <p class="intro">Van ${esc(merk)} staan er ${d.aantal} thuisbatterijen in mijn vergelijker, van ${nl(d.capMin)} tot ${nl(d.capMax)} kWh en van ${eur(d.prijsMin)} tot ${eur(d.prijsMax)} incl. btw. Het zijn ${opsomming(types)}.</p>
+
+  <h2>Wat de cijfers zeggen</h2>
+  <ul>
+    <li>Per kWh opslag is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> de voordeligste van ${esc(merk)}, met ${eur(g.p)} per kWh. Dat is plek ${plekPerKwh(g.p)} van de ${ALLES.perKwh.length} batterijen met een actuele prijs; de mediaan van de hele vergelijker is ${eur(ALLES.mediaanPerKwh)}.</li>
+    <li>De Koppel-score loopt ${Math.min(...scores) === Math.max(...scores) ? `niet uiteen, ${alleN(d.aantal)} scoren ${scores[0]}/6` : `van ${Math.min(...scores)} tot ${Math.max(...scores)} van de 6 punten`}. Die score telt Homey, Home Assistant en sturen op een dynamisch contract.</li>
+    <li>${noodZin(d)}</li>
+    ${garanties.length ? `<li>Garantie ${Math.min(...garanties) === Math.max(...garanties) ? `${garanties[0]} jaar` : `${Math.min(...garanties)} tot ${Math.max(...garanties)} jaar`}${garanties.length < d.aantal ? `, bij ${d.aantal - garanties.length} niet opgegeven` : ""}.</li>` : ""}
+  </ul>
+
+  <h2>Alle ${esc(merk)}-modellen</h2>
+  ${doorsnedeTabel(d)}
+
+  ${vergelijkLinks(lijst)}`;
+  return doorsnedePagina({
+    pad: `merk/${slugVan(merk)}.html`, titel, kop: `${merk} thuisbatterijen vergelijken`,
+    paginaTitel: titelMetMerk(`${merk} thuisbatterij vergelijken (${JAAR})`),
+    omschrijving: kortOmschrijving(`Alle ${d.aantal} ${merk}-thuisbatterijen naast elkaar: van ${nl(d.capMin)} tot ${nl(d.capMax)} kWh, prijs per kWh, Koppel-score en noodstroom. Prijzen dagelijks gecontroleerd.`),
+    body, lijst,
+  });
+}
+
+/* Capaciteitsklassen: dezelfde indeling als "Wat kost een thuisbatterij?". */
+const CAPACITEIT_PAGINAS = KLASSEN.map((k) => ({ ...k, pad: `capaciteit/${slugVan(k.naam)}.html` }));
+/* Aansluiting: welke batterij past op een 1-fase of een 3-fase meteraansluiting. */
+const AANSLUITING_PAGINAS = [
+  { fase: "1-fase", pad: "aansluiting/1-fase.html", naam: "1-fase" },
+  { fase: "3-fase", pad: "aansluiting/3-fase.html", naam: "3-fase" },
+];
+
+function capaciteitPagina(k, lijst) {
+  const d = doorsnede(lijst);
+  const g = d.goedkoopst;
+  const andere = CAPACITEIT_PAGINAS.filter((x) => x.pad !== k.pad && GEMAAKT.has(x.pad));
+  const verschil = d.mediaanPerKwh && ALLES.mediaanPerKwh ? Math.round((d.mediaanPerKwh / ALLES.mediaanPerKwh - 1) * 100) : null;
+  const body = `  <p class="intro">${d.aantal} thuisbatterijen in mijn vergelijker hebben een capaciteit van ${esc(k.naam)}. Ze kosten ${eur(d.prijsMin)} tot ${eur(d.prijsMax)} incl. btw.</p>
+
+  <h2>Wat de cijfers zeggen</h2>
+  <ul>
+    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}${verschil != null ? `, ${verschil === 0 ? "gelijk aan" : `${Math.abs(verschil)} procent ${verschil < 0 ? "lager" : "hoger"} dan`} de mediaan van alle ${ALLES.perKwh.length} batterijen met een prijs (${eur(ALLES.mediaanPerKwh)})` : ""}. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    <li>${installatieZin(d)}</li>
+    <li>${koppelZin(d)}</li>
+    <li>${noodZin(d)}</li>
+    ${d.bruto ? `<li>Bij ${d.bruto} van de ${d.aantal} geeft de fabrikant geen bruikbare maat op. Die kunnen in werkelijkheid in een kleinere klasse vallen.</li>` : ""}
+  </ul>
+
+  <h2>Alle batterijen van ${esc(k.naam)}</h2>
+  ${doorsnedeTabel(d)}
+
+  ${andere.length ? `<p>Andere maten: ${andere.map((x) => `<a href="/${x.pad}">${esc(x.naam)}</a>`).join(" · ")}. Wat een batterij per maat gemiddeld kost, staat op <a href="/${KOSTEN_BESTAND}">wat kost een thuisbatterij?</a>.</p>` : ""}
+
+  ${vergelijkLinks(lijst)}`;
+  return doorsnedePagina({
+    pad: k.pad, titel: `Thuisbatterij van ${k.naam}: ${d.aantal} modellen vergeleken`, kop: `Thuisbatterij van ${k.naam} vergelijken`,
+    paginaTitel: titelMetMerk(`Thuisbatterij ${k.naam} vergelijken (${JAAR})`),
+    omschrijving: kortOmschrijving(`${d.aantal} thuisbatterijen van ${k.naam} naast elkaar, van ${eur(d.prijsMin)} tot ${eur(d.prijsMax)}. Prijs per kWh, Koppel-score, noodstroom en aansluiting, dagelijks bijgewerkt.`),
+    body, lijst,
+  });
+}
+
+function aansluitingPagina(a, lijst) {
+  const d = doorsnede(lijst);
+  const g = d.goedkoopst;
+  const alleenDeze = lijst.filter((b) => b.fase === a.fase).length;
+  const beide = lijst.filter((b) => b.fase === "beide").length;
+  const ander = AANSLUITING_PAGINAS.find((x) => x.pad !== a.pad && GEMAAKT.has(x.pad));
+  const body = `  <p class="intro">Op een ${a.naam} aansluiting passen ${d.aantal} thuisbatterijen uit mijn vergelijker. Daarvan ${alleenDeze === 1 ? "is er 1" : `zijn er ${alleenDeze}`} alleen voor ${a.naam} en ${beide} voor 1- en 3-fase. Ze kosten ${eur(d.prijsMin)} tot ${eur(d.prijsMax)} incl. btw, van ${nl(d.capMin)} tot ${nl(d.capMax)} kWh.</p>
+
+  <h2>Wat de cijfers zeggen</h2>
+  <ul>
+    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}, tegen ${eur(ALLES.mediaanPerKwh)} voor alle ${ALLES.perKwh.length} batterijen met een prijs. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    <li>${installatieZin(d)}</li>
+    <li>${koppelZin(d)}</li>
+    <li>${noodZin(d)}</li>
+  </ul>
+
+  <h2>Alle batterijen voor ${a.naam}</h2>
+  ${doorsnedeTabel(d)}
+
+  ${ander ? `<p>Heb je een andere aansluiting? Bekijk dan de batterijen voor <a href="/${ander.pad}">${esc(ander.naam)}</a>.</p>` : ""}`;
+  return doorsnedePagina({
+    pad: a.pad, titel: `Thuisbatterij voor ${a.naam}: ${d.aantal} modellen vergeleken`, kop: `Thuisbatterij voor een ${a.naam} aansluiting`,
+    paginaTitel: titelMetMerk(`Thuisbatterij ${a.naam} vergelijken (${JAAR})`),
+    omschrijving: kortOmschrijving(`${d.aantal} thuisbatterijen die op een ${a.naam} aansluiting passen, van ${nl(d.capMin)} tot ${nl(d.capMax)} kWh. Prijs per kWh, Koppel-score en noodstroom, dagelijks bijgewerkt.`),
+    body, lijst,
+  });
+}
+
+/* Welke doorsneden er nu een pagina krijgen. */
+const DOORSNEDEN = [];
+{
+  const perMerk = new Map();
+  for (const b of data.batterijen) perMerk.set(b.merk, [...(perMerk.get(b.merk) || []), b]);
+  for (const [merk, lijst] of perMerk) {
+    DOORSNEDEN.push({ pad: `merk/${slugVan(merk)}.html`, genoeg: lijst.filter((b) => perKwhInclBtw(b)).length >= MIN_MERK, maak: () => merkPagina(merk, lijst), naam: `${merk} thuisbatterijen` });
+  }
+  for (const k of CAPACITEIT_PAGINAS) {
+    const lijst = data.batterijen.filter((b) => b.capaciteit_kwh >= k.van && b.capaciteit_kwh < k.tot);
+    DOORSNEDEN.push({ pad: k.pad, genoeg: lijst.filter((b) => perKwhInclBtw(b)).length >= MIN_DOORSNEDE, maak: () => capaciteitPagina(k, lijst), naam: `Thuisbatterij van ${k.naam}` });
+  }
+  for (const a of AANSLUITING_PAGINAS) {
+    const lijst = data.batterijen.filter((b) => b.fase === a.fase || b.fase === "beide");
+    DOORSNEDEN.push({ pad: a.pad, genoeg: lijst.filter((b) => perKwhInclBtw(b)).length >= MIN_DOORSNEDE, maak: () => aansluitingPagina(a, lijst), naam: `Thuisbatterij voor ${a.naam}` });
+  }
+}
+const GEMAAKT = new Set(DOORSNEDEN.filter((x) => x.genoeg && (!VOORBEELDEN || VOORBEELDEN.has(x.pad))).map((x) => x.pad));
 
 for (const b of data.batterijen) {
   writeFileSync(resolve(ROOT, "batterij", `${b.id}.html`), pagina(b), "utf8");
@@ -2200,6 +2529,36 @@ for (const v of VERGELIJKINGEN_WEG) {
     alineas: ["Een van de twee batterijen heeft op dit moment geen prijs die in de afgelopen 14 weken bij een winkel is bevestigd, en dan valt er niets eerlijks te vergelijken."],
     terug: { href: "/", tekst: "Naar de vergelijker" },
   }), "utf8");
+}
+
+/* De doorsneden: merk, capaciteit en aansluiting. Een pagina die er ooit
+   was en nu te weinig gegevens heeft, wordt een korte pagina met noindex. */
+{
+  const OOIT_BESTAND = resolve(ROOT, "data/doorsneden.json");
+  const ooit = existsSync(OOIT_BESTAND)
+    ? JSON.parse(readFileSync(OOIT_BESTAND, "utf8"))
+    : { toelichting: "Merk-, capaciteits- en aansluitingspagina's die er ooit waren. Alleen aanvullen: elk adres blijft bestaan.", paginas: [] };
+  let gemaakt = 0, kort = 0;
+  for (const x of DOORSNEDEN) {
+    const pad = resolve(ROOT, x.pad);
+    if (GEMAAKT.has(x.pad)) {
+      mkdirSync(dirname(pad), { recursive: true });
+      writeFileSync(pad, x.maak(), "utf8");
+      if (!ooit.paginas.includes(x.pad)) ooit.paginas.push(x.pad);
+      gemaakt++;
+    } else if (ooit.paginas.includes(x.pad)) {
+      writeFileSync(pad, verborgenPagina(HTML_404, {
+        titel: `${x.naam} | Batterijmaatje.nl`,
+        kop: `${x.naam}: nu te weinig om te vergelijken`,
+        alineas: ["Op deze pagina stonden batterijen die nu geen prijs hebben die in de afgelopen 14 weken bij een winkel is bevestigd. Zonder actuele prijzen valt er niets eerlijks te vergelijken, en dan laat ik de pagina liever leeg."],
+        terug: { href: "/", tekst: "Naar de vergelijker" },
+      }), "utf8");
+      kort++;
+    }
+  }
+  ooit.paginas.sort();
+  writeFileSync(OOIT_BESTAND, JSON.stringify(ooit, null, 2) + "\n", "utf8");
+  console.log(`${gemaakt} merk-, capaciteits- en aansluitingspagina's gegenereerd${kort ? `, ${kort} als korte pagina` : ""}`);
 }
 
 /* ------------------------------------------------------------------
@@ -2487,7 +2846,7 @@ const vast = [
    voor de vaste pagina's; de rest krijgt een standaard die bij de map hoort.
    Zie scripts/kruimelpad.mjs. */
 const vastVolgens = new Map(vast.map((u) => [u.loc, u]));
-const standaard = (rel) => rel.startsWith("batterij/") || rel.startsWith("vergelijk/")
+const standaard = (rel) => /^(batterij|vergelijk|merk|capaciteit|aansluiting)\//.test(rel)
   ? { freq: "daily", prio: "0.7" }
   : { freq: "weekly", prio: "0.6" };
 const gevonden = indexeerbarePaginas(ROOT)

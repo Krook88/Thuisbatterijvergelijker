@@ -1,0 +1,10 @@
+{
+  "toelichting": "Vergelijkingspagina's die de generator zelf koos (scripts/paren.mjs). Alleen aanvullen, niet weghalen: elk paar is een adres.",
+  "paren": [
+    {
+      "a": "homewizard-plug-in-battery",
+      "b": "anker-solix-solarbank-3-pro",
+      "sinds": "2026-12-11"
+    }
+  ]
+}

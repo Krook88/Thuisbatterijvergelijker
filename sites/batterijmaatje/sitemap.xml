@@ -115,6 +115,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/aansluiting/3-fase.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/batterij/aeg-solarcube-48.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
@@ -457,7 +463,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/merk/marstek.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/vergelijk/ecoflow-stream-ac-pro-vs-anker-solix-solarbank-3-pro.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/homewizard-plug-in-battery-vs-anker-solix-solarbank-3-pro.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
