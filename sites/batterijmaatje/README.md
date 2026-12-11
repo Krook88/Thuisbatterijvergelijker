@@ -66,6 +66,16 @@ Koppel-score veranderen er niet door. `VOORBEELDEN` bovenin de generator
 beperkt de nieuwe pagina's tot een paar paden, om een nieuwe opzet eerst te
 bekijken.
 
+`prijsdalingen.html` toont de batterijen die de afgelopen 7 dagen minstens 2%
+goedkoper werden, plus de 8 weken daarvoor. `prijsdalingen.xml` is de
+RSS-feed, met één bericht per afgesloten week (maandag tot en met zondag).
+De rekensom staat in `scripts/prijsdalingen.mjs`: alleen winkels die aan
+beide kanten van de periode een prijs hadden tellen mee.
+
+Elke productpagina heeft onder de specificaties een knop "Meld het". Die opent
+`contact.html` met het onderwerp al gekozen en de pagina in een verborgen
+veld; `api/contact.js` zet die pagina in de onderwerpregel van de melding.
+
 `saldering-stopt.html` gaat op 1 januari 2027 vanzelf over in de verleden
 tijd (`scripts/saldering-na-2027.mjs`). Met `MAATJE_VANDAAG=2027-01-02 npm run
 genereer` zie je vooraf hoe dat eruitziet; zet het bestand daarna terug.

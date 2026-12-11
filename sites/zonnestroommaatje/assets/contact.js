@@ -45,6 +45,24 @@
   const geopend = el("geopendOp");
   if (geopend) geopend.value = String(Date.now());
 
+  // Via de knop "Meld het" op een productpagina: het onderwerp staat dan al
+  // goed en de pagina gaat als verborgen veld mee, zodat de melding zegt
+  // waar het om gaat. Alleen op een site waarvan het formulier dat veld heeft.
+  const vooraf = new URLSearchParams(location.search);
+  const meldPad = vooraf.get("melding") || "";
+  const meldVeld = el("meldingPagina");
+  if (meldVeld && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(meldPad)) {
+    meldVeld.value = meldPad;
+    const keuze = el("onderwerp");
+    const fout = keuze && Array.from(keuze.options).find((o) => /^Fout/.test(o.text));
+    if (fout) keuze.value = fout.value;
+    const over = el("meldingOver");
+    if (over) {
+      over.textContent = "Je meldt een fout over de " + (vooraf.get("over") || meldPad).slice(0, 120) + ". Schrijf hieronder wat er volgens jou niet klopt, en waar je het juiste gegeven vond.";
+      over.hidden = false;
+    }
+  }
+
   // Kwam de bezoeker terug van een verzending zonder JavaScript, dan staat de
   // uitkomst in de URL. Die tonen we hier en halen we daarna weg, zodat een
   // verversing niet opnieuw "verzonden" meldt.

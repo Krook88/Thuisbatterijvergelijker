@@ -45,6 +45,7 @@ const LIMIETEN = {
   email: 254,
   onderwerp: 150,
   bericht: 5000,
+  pagina: 120,
 };
 
 // Een mens heeft tijd nodig om een formulier in te vullen. Een bot plakt zijn
@@ -257,6 +258,10 @@ module.exports = async function handler(req, res) {
   const email = tekst(data.email, LIMIETEN.email);
   const onderwerp = tekst(data.onderwerp, LIMIETEN.onderwerp) || "Bericht via het contactformulier";
   const bericht = tekst(data.bericht, LIMIETEN.bericht);
+  // Gevuld via de knop "Meld het" op een productpagina, bijvoorbeeld
+  // "batterij/zendure-solarflow-800-pro". Alleen een pad van die vorm telt.
+  const ruwPad = tekst(data.pagina, LIMIETEN.pagina);
+  const pagina = /^[a-z0-9-]+\/[a-z0-9-]+$/.test(ruwPad) ? ruwPad : "";
 
   if (!naam) return antwoord(req, res, 400, "Vul je naam in.", "naam");
   if (!lijktOpEmail(email)) return antwoord(req, res, 400, "Vul een e-mailadres in waarop we je kunnen bereiken.", "email");
@@ -285,6 +290,7 @@ module.exports = async function handler(req, res) {
     `Naam: ${naam}`,
     `E-mail: ${email}`,
     `Onderwerp: ${onderwerp}`,
+    ...(pagina ? [`Pagina: https://${site}/${pagina}.html`] : []),
     "",
     bericht,
     "",
@@ -299,6 +305,7 @@ module.exports = async function handler(req, res) {
       ["Naam", ontsnap(naam)],
       ["E-mail", `<a href="mailto:${ontsnap(email)}" style="color:${KLEUR.primair};">${ontsnap(email)}</a>`],
       ["Onderwerp", ontsnap(onderwerp)],
+      ...(pagina ? [["Pagina", `<a href="https://${ontsnap(site)}/${pagina}.html" style="color:${KLEUR.primair};">${ontsnap(pagina)}</a>`]] : []),
     ],
     bericht,
     voettekst: "Deze melding is automatisch verstuurd door het contactformulier.",
@@ -353,7 +360,7 @@ module.exports = async function handler(req, res) {
       from: { name: `${veiligVoorKopregel(naam)} via het contactformulier`, address: van },
       to: aan,
       replyTo: { name: veiligVoorKopregel(naam), address: email },
-      subject: `[Contactformulier] ${veiligVoorKopregel(onderwerp)}`,
+      subject: `[Contactformulier] ${veiligVoorKopregel(onderwerp)}${pagina ? ` (${pagina})` : ""}`,
       text: meldingTekst,
       html: meldingHtml,
     });

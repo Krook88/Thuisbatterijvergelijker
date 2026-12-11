@@ -104,7 +104,7 @@ function postbode() {
 
 /* Eén mail. Gebruik voor een ronde met veel mails dezelfde postbode, dan
    blijft de verbinding open. */
-async function verstuur({ aan, onderwerp, tekst, html }, bode) {
+async function verstuur({ aan, onderwerp, tekst, html, kopregels }, bode) {
   const van = process.env.CONTACT_VAN || process.env.SMTP_GEBRUIKER;
   await (bode || postbode()).sendMail({
     from: { name: "Batterijmaatje prijsalarm", address: van },
@@ -112,6 +112,7 @@ async function verstuur({ aan, onderwerp, tekst, html }, bode) {
     subject: onderwerp,
     text: tekst,
     html,
+    headers: Object.assign({ "Auto-Submitted": "auto-generated" }, kopregels || {}),
   });
 }
 

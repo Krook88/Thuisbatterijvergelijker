@@ -75,8 +75,11 @@ module.exports = async function handler(req, res) {
             voettekst: `Zakt de prijs nog verder, dan hoor je het weer. Geen mail meer over deze batterij? Afmelden kan via ${af}`,
             site: SITE,
           }),
+          // De afmeldknop die mailprogramma's zelf naast de afzender tonen.
+          // Hij doet een POST naar dezelfde link; zie api/prijsalarm.js.
+          kopregels: { "List-Unsubscribe": `<${af}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
         }, bode);
-        await opdrachten([["HSET", `pa:${alarm.token}`, "laatstGemeld", String(prijs), "gemeldOp", new Date().toISOString()]]);
+        await opdrachten([["HSET", `pa:${alarm.token}`, "laatstGemeld", String(prijs)]]);
         gemeld++;
       } catch (f) {
         console.error("prijsalarm-check: mail mislukt voor", alarm.token, f.message);

@@ -6,16 +6,25 @@
    POST { actie: "afmelden", token }                      -> alarm weg
    GET  ?bevestig=<token> of ?afmelden=<token>            -> door naar de
         batterijpagina, waar een knop de POST doet
+   POST ?afmelden=<token> met List-Unsubscribe=One-Click  -> alarm weg; dit
+        is de afmeldknop die Gmail en andere mailprogramma's zelf naast de
+        afzender tonen (RFC 8058)
 
    Waarom de links in de mail niet zelf bevestigen of afmelden: veel
    mailprogramma's en virusscanners openen links vooraf om ze te keuren. Een
    link die bij openen al iets doet, wordt dan door de scanner aangeklikt, en
    iemand is aangemeld of afgemeld zonder het zelf te doen. Een knop op de
-   pagina drukt een scanner niet in.
+   pagina drukt een scanner niet in. De afmeldknop van het mailprogramma doet
+   een POST met een vaste inhoud; dat doet een scanner ook niet.
+
+   Staat de batterij niet meer op de site, dan heeft zijn pagina geen
+   formulier meer. De link uit de mail gaat dan naar de privacyverklaring,
+   die dezelfde knop heeft, zodat afmelden altijd blijft werken.
 
    Opslag in dezelfde Upstash Redis als de teller (api/_opslag.js):
      pa:<token>          hash: email, batterij, drempel, status, aangemaakt,
-                         prijsBijAanmelden, laatstGemeld
+                         laatstGemeld (de prijs uit de laatste mail, zodat
+                         dezelfde prijs geen tweede mail geeft)
      pa:actief           set van tokens met status "actief"
      pa:adres:<email>    set van tokens per adres, voor de grens per adres
    Een onbevestigde aanmelding verloopt na twee dagen vanzelf.
@@ -97,7 +106,7 @@ async function aanmelden(req, res, invoer) {
   const token = randomBytes(16).toString("hex");
   await opdrachten([
     ["HSET", `pa:${token}`, "email", n.email, "batterij", n.batterij, "drempel", String(n.drempel), "status", "wacht",
-      "aangemaakt", new Date().toISOString(), "prijsBijAanmelden", n.prijsBijAanmelden === null ? "" : String(n.prijsBijAanmelden)],
+      "aangemaakt", new Date().toISOString()],
     ["EXPIRE", `pa:${token}`, String(PA.BEVESTIG_BINNEN_S)],
     ["SADD", `pa:adres:${n.email}`, token],
   ]);
@@ -152,8 +161,10 @@ async function afmelden(res, token) {
 }
 
 function body(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  try { return JSON.parse(String(req.body || "{}")); } catch { return {}; }
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
+  const ruw = String(req.body || "").trim();
+  if (!ruw.startsWith("{") && ruw.includes("=")) return Object.fromEntries(new URLSearchParams(ruw));
+  try { return JSON.parse(ruw || "{}"); } catch { return {}; }
 }
 
 module.exports = async function handler(req, res) {
@@ -170,13 +181,16 @@ module.exports = async function handler(req, res) {
       const token = q.bevestig || q.afmelden;
       if (!soort || !geldigToken(token)) { res.statusCode = 302; res.setHeader("Location", "/"); return res.end(); }
       const a = await lees(token);
-      const pad = a && /^[a-z0-9-]+$/.test(a.batterij) ? `/batterij/${a.batterij}.html` : "/";
+      const opSite = a && /^[a-z0-9-]+$/.test(a.batterij) && batterijen().some((b) => b.id === a.batterij);
+      const pad = opSite ? `/batterij/${a.batterij}.html` : "/privacy.html";
       res.statusCode = 302;
       res.setHeader("Location", `${pad}?prijsalarm=${soort}&t=${token}#prijsalarm`);
       return res.end();
     }
     if (req.method !== "POST") return res.status(405).json({ fout: "Alleen POST of een link uit de mail." });
     const invoer = body(req);
+    const q = req.query || {};
+    if (invoer["List-Unsubscribe"] === "One-Click" && geldigToken(q.afmelden)) return await afmelden(res, q.afmelden);
     if (invoer.actie === "aanmelden") return await aanmelden(req, res, invoer);
     if (!geldigToken(invoer.token)) return res.status(400).json({ fout: "Deze link klopt niet." });
     if (invoer.actie === "bevestig") return await bevestig(res, invoer.token);

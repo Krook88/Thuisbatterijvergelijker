@@ -19,6 +19,7 @@ import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
 import { salderingVolgensDatum } from "./saldering-na-2027.mjs";
 import { kiesParen } from "./paren.mjs";
+import { prijsdalingen, afgeslotenWeken, dagenTerug, rss, DREMPEL as DALING_DREMPEL } from "./prijsdalingen.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
 
@@ -40,7 +41,7 @@ function prijsalarmHtml(b) {
   const nu = a && !a.is_richtprijs && !Prijs.prijsAchteraan(b) ? Prijs.vergelijkPrijs(a) : null;
   const leeg = nu ? `Leeg laten: bij elke daling onder ${eur(nu)}.` : "Er is nu geen winkelprijs, dus vul een bedrag in.";
   return `<h2 id="prijsalarm">Prijsalarm</h2>
-  <p>Laat je e-mailadres achter, dan krijg je een mail zodra de beste winkelprijs op of onder jouw bedrag komt. Je bevestigt eerst via een mail en stopt met één klik onderaan elke mail. Meer in de <a href="/privacy.html#prijsalarm">privacyverklaring</a>.</p>
+  <p>Laat je e-mailadres achter, dan krijg je een mail zodra de beste winkelprijs op of onder jouw bedrag komt. Je bevestigt eerst via een mail en stopt via de link onderaan elke mail. Meer in de <a href="/privacy.html#prijsalarm">privacyverklaring</a>. Wil je alle modellen volgen, kijk dan bij de <a href="/prijsdalingen.html">prijsdalingen van deze week</a>.</p>
   <div class="prijsalarm-actie waarschuwing-kader" id="prijsalarmActie" hidden></div>
   <form class="contact-formulier prijsalarm-formulier" id="prijsalarmFormulier" data-batterij="${esc(b.id)}" novalidate>
     <div class="veld">
@@ -616,6 +617,14 @@ function prijsZin(b) {
   return `Prijzen dagelijks gecontroleerd, laatst op ${esc(datumNL(datum))}.`;
 }
 
+/* Een lezer die een fout ziet, moet die in één keer kwijt kunnen. De knop
+   opent het gewone contactformulier (api/contact.js) met het onderwerp al
+   gekozen en de pagina erbij, zodat de melding meteen zegt waar het om gaat. */
+function meldFoutHtml(b) {
+  const q = `?melding=${encodeURIComponent(`batterij/${b.id}`)}&over=${encodeURIComponent(volledigeNaam(b))}`;
+  return `<p class="meld-fout">Klopt een prijs of gegeven op deze pagina niet? <a class="knop knop-secundair" href="/contact.html${esc(q)}#contactFormulier" rel="nofollow">Meld het</a></p>`;
+}
+
 function ouderdomHtml(b) {
   const oud = Prijs.prijsOuderdomLabel(b);
   if (!oud) return "";
@@ -802,6 +811,7 @@ ${NAV_HTML}
   </table>
   </div>
   <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/uitleg.html#woordenlijst">woordenlijst</a>.</p>
+  ${meldFoutHtml(b)}
 
   ${matenTabelHtml(b)}
   ${uitbreidingenHtml(b)}
@@ -1527,6 +1537,7 @@ ${NAV_HTML}
   <p>Een goedkope batterij die niet bij je verbruik past, verdient zichzelf niet terug. De <a href="/rekenmodule.html">rekenmodule</a> rekent uit wat een batterij per jaar oplevert bij jouw verbruik en contract, en de <a href="/advies.html">keuzehulp</a> zoekt de maat erbij. Reken met beide voordat je op de prijs afgaat, want het verschil tussen een vast en een dynamisch contract is voor de opbrengst groter dan het verschil tussen twee modellen.</p>
 
   <div class="noot">Prijzen veranderen dagelijks. Deze pagina wordt automatisch bijgewerkt vanuit mijn <a href="/">vergelijker</a>; de prijs op de website van de winkel is altijd leidend.</div>
+  ${bronnenHtml(["btw"])}
 </main>
 
 ${VOET_HTML}
@@ -1555,6 +1566,28 @@ ${VOET_HTML}
    de bezoeker naar de rekenmodule sturen, want het antwoord hangt af van zijn
    contract en zijn verbruik en niet van het jaartal.
    ------------------------------------------------------------------ */
+
+/* Bronnen onder de uitlegpagina's. Prijzen en specificaties komen uit de
+   eigen vergelijker; regels en bedragen van buiten staan hier met de
+   primaire bron, dezelfde als op regelgeving.html. Een pagina noemt alleen
+   de bronnen van wat er op die pagina staat. */
+const BRONNEN = {
+  saldering: `<a href="https://www.eerstekamer.nl/wetsvoorstel/36611_wet_beeindiging" target="_blank" rel="noopener">Eerste Kamer, Wet beëindiging salderingsregeling (36.611)</a>, aangenomen 17 december 2024, en <a href="https://zoek.officielebekendmakingen.nl/stb-2025-17.html" target="_blank" rel="noopener">Staatsblad 2025, 17</a>`,
+  terugleverkosten: `<a href="https://www.acm.nl/nl/publicaties/acm-terugleverkosten-zonnestroom-niet-onredelijk-contracten-wel-moeilijk-te-vergelijken" target="_blank" rel="noopener">ACM over terugleverkosten</a>, december 2025`,
+  btw: `<a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw" target="_blank" rel="noopener">Belastingdienst, btw en thuisbatterij</a>`,
+  belastingplan: `<a href="https://salderingcheck.nl/btw-thuisbatterij-blijft-21-procent-2027/" target="_blank" rel="noopener">Salderingcheck over het Belastingplan 2027</a>`,
+  subsidie: `<a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2026" target="_blank" rel="noopener">RVO, wat wijzigt er in de ISDE in 2026</a>`,
+  nettarieven: `<a href="https://www.acm.nl/system/files/documents/uitleg-over-volume-en-tijdsafhankelijke-nettarieven-voor-kleine-aansluitingen-acm.pdf" target="_blank" rel="noopener">ACM, uitleg bij het ontwerpbesluit over nieuwe nettarieven</a> (pdf), 8 oktober 2026`,
+  energiebelasting: `<a href="https://solarmagazine.nl/nieuws-zonne-energie/i44213/kabinet-zoekt-nog-altijd-oplossing-voor-dubbele-energiebelasting-thuisbatterij" target="_blank" rel="noopener">Solar Magazine over dubbele energiebelasting bij een thuisbatterij</a>, 2026`,
+};
+function bronnenHtml(sleutels) {
+  return `<h2>Bronnen</h2>
+  <ul class="bron-lijst">
+    <li>Prijzen en specificaties komen uit mijn eigen <a href="/">vergelijker</a>, met de winkelprijzen van ${datumNL(data.laatst_bijgewerkt || VANDAAG)}. Per model staat op de productpagina wanneer de prijs voor het laatst bevestigd is.</li>
+${sleutels.map((k) => `    <li>${BRONNEN[k]}</li>`).join("\n")}
+  </ul>
+`;
+}
 
 const WACHTEN_BESTAND = "nu-kopen-of-wachten.html";
 
@@ -1619,6 +1652,7 @@ ${NAV_HTML}
     <li><b>Je hebt nog een vast contract dat pas later afloopt.</b> Zonder prijsverschil per uur en zonder terugleverkosten valt er weinig te verdienen. Laat de batterij samenvallen met een nieuw contract.</li>
     <li><b>Je weet nog niet hoe groot.</b> Te groot kopen kost geld dat je niet terugverdient, en dat is een duurdere vergissing dan een paar maanden later beslissen. Doe eerst de <a href="/advies.html">keuzehulp</a>.</li>
     <li><b>Je huis verandert nog.</b> Komt er een warmtepomp of een laadpaal, dan verandert je verbruikspatroon en daarmee de maat die past.</li>
+    <li><b>Je weet al welk model je wilt.</b> Dan kun je een paar weken op de prijs letten. Zet een prijsalarm op de pagina van die batterij, of kijk bij de <a href="/prijsdalingen.html">prijsdalingen van deze week</a> welke modellen goedkoper werden.</li>
   </ul>
 
   <h2>Wat géén reden is</h2>
@@ -1635,6 +1669,7 @@ ${NAV_HTML}
   <p>En wat het apparaat op dit moment kost, staat op <a href="/${KOSTEN_BESTAND}">wat kost een thuisbatterij</a>.</p>
 
   <div class="noot">Deze pagina beschrijft de regels zoals ze nu vastliggen, met de bronnen op <a href="/regelgeving.html">regels en subsidies</a>. Het is geen financieel advies en geen voorspelling.</div>
+  ${bronnenHtml(["saldering", "terugleverkosten", "btw", "belastingplan", "subsidie", "nettarieven"])}
 </main>
 
 ${VOET_HTML}
@@ -1773,6 +1808,7 @@ ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
   <p>Vul in de <a href="/rekenmodule.html">rekenmodule</a> "geen zonnepanelen" en je eigen contract in. Twijfel je over de maat, doe dan eerst de <a href="/advies.html">keuzehulp</a>. Wat de modellen kosten per kWh staat op <a href="/${KOSTEN_BESTAND}">wat kost een thuisbatterij</a>, en de stekkermodellen samen op <a href="/${STEKKER_BESTAND}">thuisbatterij met stekker</a>.</p>
 
   <div class="noot">De opbrengsten op deze pagina zijn uitkomsten van een rekenmodel met vaste aannames, geen meting en geen voorspelling. Hoeveel prijsverschil er per dag echt is, wisselt per seizoen en per leverancier.</div>
+  ${bronnenHtml(["saldering", "nettarieven", "btw"])}
 </main>
 
 ${VOET_HTML}
@@ -1937,6 +1973,7 @@ ${zelfHybride.length ? `  <p>Ook deze ${zelfHybride.length} hybride batterijen s
   </ul>
 
   <div class="noot">De bedragen op deze pagina zijn uitkomsten van een rekenmodel met vaste aannames, geen meting en geen voorspelling. Dat een batterij "zelf stuurt" is per model nagekeken in de documentatie van de fabrikant; de toelichting staat op de productpagina.</div>
+  ${bronnenHtml(["energiebelasting"])}
 </main>
 
 ${VOET_HTML}
@@ -2281,8 +2318,8 @@ function vergelijkLinks(lijst) {
   </ul>`;
 }
 
-function doorsnedePagina({ pad, titel, paginaTitel, omschrijving, kop, body, lijst }) {
-  const itemList = JSON.stringify({
+function doorsnedePagina({ pad, titel, paginaTitel, omschrijving, kop, body, lijst, kopExtra = "" }) {
+  const itemList = lijst && JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": titel,
@@ -2307,10 +2344,10 @@ function doorsnedePagina({ pad, titel, paginaTitel, omschrijving, kop, body, lij
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Batterijmaatje.nl">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">${kopExtra}${itemList ? `
   <script type="application/ld+json">
 ${itemList}
-  </script>
+  </script>` : ""}
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="/assets/style.css?v=${ASSET_VERSIE}">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
@@ -2525,6 +2562,81 @@ writeFileSync(resolve(ROOT, ZONDER_PV_BESTAND), zonderPvPagina(), "utf8");
 console.log(`${ZONDER_PV_BESTAND} gegenereerd`);
 writeFileSync(resolve(ROOT, DYNAMISCH_BESTAND), dynamischPagina(), "utf8");
 console.log(`${DYNAMISCH_BESTAND} gegenereerd`);
+
+/* ------------------------------------------------------------------
+   Prijsdalingen: de afgelopen 7 dagen, de weken ervoor, en een RSS-feed
+   met één bericht per afgesloten week. De rekensom staat in
+   scripts/prijsdalingen.mjs; hier alleen de tekst.
+   ------------------------------------------------------------------ */
+const DALINGEN_BESTAND = "prijsdalingen.html";
+const DALINGEN_FEED = "prijsdalingen.xml";
+{
+  const verloop = JSON.parse(readFileSync(resolve(ROOT, "data/prijsverloop.json"), "utf8"));
+  const tot = verloop.bijgewerkt;
+  const ids = data.batterijen.map((b) => b.id);
+  const procentNL = (n) => `${n.toLocaleString("nl-NL", { maximumFractionDigits: 1 })}%`;
+  const deze = prijsdalingen(verloop, { van: dagenTerug(tot, 7), tot, ids });
+  const weken = afgeslotenWeken(tot, 8)
+    .map((w) => ({ ...w, ...prijsdalingen(verloop, { van: w.van, tot: w.tot, ids }) }))
+    .filter((w) => w.gemeten > 0);
+  const weekNaam = (w) => `week ${Number(w.week.slice(6))}`;
+  const periode = (w) => `${datumNL(w.maandag).replace(/ \d{4}$/, "")} tot en met ${datumNL(w.tot)}`;
+  const werden = (n) => (n === 1 ? "werd er 1" : `werden er ${n}`);
+  const regel = (d, absoluut) => {
+    const b = batterijById[d.id];
+    return `<a href="${absoluut ? SITE : ""}/batterij/${esc(b.id)}.html">${esc(volledigeNaam(b))}</a> van ${eur(d.toen)} naar ${eur(d.nu)} (${procentNL(d.procent)} lager) bij ${esc(d.winkel)}`;
+  };
+  const lijstHtml = (w, absoluut) => (w.dalingen.length
+    ? `<ul>\n${w.dalingen.map((d) => `    <li>${regel(d, absoluut)}</li>`).join("\n")}\n  </ul>`
+    : `<p>Geen enkele prijs zakte met ${DALING_DREMPEL}% of meer.</p>`);
+  const tabel = deze.dalingen.length ? `<div class="tabel-blok">
+  <table class="data-tabel">
+    <thead><tr><th>Batterij</th><th class="getal">Was</th><th class="getal">Nu</th><th class="getal">Daling</th><th>Bij</th></tr></thead>
+    <tbody>
+${deze.dalingen.map((d) => {
+    const b = batterijById[d.id];
+    return `      <tr><td><a href="/batterij/${esc(b.id)}.html">${esc(volledigeNaam(b))}</a></td><td class="getal">${eur(d.toen)}</td><td class="getal"><b>${eur(d.nu)}</b></td><td class="getal">${procentNL(d.procent)}</td><td>${esc(d.winkel)}</td></tr>`;
+  }).join("\n")}
+    </tbody>
+  </table>
+  </div>` : `<p>In deze 7 dagen zakte geen enkele prijs met ${DALING_DREMPEL}% of meer.</p>`;
+  const body = `  <p class="datum-stempel">Dagelijks automatisch bijgewerkt · prijzen tot en met ${datumNL(tot)}</p>
+  <p class="intro">Welke thuisbatterijen werden goedkoper tussen ${datumNL(dagenTerug(tot, 7)).replace(tot.slice(0, 4) === dagenTerug(tot, 7).slice(0, 4) ? / \d{4}$/ : /$^/, "")} en ${datumNL(tot)}? Van de ${deze.gemeten} modellen die ik in die dagen bij dezelfde winkels kon volgen, ${werden(deze.goedkoper)} goedkoper en ${deze.duurder} duurder.${deze.goedkoper > deze.dalingen.length ? ` Hieronder ${deze.dalingen.length === 1 ? "staat de daling" : "staan de dalingen"} van ${DALING_DREMPEL}% of meer.` : ""}</p>
+
+  ${tabel}
+  <p class="datum-stempel">Een daling telt vanaf ${DALING_DREMPEL}%. Ik vergelijk alleen winkels die aan het begin en aan het eind van de periode een prijs hadden, zodat een nieuwe winkel of een correctie in mijn gegevens niet als daling meetelt. De prijs bij de winkel zelf is altijd leidend.</p>
+
+  <h2>Eerdere weken</h2>
+${weken.map((w) => `  <h3 id="week-${w.week}">${weekNaam(w)[0].toUpperCase() + weekNaam(w).slice(1)}, ${periode(w)}</h3>
+  ${lijstHtml(w, false)}`).join("\n")}
+
+  <h2>Op de hoogte blijven</h2>
+  <p>Volg dit overzicht met de <a href="/${DALINGEN_FEED}">RSS-feed</a>. Daarin staat elke maandag één bericht over de week ervoor. Wacht je op één bepaald model, zet dan een prijsalarm op de pagina van die batterij. Je krijgt dan een mail zodra hij op of onder jouw bedrag komt.</p>`;
+  writeFileSync(resolve(ROOT, DALINGEN_BESTAND), doorsnedePagina({
+    pad: DALINGEN_BESTAND,
+    titel: "Prijsdalingen thuisbatterijen deze week",
+    paginaTitel: "Prijsdalingen thuisbatterijen deze week | Batterijmaatje",
+    omschrijving: kortOmschrijving("Welke thuisbatterijen werden de afgelopen 7 dagen goedkoper? Dagelijks bijgewerkt uit de prijzen bij de winkels, met een RSS-feed per week."),
+    kop: "Prijsdalingen deze week",
+    body,
+    lijst: null,
+    kopExtra: `\n  <link rel="alternate" type="application/rss+xml" title="Prijsdalingen thuisbatterijen" href="${SITE}/${DALINGEN_FEED}">`,
+  }), "utf8");
+  writeFileSync(resolve(ROOT, DALINGEN_FEED), rss({
+    titel: "Prijsdalingen thuisbatterijen | Batterijmaatje",
+    link: `${SITE}/${DALINGEN_BESTAND}`,
+    omschrijving: `Elke maandag de thuisbatterijen die de week ervoor ${DALING_DREMPEL}% of meer goedkoper werden, uit de dagelijkse prijscontrole van Batterijmaatje.`,
+    zelf: `${SITE}/${DALINGEN_FEED}`,
+    berichten: weken.map((w) => ({
+      guid: `batterijmaatje-prijsdalingen-${w.week}`,
+      titel: `${w.dalingen.length === 0 ? "Geen prijsdalingen" : w.dalingen.length === 1 ? "1 thuisbatterij goedkoper" : `${w.dalingen.length} thuisbatterijen goedkoper`} in ${weekNaam(w)} (${periode(w)})`,
+      link: `${SITE}/${DALINGEN_BESTAND}#week-${w.week}`,
+      datum: dagenTerug(w.tot, -1),
+      html: `${lijstHtml(w, true)}\n<p>Van de ${w.gemeten} gevolgde modellen ${werden(w.goedkoper)} goedkoper en ${w.duurder} duurder.</p>`,
+    })),
+  }), "utf8");
+  console.log(`${DALINGEN_BESTAND} en ${DALINGEN_FEED} gegenereerd (${deze.dalingen.length} dalingen deze week, ${weken.length} weken in de feed)`);
+}
 
 mkdirSync(resolve(ROOT, "vergelijk"), { recursive: true });
 for (const v of VERGELIJKINGEN) {
@@ -2841,6 +2953,7 @@ const vast = [
   { loc: `${SITE}/${VAST_BESTAND}`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/${KOSTEN_BESTAND}`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/${WACHTEN_BESTAND}`, freq: "weekly", prio: "0.7" },
+  { loc: `${SITE}/${DALINGEN_BESTAND}`, freq: "daily", prio: "0.7" },
   { loc: `${SITE}/${ZONDER_PV_BESTAND}`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/${DYNAMISCH_BESTAND}`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/meterdata.html`, freq: "monthly", prio: "0.6" },
