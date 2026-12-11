@@ -46,6 +46,30 @@ Pas je iets aan de kaart aan, doe dat dan in `assets/kaart.js` en draai daarna
 `npm run genereer`. Bewerk de kaarten nooit met de hand in `index.html`: die
 worden bij de eerstvolgende generatie overschreven.
 
+## Pagina's die de generator zelf maakt
+
+Naast de productpagina's maakt `npm run genereer` uit dezelfde gegevens:
+
+- `vergelijk/a-vs-b.html` voor de paren die met de hand in `HANDMATIG` staan,
+  en voor paren die `scripts/paren.mjs` zelf kiest: zelfde type en passende
+  fase, capaciteit binnen 25% en op dezelfde manier gemeten, beide met prijs,
+  noodstroom en volledige Koppel-score, en minstens één echt verschil.
+  Gekozen paren blijven in `data/vergelijk-paren.json`.
+- `merk/<merk>.html` voor een merk met minstens 2 modellen met prijs,
+  `capaciteit/<klasse>.html` (de klassen van de kostenpagina) en
+  `aansluiting/1-fase.html` en `3-fase.html`, elk vanaf 3 modellen met prijs.
+
+Een pagina die er eenmaal is, verdwijnt niet: zakt hij onder de grens, dan
+wordt het een korte pagina met noindex (`data/doorsneden.json`). De tabellen
+op deze pagina's staan op prijs per kWh; de volgorde van de vergelijker en de
+Koppel-score veranderen er niet door. `VOORBEELDEN` bovenin de generator
+beperkt de nieuwe pagina's tot een paar paden, om een nieuwe opzet eerst te
+bekijken.
+
+`saldering-stopt.html` gaat op 1 januari 2027 vanzelf over in de verleden
+tijd (`scripts/saldering-na-2027.mjs`). Met `MAATJE_VANDAAG=2027-01-02 npm run
+genereer` zie je vooraf hoe dat eruitziet; zet het bestand daarna terug.
+
 ## Productfoto's toevoegen
 
 Per batterij kunnen twee velden in `data/batterijen.json`:

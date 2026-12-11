@@ -5,6 +5,91 @@
       "a": "homewizard-plug-in-battery",
       "b": "anker-solix-solarbank-3-pro",
       "sinds": "2026-12-11"
+    },
+    {
+      "a": "sigenergy-sigenstor-8kwh",
+      "b": "alphaess-smile-g3-t10",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro-max-ac",
+      "b": "jackery-solarvault-3-pro-max",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro",
+      "b": "jackery-solarvault-3-pro-max",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro-max-ac",
+      "b": "marstek-venus-d",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "marstek-venus-d",
+      "b": "jackery-solarvault-3-pro-max",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro",
+      "b": "marstek-venus-d",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "solaredge-home-battery-48v",
+      "b": "saj-h2-5k-s2-10kwh",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "sungrow-sbr096",
+      "b": "huawei-luna2000-10",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "goodwe-lynx-home-u-54",
+      "b": "duracell-dura5",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "solaredge-home-battery-48v",
+      "b": "sungrow-sbr096",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro-max-ac",
+      "b": "zendure-solarflow-2400-ac-plus",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "jackery-solarvault-3-pro",
+      "b": "zendure-solarflow-2400-ac-plus",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "sungrow-sbr096",
+      "b": "saj-h2-5k-s2-10kwh",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "zendure-solarflow-2400-ac-plus",
+      "b": "anker-solix-solarbank-3-pro",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "solax-triple-power-t58",
+      "b": "duracell-dura5",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "saj-h2-5k-s2-10kwh",
+      "b": "alphaess-smile-g3-t10",
+      "sinds": "2026-12-11"
+    },
+    {
+      "a": "aeg-solarcube-48",
+      "b": "sessy-5kwh",
+      "sinds": "2026-12-11"
     }
   ]
 }

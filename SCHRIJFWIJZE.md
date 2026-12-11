@@ -177,7 +177,9 @@ de bedoeling.
 
 Ook hier gold die 62 maar voor 44 pagina's. Over alle 150 zijn het er 276, en
 daar stond het plafond toen. Dezelfde afspraak: alleen omlaag. In oktober 2026
-staat het op 173 (`DUBBELE_PUNT_BUDGET` in `scripts/slop.mjs`).
+staat het op 173, in december 2026 op 152 (`DUBBELE_PUNT_BUDGET` in
+`scripts/slop.mjs`), nadat vier sjabloonzinnen op de vergelijkings- en
+productpagina's zonder dubbele punt herschreven zijn.
 
 **9. Kromme zinsbouw in de eerste persoon.** "Hebben ik niet kan bevestigen."
 Deze controle kijkt als enige niet naar stijl maar naar fouten, en hij bestaat

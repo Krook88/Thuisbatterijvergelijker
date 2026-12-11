@@ -115,6 +115,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/aansluiting/1-fase.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/aansluiting/3-fase.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
@@ -134,7 +140,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/alphaess-smile-g3-t10.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -152,7 +158,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/anker-solix-solarbank-max-ac.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -212,7 +218,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/heko-solar-saga-5-5.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -320,7 +326,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/marstek-venus-e-mini.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -332,13 +338,13 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/pego-plug-play.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/saj-h2-5k-s2-10kwh.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -392,13 +398,13 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/sunpura-s4800.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/tesla-powerwall-3.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -410,7 +416,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/tsun-solartrunk-msu2000.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -434,7 +440,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/zendure-solarflow-2400-pro.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -446,7 +452,7 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/zendure-solarflow-4000-mix-ac.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -458,12 +464,108 @@
   </url>
   <url>
     <loc>https://batterijmaatje.nl/batterij/zonneplan-nexus.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/capaciteit/10-kwh-en-meer.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/capaciteit/3-tot-6-kwh.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/capaciteit/6-tot-10-kwh.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/capaciteit/tot-3-kwh.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/aeg.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/anker.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/dyness.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/dysun-energy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/ecoflow.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/hoymiles.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/jackery.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://batterijmaatje.nl/merk/marstek.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/sigenergy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/solaredge.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/tsun.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/merk/zendure.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/aeg-solarcube-48-vs-sessy-5kwh.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -475,7 +577,55 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/vergelijk/goodwe-lynx-home-u-54-vs-duracell-dura5.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/vergelijk/homewizard-plug-in-battery-vs-anker-solix-solarbank-3-pro.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-max-ac-vs-jackery-solarvault-3-pro-max.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-max-ac-vs-marstek-venus-d.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-max-ac-vs-zendure-solarflow-2400-ac-plus.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-vs-jackery-solarvault-3-pro-max.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-vs-marstek-venus-d.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/jackery-solarvault-3-pro-vs-zendure-solarflow-2400-ac-plus.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/marstek-venus-d-vs-jackery-solarvault-3-pro-max.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -493,7 +643,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/vergelijk/saj-h2-5k-s2-10kwh-vs-alphaess-smile-g3-t10.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/vergelijk/sessy-5kwh-vs-homewizard-plug-in-battery.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/sigenergy-sigenstor-8kwh-vs-alphaess-smile-g3-t10.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/solaredge-home-battery-48v-vs-saj-h2-5k-s2-10kwh.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -505,7 +673,37 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://batterijmaatje.nl/vergelijk/solaredge-home-battery-48v-vs-sungrow-sbr096.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/solax-triple-power-t58-vs-duracell-dura5.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/sungrow-sbr096-vs-huawei-luna2000-10.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/sungrow-sbr096-vs-saj-h2-5k-s2-10kwh.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://batterijmaatje.nl/vergelijk/tesla-powerwall-3-vs-sigenergy-sigenstor-8kwh.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://batterijmaatje.nl/vergelijk/zendure-solarflow-2400-ac-plus-vs-anker-solix-solarbank-3-pro.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
