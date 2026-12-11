@@ -17,6 +17,7 @@ import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrij
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
+import { salderingVolgensDatum } from "./saldering-na-2027.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
 
@@ -82,7 +83,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const SITE = "https://batterijmaatje.nl";
 const deelbeeld = deelbeeldMaker(ROOT, SITE);
-const VANDAAG = new Date().toISOString().slice(0, 10);
+// MAATJE_VANDAAG=2027-01-02 laat de generator rekenen alsof het die dag is;
+// alleen om datumafhankelijke tekst vooraf te bekijken.
+const VANDAAG = process.env.MAATJE_VANDAAG || new Date().toISOString().slice(0, 10);
 /* Het jaartal in een titel is een verskeurmerk: "(2026)" nodigt uit tot
    klikken zolang het 2026 is, en werkt op 1 januari tegen ons. Daarom komt het
    uit de kalender en niet uit de tekst - de dagelijkse prijsrun bouwt deze
@@ -2451,7 +2454,9 @@ let CIJFERS = null;
 for (const bestand of ["index.html", "over-ons.html", "regelgeving.html", "saldering-stopt.html", "steun.html", "rekenmodule.html"]) {
   const pad = resolve(ROOT, bestand);
   const oud = readFileSync(pad, "utf8");
-  const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(oud, CIJFERS, bestand));
+  // Vanaf 1 januari 2027 in de verleden tijd; zie scripts/saldering-na-2027.mjs.
+  const opDatum = bestand === "saldering-stopt.html" ? salderingVolgensDatum(oud, VANDAAG) : oud;
+  const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(opDatum, CIJFERS, bestand));
   if (nieuw !== oud) writeFileSync(pad, nieuw, "utf8");
 }
 
