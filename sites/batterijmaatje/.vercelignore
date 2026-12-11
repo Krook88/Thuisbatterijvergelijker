@@ -5,7 +5,10 @@
 # Laat staan wat de pagina's of de functie nodig hebben: api/, package.json en
 # package-lock.json (nodemailer voor het contactformulier), vercel.json, en in
 # data/ alleen wat assets/*.js ophaalt.
-scripts/
+scripts/*
+# Behalve de bouwstap uit vercel.json (buildCommand). Die verwijdert de map
+# daarna weer, zodat ook dit script niet op een eigen adres komt.
+!scripts/css-zonder-commentaar.mjs
 README.md
 meting-ijkpunt.json
 data/prijs-aandacht.json
