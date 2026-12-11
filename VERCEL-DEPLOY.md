@@ -18,7 +18,10 @@ per project. Het verschil zit in de Root Directory (zie §7).
    - **Framework Preset**: `Other`
    - **Root Directory**: `sites/batterijmaatje` (of `sites/zonnestroommaatje`,
      `sites/warmtepompmaatje` voor de zustersites)
-   - **Build Command**: leeg laten (staat al uit via `vercel.json`)
+   - **Build Command**: leeg laten. Batterijmaatje zet hem zelf in `vercel.json`:
+     daar haalt `scripts/css-zonder-commentaar.mjs` het commentaar uit de css
+     van de deployment (de bestanden in git houden het). De zustersites hebben
+     geen build-stap.
    - **Output Directory**: leeg laten
    - **Install Command**: leeg laten
 4. **Deploy**. Na ±30 seconden staat de site op `https://<projectnaam>.vercel.app`.

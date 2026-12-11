@@ -129,6 +129,13 @@ De site staat op Vercel en is gekoppeld aan deze repository: elke push naar de
 productiebranch levert automatisch een nieuwe versie op `https://batterijmaatje.nl/`.
 Andere branches krijgen een preview-URL die als testomgeving dient.
 
+Eén ding gebeurt alleen bij Vercel: `vercel.json` draait als buildCommand
+`scripts/css-zonder-commentaar.mjs`, dat het commentaar uit de css van de
+deployment haalt. Dat commentaar was zo'n 60 procent van de gecomprimeerde
+css, en css houdt de eerste weergave tegen. In git en lokaal blijft alles
+zoals het is; een vergelijking van de berekende stijl van elk element op
+1280 en 390 pixels gaf geen enkel verschil.
+
 Cache- en beveiligingsheaders staan in `vercel.json`. Het opzetten van een project, het
 koppelen van een domein en de bijbehorende DNS-stappen staan in
 [VERCEL-DEPLOY.md](../../VERCEL-DEPLOY.md).
