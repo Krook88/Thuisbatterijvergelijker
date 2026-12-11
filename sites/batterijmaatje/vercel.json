@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node scripts/css-zonder-commentaar.mjs && rm -rf scripts",
+  "outputDirectory": ".",
   "cleanUrls": false,
   "rewrites": [
     { "source": "/u/:naam", "destination": "/uitslag/:naam.html" },
