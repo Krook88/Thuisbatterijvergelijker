@@ -566,6 +566,7 @@ const NAV_HTML = `<header class="site-header">
       <details class="nav-meer">
         <summary>Meer ▾</summary>
         <div class="nav-meer-paneel">
+          <a href="/saldering-stopt.html">Saldering stopt</a>
           <a href="/regelgeving.html">Regels &amp; subsidies</a>
           <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a>
           <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a>
@@ -588,7 +589,7 @@ const VOET_HTML = `<footer class="site-footer">
   <div class="container">
     <b>${ICOON_LOGO} Batterijmaatje</b>
     <p>Onafhankelijke vergelijking van thuisbatterijen voor Nederlandse huishoudens.</p>
-    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
+    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
     <p class="disclaimer">Disclaimer: prijzen en specificaties veranderen regelmatig; er kunnen geen rechten aan worden ontleend. De prijs en voorwaarden op de website van de aanbieder zijn altijd leidend.</p>
   </div>
 </footer>`;
@@ -2447,7 +2448,7 @@ let CIJFERS = null;
 /* De met de hand geschreven pagina's met aantallen erin. Die tellen de
    batterijen die er nu op staan, dus ze worden elke dag ingevuld, en de
    FAQ-markup volgt de zichtbare antwoorden. */
-for (const bestand of ["index.html", "over-ons.html", "regelgeving.html", "steun.html", "rekenmodule.html"]) {
+for (const bestand of ["index.html", "over-ons.html", "regelgeving.html", "saldering-stopt.html", "steun.html", "rekenmodule.html"]) {
   const pad = resolve(ROOT, bestand);
   const oud = readFileSync(pad, "utf8");
   const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(oud, CIJFERS, bestand));
@@ -2459,6 +2460,7 @@ const vast = [
   { loc: `${SITE}/uitleg.html`, freq: "monthly", prio: "0.8" },
   { loc: `${SITE}/advies.html`, freq: "weekly", prio: "0.9" },
   { loc: `${SITE}/rekenmodule.html`, freq: "weekly", prio: "0.8" },
+  { loc: `${SITE}/saldering-stopt.html`, freq: "weekly", prio: "0.9" },
   { loc: `${SITE}/regelgeving.html`, freq: "monthly", prio: "0.8" },
   { loc: `${SITE}/beste-thuisbatterij-home-assistant.html`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/beste-thuisbatterij-homey.html`, freq: "daily", prio: "0.8" },
