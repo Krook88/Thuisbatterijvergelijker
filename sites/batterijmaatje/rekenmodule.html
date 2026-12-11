@@ -167,7 +167,7 @@
 
     <form id="rekenformulier" class="reken-paneel" onsubmit="return false;">
 
-      <p class="stappen-intro">Vijf keuzes en het resultaat rekent direct mee, op een groot scherm hiernaast en op een telefoon onder het formulier. Voor alle prijzen reken ik alvast met Nederlandse gemiddelden, zoals 2.900 kWh verbruik per jaar en 350 kWh opbrengst per zonnepaneel. Aanpassen kan, maar hoeft niet. De uitkomst is bewust een <b>bereik</b> en geen enkel getal, want dezelfde batterij komt op vier of op twaalf jaar uit, afhankelijk van aannames die niemand vooraf kent.</p>
+      <p class="stappen-intro">Vijf keuzes en het resultaat rekent direct mee, op een groot scherm hiernaast en op een telefoon onder het formulier. Voor alle prijzen reken ik alvast met standaardwaarden, zoals 2.900 kWh verbruik per jaar en 350 kWh opbrengst per zonnepaneel. Aanpassen kan, maar hoeft niet. De uitkomst is bewust een <b>bereik</b> en geen enkel getal, want dezelfde batterij komt op vier of op twaalf jaar uit, afhankelijk van aannames die niemand vooraf kent.</p>
 
       <h2>1. Kies een batterij</h2>
       <div class="veld">
@@ -359,7 +359,7 @@
           <div class="veld">
             <label for="inpVerbruik">Stroomverbruik huishouden (kWh per jaar)</label>
             <input type="number" id="inpVerbruik" value="2900" min="0" step="100">
-            <span class="hint">Gemiddeld huishouden ± 2.900 kWh; met warmtepomp flink meer. Een elektrische auto tel je hier níet mee, die vul je bij stap 3 in. Begrenst wat de batterij per dag zinvol kan ontladen</span>
+            <span class="hint">Standaard reken ik met 2.900 kWh; met een warmtepomp ligt het flink hoger. Een elektrische auto tel je hier níet mee, die vul je bij stap 3 in. Begrenst wat de batterij per dag zinvol kan ontladen</span>
           </div>
           <div class="veld">
             <label for="inpStandby">Standby-verbruik van de batterij (watt)</label>
@@ -408,7 +408,7 @@
     <p><b>De terugverdientijd</b> volgt uit de opgetelde besparing, waarbij de opbrengst elk jaar iets daalt doordat de batterij capaciteit verliest (standaard 2% per jaar). Daarnaast rekent de module dezelfde som nog twee keer door: één keer met een ongunstige en één keer met een gunstige set aannames voor stroomprijs, prijsverschil, rendement en standby-verbruik. Die twee vormen het bereik dat bovenaan staat. Het middenscenario is niet waarschijnlijker dan de randen, en juist daarom staat het er klein bij.</p>
 
     <h3 id="warmtepomp">Heb je een warmtepomp?</h3>
-    <p>Een warmtepomp telt op twee manieren mee. Ten eerste via je jaarverbruik, dat je invult onder "Alle getallen bekijken of aanpassen" (standaard reken ik met 2.900 kWh, een gemiddeld huishouden; met warmtepomp is 6.000 tot 9.000 kWh gebruikelijk). Een hoger verbruik betekent dat een grotere batterij wél zinvol kan zijn. Ten tweede via een dynamisch contract, want in de wintermaanden verbruik je veel stroom op de dure uren, precies wanneer de batterij op goedkope uren vooruit kan laden; verhoog daarvoor eventueel de handelscycli per dag naar 1,5 of 2. Controleer wel of het vermogen (kW) van de batterij groot genoeg is om de warmtepomp echt te dekken. Voor het opslaan van zonnestroom verandert er weinig, want een warmtepomp draait vooral in de winter, wanneer er nauwelijks zonneoverschot is.</p>
+    <p>Een warmtepomp telt op twee manieren mee. Ten eerste via je jaarverbruik, dat je invult onder "Alle getallen bekijken of aanpassen" (standaard reken ik met 2.900 kWh; voor een huis met warmtepomp houd ik als vuistregel 6.000 tot 9.000 kWh aan). Een hoger verbruik betekent dat een grotere batterij wél zinvol kan zijn. Ten tweede via een dynamisch contract, want in de wintermaanden verbruik je veel stroom op de dure uren, precies wanneer de batterij op goedkope uren vooruit kan laden; verhoog daarvoor eventueel de handelscycli per dag naar 1,5 of 2. Controleer wel of het vermogen (kW) van de batterij groot genoeg is om de warmtepomp echt te dekken. Voor het opslaan van zonnestroom verandert er weinig, want een warmtepomp draait vooral in de winter, wanneer er nauwelijks zonneoverschot is.</p>
 
     <h3 id="auto">En een elektrische auto?</h3>
     <p>Een auto die 12.000 km per jaar thuis laadt, vraagt zo'n 2.200 kWh, meer dan een thuisbatterij van 5 kWh in een jaar kan opslaan. Een batterij om de auto mee te laden is dus zelden zinvol: hij is in een uur leeg en elke kWh verliest onderweg zo'n 10%. Wat wel telt, is <b>wanneer</b> de auto laadt, want daarmee verandert wat er voor de batterij overblijft:</p>
