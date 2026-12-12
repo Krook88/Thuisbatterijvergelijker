@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-11",
+  "bijgewerkt": "2026-12-12",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-03",
@@ -23,7 +23,7 @@
       "sinds": "2026-12-11",
       "soort": "te controleren",
       "tekst": "aeg-solarcube-pro @ AEG thuisbatterij (officieel): €1599 → €2199 (+38%)",
-      "bevestigd": false
+      "bevestigd": true
     },
     "te controleren|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-11-18",
@@ -34,25 +34,25 @@
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (27 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (28 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (26 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (27 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (38 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (39 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (29 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (30 dagen)",
       "bevestigd": true
     },
     "zonder bron|jackery-homepower-2000-ultra|?": {
@@ -83,30 +83,36 @@
       "sinds": "2026-12-11",
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@10,24kwh @ Multi Solar: geen leesbaar bedrag",
-      "bevestigd": false
+      "bevestigd": true
     },
     "zonder prijs|marstek-venus-d@12,8kwh|Multi Solar": {
       "sinds": "2026-12-11",
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@12,8kwh @ Multi Solar: geen leesbaar bedrag",
-      "bevestigd": false
+      "bevestigd": true
     },
     "zonder prijs|marstek-venus-d@15,36kwh|Multi Solar": {
       "sinds": "2026-12-11",
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@15,36kwh @ Multi Solar: geen leesbaar bedrag",
-      "bevestigd": false
+      "bevestigd": true
     },
     "zonder prijs|marstek-venus-d@5,12kwh|Multi Solar": {
       "sinds": "2026-12-11",
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@5,12kwh @ Multi Solar: geen leesbaar bedrag",
-      "bevestigd": false
+      "bevestigd": true
     },
     "zonder prijs|marstek-venus-d@7,68kwh|Multi Solar": {
       "sinds": "2026-12-11",
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@7,68kwh @ Multi Solar: geen leesbaar bedrag",
+      "bevestigd": true
+    },
+    "zonder prijs|tsun-solartrunk-msu2000|MediaMarkt": {
+      "sinds": "2026-12-12",
+      "soort": "zonder bedrag",
+      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: geen leesbaar bedrag",
       "bevestigd": false
     }
   }
