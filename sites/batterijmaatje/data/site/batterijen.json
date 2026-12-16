@@ -1507,7 +1507,8 @@
           "winkel": "Batterijenhuis",
           "prijs_eur": 5000,
           "url": "https://www.batterijenhuis.nl/duracell-thuisbatterij-5kwh-inclusief-installatie",
-          "datum": "2026-12-16"
+          "datum": "2026-12-16",
+          "weg_sinds": "2026-12-16"
         }
       ],
       "totaalprijs_van_eur": 5000,
@@ -2408,7 +2409,7 @@
         },
         {
           "winkel": "Thuisbatterij.nl (pre-sale)",
-          "prijs_eur": 1399,
+          "prijs_eur": 1349,
           "url": "https://thuisbatterij.nl/winkel/ecoflow-stream-ac-5000/",
           "prijs_route": "gekozen variant",
           "datum": "2026-12-16",
@@ -4017,7 +4018,13 @@
           "winkel": "MediaMarkt",
           "prijs_eur": 549,
           "url": "https://www.mediamarkt.nl/nl/product/_tsun-msu2000-2048wh-opslag-met-slimme-meter-powerstation-170441771.html",
-          "datum": "2026-12-11"
+          "datum": "2026-12-11",
+          "afwijking": {
+            "prijs": 749,
+            "sinds": "2026-12-16",
+            "laatst": "2026-12-16",
+            "runs": 1
+          }
         },
         {
           "winkel": "bol.com",
