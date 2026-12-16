@@ -282,3 +282,15 @@ test("een product dat bij geen enkele winkel leverbaar is, sorteert achteraan", 
   // Alleen een richtprijs, nooit een winkel: geen winkel die "weg" meldt.
   assert.equal(Prijs.nergensLeverbaar({ richtprijs_eur: 899, aanbiedingen: [] }), false);
 });
+
+test("een verouderde goedkopere prijs wint niet van een verse", () => {
+  const dag = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const b = { aanbiedingen: [
+    { winkel: "Oud", prijs_eur: 1925, datum: dag(32) },
+    { winkel: "Vers", prijs_eur: 1979, datum: dag(0) },
+  ] };
+  assert.equal(Prijs.beste(b).winkel, "Vers");
+  // Alleen oude prijzen: dan telt gewoon de goedkoopste.
+  b.aanbiedingen[1].datum = dag(40);
+  assert.equal(Prijs.beste(b).winkel, "Oud");
+});

@@ -113,8 +113,22 @@
 
   // De goedkoopste aanbieding, gekozen op vergelijkprijs en niet op het rauwe
   // getal: anders wint een prijs excl. btw altijd van een eerlijke prijs incl.
+  /* Een goedkopere prijs die al weken niet bevestigd is, wint niet van een
+     prijs die vers is: in december 2026 stond de Dyness PowerBrick Plus op
+     een NKON-prijs van 14 november (NKON weigert de update), terwijl Multi
+     Solar dezelfde dag gecontroleerd was. Zijn er geen verse prijzen, dan
+     telt alles weer mee en meldt de kaart de ouderdom. */
+  function isVers(aanbieding) {
+    if (!aanbieding || typeof aanbieding.datum !== "string") return false;
+    const toen = new Date(aanbieding.datum + "T12:00:00");
+    if (Number.isNaN(toen.getTime())) return false;
+    return (Date.now() - toen.getTime()) / 86400000 < PRIJS_OUD_NA_DAGEN;
+  }
+
   function beste(b) {
-    const lijst = geldigeAanbiedingen(b);
+    const alle = geldigeAanbiedingen(b);
+    const vers = alle.filter(isVers);
+    const lijst = vers.length && vers.length < alle.length ? vers : alle;
     if (lijst.length) {
       return lijst.reduce((min, a) => (vergelijkPrijs(a) < vergelijkPrijs(min) ? a : min));
     }
