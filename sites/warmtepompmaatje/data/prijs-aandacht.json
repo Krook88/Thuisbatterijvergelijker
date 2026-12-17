@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-16",
+  "bijgewerkt": "2026-12-17",
   "punten": {
     "onbereikbaar|itho-amber-95|Installmat": {
       "sinds": "2026-12-03",
@@ -7,28 +7,40 @@
       "tekst": "itho-amber-95 @ Installmat: fetch failed",
       "bevestigd": true
     },
+    "onbereikbaar|panasonic-aquarea-l|123Klimaatshop": {
+      "sinds": "2026-12-17",
+      "soort": "onbereikbaar",
+      "tekst": "panasonic-aquarea-l @ 123Klimaatshop: HTTP 404",
+      "bevestigd": false
+    },
     "onbereikbaar|vaillant-arotherm-plus|Woon op Stroom": {
       "sinds": "2026-12-07",
       "soort": "onbereikbaar",
       "tekst": "vaillant-arotherm-plus @ Woon op Stroom: HTTP 402",
       "bevestigd": true
     },
+    "onbereikbaar|viessmann-vitocal-250a|CV Dump": {
+      "sinds": "2026-12-17",
+      "soort": "onbereikbaar",
+      "tekst": "viessmann-vitocal-250a @ CV Dump: fetch failed",
+      "bevestigd": false
+    },
     "verouderd|daikin-altherma-3|KliMate": {
       "sinds": "2026-09-22",
       "soort": "verouderd",
-      "tekst": "daikin-altherma-3 @ KliMate: €5414 (106 dagen)",
+      "tekst": "daikin-altherma-3 @ KliMate: €5414 (107 dagen)",
       "bevestigd": true
     },
     "verouderd|toshiba-estia-r290|Intercool": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (74 dagen)",
+      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (75 dagen)",
       "bevestigd": true
     },
     "verouderd|vaillant-arotherm-plus|richtprijs": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (74 dagen)",
+      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (75 dagen)",
       "bevestigd": true
     },
     "zonder prijs|daikin-altherma-3|KliMate": {
@@ -36,6 +48,24 @@
       "soort": "geweigerd",
       "tekst": "daikin-altherma-3 @ KliMate: HTTP 403",
       "bevestigd": true
+    },
+    "zonder prijs|gree-versati-iv-10|Aircoshop": {
+      "sinds": "2026-12-17",
+      "soort": "zonder bedrag",
+      "tekst": "gree-versati-iv-10 @ Aircoshop: geen leesbaar bedrag",
+      "bevestigd": false
+    },
+    "zonder prijs|lg-therma-v|Aircoshop Nederland": {
+      "sinds": "2026-12-17",
+      "soort": "zonder bedrag",
+      "tekst": "lg-therma-v @ Aircoshop Nederland: geen leesbaar bedrag",
+      "bevestigd": false
+    },
+    "zonder prijs|panasonic-aquarea-wxg|Multi-Import": {
+      "sinds": "2026-12-17",
+      "soort": "zonder bedrag",
+      "tekst": "panasonic-aquarea-wxg @ Multi-Import: geen leesbaar bedrag",
+      "bevestigd": false
     },
     "zonder prijs|toshiba-estia-r290|Intercool": {
       "sinds": "2026-10-04",
