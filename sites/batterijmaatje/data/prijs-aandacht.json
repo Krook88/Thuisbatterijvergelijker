@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-17",
+  "bijgewerkt": "2026-12-18",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-14",
@@ -25,28 +25,34 @@
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 → €1599 (+128%)",
       "bevestigd": true
     },
+    "te controleren|tsun-solartrunk-msu2000|MediaMarkt": {
+      "sinds": "2026-12-18",
+      "soort": "te controleren",
+      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €549 → €699 (+27%)",
+      "bevestigd": false
+    },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (33 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (34 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (32 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (33 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (44 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (45 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (35 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (36 dagen)",
       "bevestigd": true
     },
     "zonder bron|hoymiles-hibattery-4020-x|?": {
@@ -102,12 +108,6 @@
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@7,68kwh @ Multi Solar: geen leesbaar bedrag",
       "bevestigd": true
-    },
-    "zonder prijs|tsun-solartrunk-msu2000|MediaMarkt": {
-      "sinds": "2026-12-17",
-      "soort": "zonder bedrag",
-      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: geen leesbaar bedrag",
-      "bevestigd": false
     }
   }
 }
