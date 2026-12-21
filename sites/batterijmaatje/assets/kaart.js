@@ -117,9 +117,9 @@
     return w && w.nofollow ? "nofollow noopener" : "noopener";
   }
 
-  // Gegevens per winkel (data/batterijen.json, "winkels"): een neutraal label
-  // en de retourvoorwaarden, die bij de winkel zichtbaar horen te staan. Het
-  // label is geen aanbeveling en beïnvloedt de volgorde niet.
+  // Gegevens per winkel (data/batterijen.json, "winkels"), voor de
+  // commissielink en de rel van de link. Verzending, levertijd en retour staan
+  // er ook in, maar de site toont ze niet.
   let winkels = {};
   function zetWinkels(w) {
     winkels = w && typeof w === "object" ? w : {};
@@ -139,29 +139,6 @@
     const [basis, anker] = String(a.url).split("#");
     if (basis.split(/[?&]/).slice(1).includes(param)) return a.url;
     return basis + (basis.includes("?") ? (/[?&]$/.test(basis) ? "" : "&") : "?") + param + (anker !== undefined ? "#" + anker : "");
-  }
-
-  /* Niet op de prijskaarten zelf (die tonen alleen winkel en prijs); wel op de
-     batterijpagina's, via de generator.
-     Wat er bij een winkel zichtbaar hoort te staan, als losse stukjes tekst:
-     het label en de retourvoorwaarden uit data.winkels, en de verzendkosten
-     en levertijd van deze aanbieding als die er per product bij staan (de
-     feed van Rebor levert ze). Verzendkosten tellen op deze site voor geen
-     enkele winkel mee in de prijs of de volgorde; daarom staan ze erbij. */
-  const centFmt = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function winkelInfoDelen(a) {
-    const w = (a && winkels[a.winkel]) || {};
-    return [
-      w.label || "",
-      a && typeof a.verzending_eur === "number" ? (a.verzending_eur === 0 ? "gratis verzending" : `verzending ${centFmt.format(a.verzending_eur)}`) : "",
-      a && a.levertijd ? `levertijd ${a.levertijd}` : "",
-      w.retour ? `retour: ${w.retour}` : "",
-    ].filter(Boolean);
-  }
-
-  function winkelInfoHtml(a) {
-    const delen = winkelInfoDelen(a).map(escapeHtml);
-    return delen.length ? ` <small class="winkel-info">${delen.join(" · ")}</small>` : "";
   }
 
   // Disclosure onder elk blok met winkellinks waarvan er minstens één een
@@ -777,8 +754,6 @@
     koopUrl,
     koopRel,
     zetWinkels,
-    winkelInfoHtml,
-    winkelInfoDelen,
     affiliateUrl,
     opPrijs,
     DISCLOSURE,

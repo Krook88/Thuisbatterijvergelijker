@@ -126,7 +126,7 @@ function assetVersie() {
 const ASSET_VERSIE = assetVersie();
 
 const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
-// Label en retourvoorwaarden per winkel (data.winkels), voor de kaarten en de winkeltabel.
+// Gegevens per winkel (data.winkels), voor de commissielink en de rel van de links.
 Kaart.zetWinkels(data.winkels);
 /* Commissielinks uit de centrale affiliate_param van de winkel (data.winkels).
    In data/batterijen.json staat bij zo'n aanbieding alleen de gewone `url`;
