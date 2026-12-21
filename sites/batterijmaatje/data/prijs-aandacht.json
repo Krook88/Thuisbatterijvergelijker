@@ -1,16 +1,16 @@
 {
   "bijgewerkt": "2026-12-21",
   "punten": {
-    "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
-      "sinds": "2026-12-20",
-      "soort": "onbereikbaar",
-      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: fetch failed",
-      "bevestigd": true
-    },
-    "onbereikbaar|homewizard-plug-in-battery|HomeWizard shop": {
+    "onbereikbaar|duracell-dura5|Batterijenhuis": {
       "sinds": "2026-12-21",
       "soort": "onbereikbaar",
-      "tekst": "homewizard-plug-in-battery @ HomeWizard shop: HTTP 404",
+      "tekst": "duracell-dura5 @ Batterijenhuis: fetch failed",
+      "bevestigd": false
+    },
+    "onbereikbaar|mova-lumegret-a4000|Thuisbatterij.io": {
+      "sinds": "2026-12-21",
+      "soort": "onbereikbaar",
+      "tekst": "mova-lumegret-a4000 @ Thuisbatterij.io: fetch failed",
       "bevestigd": false
     },
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
@@ -25,11 +25,23 @@
       "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): HTTP 404",
       "bevestigd": true
     },
+    "onbereikbaar|voltdeer-sr5000|richtprijs uit prijsvergelijkingen (juli 2026); winkelprijzen lopen uiteen": {
+      "sinds": "2026-12-21",
+      "soort": "onbereikbaar",
+      "tekst": "voltdeer-sr5000 @ richtprijs uit prijsvergelijkingen (juli 2026); winkelprijzen lopen uiteen: fetch failed",
+      "bevestigd": false
+    },
     "te controleren|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-11-18",
       "soort": "te controleren",
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 → €1599 (+128%)",
       "bevestigd": true
+    },
+    "verouderd|dyness-powerbox-g2|Zonnige Winkel": {
+      "sinds": "2026-12-21",
+      "soort": "verouderd",
+      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (73 dagen)",
+      "bevestigd": false
     },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
@@ -72,6 +84,24 @@
       "soort": "geweigerd",
       "tekst": "aeg-solarcube-48 @ AH Voordeelshop: HTTP 403",
       "bevestigd": true
+    },
+    "zonder prijs|dyness-powerbox-g2|Thuisaccu Webshop": {
+      "sinds": "2026-12-21",
+      "soort": "zonder bedrag",
+      "tekst": "dyness-powerbox-g2 @ Thuisaccu Webshop: geen leesbaar bedrag",
+      "bevestigd": false
+    },
+    "zonder prijs|dyness-powerbox-g2|Zonnige Winkel": {
+      "sinds": "2026-12-21",
+      "soort": "zonder bedrag",
+      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: geen leesbaar bedrag",
+      "bevestigd": false
+    },
+    "zonder prijs|hoymiles-hibattery-4020-ac|Elektramat": {
+      "sinds": "2026-12-21",
+      "soort": "geweigerd",
+      "tekst": "hoymiles-hibattery-4020-ac @ Elektramat: HTTP 403",
+      "bevestigd": false
     },
     "zonder prijs|jackery-solarvault-3-pro-max-ac@15,12kwh|Voltbaas": {
       "sinds": "2026-12-09",
