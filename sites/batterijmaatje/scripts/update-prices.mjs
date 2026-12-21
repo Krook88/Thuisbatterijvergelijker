@@ -39,6 +39,7 @@ import { voorraadVolgensWinkel, verwerkVoorraad, meldBereikbaarheid, paginaWeg }
 import { bolApiPrijs, bolBeschikbaar } from "./bol.mjs";
 import { vergelijk, leesBekend, schrijfBekend, meldAandacht } from "./prijs-aandacht.mjs";
 import { sprong, hersteld, referentie } from "./prijs-sprong.mjs";
+import { FEED_URL, WINKEL as REBOR, VERBERG_NA_DAGEN, haalFeed, leesFeed, leesKoppeling, verwerkFeed, markeerVerouderd } from "./rebor-feed.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_PAD = resolve(__dirname, "../data/batterijen.json");
@@ -158,6 +159,9 @@ function meld(rijen, titel, uitleg, kolommen, naarRij) {
 
 async function updateAanbieding(batterij, aanbieding) {
   if (!aanbieding.url) return false;
+  // Prijzen uit een productfeed (Rebor) komen uit verwerkReborFeed hieronder;
+  // de winkelpagina's zelf worden dan niet nog eens bezocht.
+  if (aanbieding.bron === "feed") return false;
 
   // Een prijs die als mensenwerk is aangemerkt komt uit een offerte of is
   // samengesteld: er staat geen bedrag op een pagina dat erbij hoort. De
@@ -479,9 +483,76 @@ async function updateRichtprijs(batterij) {
   return veranderd;
 }
 
+/**
+ * De productfeed van Rebor: één verzoek voor alle Rebor-prijzen, zie
+ * scripts/rebor-feed.mjs. Lukt het niet, dan blijven de oude prijzen met hun
+ * datum staan; na VERBERG_NA_DAGEN dagen tellen ze niet meer mee en haalt de
+ * generator ze van de site.
+ */
+const feedFouten = [];
+let feedVerslag = null;
+
+async function verwerkReborFeed(data) {
+  const grens = (data.winkels && data.winkels[REBOR] && data.winkels[REBOR].verberg_na_dagen) || VERBERG_NA_DAGEN;
+  const url = (data.winkels && data.winkels[REBOR] && data.winkels[REBOR].feed) || FEED_URL;
+  let items;
+  try {
+    items = leesFeed(await haalFeed(url));
+  } catch (err) {
+    console.log(`  x Rebor-feed: ${err.message} (oude prijzen blijven staan)`);
+    feedFouten.push({ id: "rebor-feed", winkel: REBOR, url, reden: err.message });
+    const verouderd = markeerVerouderd(data, VANDAAG, grens, DROOG);
+    for (const v of verouderd) console.log(`  ! ${v.id} @ ${REBOR}: laatst bevestigd ${v.datum}, telt niet meer mee`);
+    return 0;
+  }
+  const koppeling = leesKoppeling(resolve(__dirname, "../data/rebor-koppeling.json"));
+  // Dezelfde sprongregel als bij uitgelezen pagina's: een koppelfout of een
+  // fout in de feed mag niet stil een bedrag ver van het vorige neerzetten.
+  const beslis = (aanbieding, nieuw, batterij) => {
+    if (plausibel(nieuw, aanbieding.prijs_eur)) {
+      if (hersteld(aanbieding)) weerLeverbaar.push({ id: batterij.id, winkel: REBOR, url: aanbieding.url });
+      return true;
+    }
+    const ref = referentie(batterij.aanbiedingen, aanbieding, (a) => a.prijs_eur, batterij.richtprijs_eur);
+    const besluit = sprong(aanbieding, nieuw, ref, VANDAAG);
+    const verschil = Math.round((nieuw / aanbieding.prijs_eur - 1) * 100);
+    if (besluit === "wachten") teControleren.push({ id: batterij.id, winkel: REBOR, oud: aanbieding.prijs_eur, nieuw, verschil, url: aanbieding.url });
+    if (besluit === "uitgezet") nietMeerLeverbaar.push({ id: batterij.id, winkel: REBOR, url: aanbieding.url, reden: `prijs wijkt af: €${nieuw}` });
+    return besluit === "overnemen";
+  };
+  feedVerslag = verwerkFeed(data, items, koppeling, { vandaag: VANDAAG, droog: DROOG, beslis });
+  const v = feedVerslag;
+  for (const r of v.nieuw) console.log(`  + ${r.id} @ ${REBOR}: €${r.prijs} uit de feed (via ${r.via} ${r.mpn || ""})${DROOG ? ", droge run" : ", toegevoegd"}`);
+  for (const r of v.bijgewerkt) console.log(`  = ${r.id} @ ${REBOR}: €${r.prijs} uit de feed`);
+  for (const r of v.nietOpVoorraad) console.log(`  ~ ${r.id} @ ${REBOR}: ${r.beschikbaarheid}, niet op voorraad`);
+  for (const r of v.uitFeed) console.log(`  ! ${r.id} @ ${REBOR}: niet meer in de feed, telt niet meer mee`);
+  console.log(`  Rebor-feed: ${items.length} producten, ${v.nieuw.length + v.bijgewerkt.length} gekoppeld, ${v.zonderMatch.length} zonder match.`);
+  return v.nieuw.length + v.bijgewerkt.length;
+}
+
+function meldFeed() {
+  meld(feedFouten, "productfeed(s) niet te lezen",
+    `De oude prijzen blijven staan met hun datum. Na ${VERBERG_NA_DAGEN} dagen zonder bevestiging tellen ze niet meer mee en verdwijnt de winkel bij die producten van de site, tot de feed weer werkt.`,
+    ["Feed", "Winkel", "Reden", "Link"], (g) => [g.id, g.winkel, g.reden, g.url]);
+
+  if (feedVerslag) {
+    meld(feedVerslag.zonderMatch, "Rebor-product(en) zonder koppeling",
+      "Deze producten staan in de feed van Rebor maar zijn niet aan een model op de site gekoppeld. Hoort er een bij een model dat we al hebben, zet de MPN dan in data/rebor-koppeling.json. Nieuwe modellen blijven mensenwerk.",
+      ["Titel", "MPN", "GTIN", "Prijs", "Reden"], (z) => [z.item.titel || z.item.id || "?", z.item.mpn || "", z.item.gtin || "", typeof z.item.prijs_eur === "number" ? `€ ${z.item.prijs_eur}` : "", z.reden]);
+  }
+}
+
 async function main() {
   const data = JSON.parse(readFileSync(DATA_PAD, "utf8"));
   let wijzigingen = 0;
+  if (!ALLEEN) wijzigingen += await verwerkReborFeed(data);
+  // Alleen de feed (om hem los te proberen): geen winkelpagina's bezoeken.
+  if (process.argv.includes("--alleen-feed")) {
+    if (!DROOG) writeFileSync(DATA_PAD, JSON.stringify(data, null, 2) + "\n", "utf8");
+    meldFeed();
+    console.log(`\nKlaar (alleen de feed). ${wijzigingen} Rebor-prijs(en).${DROOG ? " Droge run: niets weggeschreven." : ""}`);
+    return;
+  }
 
   for (const batterij of data.batterijen || []) {
     if (ALLEEN && batterij.id !== ALLEEN) continue;
@@ -608,6 +679,8 @@ async function main() {
     "Deze pagina's kwamen binnen, maar er stond geen bedrag in dat aan dit product te koppelen was. Meestal vult de winkel de prijs pas in de browser in. Dat gaat niet vanzelf over: zolang dit hier staat, veroudert die prijs elke dag verder.",
     ["Batterij", "Winkel", "Prijs in de data", "Link"], (g) => [g.id, g.winkel, `€ ${g.prijs}`, g.url]);
 
+  meldFeed();
+
   meld(fabrikantErbij, DROOG ? "fabrikant(en) die zelf verkopen (droge run, niet toegevoegd)" : "fabrikant(en) als winkel toegevoegd",
     "De productpagina van de fabrikant toonde een prijs binnen de marge van de laagste winkelprijs of de richtprijs. Hij staat nu als aanbieding in de lijst en loopt vanaf morgen gewoon mee. Even nakijken of het bedrag bij de losse batterij hoort en niet bij een set.",
     ["Batterij", "Winkel", "Prijs", "Link"], (g) => [g.id, g.winkel, `€ ${g.prijs}`, g.url]);
@@ -710,6 +783,7 @@ async function main() {
     ...kapotteLinks.map((k) => ({ soort: "onbereikbaar", id: k.id, winkel: k.winkel, tekst: `${k.id} @ ${k.winkel}: ${k.reden || "niet bereikbaar"}` })),
     ...geweigerd.map((g) => ({ soort: "geweigerd", id: g.id, winkel: g.winkel, tekst: `${g.id} @ ${g.winkel}: ${g.reden || "HTTP 403"}` })),
     ...geenPrijs.map((g) => ({ soort: "zonder bedrag", id: g.id, winkel: g.winkel, tekst: `${g.id} @ ${g.winkel}: geen leesbaar bedrag` })),
+    ...feedFouten.map((f) => ({ soort: "onbereikbaar", id: f.id, winkel: f.winkel, tekst: `${f.id}: ${f.reden}` })),
     ...zonderAdres.map((z) => ({ soort: "zonder bron", id: z.id, winkel: z.bron, tekst: `${z.id}: €${z.prijs} van ${z.bron}, geen bron-URL` })),
   ];
 

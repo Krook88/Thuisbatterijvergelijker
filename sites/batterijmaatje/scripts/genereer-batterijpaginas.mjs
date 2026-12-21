@@ -22,6 +22,7 @@ import { kiesParen } from "./paren.mjs";
 import { prijsdalingen, afgeslotenWeken, dagenTerug, rss, DREMPEL as DALING_DREMPEL } from "./prijsdalingen.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
+import { verbergVerouderd } from "./rebor-feed.mjs";
 
 // Dezelfde prijslogica en iconen als de browser gebruikt, zodat een
 // batterijpagina nooit een ander bedrag of ander icoon toont dan de vergelijker.
@@ -144,6 +145,11 @@ for (const b of data.batterijen || []) {
    staan op de site; zie kern/scripts/zichtbaar.mjs. Vanaf hier ziet het hele
    script alleen die lijst: de kaarten, de tellingen, de vergelijkingen en de
    sitemap. De browser krijgt dezelfde lijst via data/site/batterijen.json. */
+/* Een winkel met verberg_na_dagen (Rebor, prijzen uit een feed) verdwijnt bij
+   een product zodra die prijs langer niet bevestigd is; zie scripts/rebor-feed.mjs. */
+for (const v of verbergVerouderd(data.batterijen || [], data.winkels, VANDAAG)) {
+  console.log(`  ~ ${v.id} @ ${v.winkel}: prijs van ${v.datum || "onbekend"} te oud, niet getoond`);
+}
 const { zichtbaar: ZICHTBAAR, verborgen: VERBORGEN } = verdeel(data.batterijen || [], VANDAAG);
 data.batterijen = ZICHTBAAR;
 for (const { product, reden } of VERBORGEN) console.log(`  ~ ${product.id} staat er niet op: ${reden}`);
@@ -469,18 +475,31 @@ function teKoop(product) {
  * Daarmee is de oude lijst "Verkrijgbaar bij" opgegaan in deze tabel. */
 /* Label en retourvoorwaarden van een winkel uit data.winkels, als platte tekst
  * (de winkeltabel zet hem zelf in een <small>). */
-function winkelToelichting(naam) {
-  const w = (data.winkels || {})[naam];
-  if (!w) return "";
-  return [w.label, w.retour ? `retour: ${w.retour}` : ""].filter(Boolean).join(" · ");
+function winkelToelichting(a) {
+  return Kaart.winkelInfoDelen(a).join(" · ");
 }
 
 /* De winkeltabel komt uit kern/assets/prijsgrafiek.js, die ook zonnestroommaatje
  * gebruikt. Commissielinks krijgen hier "sponsored nofollow noopener"; dat
  * gebeurt na het opbouwen, zodat de gedeelde code en de andere site gelijk blijven. */
 function metAffiliateRel(html) {
-  return html.replace(/rel="noopener sponsored"/g, 'rel="sponsored nofollow noopener"');
+  return html.replace(/rel="noopener sponsored"/g, 'rel="sponsored nofollow noopener"').replace(
+    /<a href="([^"]*)" target="_blank" rel="noopener">/g,
+    (heel, url) => (NOFOLLOW_HOSTS.has(hostVan(url)) ? `<a href="${url}" target="_blank" rel="nofollow noopener">` : heel),
+  );
 }
+
+/* Winkels zonder commissie die toch "nofollow" krijgen (data.winkels[].nofollow,
+   zoals Rebor). De gedeelde winkeltabel kent alleen "noopener" en "noopener
+   sponsored"; hier wordt dat per winkeldomein rechtgezet. */
+function hostVan(url) {
+  try {
+    return new URL(String(url).replace(/&amp;/g, "&")).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+const NOFOLLOW_HOSTS = new Set(Object.values(data.winkels || {}).filter((w) => w && w.nofollow && w.url).map((w) => hostVan(w.url)));
 
 function winkelRijen(product) {
   return (product.aanbiedingen || []).filter((a) => a && a.winkel && !a.is_richtprijs).map((a) => ({
@@ -490,7 +509,7 @@ function winkelRijen(product) {
     leverbaar: !Prijs.nietLeverbaar(a),
     prijs: Prijs.nietLeverbaar(a) ? null : Prijs.vergelijkPrijs(a),
     datum: a.datum,
-    toelichting: [winkelToelichting(a.winkel), a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
+    toelichting: [winkelToelichting(a), a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
   }));
 }
 
