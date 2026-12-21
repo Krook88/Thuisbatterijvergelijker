@@ -38,6 +38,8 @@ const AANBIEDING_VELDEN = new Set([
   "winkel", "url", "prijs_eur", "datum", "btw_inbegrepen", "omvat",
   "prijs_controle", "prijs_controle_reden", "niet_leverbaar", "niet_leverbaar_door",
   "niet_leverbaar_reden", "weg_sinds", "afwijking", "prijs_route", "prijs_variant", "ean", "affiliate_url",
+  // Alleen uit een productfeed (batterijmaatje, Rebor): zie sites/batterijmaatje/scripts/rebor-feed.mjs.
+  "bron", "mpn", "verzending_eur", "levertijd",
 ]);
 
 const ROUTES = new Set([
@@ -90,10 +92,13 @@ export function controleerAanbieding(o, site) {
   if ("btw_inbegrepen" in o && o.btw_inbegrepen !== false) fout.push("btw_inbegrepen mag alleen false zijn (of weg)");
   if ("niet_leverbaar" in o && o.niet_leverbaar !== true) fout.push("niet_leverbaar mag alleen true zijn (of weg)");
   if ("niet_leverbaar_door" in o) {
-    if (!["voorraad", "pagina weg", "prijs wijkt af"].includes(o.niet_leverbaar_door)) fout.push(`niet_leverbaar_door onbekend (${JSON.stringify(o.niet_leverbaar_door)})`);
+    if (!["voorraad", "pagina weg", "prijs wijkt af", "feed"].includes(o.niet_leverbaar_door)) fout.push(`niet_leverbaar_door onbekend (${JSON.stringify(o.niet_leverbaar_door)})`);
     if (o.niet_leverbaar !== true) fout.push("niet_leverbaar_door zonder niet_leverbaar");
   }
   if ("weg_sinds" in o && !isDatum(o.weg_sinds)) fout.push("weg_sinds is geen JJJJ-MM-DD");
+  if ("bron" in o && o.bron !== "feed") fout.push(`bron mag alleen "feed" zijn`);
+  if ("verzending_eur" in o && !(typeof o.verzending_eur === "number" && o.verzending_eur >= 0)) fout.push("verzending_eur is geen bedrag");
+  if (o.niet_leverbaar_door === "feed" && o.bron !== "feed") fout.push('niet_leverbaar_door "feed" zonder bron "feed"');
   if ("afwijking" in o) {
     const a = o.afwijking;
     if (!a || typeof a.prijs !== "number" || !isDatum(a.sinds) || !isDatum(a.laatst) || !Number.isInteger(a.runs)) fout.push("afwijking moet { prijs, sinds, laatst, runs } zijn");

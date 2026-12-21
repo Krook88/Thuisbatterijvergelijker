@@ -26,6 +26,18 @@
       "levertijd": "binnen 1 week",
       "retour": "14 dagen bedenktijd, retourkosten voor de klant (tot ca. €90)",
       "proef_tot": "2027-03-03"
+    },
+    "Rebor": {
+      "id": "rebor",
+      "url": "https://www.shop-rebor.com",
+      "bedrijf": "Rebor B.V.",
+      "logo": null,
+      "affiliate": false,
+      "nofollow": true,
+      "feed": "https://rebor-google-feed.rborro49.workers.dev/vergelijker-nl.xml",
+      "verberg_na_dagen": 7,
+      "verzending": "per product uit de feed; meestal pallet € 83,49 per bestelling, lichte producten tot 35 kg € 22,99",
+      "retour": "14 dagen bedenktijd, retourkosten voor de klant; vooraf contact opnemen (gevaarlijke stoffen)"
     }
   },
   "batterijen": [
@@ -392,6 +404,16 @@
           "affiliate_url": "https://partner.bol.com/click/click?p=1&t=url&s=1532448&f=TXL&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fanker-solix-solarbank-3-e2700-pro-2-688wh-thuisbatterij-voor-zonnepanelen-thuisbatterij-met-stekker-plug-and-play%2F9300000233342584%2F&name=anker-solix-solarbank-3-pro&subid=batterijmaatje",
           "ean": "0194644233945",
           "niet_leverbaar": true
+        },
+        {
+          "winkel": "Rebor",
+          "prijs_eur": 1047,
+          "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-2-688-kwh-capaciteit",
+          "datum": "2026-12-21",
+          "bron": "feed",
+          "mpn": "A17C53Z1",
+          "verzending_eur": 22.99,
+          "levertijd": "1-2 werkdagen"
         }
       ],
       "totaalprijs_van_eur": 1099,
@@ -414,23 +436,83 @@
         },
         {
           "kwh": 5.38,
-          "opbouw": "+ 1 uitbreidingsaccu"
+          "opbouw": "+ 1 uitbreidingsaccu",
+          "aanbiedingen": [
+            {
+              "winkel": "Rebor",
+              "prijs_eur": 1908,
+              "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-5-376-kwh-opslag-capaciteit",
+              "datum": "2026-12-21",
+              "bron": "feed",
+              "mpn": "SB3-PRO-5K",
+              "verzending_eur": 83.49,
+              "levertijd": "1-2 werkdagen"
+            }
+          ]
         },
         {
           "kwh": 8.07,
-          "opbouw": "+ 2 uitbreidingsaccus"
+          "opbouw": "+ 2 uitbreidingsaccus",
+          "aanbiedingen": [
+            {
+              "winkel": "Rebor",
+              "prijs_eur": 2770,
+              "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-8-064-kwh-opslag-capaciteit",
+              "datum": "2026-12-21",
+              "bron": "feed",
+              "mpn": "SB3-PRO-8K",
+              "verzending_eur": 83.49,
+              "levertijd": "1-2 werkdagen"
+            }
+          ]
         },
         {
           "kwh": 10.76,
-          "opbouw": "+ 3 uitbreidingsaccus"
+          "opbouw": "+ 3 uitbreidingsaccus",
+          "aanbiedingen": [
+            {
+              "winkel": "Rebor",
+              "prijs_eur": 3631,
+              "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-10-752-kwh-opslag-capaciteit",
+              "datum": "2026-12-21",
+              "bron": "feed",
+              "mpn": "SB3-PRO-10K",
+              "verzending_eur": 83.49,
+              "levertijd": "1-2 werkdagen"
+            }
+          ]
         },
         {
           "kwh": 13.45,
-          "opbouw": "+ 4 uitbreidingsaccus"
+          "opbouw": "+ 4 uitbreidingsaccus",
+          "aanbiedingen": [
+            {
+              "winkel": "Rebor",
+              "prijs_eur": 4493,
+              "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-13-44-kwh-opslag-capaciteit",
+              "datum": "2026-12-21",
+              "bron": "feed",
+              "mpn": "SB3-PRO-13K",
+              "verzending_eur": 83.49,
+              "levertijd": "1-2 werkdagen"
+            }
+          ]
         },
         {
           "kwh": 16.14,
-          "opbouw": "+ 5 uitbreidingsaccus"
+          "opbouw": "+ 5 uitbreidingsaccus",
+          "aanbiedingen": [
+            {
+              "winkel": "Rebor",
+              "prijs_eur": 5354,
+              "url": "https://www.shop-rebor.com/products/anker-solix-solarbank-3-e2700-pro-plug-and-play-opslag-met-3600w-pv-input-en-16-128-kwh-opslag-capaciteit",
+              "datum": "2026-12-21",
+              "bron": "feed",
+              "mpn": "SB3-PRO-16K",
+              "verzending_eur": 83.49,
+              "levertijd": "1-2 werkdagen"
+            }
+          ]
         }
       ]
     },
@@ -1375,6 +1457,16 @@
           "prijs_eur": 1650,
           "url": "https://thuisaccuwebshop.nl/product/dyness-powerbox-g2-1024-kwh/",
           "datum": "2026-12-21"
+        },
+        {
+          "winkel": "Rebor",
+          "prijs_eur": 1718,
+          "url": "https://www.shop-rebor.com/products/dyness-powerbox-g2-10-24kwh",
+          "datum": "2026-12-21",
+          "bron": "feed",
+          "mpn": "Powerbox-10.24",
+          "verzending_eur": 83.49,
+          "levertijd": "1-2 werkdagen"
         }
       ],
       "totaalprijs_van_eur": 7000,
@@ -4161,6 +4253,16 @@
           "prijs_eur": 1979,
           "url": "https://multi-solar.nl/products/dyness-powerbrick-plus-16-07-kwh-thuisbatterij-51-2v",
           "datum": "2026-12-21"
+        },
+        {
+          "winkel": "Rebor",
+          "prijs_eur": 1906,
+          "url": "https://www.shop-rebor.com/products/dyness-powerbrick-plus-16-07kwh-thuisbatterij",
+          "datum": "2026-12-21",
+          "bron": "feed",
+          "mpn": "Powerbrick-Plus-16.07",
+          "verzending_eur": 83.49,
+          "levertijd": "1-2 werkdagen"
         }
       ],
       "totaalprijs_van_eur": null,
