@@ -1,10 +1,16 @@
 {
-  "bijgewerkt": "2026-12-20",
+  "bijgewerkt": "2026-12-21",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-20",
       "soort": "onbereikbaar",
       "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: fetch failed",
+      "bevestigd": true
+    },
+    "onbereikbaar|homewizard-plug-in-battery|HomeWizard shop": {
+      "sinds": "2026-12-21",
+      "soort": "onbereikbaar",
+      "tekst": "homewizard-plug-in-battery @ HomeWizard shop: HTTP 404",
       "bevestigd": false
     },
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
@@ -25,46 +31,28 @@
       "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 → €1599 (+128%)",
       "bevestigd": true
     },
-    "te controleren|hoymiles-hibattery-4020-ac@16,08kwh|Voltbaas": {
-      "sinds": "2026-12-19",
-      "soort": "te controleren",
-      "tekst": "hoymiles-hibattery-4020-ac@16,08kwh @ Voltbaas: €3549 → €1119 (-68%)",
-      "bevestigd": true
-    },
-    "te controleren|tsun-solartrunk-msu2000|MediaMarkt": {
-      "sinds": "2026-12-18",
-      "soort": "te controleren",
-      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €549 → €380 (-31%)",
-      "bevestigd": true
-    },
-    "verouderd|dyness-powerbox-g2|Zonnige Winkel": {
-      "sinds": "2026-12-19",
-      "soort": "verouderd",
-      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (72 dagen)",
-      "bevestigd": true
-    },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (36 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (37 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (35 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (36 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (47 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (48 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (38 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (39 dagen)",
       "bevestigd": true
     },
     "zonder bron|hoymiles-hibattery-4020-x|?": {
@@ -84,24 +72,6 @@
       "soort": "geweigerd",
       "tekst": "aeg-solarcube-48 @ AH Voordeelshop: HTTP 403",
       "bevestigd": true
-    },
-    "zonder prijs|dyness-powerbox-g2|Thuisaccu Webshop": {
-      "sinds": "2026-12-20",
-      "soort": "zonder bedrag",
-      "tekst": "dyness-powerbox-g2 @ Thuisaccu Webshop: geen leesbaar bedrag",
-      "bevestigd": false
-    },
-    "zonder prijs|dyness-powerbrick-plus|NKON": {
-      "sinds": "2026-12-19",
-      "soort": "geweigerd",
-      "tekst": "dyness-powerbrick-plus @ NKON: HTTP 403",
-      "bevestigd": true
-    },
-    "zonder prijs|indevolt-solidflex-3000|Thuisbatterij.nl": {
-      "sinds": "2026-12-20",
-      "soort": "zonder bedrag",
-      "tekst": "indevolt-solidflex-3000 @ Thuisbatterij.nl: geen leesbaar bedrag",
-      "bevestigd": false
     },
     "zonder prijs|jackery-solarvault-3-pro-max-ac@15,12kwh|Voltbaas": {
       "sinds": "2026-12-09",
@@ -138,12 +108,6 @@
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@7,68kwh @ Multi Solar: geen leesbaar bedrag",
       "bevestigd": true
-    },
-    "zonder prijs|marstek-venus-e-3|Thuisbatterij.nl": {
-      "sinds": "2026-12-20",
-      "soort": "zonder bedrag",
-      "tekst": "marstek-venus-e-3 @ Thuisbatterij.nl: geen leesbaar bedrag",
-      "bevestigd": false
     }
   }
 }
