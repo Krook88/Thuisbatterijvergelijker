@@ -141,7 +141,9 @@
     return basis + (basis.includes("?") ? (/[?&]$/.test(basis) ? "" : "&") : "?") + param + (anker !== undefined ? "#" + anker : "");
   }
 
-  /* Wat er bij een winkel zichtbaar hoort te staan, als losse stukjes tekst:
+  /* Niet op de prijskaarten zelf (die tonen alleen winkel en prijs); wel op de
+     batterijpagina's, via de generator.
+     Wat er bij een winkel zichtbaar hoort te staan, als losse stukjes tekst:
      het label en de retourvoorwaarden uit data.winkels, en de verzendkosten
      en levertijd van deze aanbieding als die er per product bij staan (de
      feed van Rebor levert ze). Verzendkosten tellen op deze site voor geen
@@ -493,7 +495,7 @@
     const uit = { beste, vergelijk: p.prijs, perKwh: Math.round(p.prijs / kwh), kwh, link: null, winkelHtml: "" };
     if (p.soort === "winkel" && p.aanbieding) {
       uit.link = p.aanbieding;
-      uit.winkelHtml = `bij ${escapeHtml(winkelNaam(p.aanbieding))}${winkelInfoHtml(p.aanbieding)}`;
+      uit.winkelHtml = `bij ${escapeHtml(winkelNaam(p.aanbieding))}`;
     } else if (p.soort === "samengesteld") {
       uit.link = beste;
       const uitleg = `Basis ${eurFmt.format(p.basis)}${beste && beste.winkel ? ` bij ${winkelNaam(beste)}` : ""} plus ${p.aantal} × ${p.uitbreiding} à ${eurFmt.format(Prijs.vergelijkPrijs(p.aanbieding))} bij ${winkelNaam(p.aanbieding)}`;
@@ -557,7 +559,7 @@
           : `<span class="regel-bedrag cijfer${vergelijk !== null ? "" : " bedrag-onbekend"}">${vergelijk !== null ? eurFmt.format(vergelijk) : "Op aanvraag"}</span>`}
         ${perKwh ? `<span class="regel-per cijfer">${eurFmt.format(perKwh)} per kWh opslag</span>` : ""}
         ${k.winkelHtml === null && perOpgeslagenKwhTekst(b) ? `<span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</span>` : ""}
-        ${k.winkelHtml !== null ? (k.winkelHtml ? `<span class="regel-winkel">${k.winkelHtml}</span>` : "") : beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</span>` : ""}
+        ${k.winkelHtml !== null ? (k.winkelHtml ? `<span class="regel-winkel">${k.winkelHtml}</span>` : "") : beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}</span>` : ""}
         ${ouderdomHtml(b)}
         ${beste && beste.url ? "" : `<a class="regel-details" href="batterij/${encodeURIComponent(b.id)}.html" aria-label="Alle details van de ${escapeHtml(naamVan(b))}">details</a>`}
       </div>
@@ -732,7 +734,7 @@
         ${rendementHtml(b) ? `<dt>Rendement heen en terug</dt><dd>${rendementHtml(b)}</dd>` : ""}
         ${b.fase ? `<dt>Aansluiting</dt><dd>${escapeHtml(faseTekst(b))}</dd>` : ""}
         ${b.app ? `<dt>App</dt><dd>${escapeHtml(b.app)}</dd>` : ""}
-        ${(b.aanbiedingen || []).length ? `<dt>Verkrijgbaar bij</dt><dd><ul class="winkel-lijst">${opPrijs(b.aanbiedingen).map((a) => `<li><span>${escapeHtml(winkelNaam(a))}${winkelInfoHtml(a)}</span><span>${typeof a.prijs_eur === "number" ? `<b>${eurFmt.format(a.prijs_eur)}</b>` : "prijs bij de winkel"}${Prijs.isOmgerekend(a) ? " <small>excl. btw</small>" : ""}${a.omvat ? ` <small>${escapeHtml(a.omvat)}</small>` : ""} &nbsp;<a href="${escapeHtml(koopUrl(a))}" target="_blank" rel="${koopRel(a)}">bekijk</a></span></li>`).join("")}</ul></dd>` : ""}
+        ${(b.aanbiedingen || []).length ? `<dt>Verkrijgbaar bij</dt><dd><ul class="winkel-lijst">${opPrijs(b.aanbiedingen).map((a) => `<li><span>${escapeHtml(winkelNaam(a))}</span><span>${typeof a.prijs_eur === "number" ? `<b>${eurFmt.format(a.prijs_eur)}</b>` : "prijs bij de winkel"}${Prijs.isOmgerekend(a) ? " <small>excl. btw</small>" : ""}${a.omvat ? ` <small>${escapeHtml(a.omvat)}</small>` : ""} &nbsp;<a href="${escapeHtml(koopUrl(a))}" target="_blank" rel="${koopRel(a)}">bekijk</a></span></li>`).join("")}</ul></dd>` : ""}
         ${b.product_url ? `<dt>Productinformatie</dt><dd><a href="${escapeHtml(b.product_url)}" target="_blank" rel="noopener">${escapeHtml(productpaginaTekst(b))}</a></dd>` : ""}
         ${b.prijs_datum ? `<dd class="datum-stempel prijs-gecontroleerd">Prijs gecontroleerd: ${escapeHtml(datumNL(b.prijs_datum))}</dd>` : ""}
       </div>
@@ -743,7 +745,7 @@
           ${perKwh ? `<div class="prijs-per-kwh"${Prijs.capaciteitToelichting(b) ? ` title="Per kWh: ${Prijs.capaciteitToelichting(b)}"` : ""}>${eurFmt.format(perKwh)} per kWh opslag</div>` : ""}
           ${!andereMaat && perOpgeslagenKwhTekst(b) ? `<div class="prijs-per-kwh" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</div>` : ""}
           ${ouderdomHtml(b)}
-          ${andereMaat ? (k.winkelHtml ? `<div class="prijs-winkel">${k.winkelHtml}</div>` : "") : beste && beste.is_richtprijs ? `<div class="prijs-winkel">richtprijs; op dit moment geen winkel met deze batterij</div>` : beste && beste.winkel ? `<div class="prijs-winkel">bij ${escapeHtml(winkelNaam(beste))}${winkelInfoHtml(beste)}</div>` : ""}
+          ${andereMaat ? (k.winkelHtml ? `<div class="prijs-winkel">${k.winkelHtml}</div>` : "") : beste && beste.is_richtprijs ? `<div class="prijs-winkel">richtprijs; op dit moment geen winkel met deze batterij</div>` : beste && beste.winkel ? `<div class="prijs-winkel">bij ${escapeHtml(winkelNaam(beste))}</div>` : ""}
           ${omgerekend ? `<div class="prijs-let-op">De winkel toont ${eurFmt.format(beste.prijs_eur)} <b>excl. btw</b>. Hierboven staat het bedrag incl. btw, zodat het te vergelijken is met de andere batterijen.</div>` : ""}
           ${!andereMaat && beste && beste.omvat && b.richtprijs_eur ? `<div class="prijs-let-op">Deze winkelprijs is <b>${escapeHtml(beste.omvat)}</b>; de richtprijs van ${eurFmt.format(b.richtprijs_eur)} dekt meer. Het verschil is dus geen korting.</div>` : ""}
           ${b.prijs_omvat ? `<div class="prijs-winkel prijs-dekt">${escapeHtml(b.prijs_omvat)}</div>` : ""}
