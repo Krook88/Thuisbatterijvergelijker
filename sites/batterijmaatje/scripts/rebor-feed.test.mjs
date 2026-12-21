@@ -12,12 +12,14 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import {
-  leesFeed, koppel, verwerkFeed, markeerVerouderd, verbergVerouderd, leesKoppeling, levertijdTekst, bedrag, haalFeed, WINKEL,
+  leesFeed, koppel, verwerkFeed, markeerVerouderd, verbergVerouderd, leesKoppeling, levertijdTekst, bedrag, haalFeed, geldigeLink, WINKEL,
 } from "./rebor-feed.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -174,7 +176,7 @@ test("haalFeed: een HTTP-fout of time-out wordt een fout met reden", async () =>
   await assert.rejects(haalFeed("https://x", { fetcher: async () => { throw new TypeError("fetch failed"); } }), /fetch failed/);
 });
 
-test("data: Rebor-winkel zonder commissie, met nofollow en zichtbare retourvoorwaarden", () => {
+test("data: Rebor-winkel zonder commissie, met nofollow en retourvoorwaarden in de data", () => {
   const data = JSON.parse(readFileSync(resolve(ROOT, "data/batterijen.json"), "utf8"));
   const w = data.winkels.Rebor;
   assert.equal(w.affiliate, false);
@@ -193,15 +195,138 @@ test("data: Rebor-winkel zonder commissie, met nofollow en zichtbare retourvoorw
   for (const [mpn, doel] of k) assert.ok(ids.has(doel.id), `koppeling ${mpn} wijst naar onbekend model ${doel.id}`);
 });
 
-test("kaart: Rebor-link krijgt nofollow noopener, verzending en retour staan erbij", () => {
+test("kaart: Rebor-link krijgt nofollow noopener", () => {
   const Kaart = require("../assets/kaart.js");
-  Kaart.zetWinkels({ Rebor: { nofollow: true, retour: "14 dagen bedenktijd" }, Gewoon: {} });
-  const a = { winkel: "Rebor", url: "https://www.shop-rebor.com/p", verzending_eur: 83.49, levertijd: "2-5 werkdagen" };
+  Kaart.zetWinkels({ Rebor: { nofollow: true }, Gewoon: {} });
+  const a = { winkel: "Rebor", url: "https://www.shop-rebor.com/p" };
   assert.equal(Kaart.koopRel(a), "nofollow noopener");
   assert.equal(Kaart.koopRel({ winkel: "Gewoon", url: "https://a.nl" }), "noopener");
   assert.equal(Kaart.koopRel({ winkel: "Rebor", url: "x", affiliate_url: "x?ref=1" }), "sponsored nofollow noopener");
-  const info = Kaart.winkelInfoHtml(a);
-  assert.match(info, /verzending €\s?83,49/);
-  assert.match(info, /levertijd 2-5 werkdagen/);
-  assert.match(info, /retour: 14 dagen bedenktijd/);
+});
+
+test("uitverkocht telt ook als de prijs geweigerd wordt of ontbreekt", () => {
+  for (const o of [{ prijs: "500.00 EUR" }, { prijs: "" }]) {
+    const data = { batterijen: [batterij()] };
+    verwerkFeed(data, leesFeed(feed(item())), koppeling, { vandaag: "2026-12-20" });
+    verwerkFeed(data, leesFeed(feed(item({ ...o, beschikbaar: "out of stock" }), item({ id: "2", mpn: "Z" }))), koppeling, { vandaag: "2026-12-21", beslis: () => false });
+    const a = data.batterijen[0].aanbiedingen.find((x) => x.winkel === WINKEL);
+    assert.equal(a.niet_leverbaar, true);
+    assert.equal(a.prijs_eur, 1906);
+  }
+});
+
+test("een gekoppeld product zonder prijs is niet uit de feed verdwenen", () => {
+  const data = { batterijen: [batterij()] };
+  verwerkFeed(data, leesFeed(feed(item())), koppeling, { vandaag: "2026-12-20" });
+  const v = verwerkFeed(data, leesFeed(feed(item({ prijs: "" }), item({ id: "2", mpn: "Z" }))), koppeling, { vandaag: "2026-12-21" });
+  assert.equal(v.uitFeed.length, 0);
+  assert.equal(data.batterijen[0].aanbiedingen.find((x) => x.winkel === WINKEL).niet_leverbaar, undefined);
+});
+
+test("alleen een https-link naar shop-rebor.com komt in de data", () => {
+  assert.ok(geldigeLink("https://www.shop-rebor.com/products/x"));
+  for (const l of ["http://www.shop-rebor.com/x", "javascript:alert(1)", "https://shop-rebor.com.kwaad.nl/x", "https://kwaad.nl/shop-rebor.com", "", null]) assert.ok(!geldigeLink(l), String(l));
+  const data = { batterijen: [batterij()] };
+  const items = leesFeed(feed(item()));
+  items[0].link = "https://kwaad.nl/x";
+  const v = verwerkFeed(data, items, koppeling, { vandaag: "2026-12-21" });
+  assert.equal(v.overgeslagen.length, 1);
+  assert.equal(data.batterijen[0].aanbiedingen.length, 1);
+});
+
+test("een GTIN die bij een maat staat, koppelt aan die maat", () => {
+  const b = batterij();
+  b.maten = [{ kwh: 30, aanbiedingen: [{ winkel: "X", ean: "1234567890123" }] }];
+  const k = koppel(leesFeed(feed(item({ mpn: "Q", gtin: "1234567890123" }))), [b], new Map());
+  assert.equal(k.gekoppeld[0].maat_kwh, 30);
+  const strijdig = koppel(leesFeed(feed(item({ gtin: "1234567890123" }))), [b], koppeling);
+  assert.equal(strijdig.gekoppeld.length, 0);
+});
+
+test("een actieprijs telt alleen binnen zijn looptijd", () => {
+  const met = (looptijd) => leesFeed(feed(item().replace("<g:availability>", `<g:sale_price>1700 EUR</g:sale_price>${looptijd ? `<g:sale_price_effective_date>${looptijd}</g:sale_price_effective_date>` : ""}<g:availability>`)), new Date("2026-12-21T12:00:00Z"))[0].prijs_eur;
+  assert.equal(met(null), 1700);
+  assert.equal(met("2026-12-01T00:00+0100/2026-12-31T23:59+0100"), 1700);
+  assert.equal(met("2026-11-01T00:00+0100/2026-11-30T23:59+0100"), 1905.75);
+  assert.equal(met("onleesbaar"), 1905.75);
+});
+
+test("verzending van een ander land telt niet, en een lege levertijd is onbekend", () => {
+  const [de] = leesFeed(feed(item().replace("<g:country>NL", "<g:country>DE")));
+  assert.equal(de.verzending_eur, null);
+  const [leeg] = leesFeed(feed(item({ min: "", max: "" })));
+  assert.equal(levertijdTekst(leeg.transit_min, leeg.transit_max), null);
+});
+
+test("gewijzigd telt alleen echte wijzigingen", () => {
+  const data = { batterijen: [batterij()] };
+  const keer = (o) => verwerkFeed(data, leesFeed(feed(item(o))), koppeling, { vandaag: "2026-12-21" }).gewijzigd;
+  assert.deepEqual([keer(), keer(), keer({ prijs: "1890 EUR" })], [1, 0, 1]);
+});
+
+/* De prijscontrole zelf staat in update-prices.mjs. Die draait hier echt, in
+   een kopie van scripts/ en data/, met de feed als data-adres. */
+function draaiPrijsupdate({ xml, kapot = false, pas = () => {} }) {
+  const map = mkdtempSync(resolve(tmpdir(), "rebor-"));
+  try {
+    for (const d of ["scripts", "data"]) cpSync(resolve(ROOT, d), resolve(map, d), { recursive: true });
+    const pad = resolve(map, "data/batterijen.json");
+    const data = JSON.parse(readFileSync(pad, "utf8"));
+    data.winkels.Rebor.feed = `data:text/xml,${encodeURIComponent(xml)}`;
+    for (const b of data.batterijen) {
+      b.aanbiedingen = (b.aanbiedingen || []).filter((a) => a.winkel !== WINKEL);
+      for (const m of b.maten || []) if (m.aanbiedingen) m.aanbiedingen = m.aanbiedingen.filter((a) => a.winkel !== WINKEL);
+    }
+    const vind = (d, id) => d.batterijen.find((b) => b.id === id);
+    pas(vind(data, "dyness-powerbrick-plus"), vind(data, "anker-solix-solarbank-3-pro"));
+    writeFileSync(pad, JSON.stringify(data));
+    if (kapot) writeFileSync(resolve(map, "data/rebor-koppeling.json"), "{kapot");
+    const env = { ...process.env };
+    delete env.GITHUB_STEP_SUMMARY;
+    delete env.GITHUB_OUTPUT;
+    const uit = spawnSync(process.execPath, [resolve(map, "scripts/update-prices.mjs"), "--alleen-feed"], { encoding: "utf8", env });
+    const na = JSON.parse(readFileSync(pad, "utf8"));
+    return { uit, dyness: vind(na, "dyness-powerbrick-plus"), anker: vind(na, "anker-solix-solarbank-3-pro") };
+  } finally {
+    rmSync(map, { recursive: true, force: true });
+  }
+}
+const vanRebor = (lijst) => (lijst || []).find((a) => a.winkel === WINKEL);
+const markt = (d) => { d.aanbiedingen = [{ winkel: "X", prijs_eur: 1925, url: "https://x.nl/", datum: "2026-12-21" }]; };
+
+test("prijsupdate: een kapotte koppellijst wordt gemeld en laat de run niet crashen", () => {
+  const { uit } = draaiPrijsupdate({ xml: feed(item()), kapot: true });
+  assert.equal(uit.status, 0, uit.stderr);
+  assert.match(uit.stdout, /niet te lezen/);
+});
+
+test("prijsupdate: een nieuwe prijs ver van de markt komt niet op de site, een gewone wel", () => {
+  const fout = draaiPrijsupdate({ xml: feed(item({ prijs: "1.00 EUR" })), pas: markt });
+  assert.equal(fout.uit.status, 0, fout.uit.stderr);
+  assert.equal(vanRebor(fout.dyness.aanbiedingen), undefined);
+  assert.match(fout.uit.stdout, /niet overgenomen/);
+  const goed = draaiPrijsupdate({ xml: feed(item()), pas: markt });
+  assert.equal(vanRebor(goed.dyness.aanbiedingen).prijs_eur, 1906);
+});
+
+test("prijsupdate: de markt wordt incl. btw vergeleken", () => {
+  // 1500 excl. btw is 1815 incl.; tegen 1500 zou 1906 buiten de marge vallen.
+  const r = draaiPrijsupdate({ xml: feed(item()), pas: (d) => { markt(d); Object.assign(d.aanbiedingen[0], { prijs_eur: 1500, btw_inbegrepen: false }); } });
+  assert.equal(vanRebor(r.dyness.aanbiedingen).prijs_eur, 1906);
+});
+
+test("prijsupdate: een set wordt niet met de losse basisunit vergeleken", () => {
+  // Derde run met dezelfde nieuwe prijs; de basisunit kost ongeveer 1.000 euro.
+  const r = draaiPrijsupdate({
+    xml: feed(item({ mpn: "SB3-PRO-16K", prijs: "3900 EUR" })),
+    pas: (_, a) => {
+      a.maten.find((m) => m.kwh === 16.14).aanbiedingen = [
+        { winkel: WINKEL, prijs_eur: 5354, url: "https://www.shop-rebor.com/p", datum: "2026-12-18", bron: "feed", afwijking: { prijs: 3900, sinds: "2026-12-18", laatst: "2026-12-19", runs: 2 } },
+        { winkel: "X", prijs_eur: 4000, url: "https://x.nl/", datum: "2026-12-21" },
+      ];
+    },
+  });
+  const set = vanRebor(r.anker.maten.find((m) => m.kwh === 16.14).aanbiedingen);
+  assert.equal(set.prijs_eur, 3900);
+  assert.equal(set.niet_leverbaar, undefined);
 });
