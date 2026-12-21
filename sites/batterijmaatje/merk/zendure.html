@@ -63,14 +63,14 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261211a" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261211a" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261211a">
+  <link rel="preload" href="/assets/maatlat.css?v=20261221b" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261221b" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261221b">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261211a"></script>
+  <script defer src="/assets/teller.js?v=20261221b"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -136,7 +136,7 @@
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>Per kWh opslag is de <a href="/batterij/zendure-solarflow-3000-mix-ac.html">Zendure SolarFlow 3000 Mix AC+ (8 kWh)</a> de voordeligste van Zendure, met € 214 per kWh. Dat is plek 5 van de 57 batterijen met een actuele prijs; de mediaan van de hele vergelijker is € 365.</li>
+    <li>Per kWh opslag is de <a href="/batterij/zendure-solarflow-3000-mix-ac.html">Zendure SolarFlow 3000 Mix AC+ (8 kWh)</a> de voordeligste van Zendure, met € 214 per kWh. Dat is plek 5 van de 57 batterijen met een actuele prijs; de mediaan van de hele vergelijker is € 367.</li>
     <li>De Koppel-score loopt van 1 tot 3 van de 6 punten. Die score telt Homey, Home Assistant en sturen op een dynamisch contract.</li>
     <li>5 van de 6 leveren noodstroom bij een stroomstoring. Van 1 heb ik het niet kunnen vaststellen.</li>
     <li>Garantie 10 jaar, bij 2 niet opgegeven.</li>
@@ -167,8 +167,8 @@
       <tr>
         <td><a href="/batterij/zendure-solarflow-4000-mix-ac.html"><b>Zendure SolarFlow 4000 Mix AC+ (8 kWh)</b></a></td>
         <td class="niet-afbreken">8 kWh</td>
-        <td class="niet-afbreken"><b>€ 2.177</b><br><small>bij TechPunt</small></td>
-        <td class="niet-afbreken">€ 272</td>
+        <td class="niet-afbreken"><b>€ 2.169</b><br><small>bij TechPunt</small></td>
+        <td class="niet-afbreken">€ 271</td>
         <td class="niet-afbreken"><b>3/6</b></td>
         <td>Ja</td>
         <td>Stekker, 1-fase</td>
@@ -211,7 +211,7 @@
       </tr></tbody>
   </table>
   </div>
-  <p class="datum-stempel">Gesorteerd op prijs per kWh opslag, incl. btw. Staat er "bruto" bij de capaciteit, dan geeft de fabrikant alleen de pakketmaat op en ligt de bruikbare maat lager. Prijzen dagelijks gecontroleerd, laatst op 20 december 2026.</p>
+  <p class="datum-stempel">Gesorteerd op prijs per kWh opslag, incl. btw. Staat er "bruto" bij de capaciteit, dan geeft de fabrikant alleen de pakketmaat op en ligt de bruikbare maat lager. Prijzen dagelijks gecontroleerd, laatst op 21 december 2026.</p>
 
   <h2>Twee naast elkaar</h2>
   <ul>
@@ -239,6 +239,6 @@
   </div>
 </footer>
 
-<script src="/assets/nav.js?v=20261211a" defer></script>
+<script src="/assets/nav.js?v=20261221b" defer></script>
 </body>
 </html>

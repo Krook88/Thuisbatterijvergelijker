@@ -22,6 +22,7 @@ import { kiesParen } from "./paren.mjs";
 import { prijsdalingen, afgeslotenWeken, dagenTerug, rss, DREMPEL as DALING_DREMPEL } from "./prijsdalingen.mjs";
 import * as Uitleg from "./uitleg.mjs";
 import { deelbeeldMaker, delenHtml } from "./delen.mjs";
+import { verbergVerouderd } from "./rebor-feed.mjs";
 
 // Dezelfde prijslogica en iconen als de browser gebruikt, zodat een
 // batterijpagina nooit een ander bedrag of ander icoon toont dan de vergelijker.
@@ -144,6 +145,11 @@ for (const b of data.batterijen || []) {
    staan op de site; zie kern/scripts/zichtbaar.mjs. Vanaf hier ziet het hele
    script alleen die lijst: de kaarten, de tellingen, de vergelijkingen en de
    sitemap. De browser krijgt dezelfde lijst via data/site/batterijen.json. */
+/* Een winkel met verberg_na_dagen (Rebor, prijzen uit een feed) verdwijnt bij
+   een product zodra die prijs langer niet bevestigd is; zie scripts/rebor-feed.mjs. */
+for (const v of verbergVerouderd(data.batterijen || [], data.winkels, VANDAAG)) {
+  console.log(`  ~ ${v.id} @ ${v.winkel}: prijs van ${v.datum || "onbekend"} te oud, niet getoond`);
+}
 const { zichtbaar: ZICHTBAAR, verborgen: VERBORGEN } = verdeel(data.batterijen || [], VANDAAG);
 data.batterijen = ZICHTBAAR;
 for (const { product, reden } of VERBORGEN) console.log(`  ~ ${product.id} staat er niet op: ${reden}`);
@@ -205,7 +211,7 @@ function uitbreidingenHtml(b) {
   for (const u of lijst) {
     for (const a of Kaart.opPrijs(u.aanbiedingen.filter((x) => x && x.url && !Prijs.nietLeverbaar(x) && typeof x.prijs_eur === "number"))) {
       const prijs = Prijs.vergelijkPrijs(a);
-      rijen.push(`<tr><td>${esc(u.naam)}</td><td class="getal">${nl(u.kwh)} kWh</td><td><a href="${esc(Kaart.koopUrl(a))}" target="_blank" rel="${Kaart.koopRel(a)}">${esc(Kaart.winkelNaam(a))}</a>${Kaart.winkelInfoHtml(a)}</td><td class="getal"><b>${eur(prijs)}</b></td><td class="getal">${eur(Math.round(prijs / u.kwh))}</td><td>${a.datum ? esc(datumKort(a.datum)) : ""}</td></tr>`);
+      rijen.push(`<tr><td>${esc(u.naam)}</td><td class="getal">${nl(u.kwh)} kWh</td><td><a href="${esc(Kaart.koopUrl(a))}" target="_blank" rel="${Kaart.koopRel(a)}">${esc(Kaart.winkelNaam(a))}</a></td><td class="getal"><b>${eur(prijs)}</b></td><td class="getal">${eur(Math.round(prijs / u.kwh))}</td><td>${a.datum ? esc(datumKort(a.datum)) : ""}</td></tr>`);
     }
   }
   const uitleg = lijst.map((u) => `${esc(u.naam)} voegt ${nl(u.kwh)} kWh toe${u.max_per_unit ? `, tot ${u.max_per_unit} per unit` : ""}`).join("; ");
@@ -245,7 +251,7 @@ function matenTabelHtml(b) {
         metWinkel = true;
         if (p.aanbieding.affiliate_url) metCommissie = true;
         prijsCel = `<a href="${esc(Kaart.koopUrl(p.aanbieding))}" target="_blank" rel="${Kaart.koopRel(p.aanbieding)}">${eur(p.prijs)}</a>`;
-        herkomst = `bij ${esc(Kaart.winkelNaam(p.aanbieding))}${Kaart.winkelInfoHtml(p.aanbieding)}${p.aanbieding.datum ? `, ${esc(datumKort(p.aanbieding.datum))}` : ""}`;
+        herkomst = `bij ${esc(Kaart.winkelNaam(p.aanbieding))}${p.aanbieding.datum ? `, ${esc(datumKort(p.aanbieding.datum))}` : ""}`;
       } else if (p.soort === "samengesteld") {
         samengesteld = true;
         herkomst = `<span title="Basis ${esc(eur(p.basis))} plus ${p.aantal} &times; ${esc(p.uitbreiding)}">samengesteld</span>`;
@@ -467,20 +473,31 @@ function teKoop(product) {
  * artikel niet meer voert staat erin, zonder link (die wees bij zo'n winkel
  * naar een 404 of de homepage) maar met de prijs die hij het laatst vroeg.
  * Daarmee is de oude lijst "Verkrijgbaar bij" opgegaan in deze tabel. */
-/* Label en retourvoorwaarden van een winkel uit data.winkels, als platte tekst
- * (de winkeltabel zet hem zelf in een <small>). */
-function winkelToelichting(naam) {
-  const w = (data.winkels || {})[naam];
-  if (!w) return "";
-  return [w.label, w.retour ? `retour: ${w.retour}` : ""].filter(Boolean).join(" · ");
-}
+/* Winkelvoorwaarden (verzending, levertijd, retour) staan niet in deze tabel:
+ * die is voor prijzen. Ze staan nergens op de site (ook niet op de kaarten of
+ * de batterijpagina's); ze blijven wel in de data. */
 
 /* De winkeltabel komt uit kern/assets/prijsgrafiek.js, die ook zonnestroommaatje
  * gebruikt. Commissielinks krijgen hier "sponsored nofollow noopener"; dat
  * gebeurt na het opbouwen, zodat de gedeelde code en de andere site gelijk blijven. */
 function metAffiliateRel(html) {
-  return html.replace(/rel="noopener sponsored"/g, 'rel="sponsored nofollow noopener"');
+  return html.replace(/rel="noopener sponsored"/g, 'rel="sponsored nofollow noopener"').replace(
+    /<a href="([^"]*)" target="_blank" rel="noopener">/g,
+    (heel, url) => (NOFOLLOW_HOSTS.has(hostVan(url)) ? `<a href="${url}" target="_blank" rel="nofollow noopener">` : heel),
+  );
 }
+
+/* Winkels zonder commissie die toch "nofollow" krijgen (data.winkels[].nofollow,
+   zoals Rebor). De gedeelde winkeltabel kent alleen "noopener" en "noopener
+   sponsored"; hier wordt dat per winkeldomein rechtgezet. */
+function hostVan(url) {
+  try {
+    return new URL(String(url).replace(/&amp;/g, "&")).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+const NOFOLLOW_HOSTS = new Set(Object.values(data.winkels || {}).filter((w) => w && w.nofollow && w.url).map((w) => hostVan(w.url)));
 
 function winkelRijen(product) {
   return (product.aanbiedingen || []).filter((a) => a && a.winkel && !a.is_richtprijs).map((a) => ({
@@ -490,7 +507,7 @@ function winkelRijen(product) {
     leverbaar: !Prijs.nietLeverbaar(a),
     prijs: Prijs.nietLeverbaar(a) ? null : Prijs.vergelijkPrijs(a),
     datum: a.datum,
-    toelichting: [winkelToelichting(a.winkel), a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
+    toelichting: [a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
   }));
 }
 
@@ -767,7 +784,6 @@ ${NAV_HTML}
 
   <div class="info-kader">
     ${beste ? `<div class="info-prijs">${eur(Prijs.vergelijkPrijs(beste))} <span class="info-prijs-bron">incl. btw ${beste.is_richtprijs ? "(richtprijs; op dit moment geen winkel met deze batterij)" : `bij ${esc(Kaart.winkelNaam(beste))}`}${perKwh ? ` · ${eur(perKwh)} per kWh opslag` : ""}</span></div>${ouderdomHtml(b)}${Prijs.prijsToelichting(beste) ? `<div class="prijs-let-op">${esc(Prijs.prijsToelichting(beste))}</div>` : ""}` : "<div><b>Prijs op aanvraag</b></div>"}
-    ${beste && Kaart.winkelInfoHtml(beste) ? `<div class="info-dekking">${esc(Kaart.winkelNaam(beste))}:${Kaart.winkelInfoHtml(beste)}</div>` : ""}
     ${b.prijs_omvat ? `<div class="info-dekking">Deze prijs dekt: ${esc(b.prijs_omvat)}</div>` : ""}
     <div class="info-totaal" title="${esc(b.totaalprijs_toelichting || "")}">Compleet gebruiksklaar (indicatie): <b>${totaal || "op aanvraag"}</b></div>
     <p class="info-acties">

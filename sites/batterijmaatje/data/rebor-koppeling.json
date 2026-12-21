@@ -1,0 +1,42 @@
+{
+  "toelichting": "Welke MPN uit de productfeed van Rebor bij welk model op batterijmaatje hoort. Alleen met de hand nagekeken koppelingen; twijfel = niet opnemen. maat_kwh alleen als het feedproduct een andere maat is dan capaciteit_kwh van het model (die maat moet in maten[] bestaan). Gelezen door scripts/rebor-feed.mjs.",
+  "koppelingen": {
+    "Powerbrick-Plus-16.07": {
+      "id": "dyness-powerbrick-plus",
+      "toelichting": "Dyness PowerBrick Plus 16,07 kWh nominaal (15,27 kWh bruikbaar), 51,2 V"
+    },
+    "Powerbox-10.24": {
+      "id": "dyness-powerbox-g2",
+      "toelichting": "Dyness Powerbox G2 10,24 kWh nominaal (9,73 kWh bruikbaar); GTIN 6975334551587"
+    },
+    "A17C53Z1": {
+      "id": "anker-solix-solarbank-3-pro",
+      "toelichting": "Anker SOLIX Solarbank 3 E2700 Pro basisunit (2,69 kWh); zelfde EAN als de bol-aanbieding (0194644233945)"
+    },
+    "SB3-PRO-5K": {
+      "id": "anker-solix-solarbank-3-pro",
+      "maat_kwh": 5.38,
+      "toelichting": "Solarbank 3 E2700 Pro met 1 uitbreidingsaccu('s); feed noemt 5.376 kWh"
+    },
+    "SB3-PRO-8K": {
+      "id": "anker-solix-solarbank-3-pro",
+      "maat_kwh": 8.07,
+      "toelichting": "Solarbank 3 E2700 Pro met 2 uitbreidingsaccu('s); feed noemt 8.064 kWh"
+    },
+    "SB3-PRO-10K": {
+      "id": "anker-solix-solarbank-3-pro",
+      "maat_kwh": 10.76,
+      "toelichting": "Solarbank 3 E2700 Pro met 3 uitbreidingsaccu('s); feed noemt 10.752 kWh"
+    },
+    "SB3-PRO-13K": {
+      "id": "anker-solix-solarbank-3-pro",
+      "maat_kwh": 13.45,
+      "toelichting": "Solarbank 3 E2700 Pro met 4 uitbreidingsaccu('s); feed noemt 13.44 kWh"
+    },
+    "SB3-PRO-16K": {
+      "id": "anker-solix-solarbank-3-pro",
+      "maat_kwh": 16.14,
+      "toelichting": "Solarbank 3 E2700 Pro met 5 uitbreidingsaccu('s); feed noemt 16.128 kWh"
+    }
+  }
+}
