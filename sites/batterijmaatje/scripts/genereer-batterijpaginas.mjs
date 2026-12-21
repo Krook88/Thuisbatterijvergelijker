@@ -473,11 +473,8 @@ function teKoop(product) {
  * artikel niet meer voert staat erin, zonder link (die wees bij zo'n winkel
  * naar een 404 of de homepage) maar met de prijs die hij het laatst vroeg.
  * Daarmee is de oude lijst "Verkrijgbaar bij" opgegaan in deze tabel. */
-/* Label en retourvoorwaarden van een winkel uit data.winkels, als platte tekst
- * (de winkeltabel zet hem zelf in een <small>). */
-function winkelToelichting(a) {
-  return Kaart.winkelInfoDelen(a).join(" · ");
-}
+/* Winkelvoorwaarden (verzending, levertijd, retour) staan niet in deze tabel:
+ * die is voor prijzen. Ze staan bij de winkel op de kaarten (Kaart.winkelInfoHtml). */
 
 /* De winkeltabel komt uit kern/assets/prijsgrafiek.js, die ook zonnestroommaatje
  * gebruikt. Commissielinks krijgen hier "sponsored nofollow noopener"; dat
@@ -509,7 +506,7 @@ function winkelRijen(product) {
     leverbaar: !Prijs.nietLeverbaar(a),
     prijs: Prijs.nietLeverbaar(a) ? null : Prijs.vergelijkPrijs(a),
     datum: a.datum,
-    toelichting: [winkelToelichting(a), a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
+    toelichting: [a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
   }));
 }
 
