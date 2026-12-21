@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-20",
+  "bijgewerkt": "2026-12-21",
   "punten": {
     "onbereikbaar|itho-amber-95|Installmat": {
       "sinds": "2026-12-03",
@@ -34,19 +34,19 @@
     "verouderd|daikin-altherma-3|KliMate": {
       "sinds": "2026-09-22",
       "soort": "verouderd",
-      "tekst": "daikin-altherma-3 @ KliMate: €5414 (110 dagen)",
+      "tekst": "daikin-altherma-3 @ KliMate: €5414 (111 dagen)",
       "bevestigd": true
     },
     "verouderd|toshiba-estia-r290|Intercool": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (78 dagen)",
+      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (79 dagen)",
       "bevestigd": true
     },
     "verouderd|vaillant-arotherm-plus|richtprijs": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (78 dagen)",
+      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (79 dagen)",
       "bevestigd": true
     },
     "zonder prijs|daikin-altherma-3|KliMate": {
