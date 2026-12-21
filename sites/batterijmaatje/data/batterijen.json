@@ -5194,7 +5194,7 @@
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (bij 25 °C)",
-      "opmerkingen": "Eén kast van 86 kg met 10 kWh aan cellen, ruim twee keer de Venus E 3.0, en 3,6 kW laden en ontladen. Dat vermogen haal je alleen op een eigen groep; in het stopcontact is het 800 W, net als bij de kleinere Venus-modellen. Marstek noemt 90% ontladingsdiepte, dus ik reken met 9 kWh bruikbaar. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus E ook de Max ondersteunen, vond ik nergens bevestigd. Marstek.nl meldde op 6 december 2026 levering begin januari 2027.",
+      "opmerkingen": "Eén kast van 86 kg met 10 kWh aan cellen, ruim twee keer de Venus E 3.0, en 3,6 kW laden en ontladen. Dat vermogen haal je alleen op een eigen groep; in het stopcontact is het 800 W, net als bij de kleinere Venus-modellen. Marstek noemt 90% ontladingsdiepte, dus ik reken met 9 kWh bruikbaar. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus E ook de Max ondersteunen, vond ik nergens bevestigd. Marstek.nl meldde op 6 december 2026 levering begin januari 2027. Voltbaas heeft hem op 20 december 2026 op voorraad, met als vroegste leverdatum 11 januari 2027. Van 19 december 2026 tot en met 3 januari 2027 geeft Voltbaas een eenmalige code van 250 euro korting als je hun actiepost op Facebook of Instagram liket en reageert met #Voltbaas; de code komt per privébericht. De prijs hier is zonder die code.",
       "product_url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
       "aanbiedingen": [
         {
@@ -5219,6 +5219,13 @@
           "datum": "2026-12-21",
           "prijs_route": "bij variant",
           "prijs_variant": "10,05 kWh"
+        },
+        {
+          "winkel": "Voltbaas",
+          "prijs_eur": 2498,
+          "url": "https://voltbaas.nl/shop/marstek-venus-e-max.html",
+          "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-max.html?ref=Batterijmaatje",
+          "datum": "2026-12-20"
         }
       ],
       "totaalprijs_van_eur": 2399,
