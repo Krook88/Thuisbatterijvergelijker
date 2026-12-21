@@ -474,7 +474,7 @@ function teKoop(product) {
  * naar een 404 of de homepage) maar met de prijs die hij het laatst vroeg.
  * Daarmee is de oude lijst "Verkrijgbaar bij" opgegaan in deze tabel. */
 /* Winkelvoorwaarden (verzending, levertijd, retour) staan niet in deze tabel:
- * die is voor prijzen. Ze staan bij de winkel op de kaarten (Kaart.winkelInfoHtml). */
+ * die is voor prijzen. Ook de prijskaarten tonen ze niet. */
 
 /* De winkeltabel komt uit kern/assets/prijsgrafiek.js, die ook zonnestroommaatje
  * gebruikt. Commissielinks krijgen hier "sponsored nofollow noopener"; dat
