@@ -211,7 +211,7 @@ function uitbreidingenHtml(b) {
   for (const u of lijst) {
     for (const a of Kaart.opPrijs(u.aanbiedingen.filter((x) => x && x.url && !Prijs.nietLeverbaar(x) && typeof x.prijs_eur === "number"))) {
       const prijs = Prijs.vergelijkPrijs(a);
-      rijen.push(`<tr><td>${esc(u.naam)}</td><td class="getal">${nl(u.kwh)} kWh</td><td><a href="${esc(Kaart.koopUrl(a))}" target="_blank" rel="${Kaart.koopRel(a)}">${esc(Kaart.winkelNaam(a))}</a>${Kaart.winkelInfoHtml(a)}</td><td class="getal"><b>${eur(prijs)}</b></td><td class="getal">${eur(Math.round(prijs / u.kwh))}</td><td>${a.datum ? esc(datumKort(a.datum)) : ""}</td></tr>`);
+      rijen.push(`<tr><td>${esc(u.naam)}</td><td class="getal">${nl(u.kwh)} kWh</td><td><a href="${esc(Kaart.koopUrl(a))}" target="_blank" rel="${Kaart.koopRel(a)}">${esc(Kaart.winkelNaam(a))}</a></td><td class="getal"><b>${eur(prijs)}</b></td><td class="getal">${eur(Math.round(prijs / u.kwh))}</td><td>${a.datum ? esc(datumKort(a.datum)) : ""}</td></tr>`);
     }
   }
   const uitleg = lijst.map((u) => `${esc(u.naam)} voegt ${nl(u.kwh)} kWh toe${u.max_per_unit ? `, tot ${u.max_per_unit} per unit` : ""}`).join("; ");
@@ -251,7 +251,7 @@ function matenTabelHtml(b) {
         metWinkel = true;
         if (p.aanbieding.affiliate_url) metCommissie = true;
         prijsCel = `<a href="${esc(Kaart.koopUrl(p.aanbieding))}" target="_blank" rel="${Kaart.koopRel(p.aanbieding)}">${eur(p.prijs)}</a>`;
-        herkomst = `bij ${esc(Kaart.winkelNaam(p.aanbieding))}${Kaart.winkelInfoHtml(p.aanbieding)}${p.aanbieding.datum ? `, ${esc(datumKort(p.aanbieding.datum))}` : ""}`;
+        herkomst = `bij ${esc(Kaart.winkelNaam(p.aanbieding))}${p.aanbieding.datum ? `, ${esc(datumKort(p.aanbieding.datum))}` : ""}`;
       } else if (p.soort === "samengesteld") {
         samengesteld = true;
         herkomst = `<span title="Basis ${esc(eur(p.basis))} plus ${p.aantal} &times; ${esc(p.uitbreiding)}">samengesteld</span>`;
@@ -474,7 +474,8 @@ function teKoop(product) {
  * naar een 404 of de homepage) maar met de prijs die hij het laatst vroeg.
  * Daarmee is de oude lijst "Verkrijgbaar bij" opgegaan in deze tabel. */
 /* Winkelvoorwaarden (verzending, levertijd, retour) staan niet in deze tabel:
- * die is voor prijzen. Ook de prijskaarten tonen ze niet. */
+ * die is voor prijzen. Ze staan nergens op de site (ook niet op de kaarten of
+ * de batterijpagina's); ze blijven wel in de data. */
 
 /* De winkeltabel komt uit kern/assets/prijsgrafiek.js, die ook zonnestroommaatje
  * gebruikt. Commissielinks krijgen hier "sponsored nofollow noopener"; dat
@@ -783,7 +784,6 @@ ${NAV_HTML}
 
   <div class="info-kader">
     ${beste ? `<div class="info-prijs">${eur(Prijs.vergelijkPrijs(beste))} <span class="info-prijs-bron">incl. btw ${beste.is_richtprijs ? "(richtprijs; op dit moment geen winkel met deze batterij)" : `bij ${esc(Kaart.winkelNaam(beste))}`}${perKwh ? ` · ${eur(perKwh)} per kWh opslag` : ""}</span></div>${ouderdomHtml(b)}${Prijs.prijsToelichting(beste) ? `<div class="prijs-let-op">${esc(Prijs.prijsToelichting(beste))}</div>` : ""}` : "<div><b>Prijs op aanvraag</b></div>"}
-    ${beste && Kaart.winkelInfoHtml(beste) ? `<div class="info-dekking">${esc(Kaart.winkelNaam(beste))}:${Kaart.winkelInfoHtml(beste)}</div>` : ""}
     ${b.prijs_omvat ? `<div class="info-dekking">Deze prijs dekt: ${esc(b.prijs_omvat)}</div>` : ""}
     <div class="info-totaal" title="${esc(b.totaalprijs_toelichting || "")}">Compleet gebruiksklaar (indicatie): <b>${totaal || "op aanvraag"}</b></div>
     <p class="info-acties">
