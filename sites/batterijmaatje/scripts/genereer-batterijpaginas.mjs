@@ -2037,13 +2037,33 @@ function contractenPagina() {
   const peil = lijst.map((l) => l.dynamisch.peildatum).sort()[0];
   const peilTekst = new Date(`${peil}-15T12:00:00Z`).toLocaleDateString("nl-NL", { month: "long", year: "numeric", timeZone: "UTC" });
   const commissie = lijst.some((l) => l.dynamisch.affiliate_url);
-  const link = (l) => {
+  // Voorbeelden om mee te beginnen; wie zijn jaarnota erbij heeft vult zelf in.
+  const snel = [["Zonder zonnepanelen", 2500, 0], ["Met zonnepanelen", A, T], ["Panelen en een batterij", 1500, 1000]];
+  const terug = (d) => (d.teruglever_plus_per_kwh ? `beursprijs + ${ct(d.teruglever_plus_per_kwh)}` : "beursprijs") + (d.bonus ? " en een bonus" : "");
+  const kaart = ({ l, kosten }, i) => {
     const d = l.dynamisch;
-    return `<a href="${esc(d.affiliate_url || d.bron)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}" style="display:inline-block;padding:var(--ruimte-4) 0">${esc(l.naam)}</a>`;
-  };
-  const terug = (d) => {
-    const basis = d.teruglever_plus_per_kwh ? `beursprijs + ${ct(d.teruglever_plus_per_kwh)}` : "beursprijs";
-    return basis + (d.bonus ? ", met bonus" : "");
+    return `
+    <li class="contract-kaart" data-id="${esc(l.id)}">
+      <div class="contract-kop">
+        <h3>${esc(l.naam)}</h3>
+        <span class="badge ja" data-laagste${i === 0 ? "" : " hidden"}>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>${Contracten.bedrag(kosten)}</b> <span>${d.vaste_kosten_maand == null ? "tarief niet gevonden" : "per jaar, boven op de stroomprijs"}</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:${Contracten.balk(kosten, rijen)}%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>${d.vaste_kosten_maand == null ? "onbekend" : eur2(d.vaste_kosten_maand)}</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>${d.opslag_per_kwh == null ? "onbekend" : ct(d.opslag_per_kwh)}</dd></div>
+        <div><dt>Terugleveren</dt><dd>${terug(d)}</dd></div>
+        <div><dt>Opzeggen</dt><dd>${d.opzeggen ? esc(d.opzeggen) : "niet gevonden"}</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> ${esc(d.batterij.charAt(0).toUpperCase() + d.batterij.slice(1))}.</p>
+      <div class="contract-voet">
+        <a class="knop" href="${esc(d.affiliate_url || d.afsluit_url)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}">Naar ${esc(l.naam)} ${Iconen.svg("pijl-rechts")}</a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>${d.bonus ? `Bonus bij terugleveren van ${esc(d.bonus)}. ` : ""}${esc(d.kanttekening)} <a href="${esc(d.bron)}" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>`;
   };
 
   const titel = "Dynamische energiecontracten vergelijken voor je thuisbatterij";
@@ -2099,44 +2119,31 @@ ${NAV_HTML}
   <h1>Dynamische energiecontracten vergelijken</h1>
   <p class="datum-stempel">Tarieven met de hand nagekeken in ${peilTekst}, bij de leverancier zelf</p>
 
-  <p class="intro">De beursprijs is bij elke leverancier gelijk. Het verschil zit in het vaste bedrag per maand, de opslag per kWh en wat je bij terugleveren krijgt. Hieronder staan ${lijst.length} contracten met de tarieven van nu en de wijzigingen die voor 1 januari 2027 zijn aangekondigd, zonder saldering.</p>
+  <p class="intro">Welke leverancier is voor jou het voordeligst? De stroomprijs zelf is overal gelijk. Vul je verbruik in en je ziet wat ${lijst.length} leveranciers daar per jaar bovenop rekenen, met de tarieven die vanaf 1 januari 2027 bekend zijn.</p>
 
-  <h2>Reken met je eigen verbruik</h2>
-  <p>Beide getallen staan op je jaarnota. Heb je straks een batterij, dan worden ze allebei lager, want je gebruikt meer zonnestroom zelf.</p>
-  <p>
-    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${A}"> kWh per jaar</label><br>
+  <section class="contract-invoer" aria-label="Je verbruik">
+    <div class="contract-snel" role="group" aria-label="Voorbeelden">${snel.map(([naam, a, t]) => `
+      <button type="button" class="aansluit-knop" data-contract-afname="${a}" data-contract-terug="${t}" aria-pressed="${a === A && t === T}">${naam}</button>`).join("")}
+    </div>
+    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${A}"> kWh per jaar</label>
     <label class="dagmaat-invoer">Teruglevering overdag <input id="contractTerug" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${T}"> kWh per jaar</label>
-  </p>
+    <p class="datum-stempel">Beide getallen staan op je jaarnota. De knoppen zijn voorbeelden.</p>
+  </section>
+
+  <h2>Van goedkoop naar duur</h2>
   <p class="datum-stempel" id="contractStatus" role="status">Berekend met ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar.</p>
-  <div class="tabel-wrap" tabindex="0" role="region" aria-label="Dynamische energiecontracten">
-  <table class="vergelijk-tabel compact" id="contractTabel">
-    <thead><tr><th>Leverancier</th><th>Kosten per jaar</th><th>Vast per maand</th><th>Opslag per kWh</th><th>Terugleveren</th><th>Opzeggen</th></tr></thead>
-    <tbody>${rijen.map(({ l, kosten }) => `
-      <tr data-id="${esc(l.id)}">
-        <td><b>${link(l)}</b></td>
-        <td class="niet-afbreken"><b data-kosten>${Contracten.bedrag(kosten)}</b></td>
-        <td class="niet-afbreken">${l.dynamisch.vaste_kosten_maand == null ? "onbekend" : eur2(l.dynamisch.vaste_kosten_maand)}</td>
-        <td class="niet-afbreken">${l.dynamisch.opslag_per_kwh == null ? "onbekend" : ct(l.dynamisch.opslag_per_kwh)}</td>
-        <td>${terug(l.dynamisch)}</td>
-        <td>${l.dynamisch.opzeggen ? esc(l.dynamisch.opzeggen) : "niet gevonden"}</td>
-      </tr>`).join("")}</tbody>
-  </table>
-  </div>
-  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment; de voorwaarden staan onderaan. De volgorde is van laag naar hoog en is niet te koop.</p>
-${commissie ? `  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>\n` : ""}
-  <h2>Wat doet de leverancier met je batterij?</h2>
-  <ul>${lijst.map((l) => `
-    <li><b>${esc(l.naam)}</b> ${esc(l.dynamisch.batterij.replace(/^geen/, "heeft voor zover ik kon nagaan geen").replace(/ gevonden$/, ""))}.</li>`).join("")}
-  </ul>
+${commissie ? `  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>\n` : ""}  <ol class="contract-lijst" id="contractLijst">${rijen.map(kaart).join("")}
+  </ol>
+  <p>Afsluiten doe je bij de leverancier zelf, op zijn eigen site. De volgorde hierboven gaat alleen over kosten en is niet te koop.</p>
+
+  <h2>Zo reken ik</h2>
+  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment.</p>
+
+  <h2>Heb je een thuisbatterij?</h2>
   <p>Stuurt je batterij zelf op uurprijzen, dan heb je die aansturing niet nodig en werkt elk contract uit de tabel. Welke modellen dat kunnen, staat bij <a href="/${DYNAMISCH_BESTAND}">thuisbatterij met een dynamisch contract</a>.</p>
 
 ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
   <p>${v.antwoord}</p>`).join("\n\n")}
-
-  <h2>Kanttekeningen per leverancier</h2>
-  <ul class="bron-lijst">${lijst.map((l) => `
-    <li><b>${esc(l.naam)}.</b> ${l.dynamisch.bonus ? `Bonus bij terugleveren van ${esc(l.dynamisch.bonus)}. ` : ""}${esc(l.dynamisch.kanttekening)} <a href="${esc(l.dynamisch.bron)}" target="_blank" rel="nofollow noopener">Bron</a></li>`).join("")}
-  </ul>
 
   <h2>Verder rekenen</h2>
   <ul>

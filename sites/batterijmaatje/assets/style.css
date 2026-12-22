@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222a");
-@import url("vergelijker.css?v=20261222a");
+@import url("maatlat.css?v=20261222b");
+@import url("vergelijker.css?v=20261222b");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2176,3 +2176,28 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
    als één regel, en hier kies je welke maat de prijs toont. */
 .maat-keuze { display: block; white-space: nowrap; }
 .maat-select { max-width: 100%; min-height: 32px; padding: var(--ruimte-2) var(--ruimte-2) var(--ruimte-2) var(--ruimte-4); font: inherit; font-size: var(--tekst-15); font-weight: 600; border: 1px solid var(--kleur-rand); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); }
+
+/* Dynamische contracten vergelijken: het verbruik in een eigen paneel, en per
+   leverancier een kaart met de jaarkosten, een balkje en een knop. */
+.contract-invoer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ruimte-6); padding: var(--ruimte-20); border: 1px solid var(--kleur-rand); border-radius: var(--radius); background: var(--kleur-primair-licht); }
+.contract-invoer .datum-stempel { margin: 0; }
+.contract-snel { display: flex; flex-wrap: wrap; gap: var(--ruimte-6); margin-bottom: var(--ruimte-6); }
+.contract-snel .aansluit-knop { min-height: 44px; }
+.contract-snel [aria-pressed="true"] { background: var(--kleur-primair); border-color: var(--kleur-primair); color: var(--kleur-wit); }
+.contract-lijst { display: grid; gap: var(--ruimte-14); margin: var(--ruimte-14) 0 var(--ruimte-20); padding: 0; list-style: none; }
+.contract-kaart { padding: var(--ruimte-20); border: 1px solid var(--kleur-rand); border-radius: var(--radius); background: var(--kleur-wit); }
+.contract-kop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ruimte-10); }
+.contract-kop h3 { margin: 0; }
+.contract-kop [hidden] { display: none; }
+.contract-prijs { margin: var(--ruimte-4) 0; color: var(--kleur-tekst-licht); }
+.contract-prijs b { font-size: var(--tekst-28); color: var(--kleur-tekst); font-variant-numeric: tabular-nums; }
+.contract-balk { height: 6px; border-radius: var(--radius-mini); background: var(--kleur-rand); overflow: hidden; }
+.contract-balk span { display: block; height: 100%; background: var(--kleur-primair); transition: width 0.2s ease; }
+.contract-feiten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--ruimte-10) var(--ruimte-20); margin: var(--ruimte-14) 0; font-size: var(--tekst-15); }
+.contract-feiten dt { color: var(--kleur-tekst-licht); }
+.contract-feiten dd { margin: 0; font-weight: 600; }
+.contract-batterij { margin: 0 0 var(--ruimte-14); font-size: var(--tekst-15); }
+.contract-voet { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ruimte-10) var(--ruimte-20); }
+.contract-voet .knop { min-height: 44px; }
+.contract-voet details { flex: 1 1 16rem; font-size: var(--tekst-15); }
+.contract-voet summary { min-height: 44px; line-height: 44px; cursor: pointer; }

@@ -300,7 +300,8 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `teruglever_plus_max_kwh` | getal | tot hoeveel kWh per jaar die toeslag geldt |
 | `bonus`, `batterij`, `opzeggen`, `kanttekening` | tekst of `null` | een procentuele bonus staat alleen in de tekst en telt niet mee in de som |
 | `bron`, `peildatum` | URL, `"JJJJ-MM"` | |
-| `affiliate_url` | URL | commissielink; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
+| `afsluit_url` | URL | waar je het contract bekijkt of afsluit; de knop op de kaart gaat hierheen |
+| `affiliate_url` | URL | commissielink, vervangt `afsluit_url` op de knop; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
 
 ---
 

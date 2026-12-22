@@ -12,6 +12,7 @@ const bijId = (id) => lijst.find((l) => l.id === id).dynamisch;
 test("elke dynamische leverancier heeft contractgegevens met bron en peildatum", () => {
   for (const l of lijst) {
     assert.match(l.dynamisch?.bron || "", /^https:\/\//, l.id);
+    assert.match(l.dynamisch.afsluit_url || "", /^https:\/\//, l.id);
     assert.match(l.dynamisch.peildatum, /^\d{4}-\d{2}$/, l.id);
   }
 });
@@ -31,6 +32,12 @@ test("een onbekend tarief geeft geen bedrag en staat onderaan", () => {
 test("een commissielink verandert de volgorde niet", () => {
   const met = lijst.map((l) => ({ ...l, dynamisch: { ...l.dynamisch, affiliate_url: "https://voorbeeld.nl/" } })).reverse();
   assert.deepEqual(C.rangschik(met, 3000, 1000).map((r) => r.l.id), C.rangschik(lijst, 3000, 1000).map((r) => r.l.id));
+});
+test("het balkje van de duurste is vol en dat van een onbekend tarief leeg", () => {
+  const rijen = C.rangschik(lijst, 2500, 2000);
+  const breedtes = rijen.map((r) => C.balk(r.kosten, rijen));
+  assert.equal(Math.max(...breedtes), 100);
+  assert.equal(breedtes.at(-1), 0);
 });
 test("lege en onmogelijke invoer geeft een bruikbaar getal", () => {
   assert.equal(C.leesKwh("", 2500), 2500);

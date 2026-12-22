@@ -42,14 +42,14 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261222a" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261222a" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261222a">
+  <link rel="preload" href="/assets/maatlat.css?v=20261222b" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261222b" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261222b">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222a"></script>
+  <script defer src="/assets/teller.js?v=20261222b"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -114,80 +114,155 @@
   <h1>Dynamische energiecontracten vergelijken</h1>
   <p class="datum-stempel">Tarieven met de hand nagekeken in december 2026, bij de leverancier zelf</p>
 
-  <p class="intro">De beursprijs is bij elke leverancier gelijk. Het verschil zit in het vaste bedrag per maand, de opslag per kWh en wat je bij terugleveren krijgt. Hieronder staan 6 contracten met de tarieven van nu en de wijzigingen die voor 1 januari 2027 zijn aangekondigd, zonder saldering.</p>
+  <p class="intro">Welke leverancier is voor jou het voordeligst? De stroomprijs zelf is overal gelijk. Vul je verbruik in en je ziet wat 6 leveranciers daar per jaar bovenop rekenen, met de tarieven die vanaf 1 januari 2027 bekend zijn.</p>
 
-  <h2>Reken met je eigen verbruik</h2>
-  <p>Beide getallen staan op je jaarnota. Heb je straks een batterij, dan worden ze allebei lager, want je gebruikt meer zonnestroom zelf.</p>
-  <p>
-    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="30000" step="100" value="2500"> kWh per jaar</label><br>
+  <section class="contract-invoer" aria-label="Je verbruik">
+    <div class="contract-snel" role="group" aria-label="Voorbeelden">
+      <button type="button" class="aansluit-knop" data-contract-afname="2500" data-contract-terug="0" aria-pressed="false">Zonder zonnepanelen</button>
+      <button type="button" class="aansluit-knop" data-contract-afname="2500" data-contract-terug="2000" aria-pressed="true">Met zonnepanelen</button>
+      <button type="button" class="aansluit-knop" data-contract-afname="1500" data-contract-terug="1000" aria-pressed="false">Panelen en een batterij</button>
+    </div>
+    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="30000" step="100" value="2500"> kWh per jaar</label>
     <label class="dagmaat-invoer">Teruglevering overdag <input id="contractTerug" type="number" inputmode="numeric" min="0" max="30000" step="100" value="2000"> kWh per jaar</label>
-  </p>
-  <p class="datum-stempel" id="contractStatus" role="status">Berekend met 2.500 kWh afname en 2.000 kWh teruglevering per jaar.</p>
-  <div class="tabel-wrap" tabindex="0" role="region" aria-label="Dynamische energiecontracten">
-  <table class="vergelijk-tabel compact" id="contractTabel">
-    <thead><tr><th>Leverancier</th><th>Kosten per jaar</th><th>Vast per maand</th><th>Opslag per kWh</th><th>Terugleveren</th><th>Opzeggen</th></tr></thead>
-    <tbody>
-      <tr data-id="zonneplan">
-        <td><b><a href="https://www.zonneplan.nl/energie/zonnebonus" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">Zonneplan</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>€ 92</b></td>
-        <td class="niet-afbreken">€ 6,25</td>
-        <td class="niet-afbreken">€ 0,020</td>
-        <td>beursprijs + € 0,0165, met bonus</td>
-        <td>5 werkdagen, zonder boete</td>
-      </tr>
-      <tr data-id="tibber">
-        <td><b><a href="https://tibber.com/nl/energiecontract" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">Tibber</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>€ 129</b></td>
-        <td class="niet-afbreken">€ 6,99</td>
-        <td class="niet-afbreken">€ 0,018</td>
-        <td>beursprijs</td>
-        <td>geen opzegtermijn, zonder boete</td>
-      </tr>
-      <tr data-id="easyenergy">
-        <td><b><a href="https://www.easyenergy.com/klantenservice/onze-tarieven" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">easyEnergy</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>€ 138</b></td>
-        <td class="niet-afbreken">€ 7,00</td>
-        <td class="niet-afbreken">€ 0,02178</td>
-        <td>beursprijs</td>
-        <td>geen opzegtermijn, zonder boete</td>
-      </tr>
-      <tr data-id="anwb">
-        <td><b><a href="https://www.anwb.nl/energie/hoe-werkt-anwb-energie" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">ANWB Energie</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>€ 145</b></td>
-        <td class="niet-afbreken">€ 8,50</td>
-        <td class="niet-afbreken">€ 0,017</td>
-        <td>beursprijs</td>
-        <td>30 dagen, zonder boete</td>
-      </tr>
-      <tr data-id="nextenergy">
-        <td><b><a href="https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">NextEnergy</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>€ 148</b></td>
-        <td class="niet-afbreken">€ 7,99</td>
-        <td class="niet-afbreken">€ 0,021</td>
-        <td>beursprijs, met bonus</td>
-        <td>geen opzegtermijn</td>
-      </tr>
-      <tr data-id="frank">
-        <td><b><a href="https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen" target="_blank" rel="nofollow noopener" style="display:inline-block;padding:var(--ruimte-4) 0">Frank Energie</a></b></td>
-        <td class="niet-afbreken"><b data-kosten>onbekend</b></td>
-        <td class="niet-afbreken">onbekend</td>
-        <td class="niet-afbreken">onbekend</td>
-        <td>beursprijs, met bonus</td>
-        <td>niet gevonden</td>
-      </tr></tbody>
-  </table>
-  </div>
-  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment; de voorwaarden staan onderaan. De volgorde is van laag naar hoog en is niet te koop.</p>
+    <p class="datum-stempel">Beide getallen staan op je jaarnota. De knoppen zijn voorbeelden.</p>
+  </section>
 
-  <h2>Wat doet de leverancier met je batterij?</h2>
-  <ul>
-    <li><b>ANWB Energie</b> heeft voor zover ik kon nagaan geen eigen aansturing.</li>
-    <li><b>easyEnergy</b> heeft voor zover ik kon nagaan geen eigen aansturing.</li>
-    <li><b>Frank Energie</b> stuurt thuisbatterijen aan van onder meer AlphaESS, Sessy en Sigenergy.</li>
-    <li><b>NextEnergy</b> stuurt batterijen van gangbare merken aan; je model laat je bij de aanvraag controleren.</li>
-    <li><b>Tibber</b> stuurt de eigen Homevolt-batterij aan.</li>
-    <li><b>Zonneplan</b> stuurt de eigen Zonneplan-batterij aan; over stroom uit die batterij krijg je de zonnebonus niet.</li>
-  </ul>
+  <h2>Van goedkoop naar duur</h2>
+  <p class="datum-stempel" id="contractStatus" role="status">Berekend met 2.500 kWh afname en 2.000 kWh teruglevering per jaar.</p>
+  <ol class="contract-lijst" id="contractLijst">
+    <li class="contract-kaart" data-id="zonneplan">
+      <div class="contract-kop">
+        <h3>Zonneplan</h3>
+        <span class="badge ja" data-laagste>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>€ 92</b> <span>per jaar, boven op de stroomprijs</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:62%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>€ 6,25</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>€ 0,020</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs + € 0,0165 en een bonus</dd></div>
+        <div><dt>Opzeggen</dt><dd>5 werkdagen, zonder boete</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Stuurt de eigen Zonneplan-batterij aan; over stroom uit die batterij krijg je de zonnebonus niet.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://www.zonneplan.nl/energie/dynamisch-energiecontract" target="_blank" rel="nofollow noopener">Naar Zonneplan <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>Bonus bij terugleveren van 10% overdag, tot 7.500 kWh per jaar. De € 0,0165 per teruggeleverde kWh geldt alleen tussen zonsopkomst en zonsondergang. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026. <a href="https://www.zonneplan.nl/energie/zonnebonus" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+    <li class="contract-kaart" data-id="tibber">
+      <div class="contract-kop">
+        <h3>Tibber</h3>
+        <span class="badge ja" data-laagste hidden>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>€ 129</b> <span>per jaar, boven op de stroomprijs</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:87%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>€ 6,99</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>€ 0,018</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs</dd></div>
+        <div><dt>Opzeggen</dt><dd>geen opzegtermijn, zonder boete</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Stuurt de eigen Homevolt-batterij aan.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://tibber.com/nl/energiecontract" target="_blank" rel="nofollow noopener">Naar Tibber <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027. <a href="https://tibber.com/nl/energiecontract" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+    <li class="contract-kaart" data-id="easyenergy">
+      <div class="contract-kop">
+        <h3>easyEnergy</h3>
+        <span class="badge ja" data-laagste hidden>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>€ 138</b> <span>per jaar, boven op de stroomprijs</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:93%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>€ 7,00</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>€ 0,02178</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs</dd></div>
+        <div><dt>Opzeggen</dt><dd>geen opzegtermijn, zonder boete</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Geen eigen aansturing gevonden.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://www.easyenergy.com/" target="_blank" rel="nofollow noopener">Naar easyEnergy <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>Nu geldt de opslag over het maandsaldo van afname en teruglevering. Of dat na 1 januari 2027 zo blijft, zegt easyEnergy niet; ik reken over alle afname. <a href="https://www.easyenergy.com/klantenservice/onze-tarieven" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+    <li class="contract-kaart" data-id="anwb">
+      <div class="contract-kop">
+        <h3>ANWB Energie</h3>
+        <span class="badge ja" data-laagste hidden>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>€ 145</b> <span>per jaar, boven op de stroomprijs</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:97%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>€ 8,50</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>€ 0,017</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs</dd></div>
+        <div><dt>Opzeggen</dt><dd>30 dagen, zonder boete</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Geen eigen aansturing gevonden.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://www.anwb.nl/energie" target="_blank" rel="nofollow noopener">Naar ANWB Energie <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert. <a href="https://www.anwb.nl/energie/hoe-werkt-anwb-energie" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+    <li class="contract-kaart" data-id="nextenergy">
+      <div class="contract-kop">
+        <h3>NextEnergy</h3>
+        <span class="badge ja" data-laagste hidden>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>€ 148</b> <span>per jaar, boven op de stroomprijs</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:100%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>€ 7,99</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>€ 0,021</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs en een bonus</dd></div>
+        <div><dt>Opzeggen</dt><dd>geen opzegtermijn</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Stuurt batterijen van gangbare merken aan; je model laat je bij de aanvraag controleren.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://www.nextenergy.nl/" target="_blank" rel="nofollow noopener">Naar NextEnergy <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>Bonus bij terugleveren van 50% tussen 6:00 en 22:00, hooguit € 75 per jaar, alleen voor klanten zonder thuisbatterij. Een rekenvoorbeeld op dezelfde pagina gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan. <a href="https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+    <li class="contract-kaart" data-id="frank">
+      <div class="contract-kop">
+        <h3>Frank Energie</h3>
+        <span class="badge ja" data-laagste hidden>Laagste kosten</span>
+      </div>
+      <p class="contract-prijs"><b data-kosten>onbekend</b> <span>tarief niet gevonden</span></p>
+      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:0%"></span></div>
+      <dl class="contract-feiten">
+        <div><dt>Vast per maand</dt><dd>onbekend</dd></div>
+        <div><dt>Opslag per kWh</dt><dd>onbekend</dd></div>
+        <div><dt>Terugleveren</dt><dd>beursprijs en een bonus</dd></div>
+        <div><dt>Opzeggen</dt><dd>niet gevonden</dd></div>
+      </dl>
+      <p class="contract-batterij"><b>Thuisbatterij.</b> Stuurt thuisbatterijen aan van onder meer AlphaESS, Sessy en Sigenergy.</p>
+      <div class="contract-voet">
+        <a class="knop" href="https://www.frankenergie.nl/nl/aanmelden/samenstellen" target="_blank" rel="nofollow noopener">Naar Frank Energie <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+        <details><summary>Voorwaarden en bron</summary>
+          <p>Bonus bij terugleveren van ongeveer 15% overdag, met de dienst Slim Terugleveren. Het vaste bedrag en de opslag heb ik niet op de site van Frank zelf gevonden. Andere sites noemen € 7,25 per maand en € 0,0182 per kWh. <a href="https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen" target="_blank" rel="nofollow noopener">Bron</a></p>
+        </details>
+      </div>
+    </li>
+  </ol>
+  <p>Afsluiten doe je bij de leverancier zelf, op zijn eigen site. De volgorde hierboven gaat alleen over kosten en is niet te koop.</p>
+
+  <h2>Zo reken ik</h2>
+  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment.</p>
+
+  <h2>Heb je een thuisbatterij?</h2>
   <p>Stuurt je batterij zelf op uurprijzen, dan heb je die aansturing niet nodig en werkt elk contract uit de tabel. Welke modellen dat kunnen, staat bij <a href="/thuisbatterij-dynamisch-contract.html">thuisbatterij met een dynamisch contract</a>.</p>
 
   <h2>Welk dynamisch energiecontract is het goedkoopst?</h2>
@@ -195,16 +270,6 @@
 
   <h2>Krijg je een zonnebonus als je een thuisbatterij hebt?</h2>
   <p>Niet altijd. NextEnergy geeft de bonus van 50% alleen aan klanten zonder thuisbatterij. Zonneplan betaalt de bonus van 10% niet over stroom uit de eigen Zonneplan-batterij. Vraag het na voordat je overstapt om een bonus.</p>
-
-  <h2>Kanttekeningen per leverancier</h2>
-  <ul class="bron-lijst">
-    <li><b>ANWB Energie.</b> De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert. <a href="https://www.anwb.nl/energie/hoe-werkt-anwb-energie" target="_blank" rel="nofollow noopener">Bron</a></li>
-    <li><b>easyEnergy.</b> Nu geldt de opslag over het maandsaldo van afname en teruglevering. Of dat na 1 januari 2027 zo blijft, zegt easyEnergy niet; ik reken over alle afname. <a href="https://www.easyenergy.com/klantenservice/onze-tarieven" target="_blank" rel="nofollow noopener">Bron</a></li>
-    <li><b>Frank Energie.</b> Bonus bij terugleveren van ongeveer 15% overdag, met de dienst Slim Terugleveren. Het vaste bedrag en de opslag heb ik niet op de site van Frank zelf gevonden. Andere sites noemen € 7,25 per maand en € 0,0182 per kWh. <a href="https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen" target="_blank" rel="nofollow noopener">Bron</a></li>
-    <li><b>NextEnergy.</b> Bonus bij terugleveren van 50% tussen 6:00 en 22:00, hooguit € 75 per jaar, alleen voor klanten zonder thuisbatterij. Een rekenvoorbeeld op dezelfde pagina gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan. <a href="https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken" target="_blank" rel="nofollow noopener">Bron</a></li>
-    <li><b>Tibber.</b> De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027. <a href="https://tibber.com/nl/energiecontract" target="_blank" rel="nofollow noopener">Bron</a></li>
-    <li><b>Zonneplan.</b> Bonus bij terugleveren van 10% overdag, tot 7.500 kWh per jaar. De € 0,0165 per teruggeleverde kWh geldt alleen tussen zonsopkomst en zonsondergang. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026. <a href="https://www.zonneplan.nl/energie/zonnebonus" target="_blank" rel="nofollow noopener">Bron</a></li>
-  </ul>
 
   <h2>Verder rekenen</h2>
   <ul>
@@ -224,8 +289,8 @@
   </div>
 </footer>
 
-<script type="application/json" id="contractData">[{"id":"anwb","naam":"ANWB Energie","dynamisch":{"vaste_kosten_maand":8.5,"opslag_per_kwh":0.017,"opslag_zonder_terug_per_kwh":0.015,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"geen eigen aansturing gevonden","opzeggen":"30 dagen, zonder boete","kanttekening":"De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert.","bron":"https://www.anwb.nl/energie/hoe-werkt-anwb-energie","peildatum":"2026-12"}},{"id":"easyenergy","naam":"easyEnergy","dynamisch":{"vaste_kosten_maand":7,"opslag_per_kwh":0.02178,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"geen eigen aansturing gevonden","opzeggen":"geen opzegtermijn, zonder boete","kanttekening":"Nu geldt de opslag over het maandsaldo van afname en teruglevering. Of dat na 1 januari 2027 zo blijft, zegt easyEnergy niet; ik reken over alle afname.","bron":"https://www.easyenergy.com/klantenservice/onze-tarieven","peildatum":"2026-12"}},{"id":"frank","naam":"Frank Energie","dynamisch":{"vaste_kosten_maand":null,"opslag_per_kwh":null,"teruglever_plus_per_kwh":null,"bonus":"ongeveer 15% overdag, met de dienst Slim Terugleveren","batterij":"stuurt thuisbatterijen aan van onder meer AlphaESS, Sessy en Sigenergy","opzeggen":null,"kanttekening":"Het vaste bedrag en de opslag heb ik niet op de site van Frank zelf gevonden. Andere sites noemen € 7,25 per maand en € 0,0182 per kWh.","bron":"https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen","peildatum":"2026-12"}},{"id":"nextenergy","naam":"NextEnergy","dynamisch":{"vaste_kosten_maand":7.99,"opslag_per_kwh":0.021,"teruglever_plus_per_kwh":0,"bonus":"50% tussen 6:00 en 22:00, hooguit € 75 per jaar, alleen voor klanten zonder thuisbatterij","batterij":"stuurt batterijen van gangbare merken aan; je model laat je bij de aanvraag controleren","opzeggen":"geen opzegtermijn","kanttekening":"Een rekenvoorbeeld op dezelfde pagina gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan.","bron":"https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken","peildatum":"2026-12"}},{"id":"tibber","naam":"Tibber","dynamisch":{"vaste_kosten_maand":6.99,"opslag_per_kwh":0.018,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"stuurt de eigen Homevolt-batterij aan","opzeggen":"geen opzegtermijn, zonder boete","kanttekening":"De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027.","bron":"https://tibber.com/nl/energiecontract","peildatum":"2026-12"}},{"id":"zonneplan","naam":"Zonneplan","dynamisch":{"vaste_kosten_maand":6.25,"opslag_per_kwh":0.02,"teruglever_plus_per_kwh":0.0165,"teruglever_plus_max_kwh":7500,"bonus":"10% overdag, tot 7.500 kWh per jaar","batterij":"stuurt de eigen Zonneplan-batterij aan; over stroom uit die batterij krijg je de zonnebonus niet","opzeggen":"5 werkdagen, zonder boete","kanttekening":"De € 0,0165 per teruggeleverde kWh geldt alleen tussen zonsopkomst en zonsondergang. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026.","bron":"https://www.zonneplan.nl/energie/zonnebonus","peildatum":"2026-12"}}]</script>
-<script src="/assets/contracten.js?v=20261222a" defer></script>
-<script src="/assets/nav.js?v=20261222a" defer></script>
+<script type="application/json" id="contractData">[{"id":"anwb","naam":"ANWB Energie","dynamisch":{"vaste_kosten_maand":8.5,"opslag_per_kwh":0.017,"opslag_zonder_terug_per_kwh":0.015,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"geen eigen aansturing gevonden","opzeggen":"30 dagen, zonder boete","kanttekening":"De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert.","bron":"https://www.anwb.nl/energie/hoe-werkt-anwb-energie","peildatum":"2026-12","afsluit_url":"https://www.anwb.nl/energie"}},{"id":"easyenergy","naam":"easyEnergy","dynamisch":{"vaste_kosten_maand":7,"opslag_per_kwh":0.02178,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"geen eigen aansturing gevonden","opzeggen":"geen opzegtermijn, zonder boete","kanttekening":"Nu geldt de opslag over het maandsaldo van afname en teruglevering. Of dat na 1 januari 2027 zo blijft, zegt easyEnergy niet; ik reken over alle afname.","bron":"https://www.easyenergy.com/klantenservice/onze-tarieven","peildatum":"2026-12","afsluit_url":"https://www.easyenergy.com/"}},{"id":"frank","naam":"Frank Energie","dynamisch":{"vaste_kosten_maand":null,"opslag_per_kwh":null,"teruglever_plus_per_kwh":null,"bonus":"ongeveer 15% overdag, met de dienst Slim Terugleveren","batterij":"stuurt thuisbatterijen aan van onder meer AlphaESS, Sessy en Sigenergy","opzeggen":null,"kanttekening":"Het vaste bedrag en de opslag heb ik niet op de site van Frank zelf gevonden. Andere sites noemen € 7,25 per maand en € 0,0182 per kWh.","bron":"https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen","peildatum":"2026-12","afsluit_url":"https://www.frankenergie.nl/nl/aanmelden/samenstellen"}},{"id":"nextenergy","naam":"NextEnergy","dynamisch":{"vaste_kosten_maand":7.99,"opslag_per_kwh":0.021,"teruglever_plus_per_kwh":0,"bonus":"50% tussen 6:00 en 22:00, hooguit € 75 per jaar, alleen voor klanten zonder thuisbatterij","batterij":"stuurt batterijen van gangbare merken aan; je model laat je bij de aanvraag controleren","opzeggen":"geen opzegtermijn","kanttekening":"Een rekenvoorbeeld op dezelfde pagina gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan.","bron":"https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken","peildatum":"2026-12","afsluit_url":"https://www.nextenergy.nl/"}},{"id":"tibber","naam":"Tibber","dynamisch":{"vaste_kosten_maand":6.99,"opslag_per_kwh":0.018,"teruglever_plus_per_kwh":0,"bonus":null,"batterij":"stuurt de eigen Homevolt-batterij aan","opzeggen":"geen opzegtermijn, zonder boete","kanttekening":"De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027.","bron":"https://tibber.com/nl/energiecontract","peildatum":"2026-12","afsluit_url":"https://tibber.com/nl/energiecontract"}},{"id":"zonneplan","naam":"Zonneplan","dynamisch":{"vaste_kosten_maand":6.25,"opslag_per_kwh":0.02,"teruglever_plus_per_kwh":0.0165,"teruglever_plus_max_kwh":7500,"bonus":"10% overdag, tot 7.500 kWh per jaar","batterij":"stuurt de eigen Zonneplan-batterij aan; over stroom uit die batterij krijg je de zonnebonus niet","opzeggen":"5 werkdagen, zonder boete","kanttekening":"De € 0,0165 per teruggeleverde kWh geldt alleen tussen zonsopkomst en zonsondergang. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026.","bron":"https://www.zonneplan.nl/energie/zonnebonus","peildatum":"2026-12","afsluit_url":"https://www.zonneplan.nl/energie/dynamisch-energiecontract"}}]</script>
+<script src="/assets/contracten.js?v=20261222b" defer></script>
+<script src="/assets/nav.js?v=20261222b" defer></script>
 </body>
 </html>

@@ -176,7 +176,8 @@
         "opzeggen": "30 dagen, zonder boete",
         "kanttekening": "De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert.",
         "bron": "https://www.anwb.nl/energie/hoe-werkt-anwb-energie",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.anwb.nl/energie"
       }
     },
     {
@@ -202,7 +203,8 @@
         "opzeggen": "geen opzegtermijn, zonder boete",
         "kanttekening": "Nu geldt de opslag over het maandsaldo van afname en teruglevering. Of dat na 1 januari 2027 zo blijft, zegt easyEnergy niet; ik reken over alle afname.",
         "bron": "https://www.easyenergy.com/klantenservice/onze-tarieven",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.easyenergy.com/"
       }
     },
     {
@@ -228,7 +230,8 @@
         "opzeggen": null,
         "kanttekening": "Het vaste bedrag en de opslag heb ik niet op de site van Frank zelf gevonden. Andere sites noemen € 7,25 per maand en € 0,0182 per kWh.",
         "bron": "https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-zonnepanelen",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.frankenergie.nl/nl/aanmelden/samenstellen"
       }
     },
     {
@@ -254,7 +257,8 @@
         "opzeggen": "geen opzegtermijn",
         "kanttekening": "Een rekenvoorbeeld op dezelfde pagina gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan.",
         "bron": "https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.nextenergy.nl/"
       }
     },
     {
@@ -280,7 +284,8 @@
         "opzeggen": "geen opzegtermijn, zonder boete",
         "kanttekening": "De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027.",
         "bron": "https://tibber.com/nl/energiecontract",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://tibber.com/nl/energiecontract"
       }
     },
     {
@@ -307,7 +312,8 @@
         "opzeggen": "5 werkdagen, zonder boete",
         "kanttekening": "De € 0,0165 per teruggeleverde kWh geldt alleen tussen zonsopkomst en zonsondergang. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026.",
         "bron": "https://www.zonneplan.nl/energie/zonnebonus",
-        "peildatum": "2026-12"
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.zonneplan.nl/energie/dynamisch-energiecontract"
       }
     }
   ]
