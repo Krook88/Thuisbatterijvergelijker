@@ -594,6 +594,7 @@ const NAV_HTML = `<header class="site-header">
       <details class="nav-meer">
         <summary>Meer ▾</summary>
         <div class="nav-meer-paneel">
+          <a href="/dynamisch-energiecontract-vergelijken.html">Energiecontract vergelijken</a>
           <a href="/saldering-stopt.html">Saldering stopt</a>
           <a href="/regelgeving.html">Regels &amp; subsidies</a>
           <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a>
@@ -602,7 +603,6 @@ const NAV_HTML = `<header class="site-header">
           <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a>
           <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a>
           <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a>
-          <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a>
           <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a>
           <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a>
           <a href="/over-ons.html">Over mij</a>
@@ -2126,12 +2126,14 @@ ${NAV_HTML}
   <section class="contract-invoer" aria-label="Je verbruik">
     <div class="contract-snel" role="group" aria-label="Voorbeelden">${snel.map(([naam, a, t, batterij]) => `
       <button type="button" class="aansluit-knop" data-contract-afname="${a}" data-contract-terug="${t}"${batterij ? " data-contract-batterij" : ""} aria-pressed="${a === A && t === T}">${naam}</button>`).join("")}
+      <label class="aansluit-knop contract-bestand">Mijn meterbestand (CSV)<input class="visueel-verborgen" id="contractBestand" type="file" accept=".csv,.txt,text/csv"></label>
     </div>
     <div class="contract-velden">
       <label>Afname (kWh/jaar) <input id="contractAfname" type="text" inputmode="numeric" autocomplete="off" value="${A}"></label>
       <label>Teruglevering (kWh/jaar) <input id="contractTerug" type="text" inputmode="numeric" autocomplete="off" value="${T}"></label>
     </div>
-    <p class="datum-stempel">De knoppen zijn voorbeelden. Je eigen getallen staan op je jaarnota, tot ${kwh(Contracten.MAX_KWH)} kWh.</p>
+    <p id="contractBestandStatus" class="contract-melding" role="status"></p>
+    <p class="datum-stempel">De eerste drie zijn voorbeelden. Je eigen getallen staan op je jaarnota, of kies de export van je P1-meter of energieapp. Dat bestand blijft in je browser.</p>
   </section>
 
   <h2>Van goedkoop naar duur</h2>
@@ -2172,6 +2174,7 @@ ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
 ${VOET_HTML}
 
 <script type="application/json" id="contractData">${JSON.stringify(lijst).replace(/</g, "\\u003c")}</script>
+<script src="/assets/meterdata.js?v=${ASSET_VERSIE}" defer></script>
 <script src="/assets/contracten.js?v=${ASSET_VERSIE}" defer></script>
 <script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
 </body>
