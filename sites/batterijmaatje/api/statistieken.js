@@ -21,6 +21,7 @@
 const crypto = require("node:crypto");
 const { instellingen, opdrachten } = require("./_opslag");
 const { TEAM, SITES, niet, vercel, dagVan, bewaarHooguitPerUur, verloop } = require("./_bezoek");
+const { registers, verrijk } = require("./_doorklik");
 const PERIODES = [7, 14, 30];
 const BLOKJES = ["0-10s", "10-30s", "30s-2m", "2-10m", "10m+"];
 const EIGEN = new Set(["batterijmaatje.nl", "warmtepompmaatje.nl", "zonnestroommaatje.nl"]);
@@ -174,7 +175,10 @@ module.exports = async function handler(req, res) {
     }
   }));
   let teller;
-  try { teller = await eigenTeller(v); } catch (f) {
+  try {
+    teller = await eigenTeller(v);
+    if (teller.kliks) teller.kliks = verrijk(teller.kliks, await registers());
+  } catch (f) {
     fouten.push(`Eigen teller: ${f.message}`);
     teller = { ingesteld: true, fout: f.message };
   }

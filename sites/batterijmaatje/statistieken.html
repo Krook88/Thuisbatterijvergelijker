@@ -70,6 +70,9 @@
     .st-tabel th, .st-tabel td { padding: .3rem 0 .3rem .5rem; text-align: right; border-bottom: 1px solid var(--kleur-rand); }
     .st-tabel th:first-child, .st-tabel td:first-child { text-align: left; padding-left: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 55%; }
     .st-tabel th { color: var(--kleur-tekst-licht); font-weight: 600; }
+    .st-breed th, .st-breed td { vertical-align: top; overflow-wrap: anywhere; }
+    .st-tabel.st-breed th:first-child, .st-tabel.st-breed td:first-child { white-space: normal; width: 44%; }
+    .st-breed th:last-child, .st-breed td:last-child { width: 3.5rem; }
     .st-balk { display: flex; height: .9rem; border-radius: 4px; overflow: hidden; background: var(--kleur-rand); margin: .4rem 0; }
     .st-balk span { display: block; height: 100%; }
     .st-legenda { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .8rem; color: var(--kleur-tekst-licht); }
@@ -84,7 +87,7 @@
   <form class="st-form" id="st-form" autocomplete="on">
     <label>Wachtwoord <input id="st-wachtwoord" type="password" autocomplete="current-password" required></label>
     <label>Periode
-      <select id="st-dagen"><option value="7">7 dagen</option><option value="14">14 dagen</option><option value="30">30 dagen</option></select>
+      <select id="st-dagen"><option value="7">7 dagen</option><option value="14">14 dagen</option><option value="30" selected>30 dagen</option></select>
     </label>
     <button class="knop" type="submit">Bekijken</button>
   </form>
@@ -282,6 +285,63 @@
       return balk;
     }
 
+    /* Doorklikken. Bovenaan of een klik iets kan opleveren, daaronder per site
+       waar ze heen gaan en vanaf welk product. Naam, soort en commissie komen
+       uit api/_doorklik.js. */
+    function plus(kaartje, sleutel, k) {
+      var r = kaartje[sleutel] = kaartje[sleutel] || { n: 0, k: k, doelen: {} };
+      r.n += k.aantal;
+      r.doelen[k.domein] = (r.doelen[k.domein] || 0) + k.aantal;
+    }
+    function opAantal(o) { return Object.keys(o).map(function (s) { return [s, o[s]]; }).sort(function (a, b) { return b[1].n - a[1].n; }); }
+    function langeTabel(koppen, rijen) {
+      var eerste = tabel(koppen, rijen.slice(0, 10));
+      eerste.classList.add("st-breed");
+      if (rijen.length <= 10) return [eerste];
+      var rest = tabel(koppen, rijen.slice(10));
+      rest.classList.add("st-breed");
+      return [eerste, el("details", null, [el("summary", { tekst: "Nog " + (rijen.length - 10) + " tonen" }), rest])];
+    }
+    function optellen(kliks) { return kliks.reduce(function (a, k) { return a + k.aantal; }, 0); }
+    function doorklikKaarten(kliks) {
+      var deel = document.createDocumentFragment();
+      var winkel = kliks.filter(function (k) { return k.soort === "winkel" || k.soort === "energie"; });
+      var betaald = optellen(winkel.filter(function (k) { return k.commissie; }));
+      var totaal = optellen(winkel);
+      var gemist = {};
+      winkel.forEach(function (k) { if (!k.commissie) plus(gemist, k.domein, k); });
+      var top = opAantal(gemist)[0];
+      var procent = function (n) { return totaal ? Math.round(100 * n / totaal) + "% van de winkelkliks" : "nog geen kliks"; };
+      deel.append(el("div", { "class": "st-tegels" }, [
+        kaart("Naar winkels en energieleveranciers", [el("div", { "class": "st-getal", tekst: getal.format(totaal) }), el("p", { "class": "st-sub", tekst: "kliks, van de " + getal.format(optellen(kliks)) + " in totaal" })]),
+        kaart("Met commissie", [el("div", { "class": "st-getal", tekst: getal.format(betaald) }), el("p", { "class": "st-sub", tekst: procent(betaald) })]),
+        kaart("Zonder commissie", [el("div", { "class": "st-getal", tekst: getal.format(totaal - betaald) }), el("p", { "class": "st-sub", tekst: procent(totaal - betaald) + (top ? ", de meeste naar " + top[0] + " (" + getal.format(top[1].n) + ")" : "") })])]));
+      ["bat", "pomp", "zon"].forEach(function (site) {
+        var eigen = kliks.filter(function (k) { return k.site === site; });
+        deel.append(el("h3", { tekst: NAAM[site] + ", " + getal.format(optellen(eigen)) + (optellen(eigen) === 1 ? " klik" : " kliks") }));
+        if (!eigen.length) { deel.append(el("p", { "class": "st-leeg", tekst: "Nog niets gemeten in deze periode." })); return; }
+        var doelen = {}, producten = {};
+        eigen.forEach(function (k) {
+          plus(doelen, k.domein, k);
+          if (k.product) plus(producten, k.product, k);
+        });
+        var soort = function (k) {
+          if (k.soort === "overig") return "geen winkel";
+          if (k.soort === "onbekend") return "onbekend";
+          return k.commissie ? "ja" : "nee";
+        };
+        var doelRijen = opAantal(doelen).map(function (r) { return [r[0], soort(r[1].k), getal.format(r[1].n)]; });
+        var productRijen = opAantal(producten).map(function (r) {
+          var naar = Object.keys(r[1].doelen).sort(function (a, b) { return r[1].doelen[b] - r[1].doelen[a]; });
+          return [r[1].k.naam || r[0], naar.slice(0, 3).map(function (n) { return n + " (" + r[1].doelen[n] + ")"; }).join(", ") + (naar.length > 3 ? " en " + (naar.length - 3) + " meer" : ""), getal.format(r[1].n)];
+        });
+        deel.append(el("div", { "class": "st-raster" }, [
+          kaart("Waar ze heen gaan", langeTabel(["Site", "Commissie", "Kliks"], doelRijen)),
+          kaart("Vanaf welk product", langeTabel(["Product", "Naar", "Kliks"], productRijen))]));
+      });
+      return deel;
+    }
+
     function toon(d) {
       uit.replaceChildren();
       var lijst = d.periode.lijst;
@@ -311,21 +371,7 @@
       } else if (t.fout) {
         uit.append(el("p", { "class": "st-melding st-fout", tekst: "Niet geladen: " + t.fout }));
       } else {
-        var perDomein = {}, perProduct = {};
-        t.kliks.forEach(function (k) {
-          perDomein[k.domein] = (perDomein[k.domein] || 0) + k.aantal;
-          if (k.product) { var s = NAAM[k.site] + " | " + k.product; perProduct[s] = perProduct[s] || {}; perProduct[s][k.domein] = (perProduct[s][k.domein] || 0) + k.aantal; }
-        });
-        var domeinRijen = Object.keys(perDomein).sort(function (a, b) { return perDomein[b] - perDomein[a]; }).slice(0, 15)
-          .map(function (k) { return [k, getal.format(perDomein[k])]; });
-        var productRijen = Object.keys(perProduct).map(function (k) {
-          var dom = perProduct[k], tot = 0, top = "";
-          Object.keys(dom).forEach(function (w) { tot += dom[w]; if (!top || dom[w] > dom[top]) top = w; });
-          return [k, top, tot];
-        }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 15).map(function (r) { return [r[0], r[1], getal.format(r[2])]; });
-        uit.append(el("div", { "class": "st-raster" }, [
-          kaart("Naar welke sites", [tabel(["Domein", "Klikken"], domeinRijen)]),
-          kaart("Vanaf welk product", [tabel(["Site en product", "Meest naar", "Klikken"], productRijen)])]));
+        uit.append(doorklikKaarten(t.kliks));
       }
 
       // Rekenhulpen en steun: de stappen uit assets/teller.js (sinds 25 oktober)
