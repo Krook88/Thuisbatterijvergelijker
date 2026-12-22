@@ -17,7 +17,7 @@ import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrij
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
-import { salderingVolgensDatum } from "./saldering-na-2027.mjs";
+import { salderingVolgensDatum, OVERGANG, WISSELS_PER_PAGINA } from "./saldering-na-2027.mjs";
 import { kiesParen } from "./paren.mjs";
 import { prijsdalingen, afgeslotenWeken, dagenTerug, rss, DREMPEL as DALING_DREMPEL } from "./prijsdalingen.mjs";
 import * as Uitleg from "./uitleg.mjs";
@@ -29,6 +29,7 @@ import { verbergVerouderd } from "./rebor-feed.mjs";
 const vereis = createRequire(import.meta.url);
 const Prijs = vereis("../assets/prijs.js");
 const Rekenkern = vereis("../assets/rekenkern.js");
+const Contracten = vereis("../assets/contracten.js");
 const Iconen = vereis("../assets/iconen.js");
 const Kaart = vereis("../assets/kaart.js");
 const DagmaatMaten = vereis("../assets/dagmaat.js");
@@ -601,6 +602,7 @@ const NAV_HTML = `<header class="site-header">
           <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a>
           <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a>
           <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a>
+          <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a>
           <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a>
           <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a>
           <a href="/over-ons.html">Over mij</a>
@@ -616,7 +618,7 @@ const VOET_HTML = `<footer class="site-footer">
   <div class="container">
     <b>${ICOON_LOGO} Batterijmaatje</b>
     <p>Onafhankelijke vergelijking van thuisbatterijen voor Nederlandse huishoudens.</p>
-    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
+    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
     <p class="disclaimer">Disclaimer: prijzen en specificaties veranderen regelmatig; er kunnen geen rechten aan worden ontleend. De prijs en voorwaarden op de website van de aanbieder zijn altijd leidend.</p>
   </div>
 </footer>`;
@@ -1652,7 +1654,9 @@ ${NAV_HTML}
   <p class="intro">Het eerlijke antwoord is dat het niet aan het jaartal ligt. Een thuisbatterij verdient zichzelf terug uit het <i>verschil</i> tussen goedkope en dure uren, en dat verschil hangt af van je contract en je verbruik. Wie daar nu al genoeg van heeft, wint met wachten niets. Wie dat pas na 2027 krijgt, koopt nu iets dat een jaar stilligt.</p>
 
   <h2>Wat er echt verandert op 1 januari 2027</h2>
-  <p>De salderingsregeling stopt. Tot en met 31 december 2026 streep je teruggeleverde stroom nog weg tegen je verbruik; daarna krijg je er een terugleververgoeding voor die een stuk lager ligt dan wat je voor stroom betaalt. Daarmee wordt elke kilowattuur die je zélf gebruikt ineens veel meer waard, en dat is wat een batterij doet.</p>
+  <p>${VANDAAG < OVERGANG
+    ? "De salderingsregeling stopt. Tot en met 31 december 2026 streep je teruggeleverde stroom nog weg tegen je verbruik; daarna krijg je er een terugleververgoeding voor die een stuk lager ligt dan wat je voor stroom betaalt."
+    : "De salderingsregeling is op 1 januari 2027 gestopt. Voor teruggeleverde stroom krijg je nu een terugleververgoeding die een stuk lager ligt dan wat je voor stroom betaalt."} Daarmee wordt elke kilowattuur die je zélf gebruikt ineens veel meer waard, en dat is wat een batterij doet.</p>
   <p><b>Een batterij wordt na 2027 dus nuttiger, niet goedkoper.</b> Dat is het hele punt, en het wordt vaak omgedraaid tot "koop nu het nog kan". Er verdwijnt niets wat je nu nog moet grijpen. De volledige uitleg staat op <a href="/regelgeving.html">regels en subsidies</a>.</p>
 
   <h2>Redenen om niet te wachten</h2>
@@ -1676,7 +1680,9 @@ ${NAV_HTML}
     <li><b>"Batterijen worden elk jaar goedkoper."</b> Dat kan ik niet hardmaken en ik doe het daarom niet. Mijn vergelijker houdt pas sinds augustus 2026 het prijsverloop per winkel bij, en dat is te kort voor een trend; een dalende lijn zou hier een aanname zijn en geen meting. Wat ik wel zie: het bereik loopt vandaag van ${eur(Math.min(...alle))} tot ${eur(Math.max(...alle))}, en dat verschil is groter dan wat een jaar wachten aan welke kant dan ook zou opleveren. Kiezen wat bij je past levert meer op dan timen.</li>
     <li><b>"De btw gaat eraf."</b> Het Belastingplan 2027 van Prinsjesdag 2026 laat de btw op thuisbatterijen op 21 procent staan, ook als je ze samen met zonnepanelen koopt. Zie <a href="/regelgeving.html#btw">regels en subsidies</a>.</li>
     <li><b>"Straks is er subsidie."</b> Er is in ${JAAR} geen landelijke aankoopsubsidie voor thuisbatterijen, en er ligt geen aangekondigde regeling klaar. Wachten op iets wat niet is aangekondigd is geen plan.</li>
-    <li><b>"Ik moet erbij zijn voordat de saldering stopt."</b> Andersom: daarna is hij nuttiger. De datum is geen deadline voor de koper van een batterij.</li>
+    ${VANDAAG < OVERGANG
+      ? `<li><b>"Ik moet erbij zijn voordat de saldering stopt."</b> Andersom: daarna is hij nuttiger. De datum is geen deadline voor de koper van een batterij.</li>`
+      : `<li><b>"De saldering is gestopt, dus ik moet er nu snel bij zijn."</b> Een batterij levert sinds 1 januari 2027 meer op, maar dat voordeel loopt niet af. Neem de tijd om te vergelijken.</li>`}
     <li><b>"Ik wacht af wat de nieuwe nettarieven doen."</b> Het ontwerp van de ACM van 8 oktober 2026 maakt stroom van het net op winteravonden het duurst, en dat is juist de stroom die een batterij vervangt. Het gaat in op 1 januari 2029, en tot die tijd verandert er aan de opbrengst van een batterij niets. Zie <a href="/regelgeving.html#nettarieven">de regels voor 2029</a>.</li>
   </ul>
 
@@ -1983,6 +1989,7 @@ ${zelfHybride.length ? `  <p>Ook deze ${zelfHybride.length} hybride batterijen s
   <h2>Verder lezen</h2>
   <ul>
     <li><a href="/${ZONDER_PV_BESTAND}">Thuisbatterij zonder zonnepanelen</a>: dezelfde som per model, als je geen panelen hebt.</li>
+    <li><a href="/${CONTRACTEN_BESTAND}">Dynamische energiecontracten vergelijken</a>: vaste kosten, opslag en terugleververgoeding per leverancier.</li>
     <li><a href="/uitleg.html#vast-of-dynamisch">Vast of dynamisch contract</a>: het verschil met grafiek.</li>
     <li><a href="/rekenmodule.html">Rekenmodule</a>: reken met je eigen verbruik en contract.</li>
     <li><a href="/${WACHTEN_BESTAND}">Nu kopen of wachten?</a></li>
@@ -1994,6 +2001,156 @@ ${zelfHybride.length ? `  <p>Ook deze ${zelfHybride.length} hybride batterijen s
 
 ${VOET_HTML}
 
+<script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------
+   Dynamische energiecontracten vergelijken
+
+   Batterij en contract bepalen samen de opbrengst, en over het contract stond
+   er alleen een rijtje namen. De som telt alleen op wat per leverancier
+   verschilt (assets/contracten.js). Wat een leverancier niet zelf publiceert
+   blijft leeg en krijgt geen bedrag: een getal van een andere site ernaast
+   zetten zou de rangorde bepalen met iets dat ik niet kan nakijken.
+
+   Commissie: krijgt een leverancier later een affiliate_url, dan volgt de link
+   die met rel="sponsored" en verschijnt de melding. De volgorde kijkt er niet
+   naar; contracten.test.mjs bewaakt dat.
+   ------------------------------------------------------------------ */
+
+const CONTRACTEN_BESTAND = "dynamisch-energiecontract-vergelijken.html";
+
+function contractenPagina() {
+  const bron = vereis("../data/leveranciers.json").leveranciers.filter((l) => l.dynamisch);
+  const lijst = bron.map((l) => ({ id: l.id, naam: l.naam.replace(/\s*\(dynamisch\)$/, ""), dynamisch: l.dynamisch }));
+  const A = Contracten.AFNAME_STANDAARD;
+  const T = Contracten.TERUG_STANDAARD;
+  const rijen = Contracten.rangschik(lijst, A, T);
+  const metBedrag = rijen.filter((r) => r.kosten != null);
+  const eerste = metBedrag[0];
+  const laatste = metBedrag[metBedrag.length - 1];
+  const kwh = (n) => n.toLocaleString("nl-NL");
+  const ct = (n) => `€ ${n.toLocaleString("nl-NL", { minimumFractionDigits: 3, maximumFractionDigits: 5 })}`;
+  const peil = lijst.map((l) => l.dynamisch.peildatum).sort()[0];
+  const peilTekst = new Date(`${peil}-15T12:00:00Z`).toLocaleDateString("nl-NL", { month: "long", year: "numeric", timeZone: "UTC" });
+  const commissie = lijst.some((l) => l.dynamisch.affiliate_url);
+  const link = (l) => {
+    const d = l.dynamisch;
+    return `<a href="${esc(d.affiliate_url || d.bron)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}" style="display:inline-block;padding:var(--ruimte-4) 0">${esc(l.naam)}</a>`;
+  };
+  const terug = (d) => {
+    const basis = d.teruglever_plus_per_kwh ? `beursprijs + ${ct(d.teruglever_plus_per_kwh)}` : "beursprijs";
+    return basis + (d.bonus ? ", met bonus" : "");
+  };
+
+  const titel = "Dynamische energiecontracten vergelijken voor je thuisbatterij";
+  const metaDesc = kortOmschrijving(`Vaste kosten, opslag en terugleververgoeding vanaf 2027 van ${lijst.length} dynamische energiecontracten, met jouw verbruik en met wat ze voor je thuisbatterij doen.`);
+  const vragen = [
+    {
+      vraag: "Welk dynamisch energiecontract is het goedkoopst?",
+      antwoord: `Bij ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar is dat ${esc(eerste.l.naam)}, met ${eur(eerste.kosten)} per jaar aan vaste kosten en opslag. De duurste van de ${metBedrag.length} met bekende tarieven is ${esc(laatste.l.naam)}, met ${eur(laatste.kosten)}. Het verschil is ${eur(Math.round(laatste.kosten) - Math.round(eerste.kosten))} per jaar. Bonussen in procenten tellen niet mee. Heb je geen thuisbatterij, dan kan de zonnebonus van NextEnergy daar nog hooguit € 75 per jaar afhalen.`,
+    },
+    {
+      vraag: "Krijg je een zonnebonus als je een thuisbatterij hebt?",
+      antwoord: "Niet altijd. NextEnergy geeft de bonus van 50% alleen aan klanten zonder thuisbatterij. Zonneplan betaalt de bonus van 10% niet over stroom uit de eigen Zonneplan-batterij. Vraag het na voordat je overstapt om een bonus.",
+    },
+  ];
+  const faq = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": vragen.map((v) => ({ "@type": "Question", "name": v.vraag, "acceptedAnswer": { "@type": "Answer", "text": v.antwoord } })),
+  }, null, 2);
+
+  return `<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(besteTitel(["Dynamische energiecontracten vergelijken", "Dynamisch energiecontract vergelijken"]))}</title>
+  <meta name="description" content="${esc(metaDesc)}">
+  <link rel="canonical" href="${SITE}/${CONTRACTEN_BESTAND}">
+  <meta property="og:title" content="${esc(titel)}">
+  <meta property="og:description" content="${esc(metaDesc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${SITE}/${CONTRACTEN_BESTAND}">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="${SITE}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Batterijmaatje.nl">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+${faq}
+  </script>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/assets/style.css?v=${ASSET_VERSIE}">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+</head>
+<body>
+
+${NAV_HTML}
+
+<main class="container leespagina">
+  <p class="datum-stempel"><a href="/">${Iconen.svg("pijl-links")} Alle thuisbatterijen vergelijken</a></p>
+  <h1>Dynamische energiecontracten vergelijken</h1>
+  <p class="datum-stempel">Tarieven met de hand nagekeken in ${peilTekst}, bij de leverancier zelf</p>
+
+  <p class="intro">De beursprijs is bij elke leverancier gelijk. Het verschil zit in het vaste bedrag per maand, de opslag per kWh en wat je bij terugleveren krijgt. Hieronder staan ${lijst.length} contracten met de tarieven van nu en de wijzigingen die voor 1 januari 2027 zijn aangekondigd, zonder saldering.</p>
+
+  <h2>Reken met je eigen verbruik</h2>
+  <p>Beide getallen staan op je jaarnota. Heb je straks een batterij, dan worden ze allebei lager, want je gebruikt meer zonnestroom zelf.</p>
+  <p>
+    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${A}"> kWh per jaar</label><br>
+    <label class="dagmaat-invoer">Teruglevering overdag <input id="contractTerug" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${T}"> kWh per jaar</label>
+  </p>
+  <p class="datum-stempel" id="contractStatus" role="status">Berekend met ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar.</p>
+  <div class="tabel-wrap" tabindex="0" role="region" aria-label="Dynamische energiecontracten">
+  <table class="vergelijk-tabel compact" id="contractTabel">
+    <thead><tr><th>Leverancier</th><th>Kosten per jaar</th><th>Vast per maand</th><th>Opslag per kWh</th><th>Terugleveren</th><th>Opzeggen</th></tr></thead>
+    <tbody>${rijen.map(({ l, kosten }) => `
+      <tr data-id="${esc(l.id)}">
+        <td><b>${link(l)}</b></td>
+        <td class="niet-afbreken"><b data-kosten>${Contracten.bedrag(kosten)}</b></td>
+        <td class="niet-afbreken">${l.dynamisch.vaste_kosten_maand == null ? "onbekend" : eur2(l.dynamisch.vaste_kosten_maand)}</td>
+        <td class="niet-afbreken">${l.dynamisch.opslag_per_kwh == null ? "onbekend" : ct(l.dynamisch.opslag_per_kwh)}</td>
+        <td>${terug(l.dynamisch)}</td>
+        <td>${l.dynamisch.opzeggen ? esc(l.dynamisch.opzeggen) : "niet gevonden"}</td>
+      </tr>`).join("")}</tbody>
+  </table>
+  </div>
+  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment; de voorwaarden staan onderaan. De volgorde is van laag naar hoog en is niet te koop.</p>
+${commissie ? `  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>\n` : ""}
+  <h2>Wat doet de leverancier met je batterij?</h2>
+  <ul>${lijst.map((l) => `
+    <li><b>${esc(l.naam)}</b> ${esc(l.dynamisch.batterij.replace(/^geen/, "heeft voor zover ik kon nagaan geen").replace(/ gevonden$/, ""))}.</li>`).join("")}
+  </ul>
+  <p>Stuurt je batterij zelf op uurprijzen, dan heb je die aansturing niet nodig en werkt elk contract uit de tabel. Welke modellen dat kunnen, staat bij <a href="/${DYNAMISCH_BESTAND}">thuisbatterij met een dynamisch contract</a>.</p>
+
+${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
+  <p>${v.antwoord}</p>`).join("\n\n")}
+
+  <h2>Kanttekeningen per leverancier</h2>
+  <ul class="bron-lijst">${lijst.map((l) => `
+    <li><b>${esc(l.naam)}.</b> ${l.dynamisch.bonus ? `Bonus bij terugleveren van ${esc(l.dynamisch.bonus)}. ` : ""}${esc(l.dynamisch.kanttekening)} <a href="${esc(l.dynamisch.bron)}" target="_blank" rel="nofollow noopener">Bron</a></li>`).join("")}
+  </ul>
+
+  <h2>Verder rekenen</h2>
+  <ul>
+    <li><a href="/rekenmodule.html">Rekenmodule</a>: wat levert een batterij op met een vast of dynamisch contract?</li>
+    <li><a href="/meterdata.html">Meterdata-check</a>: laat een batterij uur voor uur meedraaien op je eigen verbruik.</li>
+  </ul>
+
+  <div class="noot">Dit is geen volledig overzicht van alle dynamische contracten in Nederland. Bedragen zijn incl. btw, behalve de toeslag bij terugleveren. Tarieven veranderen; het aanbod van de leverancier is leidend.</div>
+</main>
+
+${VOET_HTML}
+
+<script type="application/json" id="contractData">${JSON.stringify(lijst).replace(/</g, "\\u003c")}</script>
+<script src="/assets/contracten.js?v=${ASSET_VERSIE}" defer></script>
 <script src="/assets/nav.js?v=${ASSET_VERSIE}" defer></script>
 </body>
 </html>
@@ -2578,6 +2735,8 @@ writeFileSync(resolve(ROOT, ZONDER_PV_BESTAND), zonderPvPagina(), "utf8");
 console.log(`${ZONDER_PV_BESTAND} gegenereerd`);
 writeFileSync(resolve(ROOT, DYNAMISCH_BESTAND), dynamischPagina(), "utf8");
 console.log(`${DYNAMISCH_BESTAND} gegenereerd`);
+writeFileSync(resolve(ROOT, CONTRACTEN_BESTAND), contractenPagina(), "utf8");
+console.log(`${CONTRACTEN_BESTAND} gegenereerd`);
 
 /* ------------------------------------------------------------------
    Prijsdalingen: de afgelopen 7 dagen, de weken ervoor, en een RSS-feed
@@ -2849,7 +3008,7 @@ let CIJFERS = null;
   const verloop = JSON.parse(readFileSync(resolve(ROOT, "data/prijsverloop.json"), "utf8"));
   const beweging = Uitleg.prijsbeweging(verloop, { dagen: 30 });
   const pad = resolve(ROOT, "uitleg.html");
-  const oud = readFileSync(pad, "utf8");
+  const oud = salderingVolgensDatum(readFileSync(pad, "utf8"), VANDAAG, WISSELS_PER_PAGINA["uitleg.html"], "uitleg.html");
   const woorden = Uitleg.begrippen(oud).length;
 
   // De rekenhulp krijgt per model alleen wat hij nodig heeft.
@@ -2951,7 +3110,8 @@ for (const bestand of ["index.html", "over-ons.html", "regelgeving.html", "salde
   const pad = resolve(ROOT, bestand);
   const oud = readFileSync(pad, "utf8");
   // Vanaf 1 januari 2027 in de verleden tijd; zie scripts/saldering-na-2027.mjs.
-  const opDatum = bestand === "saldering-stopt.html" ? salderingVolgensDatum(oud, VANDAAG) : oud;
+  const wissels = WISSELS_PER_PAGINA[bestand];
+  const opDatum = wissels ? salderingVolgensDatum(oud, VANDAAG, wissels, bestand) : oud;
   const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(opDatum, CIJFERS, bestand));
   if (nieuw !== oud) writeFileSync(pad, nieuw, "utf8");
 }
@@ -2972,6 +3132,7 @@ const vast = [
   { loc: `${SITE}/${DALINGEN_BESTAND}`, freq: "daily", prio: "0.7" },
   { loc: `${SITE}/${ZONDER_PV_BESTAND}`, freq: "daily", prio: "0.8" },
   { loc: `${SITE}/${DYNAMISCH_BESTAND}`, freq: "daily", prio: "0.8" },
+  { loc: `${SITE}/${CONTRACTEN_BESTAND}`, freq: "weekly", prio: "0.8" },
   { loc: `${SITE}/meterdata.html`, freq: "monthly", prio: "0.6" },
   { loc: `${SITE}/over-ons.html`, freq: "monthly", prio: "0.4" },
   { loc: `${SITE}/contact.html`, freq: "yearly", prio: "0.3" },

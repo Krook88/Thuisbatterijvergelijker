@@ -287,6 +287,20 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `kanttekening` | tekst of `null` | |
 | `bron` | URL | ook in de linkcontrole |
 | `peildatum` | `"JJJJ"` of `"JJJJ-MM"` | |
+| `dynamisch` | object | alleen bij `contract: "dynamisch"`; voor `dynamisch-energiecontract-vergelijken.html`, zie hieronder |
+
+`dynamisch` bevat de tarieven die vanaf 1 januari 2027 gelden, alleen uit de site van de leverancier zelf:
+
+| veld | type | betekenis |
+| --- | --- | --- |
+| `vaste_kosten_maand` | getal of `null` | euro per maand voor stroom, incl. btw; `null` = niet gepubliceerd, dan geen jaarbedrag |
+| `opslag_per_kwh` | getal of `null` | euro per afgenomen kWh, incl. btw |
+| `opslag_zonder_terug_per_kwh` | getal | alleen als de opslag lager is zonder teruglevering |
+| `teruglever_plus_per_kwh` | getal of `null` | vast bedrag per teruggeleverde kWh boven op de beursprijs; 0 = kale beursprijs |
+| `teruglever_plus_max_kwh` | getal | tot hoeveel kWh per jaar die toeslag geldt |
+| `bonus`, `batterij`, `opzeggen`, `kanttekening` | tekst of `null` | een procentuele bonus staat alleen in de tekst en telt niet mee in de som |
+| `bron`, `peildatum` | URL, `"JJJJ-MM"` | |
+| `affiliate_url` | URL | commissielink; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
 
 ---
 

@@ -18,6 +18,7 @@
 - [Prijsdalingen deze week](https://batterijmaatje.nl/prijsdalingen.html): welke thuisbatterijen de afgelopen 7 dagen 2% of meer goedkoper werden, met een RSS-feed per week (https://batterijmaatje.nl/prijsdalingen.xml).
 - [Thuisbatterij zonder zonnepanelen](https://batterijmaatje.nl/thuisbatterij-zonder-zonnepanelen.html): per model wat een batterij met een dynamisch contract oplevert als je geen panelen hebt.
 - [Thuisbatterij met dynamisch contract](https://batterijmaatje.nl/thuisbatterij-dynamisch-contract.html): wat een dynamisch contract aan de opbrengst verandert, en welke batterijen zelf op uurprijzen sturen.
+- [Dynamische energiecontracten vergelijken](https://batterijmaatje.nl/dynamisch-energiecontract-vergelijken.html): vaste kosten, opslag, terugleververgoeding vanaf 2027 en batterij-aansturing van zes leveranciers.
 
 ## Uitleg en achtergrond
 - [Uitleg over thuisbatterijen](https://batterijmaatje.nl/uitleg.html): begrippen, vast versus dynamisch contract en slim laden in gewone taal.
