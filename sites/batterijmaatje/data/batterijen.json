@@ -63,12 +63,12 @@
       "garantie_jaar": 10,
       "cycli": 6000,
       "opmerkingen": "Hij handelt zelf op dynamische prijzen, heeft een back-up stopcontact (2,5 kW off-grid) en staat met LiFePO4-cellen en IP65 ook buiten droog. Wil je meer opslag, dan kost een set van 3 units (15,36 kWh) circa 3.799 euro. De opvolger, de Venus E 4.0, is sinds juli 2026 te bestellen, met levering in december 2026 volgens Marstek.nl (zie het aparte item). De 3.0 kun je nu gewoon kopen en hebben.",
-      "product_url": "https://www.marstek.nl/marstek-venus-e-3-0-thuisbatterij/",
+      "product_url": "https://www.marstek.nl/product/marstek-venus-e-3-0-thuisbatterij/",
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel)",
           "prijs_eur": 1049,
-          "url": "https://www.marstek.nl/product/marstek-venus-e-3-0-plug-charge-thuisbatterij-5-12-kwh-incl-p1-meter/",
+          "url": "https://www.marstek.nl/product/marstek-venus-e-3-0-thuisbatterij/",
           "datum": "2026-12-22"
         },
         {
@@ -158,22 +158,17 @@
       "app": "Marstek app",
       "garantie_jaar": 10,
       "cycli": 6000,
-      "opmerkingen": "Op dit moment de scherpste prijs per kWh in de lijst, dankzij een aanbieding bij Marstek.nl. Wat hij buiten die actie kost, heb ik niet kunnen bevestigen. De 1.950 euro is op 27 juli 2026 via meerdere bronnen opnieuw nagekeken. Kom je ergens 1.274 euro tegen: dat hoort bij de Venus E 4.0 zonder P1-meter, een ander model.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
+      "opmerkingen": "Marstek.nl haalde de Venus C in december 2026 uit de winkel. De laatste prijs daar was 1.950 euro, met P1-meter. Een andere winkel met dit model en een prijs heb ik nog niet gevonden.",
+      "product_url": null,
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel)",
           "prijs_eur": 1950,
           "url": "https://www.marstek.nl/product/marstek-venus-c-1-0-plug-charge-thuisbatterij-7-68-kwh-incl-p1-meter/",
           "datum": "2026-12-06",
-          "afwijking": {
-            "prijs": 549,
-            "sinds": "2026-12-06",
-            "laatst": "2026-12-22",
-            "runs": 16
-          },
           "niet_leverbaar": true,
-          "niet_leverbaar_door": "prijs wijkt af"
+          "niet_leverbaar_door": "pagina weg",
+          "weg_sinds": "2026-12-06"
         }
       ],
       "totaalprijs_van_eur": 1950,
@@ -212,7 +207,7 @@
       "app": "Sessy app",
       "garantie_jaar": 10,
       "cycli": 6000,
-      "opmerkingen": "Nederlands fabrikaat, gebouwd door Charged B.V. in Enschede. Hij handelt zelf op EPEX-uurprijzen en doet mee op de onbalansmarkt, en laat zich ook aansturen via Frank Energie Slim Handelen. De garantie is opgesplitst: 10 jaar op de batterij, 5 jaar op de omvormer. Inmiddels is er de Sessy 2.0, die stiller is en beter koelt, en een 10 kWh-uitvoering (adviesprijs 5.500 euro incl. btw, zonder installatie). Heb je noodstroom nodig, dan is het wachten op de Sessy Plus (15 kWh, adviesprijs 9.400 euro incl. btw); die stond op 3 oktober 2026 nog in de voorverkoop. Sessy geeft 5 kWh op als bruikbare opslagcapaciteit.",
+      "opmerkingen": "Nederlands fabrikaat van Charged B.V., gemaakt in Andelst. Hij handelt zelf op EPEX-uurprijzen en doet mee op de onbalansmarkt, en laat zich ook aansturen via Frank Energie Slim Handelen. De garantie is opgesplitst: 10 jaar op de batterij, 5 jaar op de omvormer. Inmiddels is er de Sessy 2.0, die stiller is en beter koelt, en een 10 kWh-uitvoering (adviesprijs 5.500 euro incl. btw, zonder installatie). Heb je noodstroom nodig, dan is het wachten op de Sessy Plus (15 kWh, adviesprijs 9.400 euro incl. btw); die stond op 3 oktober 2026 nog in de voorverkoop. Sessy geeft 5 kWh op als bruikbare opslagcapaciteit.",
       "product_url": "https://www.sessy.nl/sessy-5-kwh/",
       "aanbiedingen": [
         {
@@ -335,7 +330,6 @@
     },
     {
       "id": "ecoflow-stream-ac-pro",
-      "prijs_bron_url": "https://nl.ecoflow.com/products/stream-ac-pro",
       "merk": "EcoFlow",
       "model": "STREAM AC Pro (1,92 kWh)",
       "capaciteit_kwh": 1.92,
@@ -355,22 +349,17 @@
       "app": "EcoFlow app",
       "garantie_jaar": 10,
       "cycli": 6000,
-      "opmerkingen": "Klein beginnen en later bijplaatsen: tot 6 units, samen goed voor 11,52 kWh. Houd er wel rekening mee dat hij uit het net maximaal 1.050 W laadt, dus een kort prijsdal vul je er niet mee vol. Hij staat regelmatig in de aanbieding bij bol.com en iBOOD. De grotere STREAM AC 5000 (5 kWh) staat sinds 15 juli 2026 in pre-sale en wordt in vakmedia als zijn opvolger gezien; die heeft een eigen item.",
-      "product_url": "https://nl.ecoflow.com/products/stream-ac-pro",
+      "opmerkingen": "Klein beginnen en later bijplaatsen: tot 6 units, samen goed voor 11,52 kWh. Houd er wel rekening mee dat hij uit het net maximaal 1.050 W laadt, dus een kort prijsdal vul je er niet mee vol. EcoFlow heeft de productpagina weggehaald. De grotere STREAM AC 5000 (5 kWh) geldt als zijn opvolger en is wel te koop.",
+      "product_url": null,
       "aanbiedingen": [
         {
           "winkel": "EcoFlow (officieel)",
           "prijs_eur": 700,
           "url": "https://nl.ecoflow.com/products/stream-ac-pro",
           "datum": "2026-11-15",
-          "afwijking": {
-            "prijs": 1599,
-            "sinds": "2026-11-16",
-            "laatst": "2026-12-22",
-            "runs": 35
-          },
           "niet_leverbaar": true,
-          "niet_leverbaar_door": "prijs wijkt af"
+          "niet_leverbaar_door": "pagina weg",
+          "weg_sinds": "2026-11-16"
         },
         {
           "winkel": "bol.com",
@@ -1151,7 +1140,7 @@
       "uitbreidbaar_tot_kwh": 25.6,
       "vermogen_kw": 6.6,
       "type": "hybride",
-      "fase": "3-fase",
+      "fase": "beide",
       "richtprijs_eur": 3985,
       "prijs_omvat": "alleen batterij incl. btw; excl. omvormer (SH10RT ca. 1.400 euro incl. btw) en installatie",
       "prijs_datum": "2026-10-05",
@@ -1216,7 +1205,8 @@
           "nominaal_kwh": 25.6,
           "opbouw": "8 modules"
         }
-      ]
+      ],
+      "fase_toelichting": "de omvormer bepaalt het; Sungrow noemt 1-fase en 3-fase modellen"
     },
     {
       "id": "byd-battery-box-hvm-11",
@@ -1642,7 +1632,7 @@
       "app": "SEMS Portal / SEMS+",
       "garantie_jaar": 10,
       "cycli": 4000,
-      "opmerkingen": "Een merk dat je veel bij installateurs tegenkomt. Sturen op dynamische EPEX-uurprijzen gaat via de SEMS+ app. Kijk goed naar wat de prijs dekt: dit is de losse module, dus omvormer en installatie komen er nog bij. Sinds oktober 2026 volg ik de prijs bij Groothandel Solar. Die winkel toont bedragen zonder btw, en de site telt die er voor de vergelijking bij.",
+      "opmerkingen": "Er zijn twee versies. De oudere U5.4-L heeft 4,8 kWh bruikbaar, waar ik mee reken, en de nieuwere U5.4-20 geeft 5,4 kWh. Vraag welke je krijgt. Sturen op dynamische EPEX-uurprijzen gaat via de SEMS+ app. Kijk goed naar wat de prijs dekt: dit is de losse module, dus omvormer en installatie komen er nog bij. Sinds oktober 2026 volg ik de prijs bij Groothandel Solar. Die winkel toont bedragen zonder btw, en de site telt die er voor de vergelijking bij.",
       "product_url": "https://emea.goodwe.com/lynx-home-u-series-low-voltage-lithium-battery",
       "aanbiedingen": [
         {
@@ -1741,7 +1731,7 @@
       "noodstroom": "EPS-noodstroomfunctie via de hybride omvormer; bij 3-fase is een aparte EPS Box nodig (extra hardware)",
       "noodstroom_uitleg": "Met de EPS-functie van de SolaX hybride omvormer kan (een deel van) het huis doorwerken bij een storing; voor 3-fase-installaties is daarvoor een aparte X3 EPS Box nodig.",
       "ip_klasse": "IP65",
-      "buiten_toelichting": "bedrijfstemperatuur vanaf 0 °C; buiten hangen in de winter is twijfelachtig",
+      "buiten_toelichting": "IP66 bij de nieuwe V3, IP65 bij de V2; bedrijfstemperatuur vanaf 0 °C, dus buiten hangen in de winter is twijfelachtig",
       "capaciteit_nominaal_kwh": 5.8,
       "capaciteit_soort": "bruikbaar",
       "afbeelding": "assets/producten/solax-triple-power-t58.webp",
@@ -2197,7 +2187,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ip_klasse": "IP66"
     },
     {
       "id": "zendure-solarflow-3000-mix-ac",
@@ -2420,7 +2411,7 @@
       "afbeelding": "assets/producten/mova-lumegret-a4000.webp",
       "afbeelding_bron": "foto: MOVA",
       "capaciteit_soort": "onbekend",
-      "vermogen_conditie": "onbekend",
+      "vermogen_conditie": "max",
       "maten": [
         {
           "kwh": 4,
@@ -2443,15 +2434,17 @@
           "opbouw": "+ 4× B4000"
         }
       ],
-      "prijs_bron_url": "https://www.mova.tech/products/lumegret-a4000-solar-power-system"
+      "prijs_bron_url": "https://www.mova.tech/products/lumegret-a4000-solar-power-system",
+      "ip_klasse": "IP65",
+      "vermogen_bron": "MOVA: 800 W of 2.500 W naar het net, tot 2.500 W bij stroomuitval; laden uit het net tot 2.000 W"
     },
     {
       "id": "indevolt-solidflex-3000",
       "merk": "Indevolt",
       "model": "SolidFlex 3000 AC (1,8 kWh)",
       "capaciteit_kwh": 1.8,
-      "uitbreidbaar_tot_kwh": null,
-      "vermogen_kw": 3,
+      "uitbreidbaar_tot_kwh": 21.9,
+      "vermogen_kw": 0.9,
       "type": "plug-in",
       "fase": "1-fase",
       "richtprijs_eur": 799,
@@ -2461,14 +2454,17 @@
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, met een P1- of CT-meter. Je bestaande zonnepanelensysteem blijft ongemoeid.",
       "koppeling_gemak": 5,
       "homey": false,
-      "home_assistant": "Via de lokale open API (HTTP) goed koppelbaar; geen officiële integratie",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Officiële integratie met Platinum-niveau, lokaal uitgelezen (volgens Indevolt)"
+      },
       "dynamisch_contract": "Sturing via eigen app; werking met dynamische contracten niet in detail geverifieerd",
       "app": "Indevolt app",
       "garantie_jaar": 10,
-      "cycli": 8000,
-      "cycli_toelichting": "8.000 (fabrieksopgave)",
-      "opmerkingen": "Nieuw sinds juni 2026 en technisch het buitenbeentje van de lijst: hij gebruikt semi-solid-state LFP-cellen. De basisunit is klein met 1,8 kWh. Uitbreiden kan, maar tot hoever heb ik voor de 3000 niet bevestigd gekregen: de eerder genoemde 19,8 kWh vond ik in geen enkele bron terug, en de verwante SolidFlex 2000 gaat tot 10,8 kWh. De fabriek geeft 10 jaar garantie en 8.000 cycli op. Of hij noodstroom levert en of Homey werkt, was in juli 2026 nog niet vastgesteld. Er is inmiddels ook een kleinere SolidFlex 2000-variant via Thuisbatterij.nl.",
-      "product_url": "https://nl.indevolt.com/collections/plug-in-thuisbatterij",
+      "cycli": 10000,
+      "cycli_toelichting": "tot 10.000 (fabrieksopgave)",
+      "opmerkingen": "Let op de naam, want de 3000 haal je niet met de kale batterij. Los levert hij 896 W; de 3.000 W komt pas vrij vanaf 6 kWh, met minstens twee uitbreidingsbatterijen erbij. Doorgroeien kan tot ongeveer 22 kWh. Hij gebruikt semi-solid-state LFP-cellen en de fabriek geeft 10 jaar garantie en tot 10.000 cycli op.",
+      "product_url": "https://nl.indevolt.com/products/solidflex-3000-ac-thuisbatterij",
       "aanbiedingen": [
         {
           "winkel": "Thuisbatterij.nl",
@@ -2481,14 +2477,15 @@
       "totaalprijs_van_eur": 799,
       "totaalprijs_tot_eur": null,
       "totaalprijs_toelichting": "stekkerklaar, zelf te installeren",
-      "noodstroom": null,
-      "noodstroom_uitleg": "Niet vastgesteld; controleer bij de fabrikant.",
+      "noodstroom": true,
+      "noodstroom_uitleg": "Stopcontact op het apparaat dat bij stroomuitval blijft werken, tot 896 W met alleen de hoofdunit en tot 3.000 W vanaf 6 kWh (Indevolt).",
       "ip_klasse": "IP65",
       "buiten_toelichting": "fabrieksopgave; eisen voor buitenplaatsing niet geverifieerd",
       "afbeelding": "assets/producten/indevolt-solidflex-3000.webp",
       "afbeelding_bron": "foto: Indevolt",
       "capaciteit_soort": "onbekend",
-      "vermogen_conditie": "onbekend"
+      "vermogen_conditie": "max",
+      "vermogen_bron": "Indevolt: 896 W met alleen de hoofdunit; 3.000 W vanaf 6 kWh, dus met minstens twee uitbreidingsbatterijen"
     },
     {
       "id": "marstek-venus-d",
@@ -2513,7 +2510,7 @@
       "cycli": 6000,
       "cycli_toelichting": "6.000 (tot 80% restcapaciteit)",
       "opmerkingen": "Sinds juli 2026 breed leverbaar in Nederland, eerder dan de aangekondigde Q3. Je bouwt hem op per module van 2,56 kWh tot maximaal 6 modules (15,36 kWh); bij Multi Solar loopt dat van circa 1.000 euro voor 2,56 kWh tot 3.650 euro voor 15,36 kWh. Twee dingen om te weten: teruglevering aan het net is in sommige configuraties beperkt tot 800 W, en de garantie geldt alleen als je bij een officiële dealer koopt. Homey-ondersteuning is niet vastgesteld.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-d-plug-charge-thuisbatterij-10-24-kwh-incl-p1-meter/",
+      "product_url": "https://www.marstek.nl/product/marstek-venus-d-thuisbatterij/",
       "aanbiedingen": [
         {
           "winkel": "Multi Solar",
@@ -2540,7 +2537,7 @@
       "afbeelding_bron": "foto: Marstek",
       "capaciteit_soort": "nominaal",
       "capaciteit_nominaal_kwh": 2.56,
-      "vermogen_conditie": "onbekend",
+      "vermogen_conditie": "continu",
       "maten": [
         {
           "kwh": 2.56,
@@ -2656,7 +2653,8 @@
             }
           ]
         }
-      ]
+      ],
+      "vermogen_bron": "Marstek.nl: omvormer van 2.200 W, 2.500 W piek; lager op dezelfde pagina staat 2.500 W, ik houd het laagste aan"
     },
     {
       "id": "aeg-solarcube-48",
@@ -2677,10 +2675,10 @@
       "home_assistant": false,
       "dynamisch_contract": true,
       "app": "AEG/SolarCube app",
-      "garantie_jaar": null,
+      "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "ca. 6.000",
-      "opmerkingen": "Je kunt hem tegenwoordig zelfs bij de Albert Heijn Voordeelshop bestellen: 1.449 euro voor 4,8 kWh, 2.549 euro voor 9,6 kWh en 3.649 euro voor 14,4 kWh, waarvan die laatste eind juli bijna uitverkocht was. Onder de AEG-naam zit hardware van Sunpura/NOVGEN, gedistribueerd door Apex Power Supplies B.V. Over Home Assistant spreken de bronnen elkaar tegen, van 'native, lezen en schrijven' tot 'alleen uitlezen, lokale API komt nog'. Zolang dat niet duidelijk is, markeer ik het hier niet als ondersteund. Garantie en Homey-ondersteuning waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Je kunt hem tegenwoordig zelfs bij de Albert Heijn Voordeelshop bestellen: 1.449 euro voor 4,8 kWh, 2.549 euro voor 9,6 kWh en 3.649 euro voor 14,4 kWh, waarvan die laatste eind juli bijna uitverkocht was. Onder de AEG-naam zit hardware van Sunpura/NOVGEN, gedistribueerd door Apex Power Supplies B.V. Over Home Assistant spreken de bronnen elkaar tegen, van 'native, lezen en schrijven' tot 'alleen uitlezen, lokale API komt nog'. Zolang dat niet duidelijk is, markeer ik het hier niet als ondersteund. De garantie is 10 jaar of 6.000 laadcycli, wat het eerst komt.",
       "product_url": "https://aegthuisbatterij.nl/products/aeg-as-bbl09/",
       "aanbiedingen": [
         {
@@ -2822,7 +2820,7 @@
       "merk": "Marstek",
       "model": "Venus E 4.0 (4,6 kWh bruikbaar)",
       "capaciteit_kwh": 4.6,
-      "uitbreidbaar_tot_kwh": null,
+      "uitbreidbaar_tot_kwh": 13.8,
       "vermogen_kw": 3,
       "type": "plug-in",
       "fase": "1-fase",
@@ -2837,31 +2835,33 @@
       "home_assistant": null,
       "dynamisch_contract": null,
       "app": "Marstek app",
-      "garantie_jaar": null,
+      "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (fabrieksopgave)",
-      "opmerkingen": "De opvolger van de Venus E 3.0, sinds juli 2026 te bestellen maar nog niet te krijgen. Eerst werd begin augustus genoemd; op 3 oktober 2026 meldde Marstek.nl begin december. Reken dus op pre-order met levering in december 2026, en kijk bij de winkel of dat nog klopt. Hij laadt en ontlaadt met 3 kW en gebruikt 314 Ah-cellen. Omdat het model zo nieuw is, staan garantie, IP-klasse, noodstroom en Homey- of Home Assistant-ondersteuning hier nog open. De community-integraties voor de Venus-serie werken mogelijk ook op de 4.0, maar dat was in juli 2026 nog niet bevestigd.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-e-4-0-plug-charge-thuisbatterij/",
+      "opmerkingen": "De opvolger van de Venus E 3.0, te bestellen maar nog niet te krijgen. De levering schoof op van augustus naar december, en in december 2026 noemde Marstek.nl begin januari 2027. Hij laadt en ontlaadt met 3 kW en gebruikt 314 Ah-cellen. Met een SmartBox koppel je er drie, samen 9 kW en 15 kWh. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus-serie ook deze ondersteunen, vond ik nog nergens bevestigd.",
+      "product_url": "https://www.marstek.nl/product/marstek-venus-e-4-0-thuisbatterij/",
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel, excl. P1-meter)",
           "omvat": "vanafprijs; Marstek toont voor dit model een prijsklasse van 1.674 tot 4.999 euro incl. btw, afhankelijk van de gekozen capaciteit",
           "prijs_eur": 1699,
-          "url": "https://www.marstek.nl/product/marstek-venus-e-4-0-plug-charge-thuisbatterij/",
+          "url": "https://www.marstek.nl/product/marstek-venus-e-4-0-thuisbatterij/",
           "datum": "2026-12-22"
         }
       ],
-      "totaalprijs_van_eur": 1274,
-      "totaalprijs_tot_eur": 1699,
+      "totaalprijs_van_eur": 1699,
+      "totaalprijs_tot_eur": null,
       "totaalprijs_toelichting": "pre-order, levering in december 2026 volgens Marstek.nl; stekkerklaar, zelf te installeren; laagste prijs is zonder P1-meter",
-      "noodstroom": null,
-      "noodstroom_uitleg": "Nog niet vastgesteld voor dit model; de Venus E 3.0 heeft een noodstroom-stopcontact.",
+      "noodstroom": true,
+      "noodstroom_uitleg": "Noodstroom tot 3 kW, omschakeling binnen 10 ms (Marstek.nl), voor de apparaten die erop aangesloten zijn.",
       "afbeelding": "assets/producten/marstek-venus-e-4.webp",
       "afbeelding_bron": "foto: Marstek",
       "capaciteit_nominaal_kwh": 5.12,
       "capaciteit_soort": "bruikbaar",
       "vermogen_conditie": "max",
-      "vermogen_bron": "Marstek geeft 800 W on-grid en 2500 W off-grid; dit getal is de off-grid maximumwaarde"
+      "vermogen_bron": "Marstek.nl: 3 kW laden en ontladen op een eigen groep",
+      "ip_klasse": "IP65",
+      "buiten_toelichting": "beschermingsklasse volgens Marstek.nl"
     },
     {
       "id": "ecoflow-stream-ac-5000",
@@ -2885,7 +2885,7 @@
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "10.000 (tot 60% restcapaciteit, fabrieksopgave)",
-      "opmerkingen": "Nog in pre-sale: sinds 15 juli 2026 te bestellen bij Thuisbatterij.nl voor 1.399 in plaats van 1.699 euro, met een gratis P1-meter erbij. Wanneer hij komt is minder zeker; bronnen noemen ergens tussen eind juli en september. Laden gaat met 2,5 kW, ontladen tot 3 kW volgens de fabrieksopgave. Je kunt er maximaal 2 EB 5000-accu's bij zetten (in de pre-sale 1.199 euro per stuk) tot 15 kWh per set, en tot 6 sets per woning. Vakmedia zien hem als de opvolger van de STREAM AC Pro. Noodstroom en IP-klasse waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Een losse unit laadt en ontlaadt met 2,5 kW; de 3 kW uit de reclame haal je pas met een uitbreidingsaccu erbij. Daar passen er twee van, samen 15 kWh, en EcoFlow noemt tot 6 sets per woning. In december 2026 stond hij bij EcoFlow op voorraad. Vakmedia zien hem als de opvolger van de STREAM AC Pro.",
       "product_url": "https://nl.ecoflow.com/products/stream-ac-solar-battery",
       "aanbiedingen": [
         {
@@ -2905,13 +2905,13 @@
       ],
       "totaalprijs_van_eur": 1399,
       "totaalprijs_tot_eur": 1699,
-      "totaalprijs_toelichting": "stekkerklaar, zelf te installeren; pre-saleprijs",
-      "noodstroom": null,
-      "noodstroom_uitleg": "Niet vastgesteld; controleer bij de fabrikant.",
+      "totaalprijs_toelichting": "stekkerklaar, zelf te installeren",
+      "noodstroom": true,
+      "noodstroom_uitleg": "Stopcontact op het apparaat voor stroomuitval, tot 2.500 W en met uitbreidingsaccu tot 3.000 W (EcoFlow).",
       "afbeelding": "assets/producten/ecoflow-stream-ac-5000.webp",
       "afbeelding_bron": "foto: EcoFlow",
       "capaciteit_soort": "onbekend",
-      "vermogen_conditie": "onbekend",
+      "vermogen_conditie": "max",
       "maten": [
         {
           "kwh": 5.02,
@@ -2925,7 +2925,10 @@
           "kwh": 15.06,
           "opbouw": "+ 2× EB 5000"
         }
-      ]
+      ],
+      "ip_klasse": "IP65",
+      "buiten_toelichting": "binnen en buiten volgens EcoFlow, op een koele en schaduwrijke plek; -20 tot 55 °C",
+      "vermogen_bron": "EcoFlow: 2.500 W per unit, 3.000 W met een uitbreidingsaccu erbij; standaard 800 W naar het net"
     },
     {
       "id": "samduo-nex-e6000",
@@ -2947,9 +2950,9 @@
       "home_assistant": null,
       "dynamisch_contract": null,
       "app": "SAMDUO app",
-      "garantie_jaar": null,
-      "cycli": null,
-      "opmerkingen": "Een nieuw merk dat op 13 juli 2026 begon met directe onlineverkoop in Nederland via samduo.nl. Zijn opvallendste eigenschap is de dikte, of eigenlijk het gebrek daaraan: met 11,9 cm hangt hij bijna plat tegen de muur. Er is ook een Nex E6000H-variant (10 jaar garantie, IP65, noodstroom 2.600 W) en een modulaire Nex P2800 Pro, maar wat die kosten is nog onbekend. Van deze E6000 staan garantie, IP-klasse, noodstroom, uitbreidbaarheid en Homey- of Home Assistant-ondersteuning nog open; de specificaties komen uit de berichtgeving rond de lancering in juli 2026.",
+      "garantie_jaar": 10,
+      "cycli": 10000,
+      "opmerkingen": "Een nieuw merk dat op 13 juli 2026 begon met directe onlineverkoop in Nederland via samduo.nl. Zijn opvallendste eigenschap is de dikte, of eigenlijk het gebrek daaraan: met 11,9 cm hangt hij bijna plat tegen de muur. Er is ook een Nex E6000H-variant (10 jaar garantie, IP65, noodstroom 2.600 W) en een modulaire Nex P2800 Pro, maar wat die kosten is nog onbekend. De specificaties komen uit Nederlandse reviews. Over uitbreiden en noodstroom op deze E6000 heb ik nog geen bevestiging.",
       "product_url": "https://samduo.nl",
       "aanbiedingen": [
         {
@@ -2974,7 +2977,11 @@
       "afbeelding_bron": "foto: SAMDUO",
       "capaciteit_nominaal_kwh": 6,
       "capaciteit_soort": "bruikbaar",
-      "vermogen_conditie": "onbekend"
+      "vermogen_conditie": "max",
+      "cycli_toelichting": "meer dan 10.000 (fabrieksopgave, via reviews)",
+      "ip_klasse": "IP65",
+      "buiten_toelichting": "-20 tot 55 °C, volgens reviews",
+      "vermogen_bron": "Reviews: 2.600 W op een eigen groep, 800 W op een gedeelde groep"
     },
     {
       "id": "voltdeer-sr5000",
@@ -2982,7 +2989,7 @@
       "model": "SR5000 (5,12 kWh)",
       "capaciteit_kwh": 5.12,
       "uitbreidbaar_tot_kwh": null,
-      "vermogen_kw": null,
+      "vermogen_kw": 0.8,
       "type": "plug-in",
       "fase": "1-fase",
       "richtprijs_eur": 1150,
@@ -3000,7 +3007,7 @@
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "6.000 (bij 90% ontlaaddiepte, fabrieksopgave)",
-      "opmerkingen": "Achter dit consumentenmerk zit batterijfabrikant Pylontech, een naam die je in dit overzicht ook bij de Victron-opstelling tegenkomt. Sinds begin 2026 in Nederland te koop, onder meer via Plugin-Batterij.nl. De fabriek geeft een piekvermogen van 3,6 kW op, maar wat hij continu kan laden en ontladen kon ik nergens eenduidig vinden; daarom laat ik het vermogen hier leeg in plaats van iets te gokken. Winkelprijzen lopen van circa 1.295 tot 1.799 euro, en er is ook een SR5000 AC Pro-variant (2,5 kW, circa 1.299 euro). Homey- en Home Assistant-ondersteuning en hoe hij met dynamische contracten omgaat, waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Achter dit consumentenmerk zit batterijfabrikant Pylontech, een naam die je in dit overzicht ook bij de Victron-opstelling tegenkomt. Sinds begin 2026 in Nederland te koop, onder meer via Plugin-Batterij.nl. Naar het net levert hij 800 W; laden gaat met 2.400 W, en bij stroomuitval levert hij dat ook (volgens StekkerDeal). Winkelprijzen lopen van circa 1.295 tot 1.799 euro, en er is ook een SR5000 AC Pro-variant (2,5 kW, circa 1.299 euro). Homey- en Home Assistant-ondersteuning en hoe hij met dynamische contracten omgaat, waren in juli 2026 nog niet vastgesteld.",
       "product_url": "https://stekkerdeal.nl/products/voltdeer-sr5000/",
       "aanbiedingen": [],
       "totaalprijs_van_eur": 1295,
@@ -3013,7 +3020,9 @@
       "afbeelding": "assets/producten/voltdeer-sr5000.webp",
       "afbeelding_bron": "foto: Voltdeer",
       "capaciteit_soort": "nominaal",
-      "capaciteit_nominaal_kwh": 5.12
+      "capaciteit_nominaal_kwh": 5.12,
+      "vermogen_conditie": "stopcontact",
+      "vermogen_bron": "StekkerDeal: 800 W naar het net; 2.400 W maximaal en bij stroomuitval"
     },
     {
       "id": "zendure-solarflow-2400-pro",
@@ -3036,9 +3045,9 @@
       "home_assistant": "Community-integraties via HACS (o.a. zenSDK, lokaal); ondersteuning van de 2400 Pro niet in detail geverifieerd",
       "dynamisch_contract": "Ingebouwd energiemanagement (HEMS 2.0) met sturing op dynamische tarieven (fabrieksopgave)",
       "app": "Zendure app",
-      "garantie_jaar": null,
+      "garantie_jaar": 10,
       "cycli": null,
-      "opmerkingen": "Sinds het voorjaar van 2026 leverbaar via zendure.nl en meerdere Nederlandse webshops. Over de capaciteit bestond verwarring: winkels noemen 2,88 kWh en de fabrikant 2,4 kWh. Zendure geeft op zijn productpagina 2.400 Wh als nominale energie van de ingebouwde accu; de 2,88 kWh hoort bij de losse AB3000L-uitbreidingsaccu, waarvan je er tot vijf bijzet (samen 16,8 kWh). Hoeveel van die 2,4 kWh bruikbaar is, publiceert Zendure niet. Op 4 oktober 2026 kostte hij bij Zendure zelf 969 euro, tegen een normale prijs van 1.339 euro. Garantie, IP-klasse en Homey-ondersteuning waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Sinds het voorjaar van 2026 leverbaar via zendure.nl en meerdere Nederlandse webshops. Over de capaciteit bestond verwarring: winkels noemen 2,88 kWh en de fabrikant 2,4 kWh. Zendure geeft op zijn productpagina 2.400 Wh als nominale energie van de ingebouwde accu; de 2,88 kWh hoort bij de losse AB3000L-uitbreidingsaccu, waarvan je er tot vijf bijzet (samen 16,8 kWh). Hoeveel van die 2,4 kWh bruikbaar is, publiceert Zendure niet. Op 4 oktober 2026 kostte hij bij Zendure zelf 969 euro, tegen een normale prijs van 1.339 euro. Of hij met Homey werkt, heb ik nog niet kunnen vaststellen.",
       "product_url": "https://www.zendure.nl/products/zendure-solarflow-2400-pro",
       "aanbiedingen": [
         {
@@ -3164,7 +3173,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ip_klasse": "IP65"
     },
     {
       "id": "marstek-venus-a",
@@ -3176,9 +3186,9 @@
       "type": "plug-in",
       "fase": "1-fase",
       "richtprijs_eur": 599,
-      "prijs_bron": "Marstek.nl en webshops (oktober 2026)",
-      "prijs_bron_url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
-      "prijs_omvat": "incl. btw; bij Marstek.nl en SolarKopen met P1-meter, bij Stralend Groen zonder verzendkosten van 72,60 euro",
+      "prijs_bron": "webshops (december 2026)",
+      "prijs_bron_url": "https://www.stralendgroen.nl/product/marstek-venus-a/",
+      "prijs_omvat": "incl. btw; bij SolarKopen met P1-meter, bij Stralend Groen zonder verzendkosten van 72,60 euro",
       "prijs_datum": "2026-12-22",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride stekkerbatterij. Panelen sluit je rechtstreeks aan op vier MPPT-ingangen (tot 60 V), en via de P1-meter werkt hij ook naast een bestaand systeem.",
@@ -3190,8 +3200,8 @@
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "6.000 (tot 80% capaciteitsbehoud, volgens StekkerDeal)",
-      "opmerkingen": "De kleinste instap van Marstek, en anders gebouwd dan de Venus E. Hier zitten de omvormer en vier zonnepaneelingangen in de hoofdunit, en je stapelt er accu’s van 2,12 kWh bij tot vier stuks (8,48 kWh). Op het stopcontact levert hij 800 W aan je huis; laden uit het net en de noodstroomuitgang gaan tot 1.200 W, met 1.440 W piek gedurende een minuut. De specificaties hier komen van StekkerDeal, dat ze van Marstek overneemt; op de productpagina van Marstek.nl zelf stonden ze niet uitgeschreven. Winkelprijzen lagen op 7 oktober 2026 tussen 445 en 849 euro, dus vergelijken loont.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
+      "opmerkingen": "De kleinste instap van Marstek, en anders gebouwd dan de Venus E. Hier zitten de omvormer en vier zonnepaneelingangen in de hoofdunit, en je stapelt er accu’s van 2,12 kWh bij tot vier stuks (8,48 kWh). Op het stopcontact levert hij 800 W aan je huis; laden uit het net en de noodstroomuitgang gaan tot 1.200 W, met 1.440 W piek gedurende een minuut. De specificaties hier komen van StekkerDeal, dat ze van Marstek overneemt; Marstek.nl zelf haalde de Venus A in december 2026 uit de winkel. Winkelprijzen lagen op 7 oktober 2026 tussen 445 en 849 euro, dus vergelijken loont.",
+      "product_url": null,
       "aanbiedingen": [
         {
           "winkel": "Stralend Groen",
@@ -3209,9 +3219,12 @@
         },
         {
           "winkel": "Marstek.nl",
-          "prijs_eur": 549,
+          "prijs_eur": 599,
           "url": "https://www.marstek.nl/product/marstek-venus-a-plug-charge-thuisbatterij-2-12-kwh-incl-p1-meter/",
-          "datum": "2026-12-22"
+          "datum": "2026-12-05",
+          "weg_sinds": "2026-12-06",
+          "niet_leverbaar": true,
+          "niet_leverbaar_door": "pagina weg"
         }
       ],
       "totaalprijs_van_eur": 445,
@@ -3308,12 +3321,12 @@
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (fabrieksopgave)",
       "opmerkingen": "Een plat wandmodel van 86 mm diep en zo’n 20 kg, dus iets voor wie geen ruimte op de vloer heeft. Je kiest bij het bestellen 2, 4 of 6 kWh; Marstek.nl vroeg op 7 oktober 2026 674 euro voor 2 kWh en tot 1.999 euro voor de grootste uitvoering met meter, en noemde toen levering begin november 2026. Of het bij 2 kWh om de bruto of de bruikbare maat gaat, staat er niet bij. Homey en Home Assistant noemt Marstek voor dit model niet.",
-      "product_url": "https://www.marstek.nl/product/marstek-venus-e-mini-plug-charge-thuisbatterij/",
+      "product_url": "https://www.marstek.nl/product/marstek-venus-e-mini-thuisbatterij/",
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl",
           "prijs_eur": 699,
-          "url": "https://www.marstek.nl/product/marstek-venus-e-mini-plug-charge-thuisbatterij/",
+          "url": "https://www.marstek.nl/product/marstek-venus-e-mini-thuisbatterij/",
           "datum": "2026-12-22",
           "omvat": "vanafprijs; Marstek toont voor dit model een prijsklasse van 674 tot 1.999 euro incl. btw, afhankelijk van capaciteit en meter"
         },
@@ -4053,7 +4066,7 @@
       "merk": "AEG",
       "model": "Solarcube Pro (6 kWh)",
       "capaciteit_kwh": 6,
-      "uitbreidbaar_tot_kwh": null,
+      "uitbreidbaar_tot_kwh": 18,
       "vermogen_kw": 3,
       "type": "plug-in",
       "fase": "1-fase",
@@ -4071,7 +4084,7 @@
       "app": "AEG/SolarCube app",
       "garantie_jaar": 10,
       "cycli": null,
-      "opmerkingen": "Compacter dan de gewone SolarCube en met meer vermogen, namelijk 800 W standaard, 1.500 W in de premiumstand en tot 3.000 W op een eigen groep. Met 54 kg is hij wel zwaar. Over uitbreiden spreekt de pagina zichzelf tegen. Bovenaan staat dat het tot 14,4 kWh kan, in de vragen onderaan dat de Pro niet uitbreidbaar is. Tot dat duidelijk is, laat ik uitbreidbaarheid leeg. Ook over de levensduur staan er twee verhalen, \"onbeperkt aantal laadcycli\" en \"10 jaar garantie of 6.000 laadcycli\". Dat laatste gaat mogelijk over de gewone SolarCube.",
+      "opmerkingen": "Compacter dan de gewone SolarCube en met meer vermogen, namelijk 800 W standaard, 1.500 W in de premiumstand en tot 3.000 W op een eigen groep. Met 54 kg is hij wel zwaar. AEG verkoopt inmiddels uitbreidingsmodules van 3 kWh en sets tot 18 kWh. Over de levensduur staan er twee verhalen, \"onbeperkt aantal laadcycli\" en \"10 jaar garantie of 6.000 laadcycli\". Dat laatste gaat mogelijk over de gewone SolarCube.",
       "product_url": "https://aegthuisbatterij.nl/products/aeg-solarcube-pro",
       "aanbiedingen": [
         {
@@ -4545,7 +4558,7 @@
       "home_assistant": null,
       "dynamisch_contract": null,
       "app": "mySolarEdge / SolarEdge ONE",
-      "garantie_jaar": null,
+      "garantie_jaar": 10,
       "cycli": null,
       "opmerkingen": "De hoogspanningsbatterij van SolarEdge voor een 1-fase omvormer. De Home Battery 48V die hier ook staat, is de laagspanningslijn voor de 3-fase Home Hub. Bol.com verkocht hem als Energy Bank 9,7 kWh, maar heeft hem niet meer. Per kWh is hij fors duurder dan de 48V: 6.824 euro voor 9,7 kWh tegen 2.990 euro voor 9,2 kWh. Dat verschil is alleen te verdedigen als je al een 1-fase SolarEdge-omvormer hebt die met deze batterij werkt.",
       "product_url": "https://www.wattuneed.com/nl/lithium-zonnebatterijen/25980-accu-solaredge-home-battery-10-kwh-bat-10k1ps0b-01-0768563817625.html",
@@ -5226,22 +5239,14 @@
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (bij 25 °C)",
       "opmerkingen": "Eén kast van 86 kg met 10 kWh aan cellen, ruim twee keer de Venus E 3.0, en 3,6 kW laden en ontladen. Dat vermogen haal je alleen op een eigen groep; in het stopcontact is het 800 W, net als bij de kleinere Venus-modellen. Marstek noemt 90% ontladingsdiepte, dus ik reken met 9 kWh bruikbaar. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus E ook de Max ondersteunen, vond ik nergens bevestigd. Marstek.nl meldde op 6 december 2026 levering begin januari 2027.",
-      "product_url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
+      "product_url": "https://www.marstek.nl/product/marstek-venus-e-max-thuisbatterij/",
       "aanbiedingen": [
         {
           "winkel": "Marstek.nl (officieel)",
           "prijs_eur": 2499,
-          "url": "https://www.marstek.nl/marstek-venus-e-max-thuisbatterij/",
+          "url": "https://www.marstek.nl/product/marstek-venus-e-max-thuisbatterij/",
           "prijs_route": "zichtbare tekst",
-          "datum": "2026-12-06",
-          "afwijking": {
-            "prijs": 549,
-            "sinds": "2026-12-07",
-            "laatst": "2026-12-22",
-            "runs": 15
-          },
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "prijs wijkt af"
+          "datum": "2026-12-22"
         },
         {
           "winkel": "Batterij Buddy",

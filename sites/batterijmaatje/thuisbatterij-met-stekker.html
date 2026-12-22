@@ -261,15 +261,15 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261223g" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261223g" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261223g">
+  <link rel="preload" href="/assets/maatlat.css?v=20261223h" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261223h" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261223h">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223g"></script>
-  <script defer src="/assets/zoek.js?v=20261223g"></script>
+  <script defer src="/assets/teller.js?v=20261223h"></script>
+  <script defer src="/assets/zoek.js?v=20261223h"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -394,7 +394,7 @@
         <td class="niet-afbreken" title="fabrieksopgave bruto; bruikbaar ligt lager">5,12 kWh</td>
         <td class="niet-afbreken"><b>€ 1.150</b><br><small>bij richtprijs uit prijsvergelijkingen (juli 2026); winkelprijzen lopen uiteen</small></td>
         <td class="niet-afbreken">€ 225</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td class="niet-afbreken">0,8 kW</td>
         <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
         <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
@@ -414,7 +414,7 @@
         <td class="niet-afbreken">€ 250</td>
         <td class="niet-afbreken">2,5 kW</td>
         <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
         <td><a href="/batterij/marstek-venus-e-max.html"><b>Marstek Venus E Max (9 kWh bruikbaar)</b></a></td>
@@ -441,7 +441,7 @@
         <td class="niet-afbreken">€ 270</td>
         <td class="niet-afbreken">3,5 kW</td>
         <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP66</td>
       </tr>
       <tr>
         <td><a href="/batterij/zendure-solarflow-4000-mix-ac.html"><b>Zendure SolarFlow 4000 Mix AC+ (8 kWh)</b></a></td>
@@ -467,8 +467,8 @@
         <td class="niet-afbreken"><b>€ 1.399</b><br><small>bij Thuisbatterij.nl (pre-sale)</small></td>
         <td class="niet-afbreken">€ 279</td>
         <td class="niet-afbreken">2,5 kW</td>
-        <td>~ Onbekend; controleer dit bij de leverancier</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
         <td><a href="/batterij/hoymiles-hibattery-4020-x.html"><b>Hoymiles HiBattery 4020 X (4,02 kWh)</b></a></td>
@@ -495,7 +495,7 @@
         <td class="niet-afbreken">€ 294</td>
         <td class="niet-afbreken">2,6 kW</td>
         <td>~ Onbekend; controleer dit bij de leverancier</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
         <td><a href="/batterij/jackery-solarvault-3-pro-max-ac.html"><b>Jackery SolarVault 3 Pro Max AC (2,52 kWh)</b></a></td>
@@ -602,8 +602,8 @@
         <td class="niet-afbreken"><b>€ 1.699</b><br><small>bij Marstek.nl (officieel, excl. P1-meter)</small></td>
         <td class="niet-afbreken">€ 369</td>
         <td class="niet-afbreken">3 kW</td>
-        <td>~ Onbekend; controleer dit bij de leverancier</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
         <td><a href="/batterij/marstek-venus-d.html"><b>Marstek Venus D (2,56 kWh, modulair)</b></a></td>
@@ -639,7 +639,7 @@
         <td class="niet-afbreken">€ 404</td>
         <td class="niet-afbreken">2,4 kW</td>
         <td>~ Onbekend; controleer dit bij de leverancier</td>
-        <td class="niet-afbreken">n.b.</td>
+        <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
         <td><a href="/batterij/homewizard-plug-in-battery.html"><b>HomeWizard Plug-In Battery (2,7 kWh)</b></a></td>
@@ -673,8 +673,8 @@
         <td class="niet-afbreken" title="de fabrikant publiceert niet hoeveel hiervan bruikbaar is">1,8 kWh</td>
         <td class="niet-afbreken"><b>€ 849</b><br><small>bij Thuisbatterij.nl</small></td>
         <td class="niet-afbreken">€ 472</td>
-        <td class="niet-afbreken">3 kW</td>
-        <td>~ Onbekend; controleer dit bij de leverancier</td>
+        <td class="niet-afbreken">0,9 kW</td>
+        <td><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Ja</td>
         <td class="niet-afbreken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> IP65</td>
       </tr>
       <tr>
@@ -710,8 +710,8 @@
   <h2>Wat je ervoor terugkrijgt</h2>
   <p>Deze 39 batterijen lopen van 1,8 tot 9,04 kWh, met een laad- en ontlaadvermogen van 0,8 tot 4 kW. Ze zijn alle 39 eenfasig, dus ze werken op één groep van je meterkast en kunnen dus niet je hele huis in één keer voeden.</p>
   <ul>
-    <li><b>Noodstroom is iets anders dan je denkt.</b> 28 van de 39 hebben een noodstroomfunctie, maar dat is bij vrijwel alle modellen een stopcontact op het apparaat zelf. Bij een stroomstoring blijft wat je daarin steekt werken; de rest van je huis niet. Een automatische overschakeling van de hele woning vraagt een batterij die een installateur plaatst.</li>
-    <li><b>Buiten hangen mag niet zomaar.</b> 29 van de 39 hebben een IP65-behuizing of beter en kunnen daarmee tegen regen. De rest hoort binnen te staan.</li>
+    <li><b>Noodstroom is iets anders dan je denkt.</b> 31 van de 39 hebben een noodstroomfunctie, maar dat is bij vrijwel alle modellen een stopcontact op het apparaat zelf. Bij een stroomstoring blijft wat je daarin steekt werken; de rest van je huis niet. Een automatische overschakeling van de hele woning vraagt een batterij die een installateur plaatst.</li>
+    <li><b>Buiten hangen mag niet zomaar.</b> 35 van de 39 hebben een IP65-behuizing of beter en kunnen daarmee tegen regen. De rest hoort binnen te staan.</li>
     <li><b>Boven 800 W een eigen groep.</b> Tot 800 W kan een stekkerbatterij op een gewone groep. Levert hij meer, dan hoort hij op een eigen groep in de meterkast, en die legt een installateur aan. Bij 31 van de 39 modellen hier kan dat nodig zijn, als je het hogere vermogen wilt gebruiken.</li>
     <li><b>Je kunt hem meenemen.</b> Verhuis je, dan gaat hij mee. Dat scheelt bij een huurwoning of een huis dat je over een paar jaar verkoopt.</li>
   </ul>
@@ -745,6 +745,6 @@
   </div>
 </footer>
 
-<script src="/assets/nav.js?v=20261223g" defer></script>
+<script src="/assets/nav.js?v=20261223h" defer></script>
 </body>
 </html>

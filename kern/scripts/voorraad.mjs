@@ -140,6 +140,7 @@ export function meldBereikbaarheid(item, aanbieding, bereikbaar, vandaag) {
 
 /** Betekent deze fout dat de pagina weg is (en niet: dat de winkel ons weert)? */
 export function paginaWeg(err) {
+  if (err && err.paginaWeg) return true; // doorgestuurd naar een overzicht, zie naarOverzicht
   const status = (String(err && err.message).match(/HTTP (\d+)/) || [])[1];
   return status === "404" || status === "410" || (err && err.name === "TypeError");
 }

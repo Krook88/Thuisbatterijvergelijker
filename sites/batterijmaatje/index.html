@@ -75,7 +75,7 @@
         "name": "Kan ik met een thuisbatterij zelfvoorzienend zijn?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Volledig zelfvoorzienend (helemaal van het stroomnet af) is in Nederland vrijwel nooit haalbaar, want in de wintermaanden leveren zonnepanelen een fractie van de zomeropbrengst; te weinig om je huis én een batterij te vullen. Wat wél kan is in het zomerhalfjaar grotendeels op eigen zonnestroom draaien, en het hele jaar door noodstroom hebben bij een stroomstoring. Van de 57 batterijen hier hebben er 31 een vorm van noodstroom en 13 alleen onder voorwaarden, meestal met extra hardware. Let daarbij op dat de meeste plug-in batterijen juist úit vallen bij een storing, omdat ze met het stroomnet meedraaien; sommige hebben wel een apart noodstroom-stopcontact. Volledige huis-back-up vraagt bij installatiesystemen meestal extra hardware, zoals een omschakelaar of gateway. Gebruik het filter \"Noodstroom bij stroomuitval\" in de vergelijker; per batterij lees je in de details wat er precies mogelijk is."
+          "text": "Volledig zelfvoorzienend (helemaal van het stroomnet af) is in Nederland vrijwel nooit haalbaar, want in de wintermaanden leveren zonnepanelen een fractie van de zomeropbrengst; te weinig om je huis én een batterij te vullen. Wat wél kan is in het zomerhalfjaar grotendeels op eigen zonnestroom draaien, en het hele jaar door noodstroom hebben bij een stroomstoring. Van de 57 batterijen hier hebben er 34 een vorm van noodstroom en 13 alleen onder voorwaarden, meestal met extra hardware. Let daarbij op dat de meeste plug-in batterijen juist úit vallen bij een storing, omdat ze met het stroomnet meedraaien; sommige hebben wel een apart noodstroom-stopcontact. Volledige huis-back-up vraagt bij installatiesystemen meestal extra hardware, zoals een omschakelaar of gateway. Gebruik het filter \"Noodstroom bij stroomuitval\" in de vergelijker; per batterij lees je in de details wat er precies mogelijk is."
         }
       },
       {
@@ -131,19 +131,19 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261223g" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261223g" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261223g">
-  <script src="assets/dagmaat.js?v=20261223g" defer></script>
-  <script src="assets/iconen.js?v=20261223g" defer></script>
-  <script src="assets/prijs.js?v=20261223g" defer></script>
-  <script src="assets/prijsgrafiek.js?v=20261223g" defer></script>
-  <script src="assets/kaart.js?v=20261223g" defer></script>
-  <script src="assets/vergelijktabel.js?v=20261223g" defer></script>
-  <script src="assets/dagscene.js?v=20261223g" defer></script>
-  <script src="assets/zoek.js?v=20261223g" defer></script>
-  <script src="assets/app.js?v=20261223g" defer></script>
-  <script src="assets/nav.js?v=20261223g" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261223h" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261223h" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261223h">
+  <script src="assets/dagmaat.js?v=20261223h" defer></script>
+  <script src="assets/iconen.js?v=20261223h" defer></script>
+  <script src="assets/prijs.js?v=20261223h" defer></script>
+  <script src="assets/prijsgrafiek.js?v=20261223h" defer></script>
+  <script src="assets/kaart.js?v=20261223h" defer></script>
+  <script src="assets/vergelijktabel.js?v=20261223h" defer></script>
+  <script src="assets/dagscene.js?v=20261223h" defer></script>
+  <script src="assets/zoek.js?v=20261223h" defer></script>
+  <script src="assets/app.js?v=20261223h" defer></script>
+  <script src="assets/nav.js?v=20261223h" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script type="application/ld+json" data-lijst>
@@ -501,7 +501,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223g"></script>
+  <script defer src="/assets/teller.js?v=20261223h"></script>
 </head>
 <body>
 
@@ -930,7 +930,7 @@
         </div>
       </div>
       <div class="regel-waarde cijfer" data-naam="Capaciteit"><span class="regel-label">Capaciteit</span>5,12 kWh<span class="dagmaat" title="Een huishouden van 2.900 kWh per jaar gebruikt zo&#39;n 5,6 kWh buiten de zonuren. Deze batterij levert 4,6 kWh (geschat op 90% van de opgegeven 5,1 kWh). Dat dekt 83% van die 5,6 kWh."><span class="dagmaat-baan"><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-1"></span><span class="dagmaat-vak vak-0"></span></span></span><span class="dagmaat-label">dekt 83% van een dag</span></div>
-      <div class="regel-waarde cijfer" data-naam="Vermogen"><span class="regel-label">Vermogen</span>Onbekend</div>
+      <div class="regel-waarde cijfer" data-naam="Vermogen"><span class="regel-label">Vermogen</span>0,8 kW</div>
       <div class="regel-waarde cijfer" data-naam="Installatie"><span class="regel-label">Installatie</span>Zelf</div>
       <div class="regel-verloop" data-naam="Prijsverloop"><span class="regel-label">Prijsverloop 30 dagen</span><span class="rg-leeg">geen winkelprijs gevolgd</span></div>
       <div class="regel-waarde cijfer" data-naam="Koppel-score">
@@ -1186,7 +1186,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/ecoflow-stream-ac-5000.html"><span class="regel-merk">EcoFlow</span> STREAM AC 5000 (5 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-kan" title="Stopcontact op het apparaat voor stroomuitval, tot 2.500 W en met uitbreidingsaccu tot 3.000 W (EcoFlow).">noodstroom</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="ecoflow-stream-ac-5000" > vergelijk
         </label>
@@ -1272,7 +1272,7 @@
         
         <a class="regel-bedrag cijfer" href="https://stekker-batterij.nl/product/samduo-nex-e6000-6kwh/" target="_blank" rel="noopener" aria-label="€ 1.599 bij Stekker-batterij.nl: naar de aanbieding van de SAMDUO Nex E6000 (5,43 kWh bruikbaar), opent in een nieuw tabblad">€ 1.599</a>
         <span class="regel-per cijfer">€ 294 per kWh opslag</span>
-        
+        <span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">€ 0,03 slijtage per kWh</span>
         <span class="regel-winkel">bij Stekker-batterij.nl</span>
         
         
@@ -1582,7 +1582,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/marstek-venus-e-4.html"><span class="regel-merk">Marstek</span> Venus E 4.0 (4,6 kWh bruikbaar)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-kan" title="Noodstroom tot 3 kW, omschakeling binnen 10 ms (Marstek.nl), voor de apparaten die erop aangesloten zijn.">noodstroom</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="marstek-venus-e-4" > vergelijk
         </label>
@@ -1600,7 +1600,7 @@
       </div>
       <div class="regel-slot">
         
-        <a class="regel-bedrag cijfer" href="https://www.marstek.nl/product/marstek-venus-e-4-0-plug-charge-thuisbatterij/" target="_blank" rel="noopener" aria-label="€ 1.699 bij Marstek.nl (officieel, excl. P1-meter): naar de aanbieding van de Marstek Venus E 4.0 (4,6 kWh bruikbaar), opent in een nieuw tabblad">€ 1.699</a>
+        <a class="regel-bedrag cijfer" href="https://www.marstek.nl/product/marstek-venus-e-4-0-thuisbatterij/" target="_blank" rel="noopener" aria-label="€ 1.699 bij Marstek.nl (officieel, excl. P1-meter): naar de aanbieding van de Marstek Venus E 4.0 (4,6 kWh bruikbaar), opent in een nieuw tabblad">€ 1.699</a>
         <span class="regel-per cijfer">€ 369 per kWh opslag</span>
         <span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">€ 0,04 slijtage per kWh</span>
         <span class="regel-winkel">bij Marstek.nl (officieel, excl. P1-meter)</span>
@@ -1945,7 +1945,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/indevolt-solidflex-3000.html"><span class="regel-merk">Indevolt</span> SolidFlex 3000 AC (1,8 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-kan" title="Stopcontact op het apparaat dat bij stroomuitval blijft werken, tot 896 W met alleen de hoofdunit en tot 3.000 W vanaf 6 kWh (Indevolt).">noodstroom</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="indevolt-solidflex-3000" > vergelijk
         </label>
@@ -1953,19 +1953,19 @@
         </div>
       </div>
       <div class="regel-waarde cijfer" data-naam="Capaciteit"><span class="regel-label">Capaciteit</span>1,8 kWh<span class="dagmaat" title="Een huishouden van 2.900 kWh per jaar gebruikt zo&#39;n 5,6 kWh buiten de zonuren. Deze batterij levert 1,6 kWh (geschat op 90% van de opgegeven 1,8 kWh). Dat dekt 29% van die 5,6 kWh."><span class="dagmaat-baan"><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-1"></span><span class="dagmaat-vak vak-0"></span><span class="dagmaat-vak vak-0"></span><span class="dagmaat-vak vak-0"></span><span class="dagmaat-vak vak-0"></span></span></span><span class="dagmaat-label">dekt 29% van een dag</span></div>
-      <div class="regel-waarde cijfer" data-naam="Vermogen"><span class="regel-label">Vermogen</span>3 kW</div>
+      <div class="regel-waarde cijfer" data-naam="Vermogen"><span class="regel-label">Vermogen</span>0,9 kW</div>
       <div class="regel-waarde cijfer" data-naam="Installatie"><span class="regel-label">Installatie</span>Zelf</div>
       <div class="regel-verloop" data-naam="Prijsverloop"><span class="regel-label">Prijsverloop 30 dagen</span><div class="rg" role="img" aria-label="Prijsverloop 30 dagen: van € 749 naar € 849, laagste € 749 op 23 november 2026" title="Prijsverloop 30 dagen: van € 749 naar € 849, laagste € 749 op 23 november 2026"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="rg-lijn" d="M0.0 88.0H933.3V12.0H1000.0"/></svg><span class="rg-punt" style="left:1.67%;top:88.00%"></span><span class="rg-punt rg-nu" style="left:100.00%;top:12.00%"></span></div><span class="rg-onder" aria-hidden="true">laagste € 749</span></div>
       <div class="regel-waarde cijfer" data-naam="Koppel-score">
-        <span class="regel-label">Koppel-score</span>2<span class="regel-van">/6</span>
+        <span class="regel-label">Koppel-score</span>3<span class="regel-van">/6</span>
         
-        <ul class="koppel-delen"><li class="koppel-deel deel-1" title="Home Assistant: Via de lokale open API (HTTP) goed koppelbaar; geen officiële integratie"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><span>Home Assistant</span><span class="visueel-verborgen"> deels</span></li><li class="koppel-deel deel-0" title="Homey: Nee"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Homey</span><span class="visueel-verborgen"> niet</span></li><li class="koppel-deel deel-1" title="Dynamisch contract: Sturing via eigen app; werking met dynamische contracten niet in detail geverifieerd"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><span>Dynamisch contract</span><span class="visueel-verborgen"> deels</span></li></ul>
+        <ul class="koppel-delen"><li class="koppel-deel deel-2" title="Home Assistant: Officiële integratie met Platinum-niveau, lokaal uitgelezen (volgens Indevolt)"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Home Assistant</span><span class="visueel-verborgen"> volledig</span></li><li class="koppel-deel deel-0" title="Homey: Nee"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Homey</span><span class="visueel-verborgen"> niet</span></li><li class="koppel-deel deel-1" title="Dynamisch contract: Sturing via eigen app; werking met dynamische contracten niet in detail geverifieerd"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><span>Dynamisch contract</span><span class="visueel-verborgen"> deels</span></li></ul>
       </div>
       <div class="regel-slot">
         
         <a class="regel-bedrag cijfer" href="https://thuisbatterij.nl/winkel/indevolt-solidflex-3000/" target="_blank" rel="noopener" aria-label="€ 849 bij Thuisbatterij.nl: naar de aanbieding van de Indevolt SolidFlex 3000 AC (1,8 kWh), opent in een nieuw tabblad">€ 849</a>
         <span class="regel-per cijfer">€ 472 per kWh opslag</span>
-        <span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">€ 0,06 slijtage per kWh</span>
+        <span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">€ 0,05 slijtage per kWh</span>
         <span class="regel-winkel">bij Thuisbatterij.nl</span>
         
         
@@ -2491,12 +2491,12 @@
       </div>
       <div class="regel-slot">
         
-        <a class="regel-bedrag cijfer" href="https://nl.ecoflow.com/products/stream-ac-pro" target="_blank" rel="noopener" aria-label="€ 700 bij richtprijs: naar de aanbieding van de EcoFlow STREAM AC Pro (1,92 kWh), opent in een nieuw tabblad">€ 700</a>
+        <span class="regel-bedrag cijfer">€ 700</span>
         <span class="regel-per cijfer">€ 365 per kWh opslag</span>
         <span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">€ 0,06 slijtage per kWh</span>
-        <span class="regel-winkel">richtprijs</span>
-        <span class="prijs-ouderdom" title="Dit bedrag is 37 dagen niet bevestigd bij de winkel; controleer het daar voordat je bestelt">prijs van 15 november 2026</span>
         
+        <span class="prijs-ouderdom" title="Dit bedrag is 37 dagen niet bevestigd bij de winkel; controleer het daar voordat je bestelt">prijs van 15 november 2026</span>
+        <a class="regel-details" href="batterij/ecoflow-stream-ac-pro.html" aria-label="Alle details van de EcoFlow STREAM AC Pro (1,92 kWh)">details</a>
       </div>
     </article>
     <article class="resultaat-regel" data-id="sungrow-sbr096">
@@ -2688,7 +2688,7 @@
 
     <details class="faq-item">
       <summary>Kan ik met een thuisbatterij zelfvoorzienend zijn?</summary>
-      <p><b>Volledig</b> zelfvoorzienend (helemaal van het stroomnet af) is in Nederland vrijwel nooit haalbaar, want in de wintermaanden leveren zonnepanelen een fractie van de zomeropbrengst; te weinig om je huis én een batterij te vullen. Wat wél kan is in het zomerhalfjaar grotendeels op eigen zonnestroom draaien, en het hele jaar door <b>noodstroom</b> hebben bij een stroomstoring. Van de <span data-cijfer="aantal">57</span> batterijen hier hebben er <span data-cijfer="nood-ja">31</span> een vorm van noodstroom en <span data-cijfer="nood-deels">13</span> alleen onder voorwaarden, meestal met extra hardware. Let daarbij op dat de meeste plug-in batterijen juist úit vallen bij een storing, omdat ze met het stroomnet meedraaien; sommige hebben wel een apart noodstroom-stopcontact. Volledige huis-back-up vraagt bij installatiesystemen meestal extra hardware, zoals een omschakelaar of gateway. Gebruik het filter <b>"Noodstroom bij stroomuitval"</b> in de vergelijker; per batterij lees je in de details wat er precies mogelijk is.</p>
+      <p><b>Volledig</b> zelfvoorzienend (helemaal van het stroomnet af) is in Nederland vrijwel nooit haalbaar, want in de wintermaanden leveren zonnepanelen een fractie van de zomeropbrengst; te weinig om je huis én een batterij te vullen. Wat wél kan is in het zomerhalfjaar grotendeels op eigen zonnestroom draaien, en het hele jaar door <b>noodstroom</b> hebben bij een stroomstoring. Van de <span data-cijfer="aantal">57</span> batterijen hier hebben er <span data-cijfer="nood-ja">34</span> een vorm van noodstroom en <span data-cijfer="nood-deels">13</span> alleen onder voorwaarden, meestal met extra hardware. Let daarbij op dat de meeste plug-in batterijen juist úit vallen bij een storing, omdat ze met het stroomnet meedraaien; sommige hebben wel een apart noodstroom-stopcontact. Volledige huis-back-up vraagt bij installatiesystemen meestal extra hardware, zoals een omschakelaar of gateway. Gebruik het filter <b>"Noodstroom bij stroomuitval"</b> in de vergelijker; per batterij lees je in de details wat er precies mogelijk is.</p>
     </details>
 
     <details class="faq-item">

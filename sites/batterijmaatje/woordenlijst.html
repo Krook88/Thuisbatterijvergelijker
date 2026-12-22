@@ -18,11 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261223g" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261223g" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261223g">
-  <script src="assets/nav.js?v=20261223g" defer></script>
-  <script src="assets/uitleg.js?v=20261223g" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261223h" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261223h" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261223h">
+  <script src="assets/nav.js?v=20261223h" defer></script>
+  <script src="assets/uitleg.js?v=20261223h" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -49,8 +49,8 @@
   </style>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223g"></script>
-  <script defer src="/assets/zoek.js?v=20261223g"></script>
+  <script defer src="/assets/teller.js?v=20261223h"></script>
+  <script defer src="/assets/zoek.js?v=20261223h"></script>
   <script type="application/ld+json" data-uitleg>
 {
   "@context": "https://schema.org",
@@ -216,7 +216,7 @@
           "@type": "DefinedTerm",
           "@id": "https://batterijmaatje.nl/woordenlijst.html#noodstroom",
           "name": "Noodstroom",
-          "description": "Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de 57 hier kunnen er 31 het uit zichzelf en 13 alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.",
+          "description": "Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de 57 hier kunnen er 34 het uit zichzelf en 13 alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.",
           "url": "https://batterijmaatje.nl/woordenlijst.html#noodstroom"
         },
         {
@@ -388,7 +388,7 @@
 
   <h1>Woordenlijst thuisbatterijen</h1>
   <p class="intro"><span data-cijfer="woorden">34</span> woorden die je in folders en offertes tegenkomt, in gewone taal. Mis je er een, <a href="contact.html">laat het me weten</a>.</p>
-  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="9eb69f8968d2" datetime="2026-12-22">22 december 2026</time>. Hoort bij de <a href="uitleg.html">uitleg over thuisbatterijen</a> en <a href="thuisbatterij-slim-laden.html">slim laden</a>.</p>
+  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="9aa6b34e6678" datetime="2026-12-22">22 december 2026</time>. Hoort bij de <a href="uitleg.html">uitleg over thuisbatterijen</a> en <a href="thuisbatterij-slim-laden.html">slim laden</a>.</p>
 
   <nav class="woordenlijst-nav" id="woordenlijst" aria-label="Snel naar een begrip">
     <a href="#fase">1-fase / 3-fase</a><a href="#ac-gekoppeld">AC-gekoppeld</a><a href="#leverancier-sturing">Aansturing door leverancier</a><a href="#aggregator">Aggregator</a><a href="#capaciteit">Capaciteit (kWh)</a><a href="#cycli">Cycli</a><a href="#dynamisch-contract">Dynamisch contract</a><a href="#energiebelasting">Energiebelasting</a><a href="#fabrikant-app">Fabrikant-app</a><a href="#home-assistant">Home Assistant</a><a href="#homey">Homey</a><a href="#hybride">Hybride omvormer</a><a href="#ip-waarde">IP-waarde</a><a href="#koppel-score">Koppel-score</a><a href="#kw">kW</a><a href="#kwh">kWh</a><a href="#lfp">LFP</a><a href="#matter">Matter</a><a href="#netcongestie">Netcongestie</a><a href="#noodstroom">Noodstroom</a><a href="#omvormer">Omvormer</a><a href="#onbalansmarkt">Onbalansmarkt</a><a href="#p1-meter">P1-meter</a><a href="#plug-in">Plug-in</a><a href="#rendement">Rendement</a><a href="#salderen">Salderen</a><a href="#slijtage">Slijtage per kWh</a><a href="#terugleverkosten">Terugleverkosten</a><a href="#terugleververgoeding">Terugleververgoeding</a><a href="#terugverdientijd">Terugverdientijd</a><a href="#thuisaccu">Thuisaccu</a><a href="#uurprijzen">Uurprijzen</a><a href="#eigen-verbruik">Zelf verbruiken</a><a href="#zelfvoorzienend">Zelfvoorzienend</a>
@@ -413,7 +413,7 @@
     <div class="woord" id="lfp"><dt>LFP (LiFePO4)</dt><dd>De batterijsoort die in vrijwel alle thuisbatterijen zit (voluit: lithium-ijzerfosfaat). Gaat lang mee en is een stuk brandveiliger dan de batterijen in telefoons en laptops.</dd></div>
     <div class="woord" id="matter"><dt>Matter</dt><dd>Een nieuwe, universele "taal" waarmee slimme apparaten van verschillende merken met elkaar praten, gesteund door onder andere Apple, Google, Amazon en Samsung. <a href="https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/" target="_blank" rel="noopener">De nieuwste versies van Matter</a> ondersteunen ook thuisbatterijen, maar in de praktijk zijn er anno 2026 nog maar weinig batterijen die dit al kunnen. De verwachting is dat dit de komende jaren groeit; voor nu lopen koppelingen vooral via de fabrikant-app, Homey of Home Assistant.</dd></div>
     <div class="woord" id="netcongestie"><dt>Netcongestie (vol stroomnet)</dt><dd>Op veel plekken in Nederland is het stroomnet overvol, zoals file op de snelweg. Daarom kan een nieuwe of zwaardere aansluiting soms lang duren. Een slimme batterij kan juist helpen door het net te ontlasten.</dd></div>
-    <div class="woord" id="noodstroom"><dt>Noodstroom</dt><dd>Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de <span data-cijfer="aantal">57</span> hier kunnen er <span data-cijfer="nood-ja">31</span> het uit zichzelf en <span data-cijfer="nood-deels">13</span> alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.</dd></div>
+    <div class="woord" id="noodstroom"><dt>Noodstroom</dt><dd>Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de <span data-cijfer="aantal">57</span> hier kunnen er <span data-cijfer="nood-ja">34</span> het uit zichzelf en <span data-cijfer="nood-deels">13</span> alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.</dd></div>
     <div class="woord" id="omvormer"><dt>Omvormer</dt><dd>Het kastje dat de stroom van zonnepanelen (gelijkstroom) omzet naar stroom die je huis kan gebruiken (wisselstroom). Iedereen met zonnepanelen heeft er een, vaak op zolder of in de meterkast.</dd></div>
     <div class="woord" id="onbalansmarkt"><dt>Onbalansmarkt</dt><dd>Een "achter de schermen"-markt waar netbeheerder TenneT stroom bijkoopt of kwijt moet om het net stabiel te houden. Sommige batterijen kunnen daaraan meedoen en er wat mee verdienen, maar de opbrengsten dalen en zijn niet gegarandeerd. Zie het <a href="thuisbatterij-slim-laden.html#day-ahead-en-onbalans">verschil met een dynamisch contract</a>.</dd></div>
     <div class="woord" id="p1-meter"><dt>P1-meter (slimme meter)</dt><dd>De slimme meter in je meterkast heeft een klein aansluitpunt dat "P1-poort" heet. Daar past een kastje op dat doorgeeft hoeveel stroom je huis gebruikt en teruglevert. Stekkerbatterijen gebruiken dit om te weten wanneer ze moeten laden of ontladen.</dd></div>

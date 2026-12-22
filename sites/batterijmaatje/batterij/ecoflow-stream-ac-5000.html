@@ -64,15 +64,15 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261223g" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261223g" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261223g">
+  <link rel="preload" href="/assets/maatlat.css?v=20261223h" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261223h" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261223h">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223g"></script>
-  <script defer src="/assets/zoek.js?v=20261223g"></script>
+  <script defer src="/assets/teller.js?v=20261223h"></script>
+  <script defer src="/assets/zoek.js?v=20261223h"></script>
 </head>
 <body>
 
@@ -132,7 +132,7 @@
   <div class="info-kader">
     <div class="info-prijs">€ 1.399 <span class="info-prijs-bron">incl. btw bij Thuisbatterij.nl (pre-sale) · € 279 per kWh opslag</span></div><div class="prijs-let-op">actieprijs; de winkel noemt 1.699 als oorspronkelijke prijs.</div>
     <div class="info-dekking">Deze prijs dekt: incl. btw, stekkerklaar; excl. installatie</div>
-    <div class="info-totaal" title="stekkerklaar, zelf te installeren; pre-saleprijs">Compleet gebruiksklaar (indicatie): <b>€ 1.399 tot € 1.699</b></div>
+    <div class="info-totaal" title="stekkerklaar, zelf te installeren">Compleet gebruiksklaar (indicatie): <b>€ 1.399 tot € 1.699</b></div>
     <p class="info-acties">
       <a class="knop" href="https://thuisbatterij.nl/winkel/ecoflow-stream-ac-5000/" target="_blank" rel="noopener">Bekijk aanbieding <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>&nbsp;
       <a class="knop knop-secundair" href="/rekenmodule.html?batterij=ecoflow-stream-ac-5000">Bereken terugverdientijd</a>
@@ -208,11 +208,11 @@
   <div class="tabel-blok">
   <table class="data-tabel spec-tabel">
     <tr><th>Capaciteit</th><td>5,02 kWh <small>(maten: 5,02 · 10,04 · 15,06 kWh; zie <a href="#maten">Verkrijgbare maten</a>)</small></td></tr>
-    <tr><th>Vermogen</th><td>2,5 kW</td></tr>
+    <tr><th>Vermogen</th><td>2,5 kW <small class="maat-bruto" title="Een piek- of off-grid maximum; in dagelijks gebruik ligt het lager. EcoFlow: 2.500 W per unit, 3.000 W met een uitbreidingsaccu erbij; standaard 800 W naar het net">maximum</small></td></tr>
     <tr><th>Type</th><td><a class="term-link" href="/woordenlijst.html#plug-in" title="Wat betekent dit? Lees de uitleg in de woordenlijst">Plug-in (stopcontact)</a></td></tr>
     <tr><th>Aansluiting</th><td>1-fase</td></tr>
     <tr><th>Installatie</th><td>Zelf aan te sluiten (stopcontact)</td></tr>
-    
+    <tr><th>Beschermingsgraad</th><td><a class="term-link" href="/woordenlijst.html#ip-waarde" title="Wat zegt de IP-waarde? Lees de uitleg in de woordenlijst">IP65</a> <small>(binnen en buiten volgens EcoFlow, op een koele en schaduwrijke plek; -20 tot 55 °C)</small></td></tr>
     <tr><th>Garantie</th><td>10 jaar</td></tr>
     <tr><th>Laadcycli</th><td>10.000 (tot 60% restcapaciteit, fabrieksopgave)</td></tr>
     <tr><th>Slijtage per kWh</th><td>€ 0,03 <small>(wat de batterij zelf kost voor elke kWh die je erin opslaat; € 1.399 gedeeld door 10.000 cycli maal 5,02 kWh, <a class="term-link" href="/woordenlijst.html#slijtage" title="Wat betekent slijtage per kWh? Lees de uitleg">uitleg</a>)</small></td></tr>
@@ -279,7 +279,7 @@
   </ul>
 
   <h2>Noodstroom en zelfvoorzienendheid</h2>
-  <p><b><a class="term-link" href="/woordenlijst.html#noodstroom" title="Wat is noodstroom? Lees de uitleg">Noodstroom</a> bij stroomuitval:</b> Onbekend. Niet vastgesteld; controleer bij de fabrikant.</p>
+  <p><b><a class="term-link" href="/woordenlijst.html#noodstroom" title="Wat is noodstroom? Lees de uitleg">Noodstroom</a> bij stroomuitval:</b> Ja. Stopcontact op het apparaat voor stroomuitval, tot 2.500 W en met uitbreidingsaccu tot 3.000 W (EcoFlow).</p>
   <!-- Deze alinea stond op alle 42 productpagina's en droeg geen enkel getal.
        Erger: de staart ervan ("veel plug-in batterijen vallen dan juist uit")
        werd door de eigen gegevens niet gedragen. Van de 23 batterijen die je
@@ -288,9 +288,9 @@
        algemeen, maar niet voor deze lijst - en dan hoort hij hier niet te
        staan. Nu telt de alinea wat er werkelijk in de gegevens staat, zodat
        hij niet stil kan verouderen. -->
-  <p class="datum-stempel">Volledig zelfvoorzienend (van het net af) is in Nederland vrijwel nooit haalbaar, want zonnepanelen leveren in de winter te weinig. Noodstroom is iets anders, want daarbij blijft een deel van je huis werken tijdens een storing. Van de 57 batterijen hier kunnen er 31 dat uit zichzelf, 13 alleen met extra hardware erbij en 2 helemaal niet; bij 11 heb ik het niet kunnen vaststellen.</p>
+  <p class="datum-stempel">Volledig zelfvoorzienend (van het net af) is in Nederland vrijwel nooit haalbaar, want zonnepanelen leveren in de winter te weinig. Noodstroom is iets anders, want daarbij blijft een deel van je huis werken tijdens een storing. Van de 57 batterijen hier kunnen er 34 dat uit zichzelf, 13 alleen met extra hardware erbij en 2 helemaal niet; bij 8 heb ik het niet kunnen vaststellen.</p>
 
-  <h2>Goed om te weten</h2><p>Nog in pre-sale: sinds 15 juli 2026 te bestellen bij Thuisbatterij.nl voor 1.399 in plaats van 1.699 euro, met een gratis P1-meter erbij. Wanneer hij komt is minder zeker; bronnen noemen ergens tussen eind juli en september. Laden gaat met 2,5 kW, ontladen tot 3 kW volgens de fabrieksopgave. Je kunt er maximaal 2 EB 5000-accu&#39;s bij zetten (in de pre-sale 1.199 euro per stuk) tot 15 kWh per set, en tot 6 sets per woning. Vakmedia zien hem als de opvolger van de STREAM AC Pro. Noodstroom en IP-klasse waren in juli 2026 nog niet vastgesteld.</p>
+  <h2>Goed om te weten</h2><p>Een losse unit laadt en ontlaadt met 2,5 kW; de 3 kW uit de reclame haal je pas met een uitbreidingsaccu erbij. Daar passen er twee van, samen 15 kWh, en EcoFlow noemt tot 6 sets per woning. In december 2026 stond hij bij EcoFlow op voorraad. Vakmedia zien hem als de opvolger van de STREAM AC Pro.</p>
 
   
 
@@ -314,10 +314,10 @@
 <!-- dagmaat.js hertekent het blok "Past hij op een gemiddelde dag?" met het
      jaarverbruik dat de bezoeker eerder invulde, en laat het veld daarin
      werken. Het heeft geen ander bestand nodig. -->
-<script src="/assets/dagmaat.js?v=20261223g" defer></script>
-<script src="/assets/delen.js?v=20261223g" defer></script>
-<script src="/assets/prijsgrafiek.js?v=20261223g" defer></script>
-<script src="/assets/prijsalarm.js?v=20261223g" defer></script>
-<script src="/assets/nav.js?v=20261223g" defer></script>
+<script src="/assets/dagmaat.js?v=20261223h" defer></script>
+<script src="/assets/delen.js?v=20261223h" defer></script>
+<script src="/assets/prijsgrafiek.js?v=20261223h" defer></script>
+<script src="/assets/prijsalarm.js?v=20261223h" defer></script>
+<script src="/assets/nav.js?v=20261223h" defer></script>
 </body>
 </html>

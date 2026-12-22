@@ -19,13 +19,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261223g" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261223g" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261223g">
-  <script src="assets/nav.js?v=20261223g" defer></script>
-  <script src="assets/dagmaat.js?v=20261223g" defer></script>
-  <script src="assets/uitleg.js?v=20261223g" defer></script>
-  <script src="assets/batterijclip.js?v=20261223g" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261223h" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261223h" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261223h">
+  <script src="assets/nav.js?v=20261223h" defer></script>
+  <script src="assets/dagmaat.js?v=20261223h" defer></script>
+  <script src="assets/uitleg.js?v=20261223h" defer></script>
+  <script src="assets/batterijclip.js?v=20261223h" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -52,8 +52,8 @@
   </style>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223g"></script>
-  <script defer src="/assets/zoek.js?v=20261223g"></script>
+  <script defer src="/assets/teller.js?v=20261223h"></script>
+  <script defer src="/assets/zoek.js?v=20261223h"></script>
   <script type="application/ld+json" data-uitleg>
 {
   "@context": "https://schema.org",
@@ -110,7 +110,7 @@
           "name": "Moet je een thuisbatterij aanmelden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Een thuisbatterij van 0,8 kW of meer meld je aan op energieleveren.nl, ook een plug-in batterij die je zelf in het stopcontact steekt. Het is gratis en kan met DigiD. Van de 39 stekkermodellen hier leveren er 38 minstens 0,8 kW."
+            "text": "Ja. Een thuisbatterij van 0,8 kW of meer meld je aan op energieleveren.nl, ook een plug-in batterij die je zelf in het stopcontact steekt. Het is gratis en kan met DigiD. Van de 39 stekkermodellen hier leveren er 39 minstens 0,8 kW."
           }
         },
         {
@@ -118,7 +118,7 @@
           "name": "Valt een thuisbatterij uit bij een stroomstoring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bij een deel wel. Van de 57 batterijen hier geven er 31 uit zichzelf noodstroom, 13 alleen met extra hardware en 2 helemaal niet; bij 11 heb ik het niet kunnen vaststellen. Met noodstroom voedt de batterij een apart stopcontact of een groep in de meterkast, meestal niet het hele huis."
+            "text": "Bij een deel wel. Van de 57 batterijen hier geven er 34 uit zichzelf noodstroom, 13 alleen met extra hardware en 2 helemaal niet; bij 8 heb ik het niet kunnen vaststellen. Met noodstroom voedt de batterij een apart stopcontact of een groep in de meterkast, meestal niet het hele huis."
           }
         },
         {
@@ -150,7 +150,7 @@
           "name": "Kun je je inductieplaat of droger op een thuisbatterij laten draaien?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voor een deel. De batterij levert tot zijn maximale vermogen en de rest komt gewoon van het net. Inductie koken vraagt circa 2,5 kW. Een stekkerbatterij op een gedeelde groep levert 0,8 kW, en van de 57 batterijen hier halen er 34 minstens 2,5 kW."
+            "text": "Voor een deel. De batterij levert tot zijn maximale vermogen en de rest komt gewoon van het net. Inductie koken vraagt circa 2,5 kW. Een stekkerbatterij op een gedeelde groep levert 0,8 kW, en van de 57 batterijen hier halen er 33 minstens 2,5 kW."
           }
         },
         {
@@ -166,7 +166,7 @@
           "name": "Hoe lang gaat een thuisbatterij mee?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reken op 10 tot 15 jaar. Van de 48 batterijen met een bekende garantie geven er 46 een garantie van 10 jaar of meer. Waar de garantie een restcapaciteit noemt, is dat 60 tot 80 procent van de oorspronkelijke capaciteit. Leg de terugverdientijd uit de rekenhulp daarnaast."
+            "text": "Reken op 10 tot 15 jaar. Van de 53 batterijen met een bekende garantie geven er 51 een garantie van 10 jaar of meer. Waar de garantie een restcapaciteit noemt, is dat 60 tot 80 procent van de oorspronkelijke capaciteit. Leg de terugverdientijd uit de rekenhulp daarnaast."
           }
         },
         {
@@ -248,7 +248,7 @@
 
   <h1>Hoe werkt een thuisbatterij? Eenvoudige uitleg</h1>
   <p class="intro">In gewone taal, met de cijfers van de <span data-cijfer="aantal">57</span> batterijen op deze site. Een onbekend woord zoek je op in de <a href="woordenlijst.html">woordenlijst</a>.</p>
-  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="c47c6baeec4d" datetime="2026-12-22">22 december 2026</time>.</p>
+  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="2fdbe3318f0d" datetime="2026-12-22">22 december 2026</time>.</p>
 
   <div class="kort-antwoord" data-vraag="Hoe werkt een thuisbatterij?">
     <p class="kort-label">Kort antwoord</p>
@@ -414,7 +414,7 @@
   <h2 id="aanmelden">Moet je een thuisbatterij aanmelden?</h2>
   <div class="kort-antwoord" data-vraag="Moet je een thuisbatterij aanmelden?">
     <p class="kort-label">Kort antwoord</p>
-    <p>Ja. Een thuisbatterij van 0,8 kW of meer meld je aan op energieleveren.nl, ook een plug-in batterij die je zelf in het stopcontact steekt. Het is gratis en kan met DigiD. Van de <span data-cijfer="stekker">39</span> stekkermodellen hier leveren er <span data-cijfer="stekker-08">38</span> minstens 0,8 kW.</p>
+    <p>Ja. Een thuisbatterij van 0,8 kW of meer meld je aan op energieleveren.nl, ook een plug-in batterij die je zelf in het stopcontact steekt. Het is gratis en kan met DigiD. Van de <span data-cijfer="stekker">39</span> stekkermodellen hier leveren er <span data-cijfer="stekker-08">39</span> minstens 0,8 kW.</p>
   </div>
   <p>Aanmelden doe je op <a href="https://www.energieleveren.nl" target="_blank" rel="noopener">energieleveren.nl</a>, het loket van de gezamenlijke netbeheerders. Je vult het merk, het type en het vermogen in; dat staat op de productpagina van elke batterij in de vergelijker. De regels en de bronnen staan bij <a href="regelgeving.html">regels en subsidies</a>.</p>
 
@@ -433,7 +433,7 @@
 
   <details class="lees-meer klopt"><summary>Valt een thuisbatterij uit bij een stroomstoring?</summary>
   <div class="kort-antwoord" data-vraag="Valt een thuisbatterij uit bij een stroomstoring?">
-    <p>Bij een deel wel. Van de <span data-cijfer="aantal">57</span> batterijen hier geven er <span data-cijfer="nood-ja">31</span> uit zichzelf noodstroom, <span data-cijfer="nood-deels">13</span> alleen met extra hardware en <span data-cijfer="nood-nee">2</span> helemaal niet; bij <span data-cijfer="nood-onbekend">11</span> heb ik het niet kunnen vaststellen. Met noodstroom voedt de batterij een apart stopcontact of een groep in de meterkast, meestal niet het hele huis.</p>
+    <p>Bij een deel wel. Van de <span data-cijfer="aantal">57</span> batterijen hier geven er <span data-cijfer="nood-ja">34</span> uit zichzelf noodstroom, <span data-cijfer="nood-deels">13</span> alleen met extra hardware en <span data-cijfer="nood-nee">2</span> helemaal niet; bij <span data-cijfer="nood-onbekend">8</span> heb ik het niet kunnen vaststellen. Met noodstroom voedt de batterij een apart stopcontact of een groep in de meterkast, meestal niet het hele huis.</p>
   </div></details>
   <details class="lees-meer klopt"><summary>Is er subsidie op een thuisbatterij?</summary>
   <div class="kort-antwoord" data-vraag="Is er subsidie op een thuisbatterij?">
@@ -449,7 +449,7 @@
   </div></details>
   <details class="lees-meer klopt"><summary>Draait je inductieplaat of droger op de batterij?</summary>
   <div class="kort-antwoord" data-vraag="Kun je je inductieplaat of droger op een thuisbatterij laten draaien?">
-    <p>Voor een deel. De batterij levert tot zijn maximale vermogen en de rest komt gewoon van het net. Inductie koken vraagt circa 2,5 kW. Een stekkerbatterij op een gedeelde groep levert 0,8 kW, en van de <span data-cijfer="aantal">57</span> batterijen hier halen er <span data-cijfer="vermogen-25">34</span> minstens 2,5 kW.</p>
+    <p>Voor een deel. De batterij levert tot zijn maximale vermogen en de rest komt gewoon van het net. Inductie koken vraagt circa 2,5 kW. Een stekkerbatterij op een gedeelde groep levert 0,8 kW, en van de <span data-cijfer="aantal">57</span> batterijen hier halen er <span data-cijfer="vermogen-25">33</span> minstens 2,5 kW.</p>
   </div></details>
   <details class="lees-meer klopt"><summary>Werkt een batterij ook in de winter, met een warmtepomp?</summary>
   <div class="kort-antwoord" data-vraag="Werkt een thuisbatterij in de winter of met een warmtepomp?">
@@ -457,7 +457,7 @@
   </div></details>
   <details class="lees-meer klopt"><summary>Hoe lang gaat een thuisbatterij mee?</summary>
   <div class="kort-antwoord" data-vraag="Hoe lang gaat een thuisbatterij mee?">
-    <p>Reken op 10 tot 15 jaar. Van de <span data-cijfer="garantie-bekend">48</span> batterijen met een bekende garantie geven er <span data-cijfer="garantie-10">46</span> een garantie van 10 jaar of meer. Waar de garantie een restcapaciteit noemt, is dat 60 tot 80 procent van de oorspronkelijke capaciteit. Leg de terugverdientijd uit de <a href="rekenmodule.html">rekenhulp</a> daarnaast.</p>
+    <p>Reken op 10 tot 15 jaar. Van de <span data-cijfer="garantie-bekend">53</span> batterijen met een bekende garantie geven er <span data-cijfer="garantie-10">51</span> een garantie van 10 jaar of meer. Waar de garantie een restcapaciteit noemt, is dat 60 tot 80 procent van de oorspronkelijke capaciteit. Leg de terugverdientijd uit de <a href="rekenmodule.html">rekenhulp</a> daarnaast.</p>
   </div></details>
   <details class="lees-meer klopt"><summary>Kan een thuisbatterij in een huurwoning?</summary>
   <div class="kort-antwoord" data-vraag="Kan een thuisbatterij in een huurwoning?">
@@ -475,7 +475,7 @@
       <div class="markt-cijfer" id="cijfer-prijsrange"><dt>Van goedkoopst tot duurst</dt><dd><span class="markt-getal">€ 445 tot € 7.864</span><span class="markt-noot">laagste prijs per model, incl. btw</span></dd></div>
       <div class="markt-cijfer" id="cijfer-prijsbeweging"><dt>Prijzen in 30 dagen</dt><dd><span class="markt-getal">3 goedkoper, 10 duurder</span><span class="markt-noot">van 37 modellen die al 30 dagen gevolgd worden; grootste daling 1% bij <a href="batterij/zendure-solarflow-3000-mix-ac.html">Zendure SolarFlow 3000 Mix AC+ (8 kWh)</a></span></dd></div>
       <div class="markt-cijfer" id="cijfer-dynamisch"><dt>Stuurt zelf op uurprijzen</dt><dd><span class="markt-getal">15 van 57</span><span class="markt-noot">bij nog eens 32 kan het via een omweg</span></dd></div>
-      <div class="markt-cijfer" id="cijfer-noodstroom"><dt>Noodstroom bij een storing</dt><dd><span class="markt-getal">31 van 57</span><span class="markt-noot">13 alleen met extra hardware, 2 niet</span></dd></div>
+      <div class="markt-cijfer" id="cijfer-noodstroom"><dt>Noodstroom bij een storing</dt><dd><span class="markt-getal">34 van 57</span><span class="markt-noot">13 alleen met extra hardware, 2 niet</span></dd></div>
     </dl>
     <p class="markt-voet">Alle bedragen incl. btw, uit de dagelijkse prijscontrole. Elk cijfer heeft een eigen link.</p>
   </section>
