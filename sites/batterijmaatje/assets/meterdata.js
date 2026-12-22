@@ -355,6 +355,22 @@
     };
   }
 
+  /* Van bestand naar afname en teruglevering per jaar, voor de contract-
+     vergelijker. Die heeft geen scherm om kolommen bij te stellen, dus twijfel
+     is hier een fout: dan verwijst de pagina door naar de meterdata-check. */
+  function jaarverbruik(tekst) {
+    const csv = leesCsv(tekst);
+    const opzet = herken(csv);
+    const r = naarUren(csv, opzet);
+    if (r.fout) return { fout: r.fout };
+    const s = samenvatting(r.uren);
+    return {
+      afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
+      maanden: s.maandenVanHetJaar,
+      heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
+    };
+  }
+
   /* ------------------------------------------------------------------
      4. De batterij laten meedraaien
 
@@ -482,7 +498,7 @@
     UUR, MAX_GAT, MIN_UREN,
     leesCsv, getal, tijdstip,
     soortVanKop, factorVanKop, isOplopend, herken,
-    naarUren, samenvatting,
+    naarUren, samenvatting, jaarverbruik,
     simuleer, opbrengst, batterijVoorSimulatie,
     voorbeeldCsv,
   };

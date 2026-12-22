@@ -104,6 +104,46 @@
       terug.value = k.dataset.contractTerug;
       teken();
     });
+    /* Je eigen verbruik uit een meterbestand, gelezen in de browser. De
+       meterdata-check geeft zijn jaartotalen door via sessionStorage: die gaan
+       niet mee naar een server, wat met getallen in het adres wel zou gebeuren. */
+    const bestand = doc.getElementById("contractBestand");
+    const melding = doc.getElementById("contractBestandStatus");
+    const meld = (tekst, naarCheck) => {
+      melding.textContent = tekst;
+      if (!naarCheck) return;
+      const a = doc.createElement("a");
+      a.href = "/meterdata.html";
+      a.textContent = "Open de meterdata-check";
+      melding.append(" ", a, " om de kolommen zelf aan te wijzen.");
+    };
+    const vul = (v) => {
+      if (v.afname > MAX_KWH || v.terug > MAX_KWH) return meld(`Uit dit bestand komt meer dan ${MAX_KWH.toLocaleString("nl-NL")} kWh per jaar. Waarschijnlijk herken ik een kolom verkeerd.`, true);
+      afname.value = String(v.afname);
+      terug.value = String(v.terug);
+      teken();
+      meld(["Je eigen verbruik is ingevuld.",
+        v.maanden < 12 ? `Er ${v.maanden === 1 ? "zit" : "zitten"} ${v.maanden} van de 12 maanden in, dus dit is een schatting voor een heel jaar.` : "",
+        v.heeftTerug ? "" : "Ik vond geen kolom met teruglevering. Heb je zonnepanelen, vul die dan zelf in."].filter(Boolean).join(" "));
+    };
+    if (bestand && melding && self.Meterdata) {
+      bestand.addEventListener("change", () => {
+        const f = bestand.files[0];
+        if (!f) return;
+        bestand.value = ""; // zo kun je hetzelfde bestand nog eens kiezen
+        if (f.size > 80 * 1024 * 1024) return meld("Dit bestand is groter dan 80 MB. Exporteer alleen afname en teruglevering.");
+        meld("Bezig met inlezen…");
+        f.text().then((tekst) => {
+          const v = self.Meterdata.jaarverbruik(tekst);
+          if (v.fout) meld(v.fout, true); else vul(v);
+        }).catch(() => meld("Het bestand kon niet gelezen worden."));
+      });
+      try {
+        const eerder = JSON.parse(sessionStorage.getItem("contractVerbruik"));
+        sessionStorage.removeItem("contractVerbruik");
+        if (eerder && Number.isFinite(eerder.afname) && Number.isFinite(eerder.terug)) vul(eerder);
+      } catch (e) { /* geen opslag: dan blijven de voorbeeldgetallen staan */ }
+    }
     afname.addEventListener("input", teken);
     terug.addEventListener("input", teken);
     afname.addEventListener("change", netjes(afname, AFNAME_STANDAARD));

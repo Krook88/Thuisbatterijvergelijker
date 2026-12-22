@@ -132,6 +132,7 @@
     const delen = [];
     delen.push(`<p class="md-samenvatting">Gemeten van ${datumFmt.format(new Date(s.van))} tot en met ${datumFmt.format(new Date(s.tot - 1))}, ${numFmt.format(s.uren)} uur. ` +
       `Zonder batterij nam je in die tijd ${numFmt.format(s.afname)} kWh af en leverde je ${numFmt.format(s.terug)} kWh terug.</p>`);
+    delen.push('<p><a href="dynamisch-energiecontract-vergelijken.html" id="mdContracten">Welk dynamisch contract is bij dit verbruik het voordeligst?</a></p>');
     if (s.maandenVanHetJaar < 12) {
       delen.push(`<p class="waarschuwing-kader">Er ${s.maandenVanHetJaar === 1 ? "zit" : "zitten"} ${s.maandenVanHetJaar} van de 12 maanden in je bestand. De bedragen hieronder zijn omgerekend naar een jaar. Ontbreekt de winter, dan valt de opbrengst te hoog uit; ontbreekt de zomer, te laag.</p>`);
     }
@@ -401,7 +402,22 @@
     toonResultaat();
   }
 
+  // Neemt alleen de twee jaartotalen mee naar de contractvergelijker, in
+  // hetzelfde tabblad. Die haalt ze er bij het openen meteen weer uit.
+  function naarContracten(e) {
+    if (!uren || !e.target.closest("#mdContracten")) return;
+    const s = M.samenvatting(uren);
+    try {
+      sessionStorage.setItem("contractVerbruik", JSON.stringify({
+        afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
+        maanden: s.maandenVanHetJaar,
+        heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
+      }));
+    } catch (fout) { /* geen opslag: de link werkt dan zonder je getallen */ }
+  }
+
   async function start() {
+    el("mdResultaat").addEventListener("click", naarContracten);
     el("mdBestand").addEventListener("change", bestandGekozen);
     el("mdVoorbeeld").addEventListener("click", () => verwerk(M.voorbeeldCsv(2025), "Het verzonnen jaar (tien panelen, 2.900 kWh verbruik)"));
     el("mdKolomLijst").addEventListener("change", (e) => {

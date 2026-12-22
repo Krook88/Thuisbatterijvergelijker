@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222e");
-@import url("vergelijker.css?v=20261222e");
+@import url("maatlat.css?v=20261222g");
+@import url("vergelijker.css?v=20261222g");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2185,6 +2185,14 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
 .contract-snel { display: flex; flex-wrap: wrap; gap: var(--ruimte-6); }
 .contract-snel .aansluit-knop { min-height: 44px; border-color: var(--kleur-tekst-licht); }
 .contract-snel [aria-pressed="true"] { background: var(--kleur-primair); border-color: var(--kleur-primair); color: var(--kleur-wit); }
+@media (max-width: 600px) {
+  .contract-snel { display: grid; grid-template-columns: 1fr 1fr; }
+  .contract-snel .aansluit-knop { justify-content: center; text-align: center; }
+}
+.contract-bestand { display: inline-flex; align-items: center; position: relative; cursor: pointer; }
+.contract-bestand:focus-within { outline: 3px solid var(--kleur-inkt); outline-offset: 2px; }
+.contract-melding { margin: 0; font-size: var(--tekst-15); font-weight: 600; }
+.contract-melding:empty { display: none; }
 .contract-velden { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ruimte-14); align-items: end; max-width: 28rem; }
 .contract-velden label { display: grid; gap: var(--ruimte-4); font-size: var(--tekst-15); font-weight: 600; }
 .contract-velden input { width: 100%; min-height: 44px; padding: var(--ruimte-4) var(--ruimte-10); border: 1px solid var(--kleur-tekst-licht); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); font: inherit; font-size: var(--tekst-17); font-variant-numeric: tabular-nums; }

@@ -235,3 +235,17 @@ test("per maand: de maanden tellen op tot het geheel, en de zomer levert meer op
   const juni = M.opbrengst(sim.perMaand[5], tarief), december = M.opbrengst(sim.perMaand[11], tarief);
   assert.ok(juni > december * 2, `juni ${juni}, december ${december}`);
 });
+
+test("jaarverbruik voor de contractvergelijker: het verzonnen jaar, en geen gok bij een onleesbaar bestand", () => {
+  const v = M.jaarverbruik(M.voorbeeldCsv(2025));
+  const s = M.samenvatting(M.naarUren(M.leesCsv(M.voorbeeldCsv(2025)), M.herken(M.leesCsv(M.voorbeeldCsv(2025)))).uren);
+  assert.equal(v.maanden, 12);
+  assert.equal(v.heeftTerug, true);
+  assert.ok(Math.abs(v.afname - s.afname) < 2 && Math.abs(v.terug - s.terug) < 2);
+  assert.ok(M.jaarverbruik("naam;leeftijd\njan;4").fout);
+  // Een half jaar telt om naar een heel jaar.
+  const regels = M.voorbeeldCsv(2025).split("\n");
+  const half = M.jaarverbruik(regels.slice(0, 1 + 181 * 24).join("\n"));
+  assert.equal(half.maanden, 6);
+  assert.ok(half.afname > v.afname * 0.8 && half.afname < v.afname * 1.4);
+});
