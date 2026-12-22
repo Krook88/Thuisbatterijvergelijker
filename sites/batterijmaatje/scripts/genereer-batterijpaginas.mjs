@@ -2038,29 +2038,31 @@ function contractenPagina() {
   const peilTekst = new Date(`${peil}-15T12:00:00Z`).toLocaleDateString("nl-NL", { month: "long", year: "numeric", timeZone: "UTC" });
   const commissie = lijst.some((l) => l.dynamisch.affiliate_url);
   // Voorbeelden om mee te beginnen; wie zijn jaarnota erbij heeft vult zelf in.
-  const snel = [["Zonder zonnepanelen", 2500, 0], ["Met zonnepanelen", A, T], ["Panelen en een batterij", 1500, 1000]];
-  const terug = (d) => (d.teruglever_plus_per_kwh ? `beursprijs + ${ct(d.teruglever_plus_per_kwh)}` : "beursprijs") + (d.bonus ? " en een bonus" : "");
+  const snel = [["Zonder zonnepanelen", 2500, 0], ["Met zonnepanelen", A, T], ["Panelen en een batterij", 1500, 1000, true]];
+  const groot = (z) => z.charAt(0).toUpperCase() + z.slice(1);
+  const ofOnbekend = (n, f) => (n == null ? "onbekend" : f(n));
   const kaart = ({ l, kosten }, i) => {
     const d = l.dynamisch;
+    const plus = d.teruglever_plus_per_kwh ? `beursprijs + ${Contracten.tarief(d.teruglever_plus_per_kwh)}${d.teruglever_plus_excl_btw ? " (excl. btw)" : ""}` : "beursprijs";
     return `
-    <li class="contract-kaart" data-id="${esc(l.id)}">
+    <li class="contract-kaart${i === 0 ? " is-laagste" : ""}" data-id="${esc(l.id)}">
       <div class="contract-kop">
         <h3>${esc(l.naam)}</h3>
-        <span class="badge ja" data-laagste${i === 0 ? "" : " hidden"}>Laagste kosten</span>
+        <p class="contract-prijs"><b data-kosten>${Contracten.bedrag(kosten)}</b> per jaar</p>
+        <p class="contract-verschil" data-verschil>${Contracten.verschil(kosten, rijen)}</p>
       </div>
-      <p class="contract-prijs"><b data-kosten>${Contracten.bedrag(kosten)}</b> <span>${d.vaste_kosten_maand == null ? "tarief niet gevonden" : "per jaar, boven op de stroomprijs"}</span></p>
-      <div class="contract-balk" aria-hidden="true"><span data-balk style="width:${Contracten.balk(kosten, rijen)}%"></span></div>
       <dl class="contract-feiten">
-        <div><dt>Vast per maand</dt><dd>${d.vaste_kosten_maand == null ? "onbekend" : eur2(d.vaste_kosten_maand)}</dd></div>
-        <div><dt>Opslag per kWh</dt><dd>${d.opslag_per_kwh == null ? "onbekend" : ct(d.opslag_per_kwh)}</dd></div>
-        <div><dt>Terugleveren</dt><dd>${terug(d)}</dd></div>
+        <div><dt>Vast per maand</dt><dd>${ofOnbekend(d.vaste_kosten_maand, eur2)}</dd></div>
+        <div><dt>Opslag per kWh</dt><dd data-opslag>${Contracten.tarief(Contracten.opslagBij(d, T))}</dd></div>
+        <div><dt>Terugleveren</dt><dd>${plus}</dd></div>
         <div><dt>Opzeggen</dt><dd>${d.opzeggen ? esc(d.opzeggen) : "niet gevonden"}</dd></div>
       </dl>
-      <p class="contract-batterij"><b>Thuisbatterij.</b> ${esc(d.batterij.charAt(0).toUpperCase() + d.batterij.slice(1))}.</p>
-      <div class="contract-voet">
-        <a class="knop" href="${esc(d.affiliate_url || d.afsluit_url)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}">Naar ${esc(l.naam)} ${Iconen.svg("pijl-rechts")}</a>
+      <a class="knop${kosten == null ? " knop-secundair" : ""}" href="${esc(d.affiliate_url || d.afsluit_url)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}">Bekijk bij ${esc(l.naam)}</a>
+      <div class="contract-meer">${d.bonus_kort ? `
+        <p><b>Bonus, niet meegeteld.</b> ${esc(groot(d.bonus_kort))}.</p>` : ""}
+        <p><b>Met een thuisbatterij.</b> ${esc(groot(d.batterij))}. ${d.dubbele_belasting ? `Dubbele energiebelasting ${esc(d.dubbele_belasting)}` : "Ik vond geen toezegging over dubbele energiebelasting"}.</p>
         <details><summary>Voorwaarden en bron</summary>
-          <p>${d.bonus ? `Bonus bij terugleveren van ${esc(d.bonus)}. ` : ""}${esc(d.kanttekening)} <a href="${esc(d.bron)}" target="_blank" rel="nofollow noopener">Bron</a></p>
+          <p>${esc(d.kanttekening)} <a href="${esc(d.bron)}" target="_blank" rel="nofollow noopener">Bron</a></p>
         </details>
       </div>
     </li>`;
@@ -2071,11 +2073,11 @@ function contractenPagina() {
   const vragen = [
     {
       vraag: "Welk dynamisch energiecontract is het goedkoopst?",
-      antwoord: `Bij ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar is dat ${esc(eerste.l.naam)}, met ${eur(eerste.kosten)} per jaar aan vaste kosten en opslag. De duurste van de ${metBedrag.length} met bekende tarieven is ${esc(laatste.l.naam)}, met ${eur(laatste.kosten)}. Het verschil is ${eur(Math.round(laatste.kosten) - Math.round(eerste.kosten))} per jaar. Bonussen in procenten tellen niet mee. Heb je geen thuisbatterij, dan kan de zonnebonus van NextEnergy daar nog hooguit € 75 per jaar afhalen.`,
+      antwoord: `Bij ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar is dat ${esc(eerste.l.naam)}, met ${eur(eerste.kosten)} per jaar aan vaste kosten en opslag. De hoogste van de ${metBedrag.length} is ${esc(laatste.l.naam)}, met ${eur(laatste.kosten)}. Het verschil is ${eur(Math.round(laatste.kosten) - Math.round(eerste.kosten))} per jaar. Bonussen in procenten tellen niet mee. Heb je geen thuisbatterij, dan kan de zonnebonus van NextEnergy daar nog hooguit € 75 per jaar afhalen.`,
     },
     {
       vraag: "Krijg je een zonnebonus als je een thuisbatterij hebt?",
-      antwoord: "Niet altijd. NextEnergy geeft de bonus van 50% alleen aan klanten zonder thuisbatterij. Zonneplan betaalt de bonus van 10% niet over stroom uit de eigen Zonneplan-batterij. Vraag het na voordat je overstapt om een bonus.",
+      antwoord: "Niet altijd. Volgens de NextSolar-pagina van NextEnergy vervalt de bonus van 50% met een thuisbatterij. Zonneplan betaalt de bonus van 10% niet over stroom uit de eigen Zonneplan-batterij. Vraag het na voordat je overstapt om een bonus.",
     },
   ];
   const faq = JSON.stringify({
@@ -2119,28 +2121,41 @@ ${NAV_HTML}
   <h1>Dynamische energiecontracten vergelijken</h1>
   <p class="datum-stempel">Tarieven met de hand nagekeken in ${peilTekst}, bij de leverancier zelf</p>
 
-  <p class="intro">Welke leverancier is voor jou het voordeligst? De stroomprijs zelf is overal gelijk. Vul je verbruik in en je ziet wat ${lijst.length} leveranciers daar per jaar bovenop rekenen, met de tarieven die vanaf 1 januari 2027 bekend zijn.</p>
+  <p class="intro">Alle ${lijst.length} leveranciers rekenen met dezelfde stroombeurs. Het verschil zit in wat ze daar bovenop vragen. Vul je verbruik in en je ziet dat bedrag per jaar, voor alleen stroom en met de tarieven die voor 2027 bekend zijn.</p>
 
   <section class="contract-invoer" aria-label="Je verbruik">
-    <div class="contract-snel" role="group" aria-label="Voorbeelden">${snel.map(([naam, a, t]) => `
-      <button type="button" class="aansluit-knop" data-contract-afname="${a}" data-contract-terug="${t}" aria-pressed="${a === A && t === T}">${naam}</button>`).join("")}
+    <div class="contract-snel" role="group" aria-label="Voorbeelden">${snel.map(([naam, a, t, batterij]) => `
+      <button type="button" class="aansluit-knop" data-contract-afname="${a}" data-contract-terug="${t}"${batterij ? " data-contract-batterij" : ""} aria-pressed="${a === A && t === T}">${naam}</button>`).join("")}
     </div>
-    <label class="dagmaat-invoer">Afname van het net <input id="contractAfname" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${A}"> kWh per jaar</label>
-    <label class="dagmaat-invoer">Teruglevering overdag <input id="contractTerug" type="number" inputmode="numeric" min="0" max="${Contracten.MAX_KWH}" step="100" value="${T}"> kWh per jaar</label>
-    <p class="datum-stempel">Beide getallen staan op je jaarnota. De knoppen zijn voorbeelden.</p>
+    <div class="contract-velden">
+      <label>Afname (kWh/jaar) <input id="contractAfname" type="text" inputmode="numeric" autocomplete="off" value="${A}"></label>
+      <label>Teruglevering (kWh/jaar) <input id="contractTerug" type="text" inputmode="numeric" autocomplete="off" value="${T}"></label>
+    </div>
+    <p class="datum-stempel">De knoppen zijn voorbeelden. Je eigen getallen staan op je jaarnota, tot ${kwh(Contracten.MAX_KWH)} kWh.</p>
   </section>
 
   <h2>Van goedkoop naar duur</h2>
-  <p class="datum-stempel" id="contractStatus" role="status">Berekend met ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering per jaar.</p>
-${commissie ? `  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>\n` : ""}  <ol class="contract-lijst" id="contractLijst">${rijen.map(kaart).join("")}
+  <p id="contractStatus" role="status">Bij ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering is ${esc(eerste.l.naam)} de laagste, met ${Contracten.bedrag(eerste.kosten)} per jaar.</p>
+  <div class="waarschuwing-kader" id="contractBatterij" hidden>Laadt je batterij ook uit het net en lever je die stroom later terug? Dan betaal je daar vanaf 2027 energiebelasting over, tenzij je leverancier dat corrigeert. Bij veel handelen kan dat zwaarder tellen dan het verschil in deze lijst. De toeslag van Zonneplan geldt niet voor stroom uit de Zonneplan-batterij, dus daar komt het jaarbedrag dan hoger uit.</div>
+  <p class="datum-stempel">Afsluiten doe je op de site van de leverancier. ${commissie ? `${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a>` : "De volgorde is niet te koop en ik krijg nu niets voor deze links."}</p>
+  <ol class="contract-lijst" id="contractLijst">${rijen.map(kaart).join("")}
   </ol>
-  <p>Afsluiten doe je bij de leverancier zelf, op zijn eigen site. De volgorde hierboven gaat alleen over kosten en is niet te koop.</p>
 
   <h2>Zo reken ik</h2>
-  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De stroom zelf, de energiebelasting en de netbeheerkosten zitten er niet in, want die zijn overal gelijk. Een bonus van 10 of 50% telt niet mee, omdat die afhangt van de beursprijs op dat moment.</p>
+  <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De beursprijs, de energiebelasting op je verbruik en de netbeheerkosten zitten er niet in. Bonussen van 10 tot 50% tellen niet mee, omdat die afhangen van de beursprijs op dat moment. Voor zonnepanelen zonder batterij kan een bonus de volgorde veranderen.</p>
+  <p>Sommige leveranciers rekenen per uur af, andere per kwartier. Dat maakt vooral uit als je batterij op de goedkoopste momenten stuurt.</p>
+
+  <h2>Voor je overstapt</h2>
+  <ul>
+    <li><b>Je prijs wisselt.</b> Op een koude, windstille avond betaal je veel meer dan gemiddeld. Wie geen verbruik kan verschuiven, slaapt rustiger met een vast contract.</li>
+    <li><b>Terugleveren kan geld kosten.</b> Is de beursprijs negatief, dan betaal je om stroom terug te leveren.</li>
+    <li><b>Je hebt een slimme meter nodig</b> die op afstand uitgelezen mag worden.</li>
+    <li><b>Kijk naar je oude contract.</b> Stop je een vast contract te vroeg, dan kan je huidige leverancier een opzegvergoeding vragen.</li>
+    <li><b>Je hebt 14 dagen bedenktijd</b> als je online of via de telefoon afsluit.</li>
+  </ul>
 
   <h2>Heb je een thuisbatterij?</h2>
-  <p>Stuurt je batterij zelf op uurprijzen, dan heb je die aansturing niet nodig en werkt elk contract uit de tabel. Welke modellen dat kunnen, staat bij <a href="/${DYNAMISCH_BESTAND}">thuisbatterij met een dynamisch contract</a>.</p>
+  <p>Stuurt je batterij zelf op uurprijzen, dan heb je de aansturing van een leverancier niet nodig. Dat kunnen <a href="/${DYNAMISCH_BESTAND}">deze thuisbatterijen</a>.</p>
 
 ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
   <p>${v.antwoord}</p>`).join("\n\n")}
