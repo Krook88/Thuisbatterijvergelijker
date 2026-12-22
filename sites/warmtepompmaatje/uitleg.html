@@ -16,13 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222x" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222x" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222x">
-  <script src="assets/iconen.js?v=20261222x" defer></script>
-  <script src="assets/nav.js?v=20261222x" defer></script>
-  <script src="assets/uitleg.js?v=20261222x" defer></script>
-  <script src="assets/batterijclip.js?v=20261222x" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222z" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222z" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222z">
+  <script src="assets/iconen.js?v=20261222z" defer></script>
+  <script src="assets/nav.js?v=20261222z" defer></script>
+  <script src="assets/uitleg.js?v=20261222z" defer></script>
+  <script src="assets/batterijclip.js?v=20261222z" defer></script>
   <link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
   <style>
     .uitleg-figuur { margin: var(--ruimte-20) 0 var(--ruimte-28); padding: var(--ruimte-20) var(--ruimte-14) var(--ruimte-10); background: var(--kleur-wit); border: 1px solid var(--kleur-rand); border-radius: var(--radius); }
@@ -201,7 +201,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222x"></script>
+  <script defer src="/assets/teller.js?v=20261222z"></script>
 </head>
 <body>
 
@@ -242,7 +242,7 @@
 
   <h1>Zo werkt een warmtepomp</h1>
   <p class="intro">Alles wat je wilt weten vóór je een warmtepomp koopt, in gewone taal. Hoe hij werkt, het verschil tussen hybride en all-electric, wat SCOP en geluid betekenen, en hoe je hem slim koppelt aan zonnepanelen en je smart home. De voorbeelden komen uit de <span data-cijfer="aantal">25</span> pompen in de <a href="/">vergelijker</a>.</p>
-  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="6d83184aeab6" datetime="2026-12-22">22 december 2026</time>. De getallen komen elke dag opnieuw uit de gegevens van de pompen in de vergelijker.</p>
+  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="912adf8800af" datetime="2026-12-22">22 december 2026</time>. De getallen komen elke dag opnieuw uit de gegevens van de pompen in de vergelijker.</p>
 
   <div class="kort-antwoord" data-vraag="Hoe werkt een warmtepomp?">
     <p class="kort-label">Kort antwoord</p>
@@ -434,7 +434,7 @@
   <ul>
     <li><b>Met zonnepanelen.</b> Een <b>SG-ready</b> pomp kan een seintje krijgen om extra te draaien wanneer je panelen stroom over hebben; de warmte sla je op in het boilervat of de vloer. Dat is per kWh goedkoper dan opslag in een thuisbatterij. Panelen vergelijken doe je op mijn zustersite <a href="https://zonnestroommaatje.nl/" target="_blank" rel="noopener">Zonnestroommaatje</a>, en met het <a href="https://zonnestroommaatje.nl/energieplan.html" target="_blank" rel="noopener">energieplan</a> daar reken je panelen, batterij en warmtepomp in één keer door. Heb je weinig dakruimte, kijk dan bij de <a href="https://zonnestroommaatje.nl/beste-zonnepanelen-klein-dak.html" target="_blank" rel="noopener">beste zonnepanelen voor een klein dak</a>.</li>
     <li><b>Met een thuisbatterij.</b> Combineer je pomp met een batterij, dan verwarm je ook na zonsondergang op eigen stroom. Vergelijk batterijen op <a href="https://batterijmaatje.nl/" target="_blank" rel="noopener">Batterijmaatje.nl</a>.</li>
-    <li><b>Met een dynamisch contract.</b> Bij een contract met uurprijzen kan een slim aangestuurde pomp het boilervat opwarmen op de goedkoopste uren en dimmen tijdens de dure avondpiek; een hybride kan zelfs per uur kiezen tussen gas en stroom (Quatt doet dat automatisch). Zie het als een bonus boven op de gewone besparing, niet als voorwaarde zoals bij een thuisbatterij, want op koude winterdagen zijn dynamische prijzen vaak juist hoog en de warmtevraag laat zich maar enkele uren verschuiven. Zie de <a href="https://batterijmaatje.nl/uitleg.html#vast-of-dynamisch" target="_blank" rel="noopener">uitleg met grafiek en rekenvoorbeeld op Batterijmaatje</a>; bron: <a href="https://www.milieucentraal.nl/energie-besparen/inzicht-in-je-energierekening/energiecontracten-welke-zijn-er/" target="_blank" rel="noopener">Milieu Centraal</a>.</li>
+    <li><b>Met een dynamisch contract.</b> Bij een contract met uurprijzen kan een slim aangestuurde pomp het boilervat opwarmen op de goedkoopste uren en dimmen tijdens de dure avondpiek; een hybride kan zelfs per uur kiezen tussen gas en stroom (Quatt doet dat automatisch). Zie het als een bonus boven op de gewone besparing, niet als voorwaarde zoals bij een thuisbatterij, want op koude winterdagen zijn dynamische prijzen vaak juist hoog en de warmtevraag laat zich maar enkele uren verschuiven. Zie de <a href="https://batterijmaatje.nl/thuisbatterij-slim-laden.html#vast-of-dynamisch" target="_blank" rel="noopener">uitleg met grafiek en rekenvoorbeeld op Batterijmaatje</a>; bron: <a href="https://www.milieucentraal.nl/energie-besparen/inzicht-in-je-energierekening/energiecontracten-welke-zijn-er/" target="_blank" rel="noopener">Milieu Centraal</a>.</li>
     <li><b>Met Home Assistant of Homey.</b> Sommige merken hebben een officiële integratie (NIBE, Viessmann, Mitsubishi, Weheat), andere werken via community-projecten zoals HeishaMon (Panasonic), ebusd (Vaillant) of EMS-ESP (Bosch/Nefit). Ik vat dit samen in de <a href="/#koppel-score">Koppel-score</a>.</li>
   </ul>
 

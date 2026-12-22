@@ -28,6 +28,8 @@ const NAMEN = {
   "rekenmodule.html": "Terugverdientijd berekenen",
   "meterdata.html": "Meterdata-check",
   "uitleg.html": "Uitleg",
+  "thuisbatterij-slim-laden.html": "Slim laden",
+  "woordenlijst.html": "Woordenlijst",
   "regelgeving.html": "Regels en subsidies",
   "over-ons.html": "Over mij",
   "contact.html": "Contact",

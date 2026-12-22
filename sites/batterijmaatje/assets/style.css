@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222x");
-@import url("vergelijker.css?v=20261222x");
+@import url("maatlat.css?v=20261222z");
+@import url("vergelijker.css?v=20261222z");
 
 :root {
   --kleur-primair: #0f766e;
@@ -267,7 +267,7 @@ a { color: var(--kleur-primair); }
 /* Het vergrootglas werkt alleen met JavaScript, dus zonder staat het er niet.
    Naast de menuknop, en op een breed scherm achter het menu. */
 html.js .zoek-knop { display: inline-flex; margin-left: auto; }
-@media (min-width: 1080px) {
+@media (min-width: 1140px) {
   html.js .zoek-knop { order: 1; margin-left: 0; }
 }
 
@@ -351,7 +351,7 @@ html.js .zoek-knop { display: inline-flex; margin-left: auto; }
  *
  * Verschuift het menu van inhoud, dan verschuift dit getal mee. Daar waakt
  * scripts/menubreedte.mjs over. */
-@media (max-width: 1079px) {
+@media (max-width: 1139px) {
   html.js .site-header .menu-knop { display: inline-flex; }
 
   html.js .site-header .hoofdnav {
@@ -2366,3 +2366,7 @@ html.js .ds-bediening { display: flex; flex-wrap: wrap; align-items: center; gap
   .hero-dag .hero-acties .knop { flex: 1 1 auto; width: auto; justify-content: center; text-align: center; }
 }
 @media (max-width: 370px) { .hero .ds-tekst { min-height: 4.6em; } }
+
+/* De vragen op de uitlegpagina: de vraag is de knop, het antwoord klapt open. */
+.klopt { border-bottom: 1px solid var(--kleur-rand); }
+details.lees-meer.klopt summary { padding: var(--ruimte-10) 0; }

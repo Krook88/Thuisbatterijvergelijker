@@ -21,7 +21,9 @@
 - [Dynamische energiecontracten vergelijken](https://batterijmaatje.nl/dynamisch-energiecontract-vergelijken.html): vaste kosten, opslag, terugleververgoeding vanaf 2027 en batterij-aansturing van zes leveranciers.
 
 ## Uitleg en achtergrond
-- [Uitleg over thuisbatterijen](https://batterijmaatje.nl/uitleg.html): begrippen, vast versus dynamisch contract en slim laden in gewone taal.
+- [Uitleg over thuisbatterijen](https://batterijmaatje.nl/uitleg.html): hoe hij werkt, wat hij kost, aanmelden en veiligheid in gewone taal.
+- [Slim laden met een thuisbatterij](https://batterijmaatje.nl/thuisbatterij-slim-laden.html): dynamisch contract met voorbeelddag, onbalansmarkt en de nettarieven vanaf 2029.
+- [Woordenlijst](https://batterijmaatje.nl/woordenlijst.html): begrippen uit folders en offertes, met de Koppel-score.
 - [Saldering stopt: loont een thuisbatterij voor mij?](https://batterijmaatje.nl/saldering-stopt.html): wat er op 1 januari 2027 verandert en hoe je met je eigen meterdata uitrekent of een batterij loont.
 - [Regelgeving](https://batterijmaatje.nl/regelgeving.html): saldering, terugleverkosten en de regels voor 2026 en verder.
 

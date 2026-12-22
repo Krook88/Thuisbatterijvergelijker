@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
+  <script data-verhuisd>(function(){var p={"thuisbatterij-slim-laden.html":["vast-of-dynamisch","day-ahead-en-onbalans","nettarief-2029"],"woordenlijst.html":["woordenlijst","fase","ac-gekoppeld","leverancier-sturing","aggregator","capaciteit","cycli","dynamisch-contract","energiebelasting","fabrikant-app","home-assistant","homey","hybride","ip-waarde","kw","kwh","lfp","matter","netcongestie","noodstroom","omvormer","onbalansmarkt","p1-meter","plug-in","rendement","thuisaccu","salderen","slijtage","koppel-score","terugleverkosten","terugleververgoeding","terugverdientijd","uurprijzen","eigen-verbruik","zelfvoorzienend"]},h=location.hash.slice(1);if(h)for(var b in p)if(p[b].indexOf(h)>=0)location.replace(b+"#"+h)})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hoe werkt een thuisbatterij? Uitleg met actuele cijfers</title>
   <meta name="description" content="Hoe een thuisbatterij werkt, of je zonnepanelen nodig hebt en of je hem moet aanmelden. Met de cijfers van 57 batterijen, elke dag bijgewerkt.">
@@ -18,13 +19,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222x" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222x" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222x">
-  <script src="assets/nav.js?v=20261222x" defer></script>
-  <script src="assets/dagmaat.js?v=20261222x" defer></script>
-  <script src="assets/uitleg.js?v=20261222x" defer></script>
-  <script src="assets/batterijclip.js?v=20261222x" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222z" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222z" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222z">
+  <script src="assets/nav.js?v=20261222z" defer></script>
+  <script src="assets/dagmaat.js?v=20261222z" defer></script>
+  <script src="assets/uitleg.js?v=20261222z" defer></script>
+  <script src="assets/batterijclip.js?v=20261222z" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -49,6 +50,10 @@
     .woord dt { font-weight: 800; color: var(--kleur-primair-donker); font-size: var(--tekst-17); }
     .woord dd { margin: var(--ruimte-4) 0 0; }
   </style>
+  <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/teller.js?v=20261222z"></script>
+  <script defer src="/assets/zoek.js?v=20261222z"></script>
   <script type="application/ld+json" data-uitleg>
 {
   "@context": "https://schema.org",
@@ -102,22 +107,6 @@
         },
         {
           "@type": "Question",
-          "name": "Hoe werkt slimme aansturing van een thuisbatterij?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Slim aansturen betekent dat de batterij zelf bepaalt wanneer hij laadt en levert, op basis van de uurprijzen van morgen. Die liggen elke middag voor de volgende dag vast. Van de 57 modellen hier doen er 15 dat met de eigen app; bij 32 kan het via een omweg zoals Home Assistant, Homey of je energieleverancier."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Wat betekenen tijdsafhankelijke nettarieven voor een thuisbatterij?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vanaf 2029 betaal je de netbeheerder grotendeels per kWh, en het meest op winteravonden. Een batterij die dan levert, haalt die dure uren van je rekening. Het is nog een ontwerp van de ACM van 8 oktober 2026."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Moet je een thuisbatterij aanmelden?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -145,7 +134,7 @@
           "name": "Moet je een thuisbatterij kopen voordat salderen stopt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee. Na 1 januari 2027 bespaart een batterij juist meer, omdat teruggeleverde stroom dan bijna niets meer oplevert. Er verdwijnt niets wat je nu nog moet grijpen. De afweging staat uitgewerkt op nu kopen of wachten , en de prijsbeweging van de laatste 30 dagen staat bovenaan deze pagina."
+            "text": "Nee. Na 1 januari 2027 bespaart een batterij juist meer, omdat teruggeleverde stroom dan bijna niets meer oplevert. Er verdwijnt niets wat je nu nog moet grijpen. De afweging staat uitgewerkt op nu kopen of wachten , en de prijsbeweging van de laatste 30 dagen staat hieronder."
           }
         },
         {
@@ -189,259 +178,10 @@
           }
         }
       ]
-    },
-    {
-      "@type": "DefinedTermSet",
-      "@id": "https://batterijmaatje.nl/uitleg.html#woordenlijst",
-      "name": "Woordenlijst Batterijmaatje",
-      "hasDefinedTerm": [
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#fase",
-          "name": "1-fase en 3-fase",
-          "description": "Zegt iets over je stroomaansluiting. De meeste huizen hebben 1-fase (één \"stroomdraad\" het huis in). Huizen met bijvoorbeeld een warmtepomp of laadpaal hebben vaak 3-fase (drie draden, dus meer vermogen mogelijk). Het staat op je meterkast of jaarafrekening. Sommige grote batterijen hebben een 3-fase aansluiting nodig.",
-          "url": "https://batterijmaatje.nl/uitleg.html#fase"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#ac-gekoppeld",
-          "name": "AC-gekoppeld",
-          "description": "De batterij wordt aangesloten op het gewone stroomnet van je huis, los van je zonnepanelen. Voordeel: hij werkt met elk merk zonnepanelen, er hoeft niets aan je bestaande installatie te veranderen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#ac-gekoppeld"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#leverancier-sturing",
-          "name": "Aansturing door je energieleverancier",
-          "description": "Sommige energieleveranciers met dynamische contracten (zoals Tibber, Frank Energie en Zonneplan) kunnen bepaalde thuisbatterijen automatisch voor je aansturen: laden als stroom goedkoop is, ontladen als stroom duur is, soms zelfs meedoen aan de onbalansmarkt. Jij hoeft dan niets in te stellen. Let op: dit werkt alleen met batterijen die de leverancier ondersteunt; controleer dat vóór aanschaf bij de leverancier zelf.",
-          "url": "https://batterijmaatje.nl/uitleg.html#leverancier-sturing"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#aggregator",
-          "name": "Aggregator",
-          "description": "Een bedrijf dat duizenden thuisbatterijen bundelt en als één grote virtuele batterij laat meedoen op de elektriciteitsmarkten, zoals de onbalansmarkt . Dat bundelen is nodig omdat TenneT alleen handelt met partijen die minimaal zo'n 1 megawatt kunnen leveren. Jij geeft de aggregator (vaak je energieleverancier, zoals Frank Energie of Zonneplan) toestemming om je batterij op afstand aan te sturen en deelt mee in de opbrengst. Keerzijde: je geeft de regie deels uit handen en de opbrengsten dalen naarmate meer batterijen meedoen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#aggregator"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#capaciteit",
-          "name": "Capaciteit (kWh)",
-          "description": "Hoeveel stroom er in de batterij past, gemeten in kilowattuur (kWh). Ter vergelijking: een gemiddeld huishouden gebruikt zo'n 8 kWh per dag. Een batterij van 5 kWh kan dus ruwweg een avond en nacht overbruggen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#capaciteit"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#cycli",
-          "name": "Cycli (laadcycli)",
-          "description": "Eén cyclus is één keer helemaal opladen en weer leegmaken. Fabrikanten beloven vaak 6.000 cycli of meer. Bij één cyclus per dag gaat de batterij dan ruim 15 jaar mee.",
-          "url": "https://batterijmaatje.nl/uitleg.html#cycli"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#dynamisch-contract",
-          "name": "Dynamisch energiecontract",
-          "description": "Een stroomcontract waarbij de prijs ieder uur anders is: goedkoop als er veel wind en zon is, duur op drukke momenten. Handig met een batterij, want die kan slim inkopen als het goedkoop is. Aanbieders zijn bijvoorbeeld Tibber, Frank Energie en Zonneplan. Zie ook de uitgebreide uitleg met grafiek en rekenvoorbeeld hierboven.",
-          "url": "https://batterijmaatje.nl/uitleg.html#dynamisch-contract"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#energiebelasting",
-          "name": "Energiebelasting",
-          "description": "Belasting die je betaalt over elke kilowattuur stroom die je van het net koopt. Zit in de prijs die je leverancier rekent.",
-          "url": "https://batterijmaatje.nl/uitleg.html#energiebelasting"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#fabrikant-app",
-          "name": "Fabrikant-app",
-          "description": "Elke thuisbatterij heeft een eigen app van de fabrikant op je telefoon. Daarmee zie je hoe vol de batterij is en wat hij doet. De verschillen zitten in wat de app kán: sommige apps kunnen alleen meekijken, andere kunnen de batterij ook slim laten laden op goedkope uren. In de vergelijker staat bij elke batterij de naam van de app; je hebt dus geen Homey of Home Assistant nodig om een batterij te gebruiken.",
-          "url": "https://batterijmaatje.nl/uitleg.html#fabrikant-app"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#home-assistant",
-          "name": "Home Assistant",
-          "description": "Een gratis computerprogramma voor mensen die hun \"slimme huis\" zelf willen regelen. Je kunt er veel batterijen mee uitlezen en aansturen. Vooral iets voor hobbyisten; je hebt het niet nodig om een batterij te gebruiken.",
-          "url": "https://batterijmaatje.nl/uitleg.html#home-assistant"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#homey",
-          "name": "Homey",
-          "description": "Een kastje dat slimme apparaten in huis (lampen, thermostaat, batterij) met elkaar laat samenwerken. Net als Home Assistant niet verplicht, wel handig voor liefhebbers.",
-          "url": "https://batterijmaatje.nl/uitleg.html#homey"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#hybride",
-          "name": "Hybride omvormer",
-          "description": "Een omvormer (zie hieronder) waarop de zonnepanelen én de batterij allebei rechtstreeks worden aangesloten. Efficiënt, maar meestal betekent dit dat je huidige omvormer vervangen wordt. Werk voor een installateur.",
-          "url": "https://batterijmaatje.nl/uitleg.html#hybride"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#ip-waarde",
-          "name": "IP-waarde (beschermingsgraad)",
-          "description": "Twee cijfers die aangeven hoe goed de behuizing beschermt tegen stof (eerste cijfer) en water (tweede cijfer). Voor buiten hangen of zetten is IP65 de gangbare ondergrens: volledig stofdicht en bestand tegen regen. IP21 of IP30 betekent: alleen binnen gebruiken. Let op: een geschikte IP-waarde betekent niet automatisch dat de fabrikant buitenplaatsing toestaat; check ook de handleiding voor eisen zoals een afdak, vorstbescherming of direct zonlicht.",
-          "url": "https://batterijmaatje.nl/uitleg.html#ip-waarde"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#kw",
-          "name": "kW (kilowatt)",
-          "description": "Het vermogen: hoe snel de batterij stroom kan leveren of opnemen. Een batterij van 2,5 kW kan bijvoorbeeld tegelijk een wasmachine en een televisie van stroom voorzien. Hoe hoger het getal, hoe meer apparaten tegelijk.",
-          "url": "https://batterijmaatje.nl/uitleg.html#kw"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#kwh",
-          "name": "kWh (kilowattuur)",
-          "description": "De hoeveelheid stroom, zoals liters bij water. Eén kWh is genoeg om ongeveer één wasje te draaien of zeven uur televisie te kijken. Zie ook \"capaciteit\".",
-          "url": "https://batterijmaatje.nl/uitleg.html#kwh"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#lfp",
-          "name": "LFP (LiFePO4)",
-          "description": "De batterijsoort die in vrijwel alle thuisbatterijen zit (voluit: lithium-ijzerfosfaat). Gaat lang mee en is een stuk brandveiliger dan de batterijen in telefoons en laptops.",
-          "url": "https://batterijmaatje.nl/uitleg.html#lfp"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#matter",
-          "name": "Matter",
-          "description": "Een nieuwe, universele \"taal\" waarmee slimme apparaten van verschillende merken met elkaar praten, gesteund door onder andere Apple, Google, Amazon en Samsung. De nieuwste versies van Matter ondersteunen ook thuisbatterijen, maar in de praktijk zijn er anno 2026 nog maar weinig batterijen die dit al kunnen. De verwachting is dat dit de komende jaren groeit; voor nu lopen koppelingen vooral via de fabrikant-app, Homey of Home Assistant.",
-          "url": "https://batterijmaatje.nl/uitleg.html#matter"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#netcongestie",
-          "name": "Netcongestie (vol stroomnet)",
-          "description": "Op veel plekken in Nederland is het stroomnet overvol, zoals file op de snelweg. Daarom kan een nieuwe of zwaardere aansluiting soms lang duren. Een slimme batterij kan juist helpen door het net te ontlasten.",
-          "url": "https://batterijmaatje.nl/uitleg.html#netcongestie"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#noodstroom",
-          "name": "Noodstroom",
-          "description": "Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de 57 hier kunnen er 31 het uit zichzelf en 13 alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.",
-          "url": "https://batterijmaatje.nl/uitleg.html#noodstroom"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#omvormer",
-          "name": "Omvormer",
-          "description": "Het kastje dat de stroom van zonnepanelen (gelijkstroom) omzet naar stroom die je huis kan gebruiken (wisselstroom). Iedereen met zonnepanelen heeft er een, vaak op zolder of in de meterkast.",
-          "url": "https://batterijmaatje.nl/uitleg.html#omvormer"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#onbalansmarkt",
-          "name": "Onbalansmarkt",
-          "description": "Een \"achter de schermen\"-markt waar netbeheerder TenneT stroom bijkoopt of kwijt moet om het net stabiel te houden. Sommige batterijen kunnen daaraan meedoen en er wat mee verdienen, maar de opbrengsten dalen en zijn niet gegarandeerd. Zie het verschil met een dynamisch contract hierboven.",
-          "url": "https://batterijmaatje.nl/uitleg.html#onbalansmarkt"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#p1-meter",
-          "name": "P1-meter (slimme meter)",
-          "description": "De slimme meter in je meterkast heeft een klein aansluitpunt dat \"P1-poort\" heet. Daar past een kastje op dat doorgeeft hoeveel stroom je huis gebruikt en teruglevert. Stekkerbatterijen gebruiken dit om te weten wanneer ze moeten laden of ontladen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#p1-meter"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#plug-in",
-          "name": "Plug-in batterij (stekkerbatterij)",
-          "description": "Een thuisbatterij die je zelf aansluit op een gewoon (geaard) stopcontact. Geen installateur nodig. Meestal kleiner en goedkoper dan vaste systemen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#plug-in"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#rendement",
-          "name": "Rendement (heen en terug)",
-          "description": "Van elke kWh die je in de batterij stopt, komt er minder weer uit. Het verlies zit op drie plekken. Bij het laden zet de omvormer de wisselstroom (AC) uit je stopcontact om in gelijkstroom (DC) voor de accu, en bij het ontladen weer terug; elke omzetting kost een paar procent. In de accu zelf gaat ook wat verloren, en de elektronica (de regeling, de wifi) gebruikt stroom, ook als de batterij stilstaat. Bij een rendement van 90% krijg je van 10 kWh er 9 terug. Let op waarover het getal gaat. Alleen het accupakket haalt vaak 95% of meer, maar daar zitten de twee omzettingen niet bij. Bij een hybride omvormer scheelt dat één omzetting, want zonnestroom gaat dan als gelijkstroom direct de accu in. Het eerlijke getal is van stopcontact tot stopcontact, en dat geven weinig fabrikanten op. HomeWizard noemt voor zijn stekkerbatterij 70 tot 85%, afhankelijk van hoe hard hij laadt. Op de productpagina staat per batterij wat de fabrikant opgeeft en waarover.",
-          "url": "https://batterijmaatje.nl/uitleg.html#rendement"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#thuisaccu",
-          "name": "Thuisaccu",
-          "description": "Een ander woord voor thuisbatterij; er is geen verschil. Je komt ook huisbatterij , thuisaccu en energieopslag thuis tegen, en voor het model met een stekker daarnaast stekkerbatterij , plug-and-play thuisbatterij en balkonbatterij . Winkels en fabrikanten gebruiken ze door elkaar heen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#thuisaccu"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#salderen",
-          "name": "Salderen (salderingsregeling)",
-          "description": "De regeling waarbij stroom die je teruglevert wordt weggestreept tegen stroom die je koopt, alsof de meter terugdraait. Deze regeling stopt op 1 januari 2027. Daarna krijg je voor teruggeleverde stroom nog maar een kleine vergoeding.",
-          "url": "https://batterijmaatje.nl/uitleg.html#salderen"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#slijtage",
-          "name": "Slijtage per kWh",
-          "description": "Wat de batterij zelf kost voor elke kWh die je erin opslaat, verdeeld over zijn hele levensduur. Je rekent het uit door de prijs te delen door het aantal laadcycli maal de capaciteit . Een batterij van € 999 met 4,6 kWh en 6.000 cycli slaat in zijn leven 27.600 kWh op, en dat is € 0,036 per kWh. Laden en ontladen loont pas als het prijsverschil tussen die twee momenten groter is dan dit bedrag. In werkelijkheid ligt het iets hoger, want het aantal cycli is de belofte van de fabrikant en bij een rendement van 90% gaat 10% van de stroom verloren.",
-          "url": "https://batterijmaatje.nl/uitleg.html#slijtage"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#koppel-score",
-          "name": "Koppel-score",
-          "description": "Mijn eigen score van 0 tot 6 punten die in één oogopslag laat zien hoe goed een batterij \"slim\" aan te sturen is. Drie dingen tellen mee: werkt de batterij met Homey, met Home Assistant en met een dynamisch energiecontract? Werkt iets volledig, dan telt dat voor 2 punten. Werkt het gedeeltelijk (bijvoorbeeld via een extra app of kastje), dan 1 punt. Werkt het niet, dan 0 punten. Een batterij met 6 punten kun je dus op alle drie de manieren slim aansturen. De score is puur gebaseerd op feiten per model; fabrikanten of winkels hebben er geen invloed op. Heb je geen slim huis en geen dynamisch contract? Dan is een lage Koppel-score geen enkel probleem.",
-          "url": "https://batterijmaatje.nl/uitleg.html#koppel-score"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#terugleverkosten",
-          "name": "Terugleverkosten",
-          "description": "Kosten die veel energieleveranciers rekenen aan mensen met zonnepanelen, omdat teruggeleverde middagstroom hen geld kost. Gemiddeld zo'n 300 euro per jaar (peildatum oktober 2025, bron: ACM ). In het spraakgebruik heet dit vaak de terugleverboete , maar een boete is het niet: het is een tarief dat je leverancier in rekening brengt, en het verschilt per contract. Een batterij die je teruglevering vermindert, verlaagt deze kosten.",
-          "url": "https://batterijmaatje.nl/uitleg.html#terugleverkosten"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#terugleververgoeding",
-          "name": "Terugleververgoeding",
-          "description": "Het bedrag dat je vanaf 2027 krijgt voor stroom die je aan het net teruggeeft. Naar verwachting zo'n 4 tot 6 cent per kWh, veel minder dan wat stroom kopen kost.",
-          "url": "https://batterijmaatje.nl/uitleg.html#terugleververgoeding"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#terugverdientijd",
-          "name": "Terugverdientijd",
-          "description": "Het aantal jaren voordat de besparingen van de batterij samen net zo groot zijn als de aanschafprijs. Daarna levert hij \"gratis\" voordeel op. Reken het uit met mijn rekenhulp .",
-          "url": "https://batterijmaatje.nl/uitleg.html#terugverdientijd"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#uurprijzen",
-          "name": "Uur- en kwartierprijzen (stroombeurs, EPEX)",
-          "description": "Stroom wordt op de day-ahead-beurs (de EPEX) sinds 1 oktober 2025 per kwartier verhandeld, daarvoor per uur. Bij een dynamisch contract betaal je die prijzen. Midden op de dag en 's nachts is stroom vaak goedkoop, aan het begin van de avond duur.",
-          "url": "https://batterijmaatje.nl/uitleg.html#uurprijzen"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#eigen-verbruik",
-          "name": "Zelf verbruiken (eigen verbruik)",
-          "description": "Het deel van je zonnestroom dat je direct zelf gebruikt in plaats van teruglevert. Zonder batterij is dat vaak maar 30 procent. Een batterij maakt dat deel veel groter, en dat is precies waar de besparing zit.",
-          "url": "https://batterijmaatje.nl/uitleg.html#eigen-verbruik"
-        },
-        {
-          "@type": "DefinedTerm",
-          "@id": "https://batterijmaatje.nl/uitleg.html#zelfvoorzienend",
-          "name": "Zelfvoorzienend",
-          "description": "Helemaal in je eigen stroom voorzien, zonder het net. In Nederland lukt dat vrijwel nooit het hele jaar: in de winter leveren zonnepanelen te weinig op. Grotendeels zelfvoorzienend in de zomer kan wel, net als noodstroom voor tijdens storingen.",
-          "url": "https://batterijmaatje.nl/uitleg.html#zelfvoorzienend"
-        }
-      ]
     }
   ]
 }
   </script>
-  <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222x"></script>
-  <script defer src="/assets/zoek.js?v=20261222x"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -505,37 +245,13 @@
 <main class="content-pagina">
 
   <h1>Hoe werkt een thuisbatterij? Eenvoudige uitleg</h1>
-  <p class="intro">In gewone taal, zonder dat je iets van elektrotechniek hoeft te weten. Alle voorbeelden hieronder komen uit de <span data-cijfer="aantal">57</span> batterijen die op deze site staan, dus je kunt ze nalopen in de <a href="/">vergelijker</a>. Onderaan staan <span data-cijfer="woorden">34</span> woorden uitgelegd die je in folders en offertes tegenkomt.</p>
-  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="81b7ddb976ee" datetime="2026-12-22">22 december 2026</time>. Alle getallen komen elke dag vers uit de prijscontrole van de batterijen.</p>
+  <p class="intro">In gewone taal, met de cijfers van de <span data-cijfer="aantal">57</span> batterijen op deze site. Een onbekend woord zoek je op in de <a href="woordenlijst.html">woordenlijst</a>.</p>
+  <p class="bijgewerkt-regel">Bijgewerkt op <time data-bijgewerkt data-stand="1a70d4fc598b" datetime="2026-12-22">22 december 2026</time>.</p>
 
   <div class="kort-antwoord" data-vraag="Hoe werkt een thuisbatterij?">
     <p class="kort-label">Kort antwoord</p>
     <p>Een thuisbatterij slaat stroom op als die goedkoop is of gratis van je eigen zonnepanelen komt, en geeft hem terug zodra je huis stroom vraagt. Een kastje op je slimme meter (de P1-meter) vertelt hem wanneer hij moet laden en wanneer leveren. De <span data-cijfer="aantal">57</span> modellen in de vergelijker bergen <span data-cijfer="cap-min">1,8</span> tot <span data-cijfer="cap-max">15,3</span> kWh op, en de middelste <span data-cijfer="cap-mediaan">5</span> kWh, genoeg voor het grootste deel van een gewone avond en nacht.</p>
   </div>
-
-  <!-- blok:markt -->
-  <section class="markt" id="markt" aria-labelledby="markt-kop">
-    <h2 id="markt-kop">De thuisbatterij in cijfers</h2>
-    <p class="markt-stand">De site rekent deze cijfers elke dag opnieuw uit de vergelijker. Laatst veranderd op <time datetime="2026-12-22">22 december 2026</time>.</p>
-    <dl class="markt-cijfers">
-      <div class="markt-cijfer" id="cijfer-aantal"><dt>Thuisbatterijen in de vergelijker</dt><dd><span class="markt-getal">57</span><span class="markt-noot">46 met een actuele winkelprijs, 39 met stekker</span></dd></div>
-      <div class="markt-cijfer" id="cijfer-per-kwh"><dt>Mediaanprijs per kWh opslag</dt><dd><span class="markt-getal">€ 367</span><span class="markt-noot">over 46 modellen met een winkelprijs, incl. btw</span></dd></div>
-      <div class="markt-cijfer" id="cijfer-goedkoopst-per-kwh"><dt>Goedkoopste per kWh</dt><dd><span class="markt-getal">€ 125</span><span class="markt-noot"><a href="batterij/dyness-powerbrick-plus.html">Dyness PowerBrick Plus (16 kWh)</a></span></dd></div>
-      <div class="markt-cijfer" id="cijfer-prijsrange"><dt>Van goedkoopst tot duurst</dt><dd><span class="markt-getal">€ 445 tot € 9.000</span><span class="markt-noot">laagste prijs per model, incl. btw</span></dd></div>
-      <div class="markt-cijfer" id="cijfer-prijsbeweging"><dt>Prijzen in 30 dagen</dt><dd><span class="markt-getal">3 goedkoper, 10 duurder</span><span class="markt-noot">van 40 modellen die al 30 dagen gevolgd worden; grootste daling 1% bij <a href="batterij/zendure-solarflow-3000-mix-ac.html">Zendure SolarFlow 3000 Mix AC+ (8 kWh)</a></span></dd></div>
-      <div class="markt-cijfer" id="cijfer-dynamisch"><dt>Stuurt zelf op uurprijzen</dt><dd><span class="markt-getal">15 van 57</span><span class="markt-noot">bij nog eens 32 kan het via een omweg</span></dd></div>
-      <div class="markt-cijfer" id="cijfer-noodstroom"><dt>Noodstroom bij een storing</dt><dd><span class="markt-getal">31 van 57</span><span class="markt-noot">13 alleen met extra hardware, 2 niet</span></dd></div>
-    </dl>
-    <p class="markt-voet">Alle bedragen incl. btw, uit de dagelijkse prijscontrole. Elk cijfer heeft een eigen link.</p>
-  </section>
-  <!-- /blok:markt -->
-
-  <!-- blok:inhoud -->
-  <nav class="inhoud" aria-label="Op deze pagina">
-    <p class="inhoud-kop">Op deze pagina</p>
-    <ol><li><a href="#wat-is-het">Wat is een thuisbatterij?</a></li><li><a href="#zo-werkt-het">Zo werkt het, stap voor stap</a></li><li><a href="#zonder-zonnepanelen">Heb je zonnepanelen nodig voor een thuisbatterij?</a></li><li><a href="#twee-soorten">Twee soorten thuisbatterijen</a></li><li><a href="#wat-kun-je-ermee">Wat kun je er allemaal mee?</a></li><li><a href="#waarom-toch">Is een thuisbatterij het waard als de terugverdientijd lang is?</a></li><li><a href="#vast-of-dynamisch">Vast of dynamisch contract</a></li><li><a href="#day-ahead-en-onbalans">Day-ahead en onbalansmarkt</a></li><li><a href="#nettarief-2029">Wat doen de nieuwe nettarieven met een thuisbatterij?</a></li><li><a href="#waar-op-letten">Waar moet je op letten vóór je koopt?</a></li><li><a href="#aanmelden">Moet je een thuisbatterij aanmelden?</a></li><li><a href="#veilig">Is een thuisbatterij veilig?</a></li><li><a href="#kosten">Wat kost het en wat levert het op?</a></li><li><a href="#klopt-het">Klopt het dat…?</a></li><li><a href="#woordenlijst">Woordenlijst</a></li></ol>
-  </nav>
-  <!-- /blok:inhoud -->
 
   <div class="batterijclip" data-cta-href="rekenmodule.html" data-cta-tekst="Reken jouw terugverdientijd uit">
   <svg viewBox="0 0 720 290" role="img" aria-labelledby="illuTitel" class="illustratie-breed">
@@ -582,9 +298,15 @@
   </svg>
   </div>
 
+  <!-- blok:inhoud -->
+  <nav class="inhoud" aria-label="Op deze pagina">
+    <p class="inhoud-kop">Op deze pagina</p>
+    <ol><li><a href="#wat-is-het">Wat is een thuisbatterij?</a></li><li><a href="#zo-werkt-het">Zo werkt het, stap voor stap</a></li><li><a href="#zonder-zonnepanelen">Heb je zonnepanelen nodig voor een thuisbatterij?</a></li><li><a href="#twee-soorten">Twee soorten thuisbatterijen</a></li><li><a href="#wat-kun-je-ermee">Wat kun je er allemaal mee?</a></li><li><a href="#kosten">Wat kost het en wat levert het op?</a></li><li><a href="#waarom-toch">Is een thuisbatterij het waard als de terugverdientijd lang is?</a></li><li><a href="#slim-laden">Kan een batterij ook goedkope stroom inkopen?</a></li><li><a href="#waar-op-letten">Waar moet je op letten vóór je koopt?</a></li><li><a href="#aanmelden">Moet je een thuisbatterij aanmelden?</a></li><li><a href="#veilig">Is een thuisbatterij veilig?</a></li><li><a href="#klopt-het">Klopt het dat…?</a></li></ol>
+  </nav>
+  <!-- /blok:inhoud -->
+
   <h2 id="wat-is-het">Wat is een thuisbatterij?</h2>
   <p>Een thuisbatterij is een grote oplaadbare accu voor in huis. Zie het als een <b>spaarpot voor stroom</b>. Je laadt hem als stroom goedkoop is of gratis van je eigen dak komt, en je gebruikt hem als stroom duur is. In de <a href="/">vergelijker</a> staan er <span data-cijfer="aantal">57</span>, van <span data-cijfer="prijs-min">445</span> tot <span data-cijfer="prijs-max">9.000</span> euro.</p>
-  <p>De <span data-cijfer="aantal">57</span> modellen hier lopen van <span data-cijfer="cap-min">1,8</span> tot <span data-cijfer="cap-max">15,3</span> kWh, met <span data-cijfer="cap-mediaan">5</span> kWh als middenmoot. Een huishouden dat 2.900 kWh per jaar verbruikt, gebruikt buiten de zonuren ongeveer 5,6 kWh per dag. Zo'n middelgrote batterij dekt dus net niet een hele avond en nacht.</p>
 
   <div class="rekenhulp" data-rekenhulp="batterij-maat">
     <p class="rekenhulp-kop">Hoeveel opslag heb jij nodig?</p>
@@ -594,30 +316,27 @@
   <!-- blok:rekenhulp-data -->
   <script type="application/json" id="rekenhulp-batterijen">[{"n":"Marstek Venus E 3.0 (4,6 kWh bruikbaar)","u":"batterij/marstek-venus-e-3.html","k":4.6,"b":1,"p":999},{"n":"Sessy 5 kWh","u":"batterij/sessy-5kwh.html","k":5,"b":1,"p":3550},{"n":"HomeWizard Plug-In Battery (2,7 kWh)","u":"batterij/homewizard-plug-in-battery.html","k":2.7,"b":0,"p":1095},{"n":"EcoFlow STREAM AC Pro (1,92 kWh)","u":"batterij/ecoflow-stream-ac-pro.html","k":1.92,"b":0,"p":700},{"n":"Anker SOLIX Solarbank 3 E2700 Pro (2,69 kWh)","u":"batterij/anker-solix-solarbank-3-pro.html","k":2.69,"b":0,"p":1047},{"n":"Zonneplan Nexus (10 kWh)","u":"batterij/zonneplan-nexus.html","k":10,"b":0,"p":5990},{"n":"Enphase IQ Battery 5P FlexPhase (5 kWh)","u":"batterij/enphase-iq-battery-5p.html","k":5,"b":1,"p":5426},{"n":"Sigenergy SigenStor 8 kWh + 8 kW omvormer","u":"batterij/sigenergy-sigenstor-8kwh.html","k":7.8,"b":1,"p":7864},{"n":"Tesla Powerwall 3 (13,5 kWh)","u":"batterij/tesla-powerwall-3.html","k":13.5,"b":1,"p":7400},{"n":"AlphaESS SMILE G3 T10 (8,2 kWh)","u":"batterij/alphaess-smile-g3-t10.html","k":7.8,"b":1,"p":9000},{"n":"Sungrow SBR096 (9,6 kWh) + SH-omvormer","u":"batterij/sungrow-sbr096.html","k":9.6,"b":1,"p":3985},{"n":"SolarEdge Home Battery 48V (9,2 kWh)","u":"batterij/solaredge-home-battery-48v.html","k":9.2,"b":1,"p":2990},{"n":"Huawei LUNA2000-10-S0 (10 kWh)","u":"batterij/huawei-luna2000-10.html","k":10,"b":1,"p":5508},{"n":"LG Energy Solution Enblock FLEX 12.9 (12,9 kWh)","u":"batterij/lg-enblock-flex-129.html","k":12.9,"b":1,"p":5113},{"n":"Jackery HomePower 2000 Ultra","u":"batterij/jackery-homepower-2000-ultra.html","k":2,"b":0,"p":669},{"n":"GoodWe Lynx Home U (5,4 kWh)","u":"batterij/goodwe-lynx-home-u-54.html","k":4.8,"b":1,"p":1799},{"n":"SolaX Triple Power T-BAT H 5.8 (5,22 kWh bruikbaar)","u":"batterij/solax-triple-power-t58.html","k":5.22,"b":1,"p":2139},{"n":"Dyness Powerbox G2 (9,73 kWh bruikbaar)","u":"batterij/dyness-powerbox-g2.html","k":9.73,"b":1,"p":1718},{"n":"SAJ H2-5K-S2 All-in-One (10 kWh)","u":"batterij/saj-h2-5k-s2-10kwh.html","k":9,"b":1,"p":4566},{"n":"Duracell Energy Dura5 (4,6 kWh bruikbaar)","u":"batterij/duracell-dura5.html","k":4.6,"b":1,"p":5000},{"n":"Anker SOLIX Solarbank Max AC (7 kWh)","u":"batterij/anker-solix-solarbank-max-ac.html","k":7,"b":1,"p":1889},{"n":"Zendure SolarFlow 3000 Mix AC+ (8 kWh)","u":"batterij/zendure-solarflow-3000-mix-ac.html","k":8,"b":0,"p":1715},{"n":"Zendure SolarFlow 4000 Mix AC+ (8 kWh)","u":"batterij/zendure-solarflow-4000-mix-ac.html","k":8,"b":0,"p":2169},{"n":"Zendure SolarFlow 4000 Mix Pro (8 kWh)","u":"batterij/zendure-solarflow-4000-mix-pro.html","k":8,"b":0,"p":2899},{"n":"MOVA LumeGret A4000 (4 kWh)","u":"batterij/mova-lumegret-a4000.html","k":4,"b":0,"p":999},{"n":"Indevolt SolidFlex 3000 AC (1,8 kWh)","u":"batterij/indevolt-solidflex-3000.html","k":1.8,"b":0,"p":849},{"n":"Marstek Venus D (2,56 kWh, modulair)","u":"batterij/marstek-venus-d.html","k":2.56,"b":0,"p":994},{"n":"AEG SolarCube AS-BBL09 (4,32 kWh bruikbaar)","u":"batterij/aeg-solarcube-48.html","k":4.32,"b":1,"p":1499},{"n":"Sunpura S4800 AC (4,32 kWh bruikbaar)","u":"batterij/sunpura-s4800.html","k":4.32,"b":1,"p":1439},{"n":"Marstek Venus E 4.0 (4,6 kWh bruikbaar)","u":"batterij/marstek-venus-e-4.html","k":4.6,"b":1,"p":1699},{"n":"EcoFlow STREAM AC 5000 (5 kWh)","u":"batterij/ecoflow-stream-ac-5000.html","k":5.02,"b":0,"p":1399},{"n":"SAMDUO Nex E6000 (5,43 kWh bruikbaar)","u":"batterij/samduo-nex-e6000.html","k":5.43,"b":1,"p":1599},{"n":"Voltdeer SR5000 (5,12 kWh)","u":"batterij/voltdeer-sr5000.html","k":5.12,"b":0,"p":1150},{"n":"Zendure SolarFlow 2400 Pro (2,4 kWh)","u":"batterij/zendure-solarflow-2400-pro.html","k":2.4,"b":0,"p":969},{"n":"Marstek Venus A (2,12 kWh)","u":"batterij/marstek-venus-a.html","k":2.12,"b":0,"p":445},{"n":"Marstek Venus E Mini (2 kWh)","u":"batterij/marstek-venus-e-mini.html","k":2,"b":0,"p":639},{"n":"Zendure SolarFlow 2400 AC met AB3000X (2,88 kWh)","u":"batterij/zendure-solarflow-2400-ac.html","k":2.88,"b":0,"p":969},{"n":"Zendure SolarFlow 2400 AC+ (2,4 kWh)","u":"batterij/zendure-solarflow-2400-ac-plus.html","k":2.4,"b":0,"p":849},{"n":"Jackery SolarVault 3 Pro Max AC (2,52 kWh)","u":"batterij/jackery-solarvault-3-pro-max-ac.html","k":2.52,"b":0,"p":789},{"n":"Jackery SolarVault 3 Pro Max (2,52 kWh)","u":"batterij/jackery-solarvault-3-pro-max.html","k":2.52,"b":0,"p":1089},{"n":"Anker SOLIX Solarbank 4 Pro (5 kWh)","u":"batterij/anker-solix-solarbank-4-pro.html","k":5,"b":0,"p":1599},{"n":"AEG Solarcube Pro (6 kWh)","u":"batterij/aeg-solarcube-pro.html","k":6,"b":0,"p":2199},{"n":"HYXi Halo (3 kWh)","u":"batterij/hyxi-halo.html","k":3.01,"b":0,"p":734},{"n":"TSUN PowerTrunk MAU5000 (5,12 kWh)","u":"batterij/tsun-powertrunk-mau5000.html","k":5.12,"b":0,"p":899},{"n":"HEKO Solar Saga (5,5 kWh)","u":"batterij/heko-solar-saga-5-5.html","k":5.5,"b":0,"p":2649},{"n":"PEGO Plug & Play stekkerbatterij (2,88 kWh)","u":"batterij/pego-plug-play.html","k":2.88,"b":0,"p":1195},{"n":"TSUN SolarTrunk MSU2000 (2 kWh)","u":"batterij/tsun-solartrunk-msu2000.html","k":2.048,"b":0,"p":800},{"n":"SolarEdge Home Battery 400V (9,7 kWh)","u":"batterij/solaredge-home-battery-400v.html","k":9.7,"b":1,"p":6824},{"n":"Dyness PowerBrick Plus (16 kWh)","u":"batterij/dyness-powerbrick-plus.html","k":15.27,"b":1,"p":1906},{"n":"Dysun Energy FlexVolt One LV (2 modules, 10,24 kWh)","u":"batterij/dysun-flexvolt-one-lv.html","k":9.72,"b":1,"p":5224},{"n":"Dysun Energy FlexVolt One HV (3 modules, 11,4 kWh)","u":"batterij/dysun-flexvolt-one-hv.html","k":10.8,"b":1,"p":6463},{"n":"Hoymiles HiBattery 4020 AC (4,02 kWh)","u":"batterij/hoymiles-hibattery-4020-ac.html","k":4.02,"b":0,"p":1119},{"n":"Hoymiles HiBattery 4020 X (4,02 kWh)","u":"batterij/hoymiles-hibattery-4020-x.html","k":4.02,"b":0,"p":1149},{"n":"Hoymiles HiBattery 1920 AC (1,92 kWh)","u":"batterij/hoymiles-hibattery-1920-ac.html","k":1.92,"b":0,"p":517},{"n":"Jackery SolarVault 3 Pro (2,52 kWh)","u":"batterij/jackery-solarvault-3-pro.html","k":2.52,"b":0,"p":729},{"n":"Marstek Venus E Max (9 kWh bruikbaar)","u":"batterij/marstek-venus-e-max.html","k":9.04,"b":1,"p":2399},{"n":"Sigenergy SigenMate 2700 Ultra (2,69 kWh)","u":"batterij/sigenergy-sigenmate-2700-ultra.html","k":2.69,"b":0,"p":1269}]</script>
   <!-- /blok:rekenhulp-data -->
-  <p>In folders heet hetzelfde apparaat ook <b>thuisaccu</b>, <b>huisbatterij</b>, <b>energieopslag thuis</b> of <b>stroom opslaan thuis</b>. Alle vier de woorden slaan op hetzelfde ding, en met elk ervan vind je in de <a href="/">vergelijker</a> dezelfde <span data-cijfer="aantal">57</span> modellen.</p>
-  <p>Waarom is dat handig? Zonnepanelen maken de meeste stroom midden op de dag, terwijl de meeste mensen juist 's ochtends en 's avonds stroom gebruiken. Zonder batterij gaat die middagstroom het elektriciteitsnet op, en tot nu toe kreeg je daar via de zogeheten salderingsregeling een goede vergoeding voor. <b>Die regeling stopt op 1 januari 2027.</b> Daarna is stroom terugleveren nog maar een paar cent waard, terwijl stroom kopen 25 tot 40 cent per kilowattuur kost. Zelf bewaren en later gebruiken wordt dus veel aantrekkelijker.</p>
+  <p>In folders heet hetzelfde apparaat ook <b>thuisaccu</b>, <b>huisbatterij</b> of <b>energieopslag thuis</b>.</p>
+  <p>Zonnepanelen maken de meeste stroom midden op de dag, terwijl de meeste mensen juist 's ochtends en 's avonds stroom gebruiken. Zonder batterij gaat die middagstroom het elektriciteitsnet op, en tot nu toe kreeg je daar via de zogeheten salderingsregeling een goede vergoeding voor. <b>Die regeling stopt op 1 januari 2027.</b> Daarna is stroom terugleveren nog maar een paar cent waard, terwijl stroom kopen 25 tot 40 cent per kilowattuur kost. Zelf bewaren en later gebruiken wordt dus veel aantrekkelijker.</p>
 
   <h2 id="zo-werkt-het">Zo werkt het, stap voor stap</h2>
-  <p>Een dag met zonnepanelen en een thuisbatterij ziet er zo uit:</p>
-
-  <div class="stap"><span class="nummer">1</span><div><b>Overdag: de zon schijnt.</b><p>Je zonnepanelen maken meer stroom dan je huis op dat moment gebruikt. Dat overschot gaat de batterij in. De <a href="rekenmodule.html">rekenhulp</a> gaat uit van 350 kWh per paneel per jaar, waarvan een huishouden zonder batterij ongeveer 30 procent meteen zelf opmaakt.</p></div></div>
-  <div class="stap"><span class="nummer">2</span><div><b>De batterij raakt vol.</b><p>Een <a href="#p1-meter">P1-meter</a> in je meterkast leest af hoeveel je huis op dit moment gebruikt en opwekt, en geeft dat door aan de batterij. Zo weet hij wanneer hij moet laden en wanneer hij moet stoppen. Bij de <span data-cijfer="stekker">39</span> modellen die je zelf in het stopcontact prikt zit die meter er lang niet altijd bij; bij de HomeWizard kost hij ongeveer 35 euro extra.</p></div></div>
-  <div class="stap"><span class="nummer">3</span><div><b>'s Avonds: de zon is weg.</b><p>Je zet de televisie aan, kookt en doet de was. Nu komt de stroom uit de batterij en niet van het net. Om die 5,6 kWh van een gemiddelde avond en nacht te dekken heb je bruto zo'n 6 kWh nodig, want een batterij levert nooit zijn volle inhoud.</p></div></div>
-  <div class="stap"><span class="nummer">4</span><div><b>'s Nachts: de batterij is leeg of bijna leeg.</b><p>Morgen begint het opnieuw. Met een contract met uurprijzen (een "dynamisch contract") slaat de batterij 's nachts ook goedkope stroom van het net in. Van de <span data-cijfer="aantal">57</span> modellen hier doen er <span data-cijfer="dyn-ja">15</span> dat volledig zelf; bij <span data-cijfer="dyn-deels">32</span> andere kan het wel, maar loopt het via een omweg zoals Home Assistant of een externe aansturing.</p></div></div>
+  <div class="stap"><span class="nummer">1</span><div><b>Overdag: de zon schijnt.</b><p>Je zonnepanelen maken meer stroom dan je huis op dat moment gebruikt. Dat overschot gaat de batterij in. Zonder batterij gebruikt een huishouden ongeveer 30 procent van zijn zonnestroom meteen zelf.</p></div></div>
+  <div class="stap"><span class="nummer">2</span><div><b>De batterij raakt vol.</b><p>Een <a href="woordenlijst.html#p1-meter">P1-meter</a> in je meterkast meet wat je huis gebruikt en opwekt, en geeft dat door aan de batterij. Bij stekkerbatterijen zit die meter er niet altijd bij; bij de HomeWizard kost hij ongeveer 35 euro extra.</p></div></div>
+  <div class="stap"><span class="nummer">3</span><div><b>'s Avonds: de zon is weg.</b><p>Je zet de televisie aan, kookt en doet de was. Nu komt de stroom uit de batterij en niet van het net. Een huishouden met 2.900 kWh per jaar gebruikt dan ongeveer 5,6 kWh tot de zon terug is.</p></div></div>
+  <div class="stap"><span class="nummer">4</span><div><b>'s Nachts: de batterij is leeg of bijna leeg.</b><p>Morgen begint het opnieuw. Met een dynamisch contract kan hij 's nachts ook goedkope stroom van het net opslaan. Hoe dat gaat, staat bij <a href="thuisbatterij-slim-laden.html">slim laden</a>.</p></div></div>
 
   <h2 id="zonder-zonnepanelen">Heb je zonnepanelen nodig voor een thuisbatterij?</h2>
   <div class="kort-antwoord" data-vraag="Heb je zonnepanelen nodig voor een thuisbatterij?">
     <p class="kort-label">Kort antwoord</p>
     <p>Nee, maar zonder zonnepanelen verdient een batterij alleen iets met een dynamisch contract met uurprijzen. Hij laadt dan als stroom goedkoop is en levert als stroom duur is. Van de <span data-cijfer="aantal">57</span> modellen hier doen er <span data-cijfer="dyn-ja">15</span> dat met hun eigen app, zonder extra kastje of software.</p>
   </div>
-  <p>De goedkope uren vallen vaak 's nachts of midden op de dag, de dure meestal tussen 17.00 en 21.00 uur. Het verschil tussen die twee is wat je verdient, min wat er bij het laden en ontladen verloren gaat. In de <a href="#vast-of-dynamisch">voorbeelddag verderop</a> is dat 27 cent per kWh. Met zonnepanelen komt daar de besparing op je eigen zonnestroom bij, en na 1 januari 2027 is dat de grootste van de twee. Wat panelen na die datum nog opleveren, staat op mijn zustersite onder <a href="https://zonnestroommaatje.nl/hebben-zonnepanelen-nog-zin.html" target="_blank" rel="noopener">hebben zonnepanelen nog zin?</a></p>
+  <p>Wat dat per model oplevert, staat bij <a href="thuisbatterij-zonder-zonnepanelen.html">thuisbatterij zonder zonnepanelen</a>. Heb je wel panelen en vraag je je af wat ze na 2027 nog doen, lees dan op mijn zustersite <a href="https://zonnestroommaatje.nl/hebben-zonnepanelen-nog-zin.html" target="_blank" rel="noopener">hebben zonnepanelen nog zin?</a></p>
 
   <h2 id="twee-soorten">Twee soorten thuisbatterijen</h2>
   <div class="kort-antwoord" data-vraag="Wat is een plug-in thuisbatterij en hoe werkt die?">
     <p class="kort-label">Kort antwoord</p>
     <p>Een plug-in thuisbatterij (ook stekkerbatterij of accu voor het stopcontact) steek je zelf in een gewoon geaard stopcontact. Een kastje op de P1-poort van je slimme meter meet wat je huis gebruikt en teruglevert, en de batterij laadt of levert precies dat verschil. Er staan er <span data-cijfer="stekker">39</span> in de vergelijker, van <span data-cijfer="stekker-min">€ 445</span> tot <span data-cijfer="stekker-max">€ 3.550</span>.</p>
   </div>
-  <p>Voor de keuze is vooral dit onderscheid belangrijk:</p>
   <div class="icoon-kaarten">
     <div class="icoon-kaart">
       <svg viewBox="0 0 170 120" role="img" aria-label="Stekkerbatterij: batterij met stekker in een gewoon stopcontact" class="type-illustratie">
@@ -632,7 +351,7 @@
         <circle cx="153" cy="68" r="2.6" fill="#0a3733"/>
         <circle cx="153" cy="80" r="2.6" fill="#0a3733"/>
       </svg>
-      <b>Stekkerbatterijen (plug-in)</b>Deze hang of zet je zelf neer en steek je in een gewoon stopcontact. Een klein kastje op je slimme meter (de "P1-meter") vertelt de batterij wat je huis doet. Geen installateur nodig. Voorbeelden: Marstek, Sessy, HomeWizard. De <span data-cijfer="stekker">39</span> stekkermodellen hier kosten <span data-cijfer="stekker-min">€ 445</span> tot <span data-cijfer="stekker-max">€ 3.550</span>. Ook wel <b>plug-and-play thuisbatterij</b>, <b>balkonbatterij</b> of <b>thuisbatterij met stekker</b> genoemd; <a href="thuisbatterij-met-stekker.html">alle stekkermodellen op een rij</a>.
+      <b>Stekkerbatterijen (plug-in)</b>Deze zet je zelf neer, zonder installateur. Voorbeelden: Marstek, Sessy, HomeWizard. Ook wel plug-and-play thuisbatterij, balkonbatterij of thuisbatterij met stekker genoemd; <a href="thuisbatterij-met-stekker.html">alle stekkermodellen op een rij</a>.
     </div>
     <div class="icoon-kaart">
       <svg viewBox="0 0 170 120" role="img" aria-label="Vast systeem: zonnepanelen en batterij delen één omvormer, aangesloten door een installateur" class="type-illustratie">
@@ -650,140 +369,44 @@
         <rect x="92" y="90" width="34" height="9" rx="3" fill="#2dd4bf"/>
         <circle cx="130" cy="89" r="3" fill="#f59e0b"/>
       </svg>
-      <b>Vaste systemen (met installateur)</b>Deze zijn groter en krachtiger en worden door een installateur in de meterkast of garage aangesloten, vaak samen met een apparaat dat "omvormer" heet. Voorbeelden: Sigenergy, Tesla Powerwall, Victron. Compleet geïnstalleerd kosten ze hier <span data-cijfer="vast-min">€ 5.000</span> tot <span data-cijfer="vast-max">€ 13.000</span>.
+      <b>Vaste systemen (met installateur)</b>Groter en krachtiger, vaak samen met een <a href="woordenlijst.html#omvormer">omvormer</a>. Voorbeelden: Sigenergy, Tesla Powerwall, Victron. Compleet geïnstalleerd kosten ze hier <span data-cijfer="vast-min">€ 5.000</span> tot <span data-cijfer="vast-max">€ 13.000</span>.
     </div>
   </div>
-  <p>Twijfel je wat bij je past? Mijn <a href="advies.html">keuzehulp</a> stelt een paar eenvoudige vragen en geeft dan een advies op maat.</p>
+  <p>Twijfel je? De <a href="advies.html">keuzehulp</a> geeft na een paar vragen drie batterijen die bij je passen.</p>
 
   <h2 id="wat-kun-je-ermee">Wat kun je er allemaal mee?</h2>
-  <p>De meeste mensen kopen een batterij om hun zonnestroom 's avonds te gebruiken, maar er kan meer:</p>
   <div class="icoon-kaarten">
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></span><b>Eigen zonnestroom 's avonds gebruiken</b>De klassieker: overdag opslaan, 's avonds verbruiken. Vanaf 2027 (einde <a href="#salderen">salderen</a>) de belangrijkste besparing.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></svg></span><b>Goedkoop inkopen met een dynamisch contract</b>De batterij koopt stroom als die goedkoop is en gebruikt die op dure uren. Werkt ook zónder zonnepanelen.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12" /> <path d="M4 14h9" /> <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></svg></span><b>Geld verdienen op de onbalansmarkt</b>Sommige batterijen doen via je leverancier mee aan de <a href="#onbalansmarkt">onbalansmarkt</a>. Opbrengsten wisselen sterk, dalen en zijn niet gegarandeerd; en een batterij die handelt, is niet altijd vol met je eigen zonnestroom.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></svg></span><b>Noodstroom bij een stroomstoring</b>Kan, maar lang niet bij elke batterij; gebruik het filter <a href="/">"Noodstroom bij stroomuitval"</a> in de vergelijker en lees de uitleg bij <a href="#noodstroom">noodstroom</a>.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg></span><b>Terugleverkosten voorkomen</b>Door minder terug te leveren kun je de <a href="#terugleverkosten">terugleverkosten</a> van je leverancier verlagen of voorkomen.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg></span><b>En je elektrische auto?</b>Wees realistisch: een thuisbatterij (5 tot 10 kWh) is veel kleiner dan een auto-accu (60+ kWh); "de auto vol laden uit de batterij" kan niet. Wél slim: de laadpaal op zonnige of goedkope uren laten laden en de batterij voor het huis gebruiken.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></span><b>Eigen zonnestroom 's avonds gebruiken</b>Overdag opslaan, 's avonds verbruiken. Zonder <a href="woordenlijst.html#salderen">salderen</a> is dit de grootste besparing.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></svg></span><b>Goedkoop inkopen met een dynamisch contract</b>Laden op goedkope uren, gebruiken op dure. Werkt ook zonder zonnepanelen; zie <a href="thuisbatterij-slim-laden.html">slim laden</a>.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12" /> <path d="M4 14h9" /> <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></svg></span><b>Geld verdienen op de onbalansmarkt</b>Kan bij sommige batterijen via je leverancier. De opbrengst <a href="thuisbatterij-slim-laden.html#day-ahead-en-onbalans">wisselt sterk en daalt</a>.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></svg></span><b>Noodstroom bij een stroomstoring</b>Kan lang niet bij elke batterij. Bekijk <a href="/?noodstroom=1#vergelijker">de modellen die het kunnen</a>.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg></span><b>Terugleverkosten voorkomen</b>Minder terugleveren verlaagt de <a href="woordenlijst.html#terugleverkosten">terugleverkosten</a> van je leverancier.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg></span><b>En je elektrische auto?</b>Vol laden uit de batterij kan niet, want een auto-accu (60 kWh of meer) is veel groter dan een thuisbatterij. Laad de auto zelf op zonnige of goedkope uren.</div>
   </div>
+
+  <h2 id="kosten">Wat kost het en wat levert het op?</h2>
+  <p>De prijzen lopen hier van <span data-cijfer="prijs-min">445</span> tot <span data-cijfer="prijs-max">9.000</span> euro; <a href="wat-kost-een-thuisbatterij.html">per maat staan ze uitgesplitst</a>. Terugverdienen duurt volgens <a href="https://ce.nl/publicaties/proefopstellingen-thuisbatterijen-vereniging-eigen-huis/" target="_blank" rel="noopener">CE Delft</a> 6,5 tot 22 jaar, en volgens <a href="https://www.berenschot.nl/media/3bvn1v3s/berenschotrapport_74239_een-gebalanceerd-verhaal-over-thuisbatterijen.pdf" target="_blank" rel="noopener">Berenschot</a> (in opdracht van Zonneplan) 4 tot 12 jaar. Dat gaat sneller als je zonnepanelen hebt, veel stroom 's avonds gebruikt en een dynamisch contract neemt. <a href="rekenmodule.html">Reken jouw terugverdientijd uit</a>.</p>
 
   <h2 id="waarom-toch">Is een thuisbatterij het waard als de terugverdientijd lang is?</h2>
-  <p>Soms rolt er uit de <a href="rekenmodule.html">rekenhulp</a> een terugverdientijd van 10 jaar of meer. Is een batterij dan een slecht idee? Dat hangt ervan af wat je belangrijk vindt. Dit zijn de redenen die mensen noemen om er tóch één te nemen, ook als het financieel lang duurt:</p>
-  <div class="icoon-kaarten">
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></svg></span><b>Zekerheid bij stroomuitval</b>Een batterij met <a href="#noodstroom">noodstroom</a> houdt je koelkast, cv-pomp en internet draaiend tijdens een storing. Wees wel eerlijk naar jezelf: het Nederlandse net is erg betrouwbaar. In 2024 zat een gemiddelde aansluiting in totaal zo'n 24 minuten zonder stroom (bron: <a href="https://www.netbeheernederland.nl/veiligheid-en-infrastructuur/betrouwbaarheid" target="_blank" rel="noopener">Netbeheer Nederland</a>). Noodstroom is dus vooral gemoedsrust en een mooie bijvangst, geen koopreden op zichzelf.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg></span><b>Je eigen groene stroom echt zelf gebruiken</b>Zonder batterij verdwijnt het grootste deel van je zonnestroom het net op; met batterij gebruik je hem zelf. Minder afhankelijk van je leverancier en van prijsschommelingen.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg></span><b>Het volle stroomnet ontzien</b>Nederland kampt met <a href="#netcongestie">netcongestie</a>. Een batterij die middagpieken opvangt en avondpieken dekt, ontlast het net in jouw buurt.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span><b>Voorbereid op de regels van morgen</b>Na het einde van <a href="#salderen">salderen</a> (2027) levert terugleveren weinig meer op en rekenen veel leveranciers <a href="#terugleverkosten">terugleverkosten</a>. Elke beleidsstap tot nu toe maakte zelf opslaan waardevoller; de besparing van een batterij groeit daardoor eerder dan dat hij krimpt.</div>
-  </div>
-  <p><b>Daar staat een eerlijke keerzijde tegenover.</b> Is de berekende terugverdientijd langer dan de levensduur van 10 tot 15 jaar die <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/" target="_blank" rel="noopener">Milieu Centraal</a> noemt, dan is een batterij op dit moment financieel gewoon geen goede koop, en dat zeg ik dan ook in de rekenhulp. Wachten is een prima keuze, want batterijprijzen zijn de afgelopen jaren flink gedaald, en na 2027 wordt de besparing per opgeslagen kWh groter. Wie nu geen goede businesscase heeft, heeft die over een of twee jaar mogelijk wel. Laat je dus nooit onder tijdsdruk zetten door een verkoper; de batterijen worden goedkoper, niet duurder.</p>
+  <p>Milieu Centraal rekent met <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/" target="_blank" rel="noopener">een levensduur van 10 tot 15 jaar</a>. Duurt terugverdienen langer, dan is een batterij nu financieel geen goede koop. Wachten is dan een prima keuze, en laat je door geen verkoper opjagen.</p>
+  <details class="lees-meer">
+    <summary>Redenen om er toch een te nemen</summary>
+    <ul>
+      <li><b>Je eigen stroom gebruiken.</b> Je bent minder afhankelijk van je leverancier en van prijsschommelingen.</li>
+      <li><b>Het volle stroomnet ontzien.</b> Een batterij die middagpieken opvangt, helpt tegen <a href="woordenlijst.html#netcongestie">netcongestie</a> in je buurt.</li>
+      <li><b>Zekerheid bij stroomuitval.</b> Met <a href="woordenlijst.html#noodstroom">noodstroom</a> blijven je koelkast en internet werken. Reken er niet te veel op als koopreden, want in 2024 zat een gemiddelde aansluiting <a href="https://www.netbeheernederland.nl/veiligheid-en-infrastructuur/betrouwbaarheid" target="_blank" rel="noopener">zo'n 24 minuten zonder stroom</a>.</li>
+    </ul>
+  </details>
 
-  <h2 id="vast-of-dynamisch">Vast of dynamisch contract: wat is het verschil?</h2>
-  <div class="kort-antwoord" data-vraag="Hoe werkt slimme aansturing van een thuisbatterij?">
-    <p class="kort-label">Kort antwoord</p>
-    <p>Slim aansturen betekent dat de batterij zelf bepaalt wanneer hij laadt en levert, op basis van de uurprijzen van morgen. Die liggen elke middag voor de volgende dag vast. Van de <span data-cijfer="aantal">57</span> modellen hier doen er <span data-cijfer="dyn-ja">15</span> dat met de eigen app; bij <span data-cijfer="dyn-deels">32</span> kan het via een omweg zoals Home Assistant, Homey of je energieleverancier.</p>
-  </div>
-  <p>Bij een <b>vast (of variabel) contract</b> betaal je elk uur van de dag dezelfde stroomprijs. Bij een <b>dynamisch contract</b> verandert die prijs ieder uur, en van dat verschil leeft een slimme batterij. In de voorbeelddag hieronder zakt de prijs midden op de dag naar 14 cent en loopt hij in de avondspits op naar 41 cent, terwijl het vaste tarief de hele dag 30 cent blijft.</p>
-
-  <svg viewBox="0 0 680 330" role="img" aria-label="Voorbeeld van dynamische uurprijzen op één dag vergeleken met een vast tarief van 30 cent: 's nachts en midden op de dag is stroom goedkoop en laadt de batterij, aan het begin van de avond is stroom duur en levert de batterij" class="grafiek-kader">
-  <!-- laadvensters (goedkoop) en leveringsvenster (duur) -->
-  <rect x="103.16666666666666" y="40" width="76.75000000000003" height="256" fill="#0d9488" opacity="0.1"/>
-  <rect x="333.41666666666663" y="40" width="102.33333333333337" height="256" fill="#0d9488" opacity="0.1"/>
-  <rect x="486.9166666666667" y="40" width="102.33333333333331" height="256" fill="#d97706" opacity="0.12"/>
-  <line x1="52" y1="296" x2="666" y2="296" stroke="#d7d2c4" stroke-width="1"/>
-   <text x="44" y="300" text-anchor="end" font-size="12" fill="#5d6d6a">€ 0,10</text>
-  <line x1="52" y1="222.85714285714283" x2="666" y2="222.85714285714283" stroke="#d7d2c4" stroke-width="1"/>
-   <text x="44" y="226.85714285714283" text-anchor="end" font-size="12" fill="#5d6d6a">€ 0,20</text>
-  <line x1="52" y1="149.71428571428572" x2="666" y2="149.71428571428572" stroke="#d7d2c4" stroke-width="1"/>
-   <text x="44" y="153.71428571428572" text-anchor="end" font-size="12" fill="#5d6d6a">€ 0,30</text>
-  <line x1="52" y1="76.57142857142853" x2="666" y2="76.57142857142853" stroke="#d7d2c4" stroke-width="1"/>
-   <text x="44" y="80.57142857142853" text-anchor="end" font-size="12" fill="#5d6d6a">€ 0,40</text>
-  <text x="52" y="320" text-anchor="middle" font-size="12" fill="#5d6d6a">0:00</text>
-  <text x="205.5" y="320" text-anchor="middle" font-size="12" fill="#5d6d6a">6:00</text>
-  <text x="359" y="320" text-anchor="middle" font-size="12" fill="#5d6d6a">12:00</text>
-  <text x="512.5" y="320" text-anchor="middle" font-size="12" fill="#5d6d6a">18:00</text>
-  <text x="666" y="320" text-anchor="middle" font-size="12" fill="#5d6d6a">24:00</text>
-  <!-- vast tarief -->
-  <line x1="52" y1="149.71428571428572" x2="666" y2="149.71428571428572" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 6"/>
-  <!-- dynamische uurprijzen -->
-  <path d="M 52 208.22857142857143 L 77.58333333333333 208.22857142857143 L 77.58333333333333 222.85714285714283 L 103.16666666666666 222.85714285714283 L 103.16666666666666 237.4857142857143 L 128.75 237.4857142857143 L 128.75 244.79999999999998 L 154.33333333333331 244.79999999999998 L 154.33333333333331 244.79999999999998 L 179.91666666666669 244.79999999999998 L 179.91666666666669 230.17142857142858 L 205.5 230.17142857142858 L 205.5 193.60000000000002 L 231.08333333333334 193.60000000000002 L 231.08333333333334 157.02857142857144 L 256.66666666666663 157.02857142857144 L 256.66666666666663 142.4 L 282.25 142.4 L 282.25 171.65714285714284 L 307.83333333333337 171.65714285714284 L 307.83333333333337 208.22857142857143 L 333.41666666666663 208.22857142857143 L 333.41666666666663 237.4857142857143 L 359 237.4857142857143 L 359 259.42857142857144 L 384.5833333333333 259.42857142857144 L 384.5833333333333 266.74285714285713 L 410.1666666666667 266.74285714285713 L 410.1666666666667 259.42857142857144 L 435.75 259.42857142857144 L 435.75 237.4857142857143 L 461.3333333333333 237.4857142857143 L 461.3333333333333 193.60000000000002 L 486.9166666666667 193.60000000000002 L 486.9166666666667 135.08571428571426 L 512.5 135.08571428571426 L 512.5 91.19999999999996 L 538.0833333333333 91.19999999999996 L 538.0833333333333 69.2571428571429 L 563.6666666666667 69.2571428571429 L 563.6666666666667 98.51428571428568 L 589.25 98.51428571428568 L 589.25 142.4 L 614.8333333333333 142.4 L 614.8333333333333 171.65714285714284 L 640.4166666666667 171.65714285714284 L 640.4166666666667 193.60000000000002 L 666 193.60000000000002" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round"/>
-  <!-- vensterlabels -->
-  <text x="141.54166666666669" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6b60"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg> laden</text>
-  <text x="384.5833333333333" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6b60"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg> laden</text>
-  <text x="538.0833333333334" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg> leveren</text>
-  <!-- legenda -->
-  <line x1="52" y1="18" x2="78" y2="18" stroke="#0d9488" stroke-width="3"/>
-  <text x="84" y="22" font-size="13" font-weight="600" fill="#24312f">dynamisch contract</text>
-  <line x1="252" y1="18" x2="278" y2="18" stroke="#d97706" stroke-width="3" stroke-dasharray="7 6"/>
-  <text x="284" y="22" font-size="13" font-weight="600" fill="#24312f">vast tarief (€ 0,30)</text>
-  <circle cx="64.79166666666666" cy="208.22857142857143" r="9" fill="transparent"><title>00:00 – 01:00: € 0,22 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="90.375" cy="222.85714285714283" r="9" fill="transparent"><title>01:00 – 02:00: € 0,20 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="115.95833333333333" cy="237.4857142857143" r="9" fill="transparent"><title>02:00 – 03:00: € 0,18 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="141.54166666666666" cy="244.79999999999998" r="9" fill="transparent"><title>03:00 – 04:00: € 0,17 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="167.125" cy="244.79999999999998" r="9" fill="transparent"><title>04:00 – 05:00: € 0,17 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="192.70833333333334" cy="230.17142857142858" r="9" fill="transparent"><title>05:00 – 06:00: € 0,19 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="218.29166666666669" cy="193.60000000000002" r="9" fill="transparent"><title>06:00 – 07:00: € 0,24 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="243.875" cy="157.02857142857144" r="9" fill="transparent"><title>07:00 – 08:00: € 0,29 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="269.4583333333333" cy="142.4" r="9" fill="transparent"><title>08:00 – 09:00: € 0,31 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="295.0416666666667" cy="171.65714285714284" r="9" fill="transparent"><title>09:00 – 10:00: € 0,27 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="320.625" cy="208.22857142857143" r="9" fill="transparent"><title>10:00 – 11:00: € 0,22 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="346.2083333333333" cy="237.4857142857143" r="9" fill="transparent"><title>11:00 – 12:00: € 0,18 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="371.79166666666663" cy="259.42857142857144" r="9" fill="transparent"><title>12:00 – 13:00: € 0,15 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="397.375" cy="266.74285714285713" r="9" fill="transparent"><title>13:00 – 14:00: € 0,14 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="422.95833333333337" cy="259.42857142857144" r="9" fill="transparent"><title>14:00 – 15:00: € 0,15 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="448.54166666666663" cy="237.4857142857143" r="9" fill="transparent"><title>15:00 – 16:00: € 0,18 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="474.125" cy="193.60000000000002" r="9" fill="transparent"><title>16:00 – 17:00: € 0,24 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="499.70833333333337" cy="135.08571428571426" r="9" fill="transparent"><title>17:00 – 18:00: € 0,32 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="525.2916666666666" cy="91.19999999999996" r="9" fill="transparent"><title>18:00 – 19:00: € 0,38 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="550.875" cy="69.2571428571429" r="9" fill="transparent"><title>19:00 – 20:00: € 0,41 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="576.4583333333334" cy="98.51428571428568" r="9" fill="transparent"><title>20:00 – 21:00: € 0,37 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="602.0416666666666" cy="142.4" r="9" fill="transparent"><title>21:00 – 22:00: € 0,31 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="627.625" cy="171.65714285714284" r="9" fill="transparent"><title>22:00 – 23:00: € 0,27 per kWh (vast: € 0,30)</title></circle>
-  <circle cx="653.2083333333334" cy="193.60000000000002" r="9" fill="transparent"><title>23:00 – 24:00: € 0,24 per kWh (vast: € 0,30)</title></circle>
-</svg>
-
-  <p class="datum-stempel">Illustratief voorbeeld van één dag, prijzen inclusief belastingen. Echte uurprijzen verschillen per dag en seizoen. Bij veel wind en zon zakken de dalen dieper, soms tot onder nul; op donkere windstille winterdagen lopen de pieken hoger dan die 41 cent. Wil je met je eigen tarieven rekenen, dan kan dat in de <a href="rekenmodule.html">rekenhulp</a>.</p>
-
-  <p>Wat je in de grafiek ziet:</p>
-  <ul>
-    <li><b>'s Nachts (2 tot 5 uur) en midden op de dag (11 tot 15 uur) is stroom goedkoop</b>, in dit voorbeeld € 0,14 tot € 0,18 per kWh. Dat zijn de momenten waarop een slimme batterij automatisch laadt. Midden op de dag komt dat door al die zonnepanelen, en soms is stroom dan bijna gratis of zelfs negatief geprijsd.</li>
-    <li><b>Aan het begin van de avond (17 tot 21 uur) is stroom duur</b>, hier tot € 0,41, want iedereen komt thuis, kookt en de zon is weg. Dan gebruikt je huis de batterij in plaats van het net, of levert de batterij terug tegen die hoge prijs.</li>
-    <li><b>De stippellijn is het vaste tarief (€ 0,30)</b>: altijd dezelfde prijs, dus geen goedkope uren om te benutten. Met een vast contract verdient een batterij alleen via het opslaan van je eigen zonnestroom; het slimme laden op goedkope uren komt daar met een dynamisch contract bovenop.</li>
-  </ul>
-  <p>In dit voorbeeld is het verschil tussen het goedkoopste en het duurste uur € 0,27 per kWh. Een batterij van 5 kWh die dat verschil één keer per dag benut, verdient zo grofweg een euro per dag, naast de opbrengst van je zonnestroom. Welke batterijen zelf op uurprijzen sturen en wat dat per jaar oplevert, staat op <a href="thuisbatterij-dynamisch-contract.html">thuisbatterij met een dynamisch contract</a>. Voor je eigen situatie <a href="rekenmodule.html">reken je het door in de terugverdientijd-berekening</a>, of lees in de woordenlijst wat een <a href="#dynamisch-contract">dynamisch contract</a> precies is.</p>
-
-  <p><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg> Dit werkt trouwens niet alleen met een batterij. Ook een <b>warmtepomp</b> kan met slimme sturing het boilervat opwarmen of de vloer voorverwarmen in de goedkope uren, en een elektrische auto laadt dan het voordeligst. Hoe meer flexibel verbruik je hebt, hoe meer een dynamisch contract oplevert. Warmtepompen die dit kunnen vergelijk je op mijn zustersite <a href="https://warmtepompmaatje.nl/" target="_blank" rel="noopener">Warmtepompmaatje</a>.</p>
-
-  <h2 id="day-ahead-en-onbalans">Day-ahead en onbalansmarkt: twee manieren van slim handelen</h2>
-  <p>Een dynamisch contract en handelen op de onbalansmarkt worden vaak op één hoop gegooid. Het zijn twee verschillende markten. Op day-ahead ligt de prijs een dag vooruit vast, <a href="https://energy.ec.europa.eu/news/eu-electricity-trading-day-ahead-markets-becomes-more-dynamic-2025-10-01_en" target="_blank" rel="noopener">sinds 1 oktober 2025 per kwartier</a>. Op de onbalansmarkt blijkt hij pas achteraf. Dat verschil in timing bepaalt wie de batterij aanstuurt.</p>
-  <div class="tabel-blok los">
-  <table class="data-tabel">
-    <thead><tr><th>&nbsp;</th><th>Day-ahead (dynamisch contract)</th><th>Onbalansmarkt</th></tr></thead>
-    <tbody>
-      <tr><th>Wanneer staat de prijs vast?</th><td>Een dag vooruit, per kwartier</td><td>Pas achteraf, per kwartier</td></tr>
-      <tr><th>Hoe snel moet je reageren?</th><td>Uren van tevoren te plannen</td><td>Binnen seconden</td></tr>
-      <tr><th>Wie stuurt de batterij aan?</th><td>De batterij zelf, met je eigen app</td><td>Een leverancier of aggregator, die honderden batterijen bundelt</td></tr>
-      <tr><th>Kun je zelf meedoen?</th><td>Ja, met een dynamisch contract naar keuze</td><td>Nee, alleen via zo'n partij - en vaak alleen met een contract bij die partij</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p><b>Waarom dat verschil uitmaakt.</b> Op day-ahead verdien je aan het gat tussen een goedkoop en een duur uur. In de voorbeelddag hierboven is dat 27 cent per kWh, en elke batterij met een beetje slimme app kan dat pakken. Op de onbalansmarkt word je betaald om het net te helpen op het moment dat er te veel of te weinig stroom is. Dat levert meer op. Je hebt er alleen een <a href="#aggregator">aggregator</a> voor nodig die namens jou handelt, want TenneT doet alleen zaken met partijen die minstens 1 megawatt kunnen leveren, en die aggregator houdt een deel van de opbrengst.</p>
-  <p><b>Waar je op moet letten.</b> Drie dingen. Bij sommige aanbieders zit je vast aan hun energiecontract, en dan bepaalt hun leveringstarief net zo goed wat je overhoudt als de handelsopbrengst zelf. De opbrengsten schommelen daarnaast sterk per maand en zijn de afgelopen jaren gedaald, doordat er steeds meer batterijen meedoen; TenneT waarschuwt daar zelf voor, en de bronnen staan bij <a href="regelgeving.html">regels en subsidies</a>. En een batterij die de hele dag voor de handel op en neer gaat, maakt meer cycli. De fabrieksopgaven hier lopen van 4.000 tot 10.000 cycli en de garanties van <span data-cijfer="garantie-min">2</span> tot <span data-cijfer="garantie-max">15</span> jaar, dus kijk of die twee bij elkaar passen.</p>
-  <p>Bij elke batterij staat onder <i>Smart home en slim aansturen</i> of hij op de onbalansmarkt mee kan doen en via wie. Van de <span data-cijfer="aantal">57</span> modellen heb ik er <span data-cijfer="onb-uitgezocht">6</span> uitgezocht. Daarvan kunnen er <span data-cijfer="onb-ja">5</span> meedoen en <span data-cijfer="onb-nee">1</span> niet. Bij de overige <span data-cijfer="onb-open">51</span> staat "nog niet uitgezocht", en dat is iets anders dan "nee".</p>
-
-  <h2 id="nettarief-2029">Wat doen de nieuwe nettarieven met een thuisbatterij?</h2>
-  <div class="kort-antwoord" data-vraag="Wat betekenen tijdsafhankelijke nettarieven voor een thuisbatterij?">
-    <p class="kort-label">Kort antwoord</p>
-    <p>Vanaf 2029 betaal je de netbeheerder grotendeels per kWh, en het meest op winteravonden. Een batterij die dan levert, haalt die dure uren van je rekening. Het is nog een ontwerp van de ACM van 8 oktober 2026.</p>
-  </div>
-  <p>Het nettarief is het deel van je rekening dat naar de netbeheerder gaat voor het transport van stroom. Nu is dat ongeveer 360 euro per jaar, voor elk huishouden hetzelfde. Volgens het ontwerp blijft daarvan rond 120 euro vast en betaal je de rest per kWh die je van het net haalt, met een tarief dat per tijdsblok verschilt. Op de kosten van 2026 rekent <a href="https://www.acm.nl/system/files/documents/uitleg-over-volume-en-tijdsafhankelijke-nettarieven-voor-kleine-aansluitingen-acm.pdf" target="_blank" rel="noopener">de ACM</a> met 0 tot 17 cent per kWh.</p>
-  <p>Een thuisbatterij doet al wat dit tarief wil belonen. Met zonnepanelen laad je in de zomer rond het middaguur, als het nettarief volgens het ontwerp nul is, en vul je de avond aan uit de batterij. Zonder panelen laad je in de winter 's nachts en vermijd je het avondtarief. De uren, de bedragen en de kanttekeningen staan bij <a href="regelgeving.html#nettarieven">de regels voor 2029</a>.</p>
+  <h2 id="slim-laden">Kan een batterij ook goedkope stroom inkopen?</h2>
+  <p>Ja, met een dynamisch contract. De prijs verandert dan door de dag heen, en de batterij laadt als stroom goedkoop is. Van de <span data-cijfer="aantal">57</span> modellen hier doen er <span data-cijfer="dyn-ja">15</span> dat met hun eigen app. Hoe dat werkt, met een voorbeelddag, staat bij <a href="thuisbatterij-slim-laden.html">slim laden met een thuisbatterij</a>.</p>
 
   <h2 id="waar-op-letten">Waar moet je op letten vóór je koopt?</h2>
-  <p>Dit zijn de punten waar kopers achteraf het vaakst tegenaan lopen:</p>
   <div class="icoon-kaarten">
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><b>Zit je vast aan één leverancier?</b>Sommige batterijen werken alleen optimaal met het dynamische contract van één leverancier; overstappen kost dan functies of opbrengst. Vraag vóór aanschaf: werkt hij ook slim met ándere leveranciers?</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></span><b>Geef het door aan je verzekeraar</b>Vast geïnstalleerd valt meestal onder de opstalverzekering en verhoogt de herbouwwaarde; een stekkerbatterij valt vaak onder de inboedel. Even melden en je weet zeker dat je gedekt bent.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg></span><b>Teken niets aan de telefoon of deur</b>Consumentenprogramma's en toezichthouders waarschuwen voor agressieve verkoop onder tijdsdruk. Vergelijk rustig, vraag meerdere offertes op en controleer reviews van de aanbieder.</div>
-    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg></span><b>Weet wat de batterij gaat dóén</b>Wordt hij gevuld met jouw zonnestroom, of gaat hij handelen op de stroommarkt? Beide kan slim zijn, maar het zijn verschillende keuzes. Een goede app laat je dit zelf kiezen.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><b>Zit je vast aan één leverancier?</b>Sommige batterijen werken alleen optimaal met het contract van één leverancier. Vraag vooraf of hij ook slim werkt met een andere.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></span><b>Geef het door aan je verzekeraar</b>Een vaste installatie valt meestal onder de opstalverzekering, een stekkerbatterij onder de inboedel.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg></span><b>Teken niets aan de telefoon of deur</b>Vergelijk rustig, vraag meerdere offertes op en lees ervaringen met de aanbieder.</div>
+    <div class="icoon-kaart"><span class="icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg></span><b>Weet wat de batterij gaat dóén</b>Je eigen zonnestroom bewaren of handelen op de stroommarkt zijn twee verschillende keuzes. Een goede app laat je zelf kiezen.</div>
   </div>
 
   <h2 id="aanmelden">Moet je een thuisbatterij aanmelden?</h2>
@@ -791,103 +414,77 @@
     <p class="kort-label">Kort antwoord</p>
     <p>Ja. Een thuisbatterij van 0,8 kW of meer meld je aan op energieleveren.nl, ook een plug-in batterij die je zelf in het stopcontact steekt. Het is gratis en kan met DigiD. Van de <span data-cijfer="stekker">39</span> stekkermodellen hier leveren er <span data-cijfer="stekker-08">38</span> minstens 0,8 kW.</p>
   </div>
-  <p>Aanmelden doe je op <a href="https://www.energieleveren.nl" target="_blank" rel="noopener">energieleveren.nl</a>, het loket van de gezamenlijke netbeheerders. Je vult het merk, het type en het vermogen in; dat staat op de productpagina van elke batterij in de vergelijker. Meld de batterij ook bij je verzekeraar, want een vaste installatie valt meestal onder de opstalverzekering en een stekkerbatterij onder de inboedel. De regels en de bronnen staan bij <a href="regelgeving.html">regels en subsidies</a>.</p>
+  <p>Aanmelden doe je op <a href="https://www.energieleveren.nl" target="_blank" rel="noopener">energieleveren.nl</a>, het loket van de gezamenlijke netbeheerders. Je vult het merk, het type en het vermogen in; dat staat op de productpagina van elke batterij in de vergelijker. De regels en de bronnen staan bij <a href="regelgeving.html">regels en subsidies</a>.</p>
 
   <h2 id="veilig">Is een thuisbatterij veilig?</h2>
-  <p>Vrijwel alle moderne thuisbatterijen gebruiken zogeheten <a href="#lfp">LFP-cellen</a>. Dat is een batterijsoort die veel minder snel te heet wordt dan de batterijen in bijvoorbeeld telefoons. Koop bij een bekende winkel of installateur en zet de batterij op een droge en geventileerde plek. Wil je hem buiten hangen, kijk dan naar de IP-waarde (IP65 of hoger) en wat de handleiding toestaat. Twijfel je over de plek of de aansluiting, vraag dan een erkend installateur.</p>
-  <p><b>Waar zet je hem neer?</b> Kies een droge, geventileerde plek buiten de woonkamer en slaapkamers, zoals een garage of berging, en liefst niet in een ruimte die in de zomer heet wordt, want hitte laat de cellen sneller slijten. Zet hem niet in de hal, op de trap of naast de voordeur. Dat is je vluchtroute bij brand, en het Nederlands Instituut Publieke Veiligheid gaat in zijn <a href="https://nipv.nl/documenten/thuisbatterijen-en-brandveiligheid" target="_blank" rel="noopener">onderzoek naar thuisbatterijen en brandveiligheid</a> uit van een aparte ruimte buiten vluchtroutes. Een stekkerbatterij steek je direct in een geaard stopcontact, zonder stekkerdoos of verlengsnoer. Laat de ruimte rondom vrij die de handleiding noemt, en hang een wandbatterij alleen aan een muur die het gewicht draagt. Een vergunning heb je er niet voor nodig, aanmelden wel (zie <a href="#aanmelden">hierboven</a>).</p>
-
-  <h2 id="kosten">Wat kost het en wat levert het op?</h2>
-  <p>Dat hangt af van je situatie. Wat een batterij per maat kost, staat uitgesplitst op <a href="wat-kost-een-thuisbatterij.html">wat kost een thuisbatterij</a>. Als vuistregel verdient een batterij zichzelf terug in ergens tussen de 4 en 22 jaar. Het gaat sneller naarmate je zonnepanelen hebt, veel stroom 's avonds gebruikt en een contract met uurprijzen neemt. Met mijn <a href="rekenmodule.html">rekenhulp</a> vul je een paar getallen in en zie je direct wat het voor jouw huishouden betekent. En op de pagina <a href="regelgeving.html">Regels &amp; subsidies</a> leg ik uit hoe de overheidsregels in elkaar zitten.</p>
+  <p>Vrijwel alle moderne thuisbatterijen gebruiken <a href="woordenlijst.html#lfp">LFP-cellen</a>. Die worden veel minder snel te heet dan de batterijen in bijvoorbeeld telefoons. De plek doet er wel toe.</p>
+  <ul>
+    <li><b>Goede plek.</b> Een droge, geventileerde ruimte buiten woonkamer en slaapkamers, zoals een garage of berging. Hitte laat de cellen sneller slijten.</li>
+    <li><b>Verkeerde plek.</b> De hal, de trap of naast de voordeur. Dat is je vluchtroute, en het <a href="https://nipv.nl/documenten/thuisbatterijen-en-brandveiligheid" target="_blank" rel="noopener">Nederlands Instituut Publieke Veiligheid</a> gaat uit van een aparte ruimte daarbuiten.</li>
+    <li><b>Ruimte eromheen.</b> Houd de ruimte vrij die de handleiding noemt, en hang een wandmodel aan een muur die het gewicht draagt.</li>
+    <li><b>Stekkerbatterij.</b> Direct in een geaard stopcontact, zonder stekkerdoos of verlengsnoer.</li>
+    <li><b>Buiten.</b> Alleen met <a href="woordenlijst.html#ip-waarde">IP65</a> of hoger, en als de handleiding het toestaat.</li>
+  </ul>
 
   <h2 id="klopt-het">Klopt het dat…?</h2>
-  <p>Acht dingen die je vaak hoort over thuisbatterijen, nagelopen met de cijfers van de modellen hier.</p>
+  <p>Acht dingen die je vaak hoort, nagelopen met de cijfers van de modellen hier.</p>
 
+  <details class="lees-meer klopt"><summary>Valt een thuisbatterij uit bij een stroomstoring?</summary>
   <div class="kort-antwoord" data-vraag="Valt een thuisbatterij uit bij een stroomstoring?">
-    <p class="kort-label">Valt een thuisbatterij uit bij een stroomstoring?</p>
     <p>Bij een deel wel. Van de <span data-cijfer="aantal">57</span> batterijen hier geven er <span data-cijfer="nood-ja">31</span> uit zichzelf noodstroom, <span data-cijfer="nood-deels">13</span> alleen met extra hardware en <span data-cijfer="nood-nee">2</span> helemaal niet; bij <span data-cijfer="nood-onbekend">11</span> heb ik het niet kunnen vaststellen. Met noodstroom voedt de batterij een apart stopcontact of een groep in de meterkast, meestal niet het hele huis.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Is er subsidie op een thuisbatterij?</summary>
   <div class="kort-antwoord" data-vraag="Is er subsidie op een thuisbatterij?">
-    <p class="kort-label">Is er subsidie op een thuisbatterij?</p>
     <p>Landelijk niet, en op een losse thuisbatterij betaal je 21 procent btw. Het btw-nultarief geldt sinds 2023 alleen voor zonnepanelen op een woning. Sommige gemeenten hebben een eigen regeling; welke staat bij <a href="regelgeving.html">regels en subsidies</a>.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Moet je snel kopen voordat salderen stopt?</summary>
   <div class="kort-antwoord" data-vraag="Moet je een thuisbatterij kopen voordat salderen stopt?">
-    <p class="kort-label">Moet je snel kopen voordat salderen stopt?</p>
-    <p>Nee. Na 1 januari 2027 bespaart een batterij juist meer, omdat teruggeleverde stroom dan bijna niets meer oplevert. Er verdwijnt niets wat je nu nog moet grijpen. De afweging staat uitgewerkt op <a href="nu-kopen-of-wachten.html">nu kopen of wachten</a>, en de <a href="#cijfer-prijsbeweging">prijsbeweging van de laatste 30 dagen</a> staat bovenaan deze pagina.</p>
-  </div>
-
+    <p>Nee. Na 1 januari 2027 bespaart een batterij juist meer, omdat teruggeleverde stroom dan bijna niets meer oplevert. Er verdwijnt niets wat je nu nog moet grijpen. De afweging staat uitgewerkt op <a href="nu-kopen-of-wachten.html">nu kopen of wachten</a>, en de <a href="#cijfer-prijsbeweging">prijsbeweging van de laatste 30 dagen</a> staat hieronder.</p>
+  </div></details>
+  <details class="lees-meer klopt"><summary>Bespaar je meer met een grotere batterij?</summary>
   <div class="kort-antwoord" data-vraag="Bespaar je meer met een grotere thuisbatterij?">
-    <p class="kort-label">Bespaar je meer met een grotere batterij?</p>
     <p>Tot een grens. Een huishouden van 2.900 kWh per jaar gebruikt buiten de zonuren zo'n 5,6 kWh per dag. Wat de batterij daarboven heeft, blijft op een gewone dag ongebruikt en verdient alleen nog iets met handelen op uurprijzen. De <a href="#wat-is-het">rekenhulp hierboven</a> rekent het uit voor jouw verbruik.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Draait je inductieplaat of droger op de batterij?</summary>
   <div class="kort-antwoord" data-vraag="Kun je je inductieplaat of droger op een thuisbatterij laten draaien?">
-    <p class="kort-label">Draait je inductieplaat of droger op de batterij?</p>
     <p>Voor een deel. De batterij levert tot zijn maximale vermogen en de rest komt gewoon van het net. Inductie koken vraagt circa 2,5 kW. Een stekkerbatterij op een gedeelde groep levert 0,8 kW, en van de <span data-cijfer="aantal">57</span> batterijen hier halen er <span data-cijfer="vermogen-25">34</span> minstens 2,5 kW.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Werkt een batterij ook in de winter, met een warmtepomp?</summary>
   <div class="kort-antwoord" data-vraag="Werkt een thuisbatterij in de winter of met een warmtepomp?">
-    <p class="kort-label">Werkt een batterij ook in de winter, met een warmtepomp?</p>
     <p>Minder goed. In de winter is er weinig zonne-overschot om op te slaan, terwijl een warmtepomp juist dan stroom vraagt (circa 1,5 kW als hij draait). Met een vast contract levert de batterij in die maanden daardoor weinig op. Met een <a href="thuisbatterij-dynamisch-contract.html">dynamisch contract</a> kan hij dan nog laden op goedkope uren.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Hoe lang gaat een thuisbatterij mee?</summary>
   <div class="kort-antwoord" data-vraag="Hoe lang gaat een thuisbatterij mee?">
-    <p class="kort-label">Hoe lang gaat een thuisbatterij mee?</p>
     <p>Reken op 10 tot 15 jaar. Van de <span data-cijfer="garantie-bekend">48</span> batterijen met een bekende garantie geven er <span data-cijfer="garantie-10">45</span> een garantie van 10 jaar of meer. Waar de garantie een restcapaciteit noemt, is dat 60 tot 80 procent van de oorspronkelijke capaciteit. Leg de terugverdientijd uit de <a href="rekenmodule.html">rekenhulp</a> daarnaast.</p>
-  </div>
-
+  </div></details>
+  <details class="lees-meer klopt"><summary>Kan een thuisbatterij in een huurwoning?</summary>
   <div class="kort-antwoord" data-vraag="Kan een thuisbatterij in een huurwoning?">
-    <p class="kort-label">Kan een thuisbatterij in een huurwoning?</p>
     <p>Een <a href="thuisbatterij-met-stekker.html">stekkerbatterij</a> meestal wel, want die steek je in het stopcontact en neem je mee als je verhuist. Van de modellen hier zijn er <span data-cijfer="stekker">39</span> met stekker. Voor een vaste installatie in de meterkast heb je toestemming van je verhuurder nodig, omdat het een verandering aan de woning is.</p>
-  </div>
+  </div></details>
 
-  <h2 id="woordenlijst">Woordenlijst: alle moeilijke woorden uitgelegd</h2>
-  <p>Klik op een woord om er direct naartoe te springen:</p>
-  <nav class="woordenlijst-nav" aria-label="Snel naar een begrip">
-    <a href="#fase">1-fase / 3-fase</a><a href="#ac-gekoppeld">AC-gekoppeld</a><a href="#leverancier-sturing">Aansturing door leverancier</a><a href="#aggregator">Aggregator</a><a href="#capaciteit">Capaciteit (kWh)</a><a href="#cycli">Cycli</a><a href="#dynamisch-contract">Dynamisch contract</a><a href="#energiebelasting">Energiebelasting</a><a href="#fabrikant-app">Fabrikant-app</a><a href="#home-assistant">Home Assistant</a><a href="#homey">Homey</a><a href="#hybride">Hybride omvormer</a><a href="#ip-waarde">IP-waarde</a><a href="#kw">kW</a><a href="#kwh">kWh</a><a href="#lfp">LFP</a><a href="#matter">Matter</a><a href="#netcongestie">Netcongestie</a><a href="#noodstroom">Noodstroom</a><a href="#omvormer">Omvormer</a><a href="#onbalansmarkt">Onbalansmarkt</a><a href="#p1-meter">P1-meter</a><a href="#plug-in">Plug-in</a><a href="#salderen">Salderen</a><a href="#koppel-score">Koppel-score</a><a href="#terugleverkosten">Terugleverkosten</a><a href="#terugleververgoeding">Terugleververgoeding</a><a href="#terugverdientijd">Terugverdientijd</a><a href="#uurprijzen">Uurprijzen</a><a href="#eigen-verbruik">Zelf verbruiken</a><a href="#zelfvoorzienend">Zelfvoorzienend</a>
-  </nav>
-  <p>Van A tot Z. Kom je op mijn site of in een folder een woord tegen dat hier niet tussen staat? Laat het mij weten via de <a href="over-ons.html">contactmogelijkheid</a>.</p>
+  <!-- blok:markt -->
+  <section class="markt" id="markt" aria-labelledby="markt-kop">
+    <h2 id="markt-kop">De thuisbatterij in cijfers</h2>
+    <p class="markt-stand">De site rekent deze cijfers elke dag opnieuw uit de vergelijker. Laatst veranderd op <time datetime="2026-12-22">22 december 2026</time>.</p>
+    <dl class="markt-cijfers">
+      <div class="markt-cijfer" id="cijfer-aantal"><dt>Thuisbatterijen in de vergelijker</dt><dd><span class="markt-getal">57</span><span class="markt-noot">46 met een actuele winkelprijs, 39 met stekker</span></dd></div>
+      <div class="markt-cijfer" id="cijfer-per-kwh"><dt>Mediaanprijs per kWh opslag</dt><dd><span class="markt-getal">€ 367</span><span class="markt-noot">over 46 modellen met een winkelprijs, incl. btw</span></dd></div>
+      <div class="markt-cijfer" id="cijfer-goedkoopst-per-kwh"><dt>Goedkoopste per kWh</dt><dd><span class="markt-getal">€ 125</span><span class="markt-noot"><a href="batterij/dyness-powerbrick-plus.html">Dyness PowerBrick Plus (16 kWh)</a></span></dd></div>
+      <div class="markt-cijfer" id="cijfer-prijsrange"><dt>Van goedkoopst tot duurst</dt><dd><span class="markt-getal">€ 445 tot € 9.000</span><span class="markt-noot">laagste prijs per model, incl. btw</span></dd></div>
+      <div class="markt-cijfer" id="cijfer-prijsbeweging"><dt>Prijzen in 30 dagen</dt><dd><span class="markt-getal">3 goedkoper, 10 duurder</span><span class="markt-noot">van 40 modellen die al 30 dagen gevolgd worden; grootste daling 1% bij <a href="batterij/zendure-solarflow-3000-mix-ac.html">Zendure SolarFlow 3000 Mix AC+ (8 kWh)</a></span></dd></div>
+      <div class="markt-cijfer" id="cijfer-dynamisch"><dt>Stuurt zelf op uurprijzen</dt><dd><span class="markt-getal">15 van 57</span><span class="markt-noot">bij nog eens 32 kan het via een omweg</span></dd></div>
+      <div class="markt-cijfer" id="cijfer-noodstroom"><dt>Noodstroom bij een storing</dt><dd><span class="markt-getal">31 van 57</span><span class="markt-noot">13 alleen met extra hardware, 2 niet</span></dd></div>
+    </dl>
+    <p class="markt-voet">Alle bedragen incl. btw, uit de dagelijkse prijscontrole. Elk cijfer heeft een eigen link.</p>
+  </section>
+  <!-- /blok:markt -->
 
-  <dl>
-    <div class="woord" id="fase"><dt>1-fase en 3-fase</dt><dd>Zegt iets over je stroomaansluiting. De meeste huizen hebben 1-fase (één "stroomdraad" het huis in). Huizen met bijvoorbeeld een warmtepomp of laadpaal hebben vaak 3-fase (drie draden, dus meer vermogen mogelijk). Het staat op je meterkast of jaarafrekening. Sommige grote batterijen hebben een 3-fase aansluiting nodig.</dd></div>
-    <div class="woord" id="ac-gekoppeld"><dt>AC-gekoppeld</dt><dd>De batterij wordt aangesloten op het gewone stroomnet van je huis, los van je zonnepanelen. Voordeel: hij werkt met elk merk zonnepanelen, er hoeft niets aan je bestaande installatie te veranderen.</dd></div>
-    <div class="woord" id="leverancier-sturing"><dt>Aansturing door je energieleverancier</dt><dd>Sommige energieleveranciers met dynamische contracten (zoals Tibber, Frank Energie en Zonneplan) kunnen bepaalde thuisbatterijen automatisch voor je aansturen: laden als stroom goedkoop is, ontladen als stroom duur is, soms zelfs meedoen aan de onbalansmarkt. Jij hoeft dan niets in te stellen. Let op: dit werkt alleen met batterijen die de leverancier ondersteunt; controleer dat vóór aanschaf bij de leverancier zelf.</dd></div>
-    <div class="woord" id="aggregator"><dt>Aggregator</dt><dd>Een bedrijf dat duizenden thuisbatterijen bundelt en als één grote virtuele batterij laat meedoen op de elektriciteitsmarkten, zoals de <a href="#onbalansmarkt">onbalansmarkt</a>. Dat bundelen is nodig omdat TenneT alleen handelt met partijen die minimaal zo'n 1 megawatt kunnen leveren. Jij geeft de aggregator (vaak je energieleverancier, zoals Frank Energie of Zonneplan) toestemming om je batterij op afstand aan te sturen en deelt mee in de opbrengst. Keerzijde: je geeft de regie deels uit handen en de opbrengsten dalen naarmate meer batterijen meedoen.</dd></div>
-    <div class="woord" id="capaciteit"><dt>Capaciteit (kWh)</dt><dd>Hoeveel stroom er in de batterij past, gemeten in kilowattuur (kWh). Ter vergelijking: een gemiddeld huishouden gebruikt zo'n 8 kWh per dag. Een batterij van 5 kWh kan dus ruwweg een avond en nacht overbruggen.</dd></div>
-    <div class="woord" id="cycli"><dt>Cycli (laadcycli)</dt><dd>Eén cyclus is één keer helemaal opladen en weer leegmaken. Fabrikanten beloven vaak 6.000 cycli of meer. Bij één cyclus per dag gaat de batterij dan ruim 15 jaar mee.</dd></div>
-    <div class="woord" id="dynamisch-contract"><dt>Dynamisch energiecontract</dt><dd>Een stroomcontract waarbij de prijs ieder uur anders is: goedkoop als er veel wind en zon is, duur op drukke momenten. Handig met een batterij, want die kan slim inkopen als het goedkoop is. Aanbieders zijn bijvoorbeeld Tibber, Frank Energie en Zonneplan. Zie ook de <a href="#vast-of-dynamisch">uitgebreide uitleg met grafiek en rekenvoorbeeld</a> hierboven.</dd></div>
-    <div class="woord" id="energiebelasting"><dt>Energiebelasting</dt><dd>Belasting die je betaalt over elke kilowattuur stroom die je van het net koopt. Zit in de prijs die je leverancier rekent.</dd></div>
-    <div class="woord" id="fabrikant-app"><dt>Fabrikant-app</dt><dd>Elke thuisbatterij heeft een eigen app van de fabrikant op je telefoon. Daarmee zie je hoe vol de batterij is en wat hij doet. De verschillen zitten in wat de app kán: sommige apps kunnen alleen meekijken, andere kunnen de batterij ook slim laten laden op goedkope uren. In de vergelijker staat bij elke batterij de naam van de app; je hebt dus geen Homey of Home Assistant nodig om een batterij te gebruiken.</dd></div>
-    <div class="woord" id="home-assistant"><dt>Home Assistant</dt><dd>Een gratis computerprogramma voor mensen die hun "slimme huis" zelf willen regelen. Je kunt er veel batterijen mee uitlezen en aansturen. Vooral iets voor hobbyisten; je hebt het niet nodig om een batterij te gebruiken.</dd></div>
-    <div class="woord" id="homey"><dt>Homey</dt><dd>Een kastje dat slimme apparaten in huis (lampen, thermostaat, batterij) met elkaar laat samenwerken. Net als Home Assistant niet verplicht, wel handig voor liefhebbers.</dd></div>
-    <div class="woord" id="hybride"><dt>Hybride omvormer</dt><dd>Een omvormer (zie hieronder) waarop de zonnepanelen én de batterij allebei rechtstreeks worden aangesloten. Efficiënt, maar meestal betekent dit dat je huidige omvormer vervangen wordt. Werk voor een installateur.</dd></div>
-    <div class="woord" id="ip-waarde"><dt>IP-waarde (beschermingsgraad)</dt><dd>Twee cijfers die aangeven hoe goed de behuizing beschermt tegen stof (eerste cijfer) en water (tweede cijfer). Voor buiten hangen of zetten is <b>IP65</b> de gangbare ondergrens: volledig stofdicht en bestand tegen regen. IP21 of IP30 betekent: alleen binnen gebruiken. Let op: een geschikte IP-waarde betekent niet automatisch dat de fabrikant buitenplaatsing toestaat; check ook de handleiding voor eisen zoals een afdak, vorstbescherming of direct zonlicht.</dd></div>
-    <div class="woord" id="kw"><dt>kW (kilowatt)</dt><dd>Het vermogen: hoe snel de batterij stroom kan leveren of opnemen. Een batterij van 2,5 kW kan bijvoorbeeld tegelijk een wasmachine en een televisie van stroom voorzien. Hoe hoger het getal, hoe meer apparaten tegelijk.</dd></div>
-    <div class="woord" id="kwh"><dt>kWh (kilowattuur)</dt><dd>De hoeveelheid stroom, zoals liters bij water. Eén kWh is genoeg om ongeveer één wasje te draaien of zeven uur televisie te kijken. Zie ook "capaciteit".</dd></div>
-    <div class="woord" id="lfp"><dt>LFP (LiFePO4)</dt><dd>De batterijsoort die in vrijwel alle thuisbatterijen zit (voluit: lithium-ijzerfosfaat). Gaat lang mee en is een stuk brandveiliger dan de batterijen in telefoons en laptops.</dd></div>
-    <div class="woord" id="matter"><dt>Matter</dt><dd>Een nieuwe, universele "taal" waarmee slimme apparaten van verschillende merken met elkaar praten, gesteund door onder andere Apple, Google, Amazon en Samsung. <a href="https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/" target="_blank" rel="noopener">De nieuwste versies van Matter</a> ondersteunen ook thuisbatterijen, maar in de praktijk zijn er anno 2026 nog maar weinig batterijen die dit al kunnen. De verwachting is dat dit de komende jaren groeit; voor nu lopen koppelingen vooral via de fabrikant-app, Homey of Home Assistant.</dd></div>
-    <div class="woord" id="netcongestie"><dt>Netcongestie (vol stroomnet)</dt><dd>Op veel plekken in Nederland is het stroomnet overvol, zoals file op de snelweg. Daarom kan een nieuwe of zwaardere aansluiting soms lang duren. Een slimme batterij kan juist helpen door het net te ontlasten.</dd></div>
-    <div class="woord" id="noodstroom"><dt>Noodstroom</dt><dd>Stroom uit de batterij tijdens een stroomstoring. Een batterij zonder noodstroom valt bij een storing uit, omdat hij met het net meedraait. Van de <span data-cijfer="aantal">57</span> hier kunnen er <span data-cijfer="nood-ja">31</span> het uit zichzelf en <span data-cijfer="nood-deels">13</span> alleen met extra apparatuur; die voeden dan een apart stopcontact of een groep. In de vergelijker zie je dit per batterij.</dd></div>
-    <div class="woord" id="omvormer"><dt>Omvormer</dt><dd>Het kastje dat de stroom van zonnepanelen (gelijkstroom) omzet naar stroom die je huis kan gebruiken (wisselstroom). Iedereen met zonnepanelen heeft er een, vaak op zolder of in de meterkast.</dd></div>
-    <div class="woord" id="onbalansmarkt"><dt>Onbalansmarkt</dt><dd>Een "achter de schermen"-markt waar netbeheerder TenneT stroom bijkoopt of kwijt moet om het net stabiel te houden. Sommige batterijen kunnen daaraan meedoen en er wat mee verdienen, maar de opbrengsten dalen en zijn niet gegarandeerd. Zie het <a href="#day-ahead-en-onbalans">verschil met een dynamisch contract</a> hierboven.</dd></div>
-    <div class="woord" id="p1-meter"><dt>P1-meter (slimme meter)</dt><dd>De slimme meter in je meterkast heeft een klein aansluitpunt dat "P1-poort" heet. Daar past een kastje op dat doorgeeft hoeveel stroom je huis gebruikt en teruglevert. Stekkerbatterijen gebruiken dit om te weten wanneer ze moeten laden of ontladen.</dd></div>
-    <div class="woord" id="plug-in"><dt>Plug-in batterij (stekkerbatterij)</dt><dd>Een thuisbatterij die je zelf aansluit op een gewoon (geaard) stopcontact. Geen installateur nodig. Meestal kleiner en goedkoper dan vaste systemen.</dd></div>
-    <div class="woord" id="rendement"><dt>Rendement (heen en terug)</dt><dd>Van elke kWh die je in de batterij stopt, komt er minder weer uit. Het verlies zit op drie plekken. Bij het laden zet de omvormer de wisselstroom (AC) uit je stopcontact om in gelijkstroom (DC) voor de accu, en bij het ontladen weer terug; elke omzetting kost een paar procent. In de accu zelf gaat ook wat verloren, en de elektronica (de regeling, de wifi) gebruikt stroom, ook als de batterij stilstaat. Bij een rendement van 90% krijg je van 10 kWh er 9 terug. Let op waarover het getal gaat. Alleen het accupakket haalt vaak 95% of meer, maar daar zitten de twee omzettingen niet bij. Bij een <a href="#hybride">hybride omvormer</a> scheelt dat één omzetting, want zonnestroom gaat dan als gelijkstroom direct de accu in. Het eerlijke getal is van stopcontact tot stopcontact, en dat geven weinig fabrikanten op. HomeWizard noemt voor zijn stekkerbatterij 70 tot 85%, afhankelijk van hoe hard hij laadt. Op de productpagina staat per batterij wat de fabrikant opgeeft en waarover.</dd></div>
-    <div class="woord" id="thuisaccu"><dt>Thuisaccu</dt><dd>Een ander woord voor thuisbatterij; er is geen verschil. Je komt ook <b>huisbatterij</b>, <b>thuisaccu</b> en <b>energieopslag thuis</b> tegen, en voor het model met een stekker daarnaast <b>stekkerbatterij</b>, <b>plug-and-play thuisbatterij</b> en <b>balkonbatterij</b>. Winkels en fabrikanten gebruiken ze door elkaar heen.</dd></div>
-    <div class="woord" id="salderen"><dt>Salderen (salderingsregeling)</dt><dd>De regeling waarbij stroom die je teruglevert wordt weggestreept tegen stroom die je koopt, alsof de meter terugdraait. <b>Deze regeling stopt op 1 januari 2027.</b> Daarna krijg je voor teruggeleverde stroom nog maar een kleine vergoeding.</dd></div>
-    <div class="woord" id="slijtage"><dt>Slijtage per kWh</dt><dd>Wat de batterij zelf kost voor elke kWh die je erin opslaat, verdeeld over zijn hele levensduur. Je rekent het uit door de prijs te delen door het aantal <a href="#cycli">laadcycli</a> maal de <a href="#capaciteit">capaciteit</a>. Een batterij van € 999 met 4,6 kWh en 6.000 cycli slaat in zijn leven 27.600 kWh op, en dat is € 0,036 per kWh. Laden en ontladen loont pas als het prijsverschil tussen die twee momenten groter is dan dit bedrag. In werkelijkheid ligt het iets hoger, want het aantal cycli is de belofte van de fabrikant en bij een <a href="#rendement">rendement</a> van 90% gaat 10% van de stroom verloren.</dd></div>
-    <div class="woord" id="koppel-score"><dt>Koppel-score</dt><dd>Mijn eigen score van 0 tot 6 punten die in één oogopslag laat zien hoe goed een batterij "slim" aan te sturen is. Drie dingen tellen mee: werkt de batterij met Homey, met Home Assistant en met een dynamisch energiecontract? Werkt iets volledig, dan telt dat voor 2 punten. Werkt het gedeeltelijk (bijvoorbeeld via een extra app of kastje), dan 1 punt. Werkt het niet, dan 0 punten. Een batterij met 6 punten kun je dus op alle drie de manieren slim aansturen. De score is puur gebaseerd op feiten per model; fabrikanten of winkels hebben er geen invloed op. Heb je geen slim huis en geen dynamisch contract? Dan is een lage Koppel-score geen enkel probleem.</dd></div>
-    <div class="woord" id="terugleverkosten"><dt>Terugleverkosten</dt><dd>Kosten die veel energieleveranciers rekenen aan mensen met zonnepanelen, omdat teruggeleverde middagstroom hen geld kost. Gemiddeld zo'n 300 euro per jaar (peildatum oktober 2025, bron: <a href="https://www.acm.nl/nl/publicaties/acm-terugleverkosten-zonnestroom-niet-onredelijk-contracten-wel-moeilijk-te-vergelijken" target="_blank" rel="noopener">ACM</a>). In het spraakgebruik heet dit vaak de <b>terugleverboete</b>, maar een boete is het niet: het is een tarief dat je leverancier in rekening brengt, en het verschilt per contract. Een batterij die je teruglevering vermindert, verlaagt deze kosten.</dd></div>
-    <div class="woord" id="terugleververgoeding"><dt>Terugleververgoeding</dt><dd>Het bedrag dat je vanaf 2027 krijgt voor stroom die je aan het net teruggeeft. Naar verwachting zo'n 4 tot 6 cent per kWh, veel minder dan wat stroom kopen kost.</dd></div>
-    <div class="woord" id="terugverdientijd"><dt>Terugverdientijd</dt><dd>Het aantal jaren voordat de besparingen van de batterij samen net zo groot zijn als de aanschafprijs. Daarna levert hij "gratis" voordeel op. Reken het uit met mijn <a href="rekenmodule.html">rekenhulp</a>.</dd></div>
-    <div class="woord" id="uurprijzen"><dt>Uur- en kwartierprijzen (stroombeurs, EPEX)</dt><dd>Stroom wordt op de day-ahead-beurs (de EPEX) <a href="https://energy.ec.europa.eu/news/eu-electricity-trading-day-ahead-markets-becomes-more-dynamic-2025-10-01_en" target="_blank" rel="noopener">sinds 1 oktober 2025 per kwartier</a> verhandeld, daarvoor per uur. Bij een dynamisch contract betaal je die prijzen. Midden op de dag en 's nachts is stroom vaak goedkoop, aan het begin van de avond duur.</dd></div>
-    <div class="woord" id="eigen-verbruik"><dt>Zelf verbruiken (eigen verbruik)</dt><dd>Het deel van je zonnestroom dat je direct zelf gebruikt in plaats van teruglevert. Zonder batterij is dat vaak maar 30 procent. Een batterij maakt dat deel veel groter, en dat is precies waar de besparing zit.</dd></div>
-    <div class="woord" id="zelfvoorzienend"><dt>Zelfvoorzienend</dt><dd>Helemaal in je eigen stroom voorzien, zonder het net. In Nederland lukt dat vrijwel nooit het hele jaar: in de winter leveren zonnepanelen te weinig op. Grotendeels zelfvoorzienend in de zomer kan wel, net als noodstroom voor tijdens storingen.</dd></div>
-  </dl>
-
-  <p>Klaar om te kijken wat er te koop is? Ga naar de <a href="/">vergelijker</a>, of doe eerst de <a href="advies.html">keuzehulp</a> voor een persoonlijk advies.</p>
+  <h2 id="verder">Verder lezen</h2>
+  <ul>
+    <li><a href="thuisbatterij-slim-laden.html">Slim laden</a> met een dynamisch contract, onbalansmarkt en de nettarieven vanaf 2029.</li>
+    <li><a href="woordenlijst.html">Woordenlijst</a> met alle woorden uit folders en offertes.</li>
+    <li><a href="advies.html">Keuzehulp</a>, voor een batterij die bij jouw huis past.</li>
+  </ul>
 
 </main>
 

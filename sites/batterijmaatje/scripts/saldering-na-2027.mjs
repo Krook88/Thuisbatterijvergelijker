@@ -63,6 +63,8 @@ export const WISSELS_PER_PAGINA = {
     ["Moet je snel kopen voordat salderen stopt?", "Moet je nu snel kopen?"],
     ["Nee. Na 1 januari 2027 bespaart een batterij juist meer, omdat teruggeleverde stroom dan bijna niets meer oplevert.",
       "Nee. Sinds 1 januari 2027 bespaart een batterij wel meer, omdat teruggeleverde stroom bijna niets meer oplevert."],
+  ],
+  "woordenlijst.html": [
     ["De regeling waarbij stroom die je teruglevert wordt weggestreept tegen stroom die je koopt, alsof de meter terugdraait. <b>Deze regeling stopt op 1 januari 2027.</b> Daarna krijg je",
       "De regeling waarbij stroom die je terugleverde werd weggestreept tegen stroom die je kocht, alsof de meter terugdraaide. <b>Deze regeling is op 1 januari 2027 gestopt.</b> Sindsdien krijg je"],
   ],

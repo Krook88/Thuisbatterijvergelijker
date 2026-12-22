@@ -3,8 +3,8 @@
  * op elke pagina.
  *
  * Alles komt uit wat er al staat: de batterijen uit de gegevens, de pagina's
- * uit hun eigen h1 en omschrijving, de hoofdstukken en de woordenlijst uit
- * uitleg.html. Een nieuwe pagina is dus vanzelf te vinden.
+ * uit hun eigen h1 en omschrijving, de hoofdstukken uit uitleg.html en
+ * thuisbatterij-slim-laden.html, en de begrippen uit woordenlijst.html. Een nieuwe pagina is dus vanzelf te vinden.
  *
  * Eén item: s = soort (b batterij, p pagina, w woord, v vergelijking),
  * t = titel, u = adres, x = de regel eronder, w = extra zoekwoorden die niet
@@ -28,16 +28,16 @@ export function trefwoorden(html, minstens) {
   return TREFWOORDEN.filter((w) => tekst.split(w).length > minstens).join(" ");
 }
 
-/** De hoofdstukken en de woordenlijst van uitleg.html. */
-export function uitlegItems(html) {
+/** De hoofdstukken en begrippen van een uitlegpagina. */
+export function uitlegItems(html, bestand = "uitleg.html") {
   const items = [];
   for (const [, id, kop, na] of html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2|$)/g)) {
-    if (id === "markt-kop") continue;
+    if (id === "markt-kop" || id === "verder") continue;
     const alinea = na.match(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/);
-    items.push({ s: "p", t: kaal(kop), u: `uitleg.html#${id}`, ...(alinea && kaal(alinea[1]).length > 20 ? { x: kort(kaal(alinea[1])) } : {}), ...(trefwoorden(na, 2) ? { w: trefwoorden(na, 2) } : {}) });
+    items.push({ s: "p", t: kaal(kop), u: `${bestand}#${id}`, ...(alinea && kaal(alinea[1]).length > 20 ? { x: kort(kaal(alinea[1])) } : {}), ...(trefwoorden(na, 2) ? { w: trefwoorden(na, 2) } : {}) });
   }
   for (const [, id, dt, dd] of html.matchAll(/<div class="woord" id="([^"]+)"><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)) {
-    items.push({ s: "w", t: kaal(dt), u: `uitleg.html#${id}`, x: kort(kaal(dd)) });
+    items.push({ s: "w", t: kaal(dt), u: `${bestand}#${id}`, x: kort(kaal(dd)) });
   }
   return items;
 }
@@ -63,7 +63,7 @@ export function bouwIndex(root, batterijItems) {
       ...(extra ? { w: extra } : {}),
     });
   }
-  return [...batterijItems, ...paginas, ...uitlegItems(readFileSync(resolve(root, "uitleg.html"), "utf8"))];
+  return [...batterijItems, ...paginas, ...["uitleg.html", "thuisbatterij-slim-laden.html", "woordenlijst.html"].flatMap((f) => uitlegItems(readFileSync(resolve(root, f), "utf8"), f))];
 }
 
 export function schrijfIndex(root, batterijItems) {

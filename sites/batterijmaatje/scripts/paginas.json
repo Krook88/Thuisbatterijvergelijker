@@ -66,5 +66,13 @@
   [
     "meterdata",
     "/meterdata.html"
+  ],
+  [
+    "slim-laden",
+    "/thuisbatterij-slim-laden.html"
+  ],
+  [
+    "woordenlijst",
+    "/woordenlijst.html"
   ]
 ]

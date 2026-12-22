@@ -380,7 +380,7 @@ function sterren(score) {
   return `<span class="sterren-rij" role="img" aria-label="${s} van 5 sterren">${ster(true).repeat(s)}${ster(false).repeat(5 - s)}</span>`;
 }
 
-// Koppel-score: zelfde formule als assets/app.js en uitleg.html#koppel-score.
+// Koppel-score: zelfde formule als assets/app.js en woordenlijst.html#koppel-score.
 // Homey, Home Assistant en dynamisch contract tellen elk: ja = 2, deels = 1, nee = 0.
 function koppelScore(b) {
   const punt = (v) => { const s = driewaardig(v).status; return s === "ja" ? 2 : s === "deels" ? 1 : 0; };
@@ -668,7 +668,7 @@ function ouderdomHtml(b) {
  */
 function onbalansHtml(b) {
   const o = b.onbalans;
-  const uitleg = `<a class="term-link" href="/uitleg.html#day-ahead-en-onbalans" title="Wat is de onbalansmarkt? Lees de uitleg">Onbalansmarkt</a>`;
+  const uitleg = `<a class="term-link" href="/thuisbatterij-slim-laden.html#day-ahead-en-onbalans" title="Wat is de onbalansmarkt? Lees de uitleg">Onbalansmarkt</a>`;
   if (!o) return `<li><b>${uitleg}:</b> nog niet uitgezocht voor dit model.</li>`;
 
   const via = (o.via || []).map((v) => {
@@ -818,18 +818,18 @@ ${NAV_HTML}
   <table class="data-tabel spec-tabel">
     ${specRij("Capaciteit", `${nl(b.capaciteit_kwh)} kWh${Prijs.capaciteitLabelHtml(b)}${b.capaciteit_nominaal_kwh && Math.abs(b.capaciteit_nominaal_kwh - b.capaciteit_kwh) >= 0.005 ? ` <small>(${nl(b.capaciteit_nominaal_kwh)} kWh bruto)</small>` : ""}${Kaart.matenTekst(b) ? ` <small>(maten: ${esc(Kaart.matenTekst(b))}; zie <a href="#maten">Verkrijgbare maten</a>)</small>` : b.uitbreidbaar_tot_kwh ? ` (uitbreidbaar tot ${nl(b.uitbreidbaar_tot_kwh)} kWh)` : ""}`)}
     ${specRij("Vermogen", b.vermogen_kw ? `${nl(b.vermogen_kw)} kW${Prijs.vermogenLabelHtml(b)}` : null)}
-    ${specRij("Type", `<a class="term-link" href="/uitleg.html#${esc(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst">${esc(typeLabel)}</a>`)}
+    ${specRij("Type", `<a class="term-link" href="/woordenlijst.html#${esc(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst">${esc(typeLabel)}</a>`)}
     ${specRij("Aansluiting", esc(Kaart.faseTekst(b)))}
     ${specRij("Installatie", b.installatie === "zelf" ? "Zelf aan te sluiten (stopcontact)" : "Door installateur")}
-    ${specRij("Beschermingsgraad", b.ip_klasse ? `<a class="term-link" href="/uitleg.html#ip-waarde" title="Wat zegt de IP-waarde? Lees de uitleg in de woordenlijst">${esc(b.ip_klasse)}</a>${b.buiten_toelichting ? ` <small>(${esc(b.buiten_toelichting)})</small>` : ""}` : null)}
+    ${specRij("Beschermingsgraad", b.ip_klasse ? `<a class="term-link" href="/woordenlijst.html#ip-waarde" title="Wat zegt de IP-waarde? Lees de uitleg in de woordenlijst">${esc(b.ip_klasse)}</a>${b.buiten_toelichting ? ` <small>(${esc(b.buiten_toelichting)})</small>` : ""}` : null)}
     ${specRij("Garantie", b.garantie_jaar ? `${b.garantie_jaar} jaar` : null)}
     ${specRij("Laadcycli", b.cycli ? esc(Kaart.cycliTekst(b)) : null)}
-    ${specRij("Slijtage per kWh", Kaart.perOpgeslagenKwhTekst(b) ? `${esc(Kaart.perOpgeslagenKwhTekst(b).replace(" slijtage per kWh", ""))} <small>(wat de batterij zelf kost voor elke kWh die je erin opslaat; ${eur(Prijs.vergelijkPrijs(bestePrijs(b)))} gedeeld door ${Number(b.cycli).toLocaleString("nl-NL")} cycli maal ${nl(b.capaciteit_kwh)} kWh, <a class="term-link" href="/uitleg.html#slijtage" title="Wat betekent slijtage per kWh? Lees de uitleg">uitleg</a>)</small>` : null)}
-    ${specRij("Rendement heen en terug", Kaart.rendementHtml(b) || `geen opgave gevonden <small>(<a class="term-link" href="/uitleg.html#rendement" title="Wat is het rendement van een thuisbatterij? Lees de uitleg">wat betekent dat?</a>)</small>`)}
-    ${specRij("App", b.app ? `${esc(b.app)} <small>(<a class="term-link" href="/uitleg.html#fabrikant-app" title="Wat kan de app van de fabrikant? Lees de uitleg">wat kan zo'n app?</a>)</small>` : "")}
+    ${specRij("Slijtage per kWh", Kaart.perOpgeslagenKwhTekst(b) ? `${esc(Kaart.perOpgeslagenKwhTekst(b).replace(" slijtage per kWh", ""))} <small>(wat de batterij zelf kost voor elke kWh die je erin opslaat; ${eur(Prijs.vergelijkPrijs(bestePrijs(b)))} gedeeld door ${Number(b.cycli).toLocaleString("nl-NL")} cycli maal ${nl(b.capaciteit_kwh)} kWh, <a class="term-link" href="/woordenlijst.html#slijtage" title="Wat betekent slijtage per kWh? Lees de uitleg">uitleg</a>)</small>` : null)}
+    ${specRij("Rendement heen en terug", Kaart.rendementHtml(b) || `geen opgave gevonden <small>(<a class="term-link" href="/woordenlijst.html#rendement" title="Wat is het rendement van een thuisbatterij? Lees de uitleg">wat betekent dat?</a>)</small>`)}
+    ${specRij("App", b.app ? `${esc(b.app)} <small>(<a class="term-link" href="/woordenlijst.html#fabrikant-app" title="Wat kan de app van de fabrikant? Lees de uitleg">wat kan zo'n app?</a>)</small>` : "")}
   </table>
   </div>
-  <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/uitleg.html#woordenlijst">woordenlijst</a>.</p>
+  <p class="datum-stempel">Onbekende term (zoals kWh of hybride)? Alle woorden staan uitgelegd in de <a href="/woordenlijst.html">woordenlijst</a>.</p>
   ${meldFoutHtml(b)}
 
   ${matenTabelHtml(b)}
@@ -850,7 +850,7 @@ ${NAV_HTML}
   </ul>
 
   <h2>Noodstroom en zelfvoorzienendheid</h2>
-  <p><b><a class="term-link" href="/uitleg.html#noodstroom" title="Wat is noodstroom? Lees de uitleg">Noodstroom</a> bij stroomuitval:</b> ${nood.status === "ja" ? "Ja. " : nood.status === "nee" ? "Nee. " : nood.status === "onbekend" ? "Onbekend. " : ""}${esc(b.noodstroom_uitleg || nood.tekst)}</p>
+  <p><b><a class="term-link" href="/woordenlijst.html#noodstroom" title="Wat is noodstroom? Lees de uitleg">Noodstroom</a> bij stroomuitval:</b> ${nood.status === "ja" ? "Ja. " : nood.status === "nee" ? "Nee. " : nood.status === "onbekend" ? "Onbekend. " : ""}${esc(b.noodstroom_uitleg || nood.tekst)}</p>
   <!-- Deze alinea stond op alle 42 productpagina's en droeg geen enkel getal.
        Erger: de staart ervan ("veel plug-in batterijen vallen dan juist uit")
        werd door de eigen gegevens niet gedragen. Van de 23 batterijen die je
@@ -877,8 +877,12 @@ ${NAV_HTML}
     const links = [
       GEMAAKT.has(merkPad) && `<a href="/${merkPad}">alle ${esc(b.merk)}-modellen</a>`,
       ...faseP.map((a) => `<a href="/${a.pad}">alle batterijen voor ${a.naam}</a>`),
+      b.installatie === "zelf" ? `<a href="/${STEKKER_BESTAND}">alle batterijen met stekker</a>` : `<a href="/${VAST_BESTAND}">alle batterijen met installateur</a>`,
+      homey.status === "ja" && `<a href="/beste-thuisbatterij-homey.html">de beste batterijen voor Homey</a>`,
+      ha.status === "ja" && `<a href="/beste-thuisbatterij-home-assistant.html">de beste batterijen voor Home Assistant</a>`,
+      dyn.status === "ja" && `<a href="/${ZONDER_PV_BESTAND}">wat batterijen zonder zonnepanelen opleveren</a>`,
     ].filter(Boolean);
-    return links.length ? `<p>Bekijk ook ${opsomming(links)}, naast elkaar in één tabel.</p>\n\n  ` : "";
+    return links.length ? `<p>Bekijk ook ${opsomming(links)}.</p>\n\n  ` : "";
   })()}<p>Twijfel je of deze batterij bij je past? Doe de <a href="/advies.html">keuzehulp</a> voor een maatadvies, of <a href="/">vergelijk alle thuisbatterijen</a> op prijs, capaciteit en aansluitgemak.</p>
 
   ${b.product_url ? `<p>Meer informatie staat op de <a href="${esc(b.product_url)}" target="_blank" rel="noopener">${esc(Kaart.productpaginaTekst(b))}</a>.</p>` : ""}
@@ -1017,7 +1021,7 @@ ${NAV_HTML}
   <h1>Beste thuisbatterij voor ${esc(cfg.naam)} (${JAAR})</h1>
   <p class="datum-stempel">Dagelijks automatisch bijgewerkt · laatst gecontroleerd op ${datumNL(data.laatst_bijgewerkt || VANDAAG)}</p>
   <p>${esc(cfg.intro)} ${esc(cfg.telling({ alle: data.batterijen.length, ja: ja.length, deels: deels.length, nee: nee.length, neeEcht: nee.filter((b) => driewaardig(b[cfg.veld]).status === "nee").length, onbekend: nee.filter((b) => driewaardig(b[cfg.veld]).status === "onbekend").length }))}</p>
-  <p>Hieronder zie je alle ${data.batterijen.length} thuisbatterijen uit mijn vergelijker, ingedeeld naar ${esc(cfg.naam)}-ondersteuning. De prijzen worden dagelijks automatisch gecontroleerd bij de winkels. De <a href="/uitleg.html#koppel-score">Koppel-score</a> (0 tot 6 punten) telt daarnaast ook de ondersteuning voor ${cfg.veld === "homey" ? "Home Assistant" : "Homey"} en een dynamisch energiecontract mee.</p>
+  <p>Hieronder zie je alle ${data.batterijen.length} thuisbatterijen uit mijn vergelijker, ingedeeld naar ${esc(cfg.naam)}-ondersteuning. De prijzen worden dagelijks automatisch gecontroleerd bij de winkels. De <a href="/woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten) telt daarnaast ook de ondersteuning voor ${cfg.veld === "homey" ? "Home Assistant" : "Homey"} en een dynamisch energiecontract mee.</p>
 
   <h2>${Iconen.svg("ja")} Volledige ${esc(cfg.naam)}-ondersteuning (${ja.length})</h2>
   <p>Deze batterijen hebben een officiële ${esc(cfg.naam)}-koppeling van de fabrikant. Installeren, koppelen en klaar.</p>
@@ -1035,14 +1039,14 @@ ${NAV_HTML}
     <li><b>Wil je zekerheid?</b> Kies een batterij uit de eerste tabel, want officiële ondersteuning blijft werken na updates en de fabrikant helpt bij problemen.</li>
     <li><b>Ben je handig?</b> De tweede tabel biedt vaak meer batterij voor je geld; community-integraties werken meestal goed, maar zonder garantie.</li>
     <li><b>Twijfel je over de maat?</b> Doe de <a href="/advies.html">keuzehulp</a>: die rekent uit welke capaciteit bij je verbruik past.</li>
-    <li><b>Wat is ${esc(cfg.naam)} eigenlijk?</b> Lees de eenvoudige uitleg in mijn <a href="/uitleg.html#${cfg.anker}">woordenlijst</a>.</li>
+    <li><b>Wat is ${esc(cfg.naam)} eigenlijk?</b> Lees de eenvoudige uitleg in mijn <a href="/woordenlijst.html#${cfg.anker}">woordenlijst</a>.</li>
   </ul>
 
   <h2>Geen ${esc(cfg.naam)}? Er zijn meer manieren om slim aan te sturen</h2>
   <ul>
-    <li><b><a class="term-link" href="/uitleg.html#fabrikant-app">De app van de fabrikant</a>.</b> Elke batterij heeft een eigen app; veel apps kunnen zelf al slim laden op dynamische uurprijzen. Je hebt dus geen apart smart-home-systeem nodig om een batterij te gebruiken.</li>
-    <li><b><a class="term-link" href="/uitleg.html#leverancier-sturing">Aansturing door je energieleverancier</a>.</b> Leveranciers met dynamische contracten zoals Tibber, Frank Energie en Zonneplan kunnen bepaalde batterijen volledig automatisch aansturen, soms inclusief handel op de onbalansmarkt. Controleer vóór aanschaf of jouw batterij wordt ondersteund.</li>
-    <li><b><a class="term-link" href="/uitleg.html#matter">Matter</a>.</b> De universele smart-home-standaard van onder meer Apple, Google en Samsung ondersteunt <a href="https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/" target="_blank" rel="noopener">sinds versie 1.4</a> ook thuisbatterijen. In de praktijk kunnen nog maar weinig batterijen dit; de verwachting is dat dit de komende jaren groeit.</li>
+    <li><b><a class="term-link" href="/woordenlijst.html#fabrikant-app">De app van de fabrikant</a>.</b> Elke batterij heeft een eigen app; veel apps kunnen zelf al slim laden op dynamische uurprijzen. Je hebt dus geen apart smart-home-systeem nodig om een batterij te gebruiken.</li>
+    <li><b><a class="term-link" href="/woordenlijst.html#leverancier-sturing">Aansturing door je energieleverancier</a>.</b> Leveranciers met dynamische contracten zoals Tibber, Frank Energie en Zonneplan kunnen bepaalde batterijen volledig automatisch aansturen, soms inclusief handel op de onbalansmarkt. Controleer vóór aanschaf of jouw batterij wordt ondersteund.</li>
+    <li><b><a class="term-link" href="/woordenlijst.html#matter">Matter</a>.</b> De universele smart-home-standaard van onder meer Apple, Google en Samsung ondersteunt <a href="https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/" target="_blank" rel="noopener">sinds versie 1.4</a> ook thuisbatterijen. In de praktijk kunnen nog maar weinig batterijen dit; de verwachting is dat dit de komende jaren groeit.</li>
   </ul>
 
   <div class="noot">Prijzen en integraties veranderen regelmatig. Deze pagina wordt dagelijks automatisch bijgewerkt vanuit mijn <a href="/">vergelijker</a>; de prijs en specificaties op de website van de winkel zijn altijd leidend.</div>
@@ -1216,7 +1220,7 @@ ${NAV_HTML}
   <ul>
     <li><b>Begin bij de maat.</b> De <a href="/advies.html">keuzehulp</a> rekent uit hoeveel kWh bij jouw verbruik past. Te groot kopen kost geld dat je niet terugverdient.</li>
     <li><b>Reken het na.</b> De <a href="/rekenmodule.html">rekenmodule</a> laat zien wat een batterij per jaar oplevert bij een vast of een dynamisch contract, met of zonder zonnepanelen.</li>
-    <li><b>Let op de aansturing.</b> Wil je hem laten meebewegen met de uurprijzen, kijk dan naar de <a href="/uitleg.html#koppel-score">Koppel-score</a>: die telt Homey, Home Assistant en dynamisch contract mee.</li>
+    <li><b>Let op de aansturing.</b> Wil je hem laten meebewegen met de uurprijzen, kijk dan naar de <a href="/woordenlijst.html#koppel-score">Koppel-score</a>: die telt Homey, Home Assistant en dynamisch contract mee.</li>
     <li><b>Nieuw hier?</b> De <a href="/uitleg.html">uitleg</a> legt in gewone taal uit wat kWh, salderen en een dynamisch contract betekenen.</li>
   </ul>
 
@@ -1984,14 +1988,14 @@ ${zelfHybride.length ? `  <p>Ook deze ${zelfHybride.length} hybride batterijen s
     <li><b>Een dynamisch contract werkt twee kanten op.</b> Op een koude, windstille winteravond betaal je de hoge beursprijs voor wat de batterij niet dekt.</li>
     <li><b>Over geladen stroom betaal je energiebelasting.</b> In de som zit die in de laad- en de ontlaadprijs; het verlies van ${100 - S.rendement}% bij laden en ontladen betaal je dus ook.</li>
     <li><b>Een groter prijsverschil dan ${eur2(Rekenkern.SPREAD_GRENS)} per kWh, elke dag, is optimistisch.</b> Rekent een verkoper met meer, vraag dan waar dat getal vandaan komt.</li>
-    <li><b>De onbalansmarkt is een extraatje, geen basis.</b> Zie de <a href="/uitleg.html#day-ahead-en-onbalans">uitleg over day-ahead en onbalans</a>.</li>
+    <li><b>De onbalansmarkt is een extraatje, geen basis.</b> Zie de <a href="/thuisbatterij-slim-laden.html#day-ahead-en-onbalans">uitleg over day-ahead en onbalans</a>.</li>
   </ul>
 
   <h2>Verder lezen</h2>
   <ul>
     <li><a href="/${ZONDER_PV_BESTAND}">Thuisbatterij zonder zonnepanelen</a>: dezelfde som per model, als je geen panelen hebt.</li>
     <li><a href="/${CONTRACTEN_BESTAND}">Dynamische energiecontracten vergelijken</a>: vaste kosten, opslag en terugleververgoeding per leverancier.</li>
-    <li><a href="/uitleg.html#vast-of-dynamisch">Vast of dynamisch contract</a>: het verschil met grafiek.</li>
+    <li><a href="/thuisbatterij-slim-laden.html#vast-of-dynamisch">Vast of dynamisch contract</a>: het verschil met grafiek.</li>
     <li><a href="/rekenmodule.html">Rekenmodule</a>: reken met je eigen verbruik en contract.</li>
     <li><a href="/${WACHTEN_BESTAND}">Nu kopen of wachten?</a></li>
   </ul>
@@ -3073,9 +3077,12 @@ let CIJFERS = null;
   const goedkoopstePerKwh = perKwh.slice().sort((x, y) => x.p - y.p)[0];
   const verloop = JSON.parse(readFileSync(resolve(ROOT, "data/prijsverloop.json"), "utf8"));
   const beweging = Uitleg.prijsbeweging(verloop, { dagen: 30 });
-  const pad = resolve(ROOT, "uitleg.html");
-  const oud = salderingVolgensDatum(readFileSync(pad, "utf8"), VANDAAG, WISSELS_PER_PAGINA["uitleg.html"], "uitleg.html");
-  const woorden = Uitleg.begrippen(oud).length;
+  const leesUitleg = (bestand) => {
+    const html = readFileSync(resolve(ROOT, bestand), "utf8");
+    const wissels = WISSELS_PER_PAGINA[bestand];
+    return wissels ? salderingVolgensDatum(html, VANDAAG, wissels, bestand) : html;
+  };
+  const woorden = Uitleg.begrippen(leesUitleg("woordenlijst.html")).length;
 
   // De rekenhulp krijgt per model alleen wat hij nodig heeft.
   const rekenData = lijst.filter((b) => prijsVan(b) && b.capaciteit_kwh).map((b) => ({
@@ -3143,30 +3150,44 @@ let CIJFERS = null;
 
 
 
-  const titel = "Hoe werkt een thuisbatterij? Uitleg met actuele cijfers";
-  const beschrijving = `Hoe een thuisbatterij werkt, of je zonnepanelen nodig hebt en of je hem moet aanmelden. Met de cijfers van ${lijst.length} batterijen, elke dag bijgewerkt.`;
-  const uit = Uitleg.bouwMetEerlijkeDatum(oud, VANDAAG, (datum) => {
-    let h = oud;
-    h = Uitleg.vulCijfers(h, cijfers);
-    h = Uitleg.vervangBlok(h, "markt", Uitleg.marktBlok({
-      kop: "De thuisbatterij in cijfers", iso: datum, datumTekst: datumNL(datum), cijfers: marktCijfers,
-      voet: `Alle bedragen incl. btw, uit de dagelijkse prijscontrole. Elk cijfer heeft een eigen link.`,
-    }));
-    h = Uitleg.vervangBlok(h, "rekenhulp-data", `  <script type="application/json" id="rekenhulp-batterijen">${JSON.stringify(rekenData).replace(/</g, "\\u003c")}</script>`);
-    h = Uitleg.vervangBlok(h, "inhoud", Uitleg.inhoudsopgave(h, { zonder: ["markt-kop"] }));
-    h = Uitleg.zetBijgewerkt(h, datum, datumNL(datum));
-    h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(titel)}</title>`)
-      .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(beschrijving)}$2`)
-      .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(beschrijving)}$2`);
-    h = Uitleg.zetSchema(h, Uitleg.uitlegSchema(h, {
-      url: `${SITE}/uitleg.html`, titel, beschrijving, iso: datum,
-      uitgever: { naam: "Batterijmaatje", url: `${SITE}/` },
-    }));
-    return h;
-  });
-  writeFileSync(pad, uit.html, "utf8");
+  /* De uitleg was één pagina van ruim 6.000 woorden. Sinds december 2026 zijn
+     het er drie, met elk een eigen vraag. De verhuisde ankers staan in
+     uitleg.html, want oude links van buiten wijzen daar nog naartoe. */
+  const UITLEG_PAGINAS = [
+    { bestand: "uitleg.html", titel: "Hoe werkt een thuisbatterij? Uitleg met actuele cijfers",
+      beschrijving: `Hoe een thuisbatterij werkt, of je zonnepanelen nodig hebt en of je hem moet aanmelden. Met de cijfers van ${lijst.length} batterijen, elke dag bijgewerkt.`,
+      blokken: (h, datum) => {
+        h = Uitleg.vervangBlok(h, "markt", Uitleg.marktBlok({
+          kop: "De thuisbatterij in cijfers", iso: datum, datumTekst: datumNL(datum), cijfers: marktCijfers,
+          voet: `Alle bedragen incl. btw, uit de dagelijkse prijscontrole. Elk cijfer heeft een eigen link.`,
+        }));
+        h = Uitleg.vervangBlok(h, "rekenhulp-data", `  <script type="application/json" id="rekenhulp-batterijen">${JSON.stringify(rekenData).replace(/</g, "\\u003c")}</script>`);
+        return Uitleg.zetVerhuisd(h, Uitleg.verhuisdeAnkers(h, { "thuisbatterij-slim-laden.html": leesUitleg("thuisbatterij-slim-laden.html"), "woordenlijst.html": leesUitleg("woordenlijst.html") }));
+      } },
+    { bestand: "thuisbatterij-slim-laden.html", titel: "Slim laden met een thuisbatterij: zo werkt het",
+      beschrijving: "Hoe een thuisbatterij laadt op goedkope uren met een dynamisch contract, met een voorbeelddag, de onbalansmarkt en de nettarieven vanaf 2029." },
+    { bestand: "woordenlijst.html", titel: `Woordenlijst thuisbatterij: ${woorden} begrippen uitgelegd`, zonderInhoud: true,
+      beschrijving: `Van kWh en P1-meter tot salderen en LFP. ${woorden} woorden uit folders en offertes voor thuisbatterijen, uitgelegd in gewone taal.` },
+  ];
+  for (const p of UITLEG_PAGINAS) {
+    const oud = leesUitleg(p.bestand);
+    const uit = Uitleg.bouwMetEerlijkeDatum(oud, VANDAAG, (datum) => {
+      let h = Uitleg.vulCijfers(oud, cijfers, p.bestand);
+      if (p.blokken) h = p.blokken(h, datum);
+      if (!p.zonderInhoud) h = Uitleg.vervangBlok(h, "inhoud", Uitleg.inhoudsopgave(h, { zonder: ["markt-kop", "verder"] }));
+      h = Uitleg.zetBijgewerkt(h, datum, datumNL(datum));
+      h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.titel)}</title>`)
+        .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(p.beschrijving)}$2`)
+        .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(p.beschrijving)}$2`);
+      return Uitleg.zetSchema(h, Uitleg.uitlegSchema(h, {
+        url: `${SITE}/${p.bestand}`, titel: p.titel, beschrijving: p.beschrijving, iso: datum,
+        uitgever: { naam: "Batterijmaatje", url: `${SITE}/` },
+      }));
+    });
+    writeFileSync(resolve(ROOT, p.bestand), uit.html, "utf8");
+    console.log(`${p.bestand}: ${uit.veranderd ? "bijgewerkt" : "ongewijzigd sinds"} ${uit.iso}`);
+  }
   CIJFERS = cijfers;
-  console.log(`uitleg.html: ${marktCijfers.length} marktcijfers, ${woorden} begrippen, ${uit.veranderd ? "bijgewerkt" : "ongewijzigd sinds"} ${uit.iso}`);
 }
 
 /* De met de hand geschreven pagina's met aantallen erin. Die tellen de
@@ -3185,6 +3206,8 @@ for (const bestand of ["index.html", "over-ons.html", "regelgeving.html", "salde
 const vast = [
   { loc: `${SITE}/`, freq: "daily", prio: "1.0" },
   { loc: `${SITE}/uitleg.html`, freq: "monthly", prio: "0.8" },
+  { loc: `${SITE}/thuisbatterij-slim-laden.html`, freq: "monthly", prio: "0.8" },
+  { loc: `${SITE}/woordenlijst.html`, freq: "monthly", prio: "0.7" },
   { loc: `${SITE}/advies.html`, freq: "weekly", prio: "0.9" },
   { loc: `${SITE}/rekenmodule.html`, freq: "weekly", prio: "0.8" },
   { loc: `${SITE}/saldering-stopt.html`, freq: "weekly", prio: "0.9" },

@@ -69,7 +69,7 @@
     return driewaardig(v);
   }
 
-  // Koppel-score: zelfde formule als de vergelijker (assets/app.js) en uitleg.html#koppel-score
+  // Koppel-score: zelfde formule als de vergelijker (assets/app.js) en woordenlijst.html#koppel-score
   function koppelScore(b) {
     const punt = (v) => { const s = driewaardig(v); return s === "ja" ? 2 : s === "deels" ? 1 : 0; };
     return punt(b.homey) + punt(b.home_assistant) + punt(b.dynamisch_contract);

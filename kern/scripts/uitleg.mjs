@@ -251,6 +251,29 @@ export function marktBlok({ kop, iso, datumTekst, cijfers, voet }) {
   </section>`;
 }
 
+/** Welke ankers staan er in de andere pagina's en niet (meer) in deze? */
+export function verhuisdeAnkers(html, andere) {
+  const ids = (h) => [...h.slice(h.indexOf("<main")).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const hier = new Set(ids(html));
+  const uit = {};
+  for (const [bestand, h] of Object.entries(andere)) for (const id of ids(h)) if (!hier.has(id)) uit[id] = bestand;
+  return uit;
+}
+
+/**
+ * Stuurt een oude link met een anker dat naar een andere pagina verhuisd is
+ * daarheen. Een server ziet het deel achter # niet, dus dit kan niet als
+ * gewone doorverwijzing. Het staat als eerste in de head, zodat de oude
+ * pagina niet eerst in beeld komt.
+ */
+export function zetVerhuisd(html, ankers) {
+  const perPagina = {};
+  for (const [id, bestand] of Object.entries(ankers)) (perPagina[bestand] ||= []).push(id);
+  const script = `<script data-verhuisd>(function(){var p=${JSON.stringify(perPagina)},h=location.hash.slice(1);if(h)for(var b in p)if(p[b].indexOf(h)>=0)location.replace(b+"#"+h)})()</script>`;
+  if (html.includes("<script data-verhuisd>")) return html.replace(/<script data-verhuisd>[\s\S]*?<\/script>/, () => script);
+  return html.replace(/(<meta charset="[^"]*">)/, (m) => `${m}\n  ${script}`);
+}
+
 /** Mediaan; bij een even aantal het hogere van de twee middelste, zoals elders op de sites. */
 export function mediaan(getallen) {
   const g = getallen.filter((n) => typeof n === "number" && Number.isFinite(n)).sort((a, b) => a - b);

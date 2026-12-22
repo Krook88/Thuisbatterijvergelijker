@@ -15,7 +15,7 @@ test("zoektermen die eerst niets opleverden", () => {
   assert.match(eerste("marstec"), /marstek/);
   assert.match(eerste("saldering"), /saldering-stopt|#salder/);
   const nood = Zoek.zoek(index, "noodstroom").map((i) => i.u);
-  assert.ok(nood.includes("uitleg.html#noodstroom") && nood.includes("?noodstroom=1#vergelijker"));
+  assert.ok(nood.includes("woordenlijst.html#noodstroom") && nood.includes("?noodstroom=1#vergelijker"));
   assert.equal(eerste("zonder zonnepanelen"), "thuisbatterij-zonder-zonnepanelen.html");
   for (const v of ["thuisaccu", "wat kost een thuisbatterij", "subsidie", "brandveiligheid", "home assistant", "powerwall"]) assert.ok(eerste(v), v);
 });
@@ -29,7 +29,7 @@ test("hele vragen en andere woorden leveren iets passends op", () => {
   assert.match(eerste("marstek vs sessy"), /^vergelijk\//);
   assert.match(eerste("veiligheid"), /#veilig/);
   // Eerst de uitleg van het woord, dan de batterijen die erop passen.
-  assert.deepEqual(Zoek.zoek(index, "driefase").slice(0, 2).map((i) => i.u), ["uitleg.html#fase", "aansluiting/3-fase.html"]);
+  assert.deepEqual(Zoek.zoek(index, "driefase").slice(0, 2).map((i) => i.u), ["woordenlijst.html#fase", "aansluiting/3-fase.html"]);
   assert.match(eerste("ha"), /[?]ha=1|home-assistant/);
   for (const v of ["goedkoopste", "garantie", "levensduur", "installatie", "warmtepomp", "marstek vs zendure"]) assert.ok(eerste(v), v);
 });

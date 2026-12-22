@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import * as U from "./uitleg.mjs";
 import { bouwMetEerlijkeDatum, vulCijfers, vervangBlok, korteAntwoorden, begrippen, uitlegSchema, inhoudsopgave, prijsbeweging, mediaan, faqVolgensTekst } from "./uitleg.mjs";
 
 test("cijfers worden ingevuld, een onbekende naam is een fout", () => {
@@ -83,4 +84,17 @@ test("de FAQ-markup volgt de zichtbare antwoorden", () => {
   assert.equal(nieuw.mainEntity[0].acceptedAnswer.text, "Van de 53 hier, zie dit.");
   assert.equal(nieuw.mainEntity[1].acceptedAnswer.text, "Blijft.");
   assert.equal(faqVolgensTekst(uit), uit, "een tweede keer verandert niets");
+});
+
+test("een anker dat verhuisde stuurt door, een anker dat bleef niet", () => {
+  const oud = '<head><meta charset="UTF-8"></head><main><h2 id="blijft">A</h2></main>';
+  const ankers = U.verhuisdeAnkers(oud, { "b.html": '<main><p id="blijft"></p><dt id="weg"></dt></main>' });
+  assert.deepEqual(ankers, { weg: "b.html" });
+  const een = U.zetVerhuisd(oud, ankers);
+  assert.equal(U.zetVerhuisd(een, ankers), een);
+  const code = een.match(/<script data-verhuisd>([\s\S]*?)<\/script>/)[1];
+  const naar = (hash) => { let doel = null; new Function("location", code)({ hash, replace: (u) => { doel = u; } }); return doel; };
+  assert.equal(naar("#weg"), "b.html#weg");
+  assert.equal(naar("#blijft"), null);
+  assert.equal(naar(""), null);
 });

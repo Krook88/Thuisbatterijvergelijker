@@ -176,7 +176,7 @@
 
   // Koppel-score: unieke Batterijmaatje-score voor slim aansturen (0 tot 6 punten).
   // Homey, Home Assistant en dynamisch contract tellen elk: ja = 2, deels = 1, nee = 0.
-  // De formule staat uitgelegd op uitleg.html#koppel-score en over-ons.html.
+  // De formule staat uitgelegd op woordenlijst.html#koppel-score en over-ons.html.
   function koppelScore(b) {
     const punt = (v) => { const s = driewaardig(v).status; return s === "ja" ? 2 : s === "deels" ? 1 : 0; };
     return punt(b.homey) + punt(b.home_assistant) + punt(b.dynamisch_contract);
@@ -234,7 +234,7 @@
       <ul class="uitsplitsing-lijst">
       ${regels}
       </ul>
-      <p class="uitsplitsing-voet">Twee punten per volledige ondersteuning, één per gedeeltelijke, nul als het niet kan. Meer over de weging staat bij <a href="/uitleg.html#koppel-score">de uitleg</a>.</p>
+      <p class="uitsplitsing-voet">Twee punten per volledige ondersteuning, één per gedeeltelijke, nul als het niet kan. Meer over de weging staat bij <a href="/woordenlijst.html#koppel-score">de uitleg</a>.</p>
     </div>`;
   }
 
@@ -673,14 +673,14 @@
         <div>
           <div class="merk">${merkHtml(b, o.merkLogos)}</div>
           <h3><a class="kop-link" href="batterij/${encodeURIComponent(b.id)}.html" title="Alle details van de ${escapeHtml(naamVan(b))}">${escapeHtml(b.model)}</a></h3>
-          <a class="term-link" href="uitleg.html#${escapeHtml(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst"><span class="type-badge type-${escapeHtml(b.type)}">${escapeHtml(typeLabel)}</span></a>
+          <a class="term-link" href="woordenlijst.html#${escapeHtml(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst"><span class="type-badge type-${escapeHtml(b.type)}">${escapeHtml(typeLabel)}</span></a>
         </div>
         ${korting ? '<span class="aanbieding-vlag">Aanbieding</span>' : ""}
       </div>
       ${fotoHtml(b)}
       <div class="kaart-specs">
-        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</span></div>
-        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#kw" title="Wat is vermogen (kW)? Lees de uitleg">Vermogen</a></span><span class="spec-waarde">${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" + Prijs.vermogenLabelHtml(b) : "Onbekend"}</span></div>
+        <div class="spec"><span class="spec-label"><a class="term-link" href="woordenlijst.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</span></div>
+        <div class="spec"><span class="spec-label"><a class="term-link" href="woordenlijst.html#kw" title="Wat is vermogen (kW)? Lees de uitleg">Vermogen</a></span><span class="spec-waarde">${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" + Prijs.vermogenLabelHtml(b) : "Onbekend"}</span></div>
         <div class="spec"><span class="spec-label">Installatie</span><span class="spec-waarde">${b.installatie === "zelf" ? "Zelf (stopcontact)" : "Installateur"}</span></div>
         <div class="spec"><span class="spec-label">Garantie</span><span class="spec-waarde">${b.garantie_jaar ? b.garantie_jaar + " jaar" : "Onbekend"}</span></div>
       </div>

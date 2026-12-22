@@ -83,7 +83,7 @@
         "name": "Is een thuisbatterij zinvol zonder zonnepanelen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Alleen in combinatie met een dynamisch energiecontract. De batterij laadt dan op goedkope uren ('s nachts of rond het middaguur) en dekt je verbruik op dure avonduren. Zonder zonnepanelen én zonder dynamisch contract valt er niets te verdienen en verdient een batterij zich vrijwel zeker niet terug. Reken je situatie door met de terugverdientijd-berekening. Zonnepanelen vergelijken doe je op mijn zustersite Zonnestroommaatje."
+          "text": "Alleen in combinatie met een dynamisch energiecontract. De batterij laadt dan op goedkope uren ('s nachts of rond het middaguur) en dekt je verbruik op dure avonduren. Zonder zonnepanelen én zonder dynamisch contract valt er niets te verdienen en verdient een batterij zich vrijwel zeker niet terug. Per model staat de opbrengst bij thuisbatterij zonder zonnepanelen. Reken je situatie door met de terugverdientijd-berekening. Zonnepanelen vergelijken doe je op mijn zustersite Zonnestroommaatje."
         }
       },
       {
@@ -131,19 +131,19 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222x" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222x" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222x">
-  <script src="assets/dagmaat.js?v=20261222x" defer></script>
-  <script src="assets/iconen.js?v=20261222x" defer></script>
-  <script src="assets/prijs.js?v=20261222x" defer></script>
-  <script src="assets/prijsgrafiek.js?v=20261222x" defer></script>
-  <script src="assets/kaart.js?v=20261222x" defer></script>
-  <script src="assets/vergelijktabel.js?v=20261222x" defer></script>
-  <script src="assets/dagscene.js?v=20261222x" defer></script>
-  <script src="assets/zoek.js?v=20261222x" defer></script>
-  <script src="assets/app.js?v=20261222x" defer></script>
-  <script src="assets/nav.js?v=20261222x" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222z" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222z" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222z">
+  <script src="assets/dagmaat.js?v=20261222z" defer></script>
+  <script src="assets/iconen.js?v=20261222z" defer></script>
+  <script src="assets/prijs.js?v=20261222z" defer></script>
+  <script src="assets/prijsgrafiek.js?v=20261222z" defer></script>
+  <script src="assets/kaart.js?v=20261222z" defer></script>
+  <script src="assets/vergelijktabel.js?v=20261222z" defer></script>
+  <script src="assets/dagscene.js?v=20261222z" defer></script>
+  <script src="assets/zoek.js?v=20261222z" defer></script>
+  <script src="assets/app.js?v=20261222z" defer></script>
+  <script src="assets/nav.js?v=20261222z" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script type="application/ld+json" data-lijst>
@@ -501,7 +501,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222x"></script>
+  <script defer src="/assets/teller.js?v=20261222z"></script>
 </head>
 <body>
 
@@ -726,7 +726,7 @@
            de lijst inmiddels de onderdelen met naam toont en gekleurde
            kenmerken. Elk voorbeeld hieronder is dezelfde opmaak als in de lijst,
            zodat wat je hier leest eruitziet als wat je daar ziet. -->
-      <div class="legenda-rij"><span><b>4</b><span class="regel-van">/6</span> Koppel-score</span><span>Punten voor Home Assistant, Homey en een dynamisch energiecontract: twee voor elk onderdeel dat volledig werkt, één als het via een omweg kan. <a href="uitleg.html#koppel-score">Hoe werkt dit?</a></span></div>
+      <div class="legenda-rij"><span><b>4</b><span class="regel-van">/6</span> Koppel-score</span><span>Punten voor Home Assistant, Homey en een dynamisch energiecontract: twee voor elk onderdeel dat volledig werkt, één als het via een omweg kan. <a href="woordenlijst.html#koppel-score">Hoe werkt dit?</a></span></div>
       <div class="legenda-rij"><span><span class="koppel-deel deel-2"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Home Assistant</span></span></span><span>Werkt volledig, officieel ondersteund.</span></div>
       <div class="legenda-rij"><span><span class="koppel-deel deel-1"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><span>Homey</span></span></span><span>Werkt via een omweg: een app, een community-integratie of extra hardware.</span></div>
       <div class="legenda-rij"><span><span class="koppel-deel deel-0"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Homey</span></span></span><span>Werkt niet.</span></div>
@@ -736,7 +736,7 @@
       <div class="legenda-rij"><span><span class="dagmaat"><span class="dagmaat-baan"><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-1"></span><span class="dagmaat-vak vak-0"></span></span></span><span class="dagmaat-label">dekt 83% van een dag</span></span><span>Hoeveel van een gemiddelde dag buiten de zonuren de batterij opvangt, bij het verbruik dat je hieronder invult.</span></div>
       <div class="legenda-rij"><span><small class="maat-bevestigd">bruikbaar</small></span><span>De capaciteit is nagekeken en is wat je er werkelijk uit haalt. Staat er <small class="maat-bruto">bruto</small>, dan is het de pakketmaat van de fabrikant en ligt het bruikbare deel lager. Zonder label houd ik de opgave van de fabrikant aan; die kan bruto zijn, en dat scheelt tot een vijfde in de prijs per kWh.</span></div>
       <div class="legenda-rij"><span><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg></span><span>Niet vastgesteld. In de kaartweergave staan dezelfde tekens in een vakje; tik erop voor de uitleg per product.</span></div>
-      <div class="legenda-rij"><span></span><span>Onbekende term? Bekijk de <a href="uitleg.html#woordenlijst">woordenlijst</a>.</span></div>
+      <div class="legenda-rij"><span></span><span>Onbekende term? Bekijk de <a href="woordenlijst.html">woordenlijst</a>.</span></div>
     </div>
   </details>
 
@@ -2655,14 +2655,14 @@
     <details class="lees-meer">
     <summary>Lees verder: de vier zaken waar je op let bij het vergelijken</summary>
     <ul>
-      <li><b>Type en installatie.</b> Een <b>plug-in thuisbatterij</b> (zoals Marstek, Sessy of de HomeWizard Plug-In Battery) sluit je zelf aan op het stopcontact en werkt met elk bestaand zonnepanelensysteem. Een <b>hybride of AC-gekoppeld systeem</b> (zoals Sigenergy, Tesla Powerwall of Victron) heeft meer vermogen en capaciteit, maar vraagt om een installateur.</li>
+      <li><b>Type en installatie.</b> Een <b>plug-in thuisbatterij</b> (zoals Marstek, Sessy of de HomeWizard Plug-In Battery) sluit je zelf aan op het stopcontact en werkt met elk bestaand zonnepanelensysteem; hier staan <a href="thuisbatterij-met-stekker.html">alle modellen met stekker</a>. Een <b>hybride of AC-gekoppeld systeem</b> (zoals Sigenergy, Tesla Powerwall of Victron) heeft meer vermogen en capaciteit, maar vraagt om een installateur. Ook daarvan is er <a href="thuisbatterij-met-installateur.html">een overzicht met prijzen</a>.</li>
       <li><b>Prijs per kWh opslag.</b> De kale prijs zegt weinig, want een batterij van 2.000 euro voor 2,7 kWh is per kWh duurder dan een batterij van 3.800 euro voor 10 kWh. Daarom toon ik naast de winkelprijs ook de <b>prijs per kWh</b> en een indicatie van de totaalprijs compleet gebruiksklaar, inclusief btw en installatie.</li>
-      <li><b>Slim aansturen.</b> Met een dynamisch energiecontract kan een slimme batterij goedkoop laden en duur ontladen. Ook koppeling met <b>Homey of Home Assistant</b> bepaalt hoeveel je uit je batterij haalt. Ik vat dit per model samen in de <a href="uitleg.html#koppel-score">Koppel-score</a> (0 tot 6 punten), met per batterij de uitleg wélke app of integratie er is. Zie ook mijn overzichten <a href="beste-thuisbatterij-home-assistant.html">beste thuisbatterij voor Home Assistant</a> en <a href="beste-thuisbatterij-homey.html">beste thuisbatterij voor Homey</a>.</li>
+      <li><b>Slim aansturen.</b> Met een dynamisch energiecontract kan een slimme batterij goedkoop laden en duur ontladen. Ook koppeling met <b>Homey of Home Assistant</b> bepaalt hoeveel je uit je batterij haalt. Ik vat dit per model samen in de <a href="woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten), met per batterij de uitleg wélke app of integratie er is. Zie ook mijn overzichten <a href="beste-thuisbatterij-home-assistant.html">beste thuisbatterij voor Home Assistant</a> en <a href="beste-thuisbatterij-homey.html">beste thuisbatterij voor Homey</a>.</li>
       <li><b>Terugverdientijd.</b> Onderzoeken komen uit op 4 tot 22 jaar, afhankelijk van je situatie. <a href="https://ce.nl/publicaties/proefopstellingen-thuisbatterijen-vereniging-eigen-huis/" target="_blank" rel="noopener">CE Delft</a> kwam voor Vereniging Eigen Huis op 6,5 tot 22 jaar, <a href="https://www.berenschot.nl/media/3bvn1v3s/berenschotrapport_74239_een-gebalanceerd-verhaal-over-thuisbatterijen.pdf" target="_blank" rel="noopener">Berenschot</a> in opdracht van Zonneplan op 4 tot 12 jaar. Reken het voor jouw huishouden door met mijn gratis <a href="rekenmodule.html">terugverdientijd-berekening</a>.</li>
     </ul>
     </details>
     <p>De prijzen en aanbiedingen in mijn vergelijker worden <b>dagelijks automatisch gecontroleerd</b> bij de winkels. Weet je nog niet welke maat of welk type bij je past? Begin dan met de <a href="advies.html">keuzehulp</a>: die adviseert in een paar vragen de juiste accugrootte en de best passende modellen. Twijfel je nog wat een batterij voor jou kan betekenen? Lees dan <a href="uitleg.html#wat-kun-je-ermee">wat je er allemaal mee kunt</a> en <a href="uitleg.html#waar-op-letten">waar je op moet letten vóór je koopt</a>.</p>
-    <p>Zelf stuur ik thuis zes slimme stekkers aan met Home Assistant, op een dynamisch contract. Vandaar de nadruk op aansturen. Heb je geen slim huis, dan maakt de <a href="uitleg.html#koppel-score">Koppel-score</a> weinig uit, want elke batterij werkt ook met zijn eigen app. Thuisaccu, stekkerbatterij en energieopslag thuis zijn andere namen voor hetzelfde apparaat; de <a href="uitleg.html#thuisaccu">woordenlijst</a> zet ze naast elkaar.</p>
+    <p>Zelf stuur ik thuis zes slimme stekkers aan met Home Assistant, op een dynamisch contract. Vandaar de nadruk op aansturen. Heb je geen slim huis, dan maakt de <a href="woordenlijst.html#koppel-score">Koppel-score</a> weinig uit, want elke batterij werkt ook met zijn eigen app. Thuisaccu, stekkerbatterij en energieopslag thuis zijn andere namen voor hetzelfde apparaat; de <a href="woordenlijst.html#thuisaccu">woordenlijst</a> zet ze naast elkaar.</p>
     <p>Heb je een slimme meter, <a href="meterdata.html">reken dan met je eigen meterdata</a>. Je kunt ook <a href="dynamisch-energiecontract-vergelijken.html">dynamische energiecontracten vergelijken</a>.</p>
   </section>
 
@@ -2691,7 +2691,7 @@
 
     <details class="faq-item">
       <summary>Is een thuisbatterij zinvol zonder zonnepanelen?</summary>
-      <p>Alleen in combinatie met een dynamisch energiecontract. De batterij laadt dan op goedkope uren ('s nachts of rond het middaguur) en dekt je verbruik op dure avonduren. Zonder zonnepanelen én zonder dynamisch contract valt er niets te verdienen en verdient een batterij zich vrijwel zeker niet terug. Reken je situatie door met de <a href="rekenmodule.html">terugverdientijd-berekening</a>. Zonnepanelen vergelijken doe je op mijn zustersite <a href="https://zonnestroommaatje.nl/" target="_blank" rel="noopener">Zonnestroommaatje</a>.</p>
+      <p>Alleen in combinatie met een dynamisch energiecontract. De batterij laadt dan op goedkope uren ('s nachts of rond het middaguur) en dekt je verbruik op dure avonduren. Zonder zonnepanelen én zonder dynamisch contract valt er niets te verdienen en verdient een batterij zich vrijwel zeker niet terug. Per model staat de opbrengst bij <a href="thuisbatterij-zonder-zonnepanelen.html">thuisbatterij zonder zonnepanelen</a>. Reken je situatie door met de <a href="rekenmodule.html">terugverdientijd-berekening</a>. Zonnepanelen vergelijken doe je op mijn zustersite <a href="https://zonnestroommaatje.nl/" target="_blank" rel="noopener">Zonnestroommaatje</a>.</p>
     </details>
 
     <details class="faq-item">
@@ -2711,12 +2711,12 @@
 
     <details class="faq-item">
       <summary>Werkt een thuisbatterij met Homey of Home Assistant?</summary>
-      <p>Dat verschilt per merk. Bij elke batterij toon ik of er een officiële Homey-app of Home Assistant-integratie bestaat, of dat koppeling via een omweg mogelijk is (bijvoorbeeld via Modbus of een community-integratie). Beweeg over de badge voor details, of bekijk de complete overzichten: <a href="beste-thuisbatterij-home-assistant.html">beste thuisbatterij voor Home Assistant</a> en <a href="beste-thuisbatterij-homey.html">beste thuisbatterij voor Homey</a>. Geen smart home? Elke batterij heeft ook een eigen <a href="uitleg.html#fabrikant-app">fabrikant-app</a>, en energieleveranciers zoals Tibber, Frank Energie en Zonneplan kunnen <a href="uitleg.html#leverancier-sturing">bepaalde batterijen automatisch aansturen</a>.</p>
+      <p>Dat verschilt per merk. Bij elke batterij toon ik of er een officiële Homey-app of Home Assistant-integratie bestaat, of dat koppeling via een omweg mogelijk is (bijvoorbeeld via Modbus of een community-integratie). Beweeg over de badge voor details, of bekijk de complete overzichten: <a href="beste-thuisbatterij-home-assistant.html">beste thuisbatterij voor Home Assistant</a> en <a href="beste-thuisbatterij-homey.html">beste thuisbatterij voor Homey</a>. Geen smart home? Elke batterij heeft ook een eigen <a href="woordenlijst.html#fabrikant-app">fabrikant-app</a>, en energieleveranciers zoals Tibber, Frank Energie en Zonneplan kunnen <a href="woordenlijst.html#leverancier-sturing">bepaalde batterijen automatisch aansturen</a>.</p>
     </details>
 
     <details class="faq-item">
       <summary>Wat is de Koppel-score?</summary>
-      <p>De Koppel-score is mijn eigen, transparante score van 0 tot 6 punten voor hoe goed een thuisbatterij slim aan te sturen is. Drie dingen tellen mee: werkt hij met <b>Homey</b>, met <b>Home Assistant</b> en met een <b>dynamisch energiecontract</b>? Volledige ondersteuning is 2 punten, gedeeltelijke (via een app, integratie of extra hardware) 1 punt, geen 0. De score is puur op feiten gebaseerd; fabrikanten kunnen hem niet kopen of beïnvloeden. <a href="uitleg.html#koppel-score">Lees de volledige uitleg</a>.</p>
+      <p>De Koppel-score is mijn eigen, transparante score van 0 tot 6 punten voor hoe goed een thuisbatterij slim aan te sturen is. Drie dingen tellen mee: werkt hij met <b>Homey</b>, met <b>Home Assistant</b> en met een <b>dynamisch energiecontract</b>? Volledige ondersteuning is 2 punten, gedeeltelijke (via een app, integratie of extra hardware) 1 punt, geen 0. De score is puur op feiten gebaseerd; fabrikanten kunnen hem niet kopen of beïnvloeden. <a href="woordenlijst.html#koppel-score">Lees de volledige uitleg</a>.</p>
     </details>
 
     <details class="faq-item">
