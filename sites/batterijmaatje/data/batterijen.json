@@ -201,7 +201,7 @@
       "fase": "1-fase",
       "richtprijs_eur": 3550,
       "prijs_omvat": "incl. btw, excl. eventuele installatiehulp",
-      "prijs_datum": "2026-07-13",
+      "prijs_datum": "2026-12-22",
       "prijs_bron": "Sessy",
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hij hangt aan de muur en gaat in een geaard stopcontact, op een groep zonder andere grote verbruikers; het hogere vermogen stel je volgens de installatiehandleiding pas in als hij op een eigen groep zit; een P1-dongle op je slimme meter doet de meting. Je bestaande zonnepanelen blijven zoals ze zijn. Wordt het je te krap, dan kun je meerdere Sessy's combineren, ook verdeeld over 3 fasen.",
@@ -220,6 +220,15 @@
           "prijs_eur": 3550,
           "url": "https://www.sessy.nl/sessy-5-kwh/",
           "datum": "2026-07-13"
+        },
+        {
+          "winkel": "Frank Energie (met slimme sturing)",
+          "btw_inbegrepen": false,
+          "prijs_eur": 2933,
+          "url": "https://www.frankenergie.nl/nl/thuisbatterij/sessy/5-kwh-sessy-omvormer-zit-ingebouwd-1-fase",
+          "datum": "2026-12-22",
+          "prijs_route": "bij variant",
+          "prijs_variant": "5 kWh Sessy thuisbatterij met 2,2 kW omvormer (1-fase of 3-fase) Vanaf"
         }
       ],
       "totaalprijs_van_eur": 3550,
@@ -252,10 +261,7 @@
       "afbeelding": "assets/producten/sessy-5kwh.webp",
       "afbeelding_bron": "foto: Sessy",
       "afbeelding_herkomst": "https://www.sessy.nl/wp-content/uploads/2026/02/5kwh-iso.186-scaled.png",
-      "afbeelding_via": "https://www.sessy.nl/sessy-5-kwh/",
-      "prijs_controle": "handmatig",
-      "prijs_controle_reden": "Sessy toont op de productpagina geen prijs meer (nagekeken op 8 oktober 2026); het bedrag is de prijs die er in juli 2026 stond.",
-      "prijs_uit_offerte": true
+      "afbeelding_via": "https://www.sessy.nl/sessy-5-kwh/"
     },
     {
       "id": "homewizard-plug-in-battery",
@@ -572,16 +578,14 @@
       "merk": "Zonneplan",
       "model": "Nexus (10 kWh)",
       "capaciteit_kwh": 10,
-      "uitbreidbaar_tot_kwh": 30,
-      "vermogen_kw": 10,
+      "uitbreidbaar_tot_kwh": 35,
+      "vermogen_kw": 4.4,
       "type": "ac-gekoppeld",
-      "fase": "3-fase",
-      "richtprijs_eur": 5990,
-      "prijs_omvat": "vanaf-prijs incl. installatie door Zonneplan",
-      "prijs_controle": "handmatig",
-      "prijs_controle_reden": "vanaf-prijs uit een offerte van Zonneplan; er staat geen vast bedrag op een pagina",
-      "prijs_datum": "2026-07-13",
-      "prijs_bron": "Zonneplan (offerte)",
+      "fase": "1-fase",
+      "richtprijs_eur": 4690,
+      "prijs_omvat": "excl. btw, incl. installatie door Zonneplan",
+      "prijs_datum": "2026-12-22",
+      "prijs_bron": "Zonneplan",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "AC-gekoppeld in de meterkast, dus je huidige panelen en omvormer blijven zoals ze zijn. De aansturing loopt volledig via het Zonneplan Powerplay-platform, met een eigen 4G-verbinding.",
       "koppeling_gemak": 3,
@@ -589,24 +593,27 @@
       "home_assistant": "Alleen monitoring via community-integratie 'Zonneplan ONE' (HACS); de batterij is niet extern aanstuurbaar",
       "dynamisch_contract": "Ja, maar uitsluitend met een dynamisch contract van Zonneplan zelf (Powerplay handelt op day-ahead en onbalansmarkt)",
       "app": "Zonneplan app",
-      "garantie_jaar": 7,
+      "garantie_jaar": 10,
       "cycli": 6000,
       "rendement_pct": 90,
       "rendement_soort": "ac",
       "rendement_bron": "Zonneplan noemt \"tot 90%\", een bovengrens",
-      "opmerkingen": "Er zijn ook uitvoeringen van 15, 20 en 30 kWh. De prijsopgaven lopen uiteen; reken vanaf circa 5.990 euro voor 10 kWh, en met btw-teruggave kan dat netto lager uitpakken. Het addertje zit in je vrijheid: voor het slimme handelen zit je vast aan Zonneplan als energieleverancier. Garantie: 7 jaar op het product, 10 jaar service.",
-      "product_url": "https://www.zonneplan.nl/thuisbatterij",
+      "opmerkingen": "Er zijn ook uitvoeringen van 15, 20, 25, 30 en 35 kWh. De 10 kWh kost bij Zonneplan 4.690 euro na teruggave van de btw, dus 5.675 euro met btw, inclusief installatie. Het addertje zit in je vrijheid: voor het slimme handelen zit je vast aan Zonneplan als energieleverancier. Garantie: 10 jaar of 6.000 cycli op het product, 10 jaar service.",
+      "product_url": "https://www.zonneplan.nl/thuisbatterij/10-kwh-thuisbatterij",
       "aanbiedingen": [
         {
-          "winkel": "Zonneplan (alleen direct, met offerte)",
-          "prijs_eur": 5990,
-          "url": "https://www.zonneplan.nl/thuisbatterij",
-          "datum": "2026-07-13"
+          "winkel": "Zonneplan (incl. installatie)",
+          "btw_inbegrepen": false,
+          "prijs_eur": 4690,
+          "url": "https://www.zonneplan.nl/thuisbatterij/10-kwh-thuisbatterij",
+          "datum": "2026-12-22",
+          "prijs_route": "bij variant",
+          "prijs_variant": "thuisbatterij van 10 kWh kost bij Zonneplan"
         }
       ],
-      "totaalprijs_van_eur": 5990,
+      "totaalprijs_van_eur": 5675,
       "totaalprijs_tot_eur": null,
-      "totaalprijs_toelichting": "vanaf-prijs incl. installatie door Zonneplan",
+      "totaalprijs_toelichting": "Zonneplan noemt 4.690 euro na teruggave van de btw, inclusief installatie; met btw is dat 5.675 euro",
       "noodstroom": "Optioneel noodstroom-stopcontact bij installatie (ca. 200 euro meerprijs): levert bij een storing tot 3.600 W; de rest van de woning blijft spanningsloos.",
       "noodstroom_uitleg": "Optioneel noodstroom-stopcontact bij installatie (ca. 200 euro meerprijs): levert bij een storing tot 3.600 W; de rest van de woning blijft spanningsloos.",
       "ip_klasse": "IP55",
@@ -624,7 +631,6 @@
         ],
         "toelichting": "Powerplay handelt op day-ahead en op de onbalansmarkt; je zit dan wel vast aan Zonneplan als leverancier."
       },
-      "prijs_uit_offerte": true,
       "maten": [
         {
           "kwh": 10,
@@ -639,10 +645,19 @@
           "opbouw": "20 kWh-uitvoering"
         },
         {
+          "kwh": 25,
+          "opbouw": "25 kWh-uitvoering"
+        },
+        {
           "kwh": 30,
           "opbouw": "30 kWh-uitvoering"
+        },
+        {
+          "kwh": 35,
+          "opbouw": "35 kWh-uitvoering"
         }
-      ]
+      ],
+      "richtprijs_btw_inbegrepen": false
     },
     {
       "id": "enphase-iq-battery-5p",
@@ -914,10 +929,10 @@
       "vermogen_kw": 10,
       "type": "hybride",
       "fase": "3-fase",
-      "richtprijs_eur": 9000,
-      "prijs_omvat": "excl. installatie (installatie ca. 1.000 tot 2.000 euro extra)",
-      "prijs_datum": "2026-07-13",
-      "prijs_bron": "AlphaESS",
+      "richtprijs_eur": 4945,
+      "prijs_omvat": "excl. btw, set van 7,7 kWh met omvormer, via Frank Energie; vraag of installatie erbij zit",
+      "prijs_datum": "2026-12-22",
+      "prijs_bron": "Frank Energie",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Een hybride omvormer met MPPT's: nieuwe of bestaande panelen kunnen er DC op, en een bestaand AC-systeem mag ernaast blijven draaien. Plaatsen doet een erkend installateur.",
       "koppeling_gemak": 2,
@@ -931,16 +946,19 @@
       "product_url": "https://www.alphaess.nl/pages/smile-g3-thuisbatterij",
       "aanbiedingen": [
         {
-          "winkel": "Frank Energie (sets incl. aansturing, 4.945 tot 14.895 euro excl. btw)",
-          "prijs_eur": 9000,
-          "url": "https://www.frankenergie.nl/nl/thuisbatterij/alphaess",
-          "datum": "2026-07-13",
-          "prijs_controle": "handmatig"
+          "winkel": "Frank Energie (met slimme sturing)",
+          "btw_inbegrepen": false,
+          "prijs_eur": 4945,
+          "url": "https://www.frankenergie.nl/nl/thuisbatterij/alphaess/7-6-kwh-alphaess-thuisbatterij-met-10-kw-omvormer-smile-g3-t10-3-fase",
+          "datum": "2026-12-22",
+          "omvat": "vanaf-prijs voor de set van 7,7 kWh",
+          "prijs_route": "bij variant",
+          "prijs_variant": "(SMILE G3-T10)(3-fase) Vanaf"
         }
       ],
-      "totaalprijs_van_eur": 10000,
-      "totaalprijs_tot_eur": 11000,
-      "totaalprijs_toelichting": "indicatie: richtprijs (Slimster) plus 1.000 tot 2.000 euro installatie",
+      "totaalprijs_van_eur": 6983,
+      "totaalprijs_tot_eur": 7983,
+      "totaalprijs_toelichting": "indicatie: vanaf-prijs van Frank Energie voor de set van 7,7 kWh (4.945 euro excl. btw, 5.983 incl. btw) plus 1.000 tot 2.000 euro installatie",
       "noodstroom": "Alleen met de optionele AlphaESS Backup Box (kritische groepen of noodstopcontact) of Backup Box Plus (hele woning); omschakeling binnen ca. 10 ms.",
       "noodstroom_uitleg": "Alleen met de optionele AlphaESS Backup Box (kritische groepen of noodstopcontact) of Backup Box Plus (hele woning); omschakeling binnen ca. 10 ms.",
       "ip_klasse": "onbekend",
@@ -960,9 +978,6 @@
         ],
         "toelichting": "Frank Energie stuurt AlphaESS-batterijen automatisch aan op day-ahead en onbalansmarkt."
       },
-      "prijs_controle": "handmatig",
-      "prijs_controle_reden": "AlphaESS toont geen prijs (nagekeken op 8 oktober 2026); het bedrag komt uit de sets van Frank Energie en blijft mensenwerk.",
-      "prijs_uit_offerte": true,
       "capaciteit_nominaal_kwh": 8.2,
       "maten": [
         {
@@ -995,7 +1010,8 @@
           "nominaal_kwh": 49.2,
           "opbouw": "6 modules"
         }
-      ]
+      ],
+      "richtprijs_btw_inbegrepen": false
     },
     {
       "id": "fox-ess-ep11",

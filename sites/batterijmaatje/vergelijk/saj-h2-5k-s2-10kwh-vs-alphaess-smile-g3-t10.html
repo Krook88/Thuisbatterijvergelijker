@@ -39,15 +39,15 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261223e" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261223e" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261223e">
+  <link rel="preload" href="/assets/maatlat.css?v=20261223f" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261223f" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261223f">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223e"></script>
-  <script defer src="/assets/zoek.js?v=20261223e"></script>
+  <script defer src="/assets/teller.js?v=20261223f"></script>
+  <script defer src="/assets/zoek.js?v=20261223f"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -124,9 +124,9 @@
       <th><a href="/batterij/alphaess-smile-g3-t10.html">AlphaESS SMILE G3 T10 (8,2 kWh)</a></th>
     </tr></thead>
     <tbody>
-      <tr><th>Beste prijs incl. btw</th><td>€ 4.566<br><small>bij richtprijs</small></td><td>€ 9.000<br><small>bij Frank Energie (sets incl. aansturing, 4.945 tot 14.895 euro excl. btw)</small></td></tr>
-      <tr><th>Compleet gebruiksklaar (indicatie)</th><td>op aanvraag</td><td>€ 10.000 tot € 11.000</td></tr>
-      <tr><th>Prijs per kWh opslag</th><td><b>€ 507</b></td><td>€ 1.154</td></tr>
+      <tr><th>Beste prijs incl. btw</th><td>€ 4.566<br><small>bij richtprijs</small></td><td>€ 5.983<br><small>bij Frank Energie (met slimme sturing) (omgerekend naar incl. btw)</small></td></tr>
+      <tr><th>Compleet gebruiksklaar (indicatie)</th><td>op aanvraag</td><td>€ 6.983 tot € 7.983</td></tr>
+      <tr><th>Prijs per kWh opslag</th><td><b>€ 507</b></td><td>€ 767</td></tr>
       <tr><th>Capaciteit</th><td>9 kWh <small class="maat-bevestigd" title="Dit is wat je er werkelijk uit haalt, niet de bruto pakketmaat">bruikbaar</small> <small>(tot 22,5)</small></td><td>7,8 kWh <small class="maat-bevestigd" title="Dit is wat je er werkelijk uit haalt, niet de bruto pakketmaat">bruikbaar</small> <small>(tot 46,8)</small></td></tr>
       <tr><th>Vermogen</th><td>5 kW</td><td><b>10 kW</b></td></tr>
       <tr><th>Type en installatie</th><td>Hybride omvormer<br><small>door installateur</small></td><td>Hybride omvormer<br><small>door installateur</small></td></tr>
@@ -146,7 +146,7 @@
 
   <h2>De belangrijkste verschillen</h2>
   <ul>
-    <li><b>De SAJ H2-5K-S2 All-in-One (10 kWh)</b> is per kWh opslag goedkoper (€ 507 tegenover € 1.154 per kWh), is beter slim aan te sturen (Koppel-score 4/6 tegenover 2/6), kan ook buiten worden geplaatst (IP65).</li>
+    <li><b>De SAJ H2-5K-S2 All-in-One (10 kWh)</b> is per kWh opslag goedkoper (€ 507 tegenover € 767 per kWh), is beter slim aan te sturen (Koppel-score 4/6 tegenover 2/6), kan ook buiten worden geplaatst (IP65).</li>
     <li><b>De AlphaESS SMILE G3 T10 (8,2 kWh)</b> levert meer vermogen (10 tegenover 5 kW).</li>
     
   </ul>
@@ -171,6 +171,6 @@
   </div>
 </footer>
 
-<script src="/assets/nav.js?v=20261223e" defer></script>
+<script src="/assets/nav.js?v=20261223f" defer></script>
 </body>
 </html>
