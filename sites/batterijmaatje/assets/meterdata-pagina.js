@@ -407,13 +407,11 @@
   // haalt ze er bij het openen meteen weer uit.
   function naarContracten(e) {
     if (!uren || !e.target.closest("#mdContracten")) return;
-    const s = M.samenvatting(uren);
+    const v = M.jaarcijfers(uren, opzet);
     try {
       sessionStorage.setItem("contractVerbruik", JSON.stringify({
-        afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
-        maanden: s.maandenVanHetJaar, verzonnen: bron === VERZONNEN,
-        uren: uren.map((u) => ({ uur: u.uur, afname: Math.round(u.afname * 1000) / 1000, terug: Math.round(u.terug * 1000) / 1000 })),
-        heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
+        ...v, verzonnen: bron === VERZONNEN,
+        uren: v.uren.map((u) => ({ uur: u.uur, afname: Math.round(u.afname * 1000) / 1000, terug: Math.round(u.terug * 1000) / 1000 })),
       }));
     } catch (fout) { /* geen opslag: de link werkt dan zonder je getallen */ }
   }
@@ -421,7 +419,7 @@
   async function start() {
     el("mdResultaat").addEventListener("click", naarContracten);
     el("mdBestand").addEventListener("change", bestandGekozen);
-    el("mdVoorbeeld").addEventListener("click", () => verwerk(M.voorbeeldCsv(2025), VERZONNEN));
+    el("mdVoorbeeld").addEventListener("click", () => verwerk(M.recentVoorbeeldCsv(Date.now()), VERZONNEN));
     el("mdKolomLijst").addEventListener("change", (e) => {
       const i = e.target.dataset && e.target.dataset.kolom;
       if (i === undefined || !opzet) return;

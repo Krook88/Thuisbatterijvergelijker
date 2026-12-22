@@ -229,7 +229,9 @@
         meting = uren;
         const d = (ms) => new Date(ms).toLocaleDateString("nl-NL", { month: "long", year: "numeric" });
         teken();
-        zin(`Doorgerekend met de echte uurprijzen van ${d(uren[0].uur)} tot en met ${d(uren[uren.length - 1].uur)}.`);
+        const eind = uren[uren.length - 1].uur;
+        zin(`Doorgerekend met de echte uurprijzen van ${d(uren[0].uur)} tot en met ${d(eind)}.` +
+          (Date.now() - eind > 90 * 24 * UUR ? " Met een nieuwere export krijg je een beter beeld van nu." : ""));
       }).catch(() => { if (mijn === beurt) zin("Je eigen verbruik is ingevuld. De uurprijzen konden niet geladen worden."); });
     };
     let beurt = 0;

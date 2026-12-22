@@ -7,8 +7,7 @@
    meer, dan stopt dit script en blijft het bestand zoals het was: SMARD liet
    in 2026 weten de licentie van juist deze prijzen te onderzoeken.
 
-   Eén keer per week is genoeg (niemand kiest een meterbestand van vanochtend)
-   en houdt de dagelijkse commits klein. --nu slaat die wachttijd over. */
+   Draait elke dag, zodat een meterbestand tot en met gisteren mee kan. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -52,10 +51,6 @@ async function main() {
   const oud = existsSync(BESTAND) ? JSON.parse(readFileSync(BESTAND, "utf8")) : null;
   const nu = Math.floor(Date.now() / 1000);
   const laatste = oud ? (oud.start + oud.prijzen.length) * UUR : EERSTE_DAG;
-  if (oud && nu - laatste < 6 * 86400 && !process.argv.includes("--nu")) {
-    console.log("Uurprijzen zijn nog geen week oud, niets te doen.");
-    return;
-  }
   // Een week overlap: een dag die toen ontbrak, kan er nu wel zijn.
   const nieuw = await haal(oud ? laatste - 7 * 86400 : EERSTE_DAG, nu);
   if (!nieuw.size) throw new Error("Geen prijzen ontvangen.");
