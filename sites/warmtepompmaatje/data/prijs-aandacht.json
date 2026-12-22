@@ -28,19 +28,13 @@
     "te controleren|remeha-elga-ace|123Klimaatshop": {
       "sinds": "2026-12-19",
       "soort": "te controleren",
-      "tekst": "remeha-elga-ace @ 123Klimaatshop: €2130 is 65% van de richtprijs (€3299) en is niet overgenomen - controleer of deze prijs hetzelfde dekt; klopt het verschil, zet dan \"omvat\" op deze aanbieding (https://www.123klimaatshop.nl/product/remeha-elga-ace-hybride-warmtepomp-40-kw/)",
+      "tekst": "remeha-elga-ace @ 123Klimaatshop: €2133 is 65% van de richtprijs (€3299) en is niet overgenomen - controleer of deze prijs hetzelfde dekt; klopt het verschil, zet dan \"omvat\" op deze aanbieding (https://www.123klimaatshop.nl/product/remeha-elga-ace-hybride-warmtepomp-40-kw/)",
       "bevestigd": true
     },
     "verouderd|daikin-altherma-3|KliMate": {
       "sinds": "2026-09-22",
       "soort": "verouderd",
       "tekst": "daikin-altherma-3 @ KliMate: €5414 (112 dagen)",
-      "bevestigd": true
-    },
-    "verouderd|toshiba-estia-r290|Intercool": {
-      "sinds": "2026-10-24",
-      "soort": "verouderd",
-      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (80 dagen)",
       "bevestigd": true
     },
     "verouderd|vaillant-arotherm-plus|richtprijs": {
@@ -53,12 +47,6 @@
       "sinds": "2026-09-02",
       "soort": "geweigerd",
       "tekst": "daikin-altherma-3 @ KliMate: HTTP 403",
-      "bevestigd": true
-    },
-    "zonder prijs|toshiba-estia-r290|Intercool": {
-      "sinds": "2026-10-04",
-      "soort": "zonder bedrag",
-      "tekst": "toshiba-estia-r290 @ Intercool: geen leesbaar bedrag",
       "bevestigd": true
     },
     "zonder prijs|weheat-blackbird|Weheat": {
