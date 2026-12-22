@@ -18,16 +18,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222j" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222j" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222j">
-  <script src="assets/prijs.js?v=20261222j" defer></script>
-  <script src="assets/oordeel.js?v=20261222j" defer></script>
-  <script src="assets/rekenkern.js?v=20261222j" defer></script>
-  <script src="assets/terugverdiengrafiek.js?v=20261222j" defer></script>
-  <script src="assets/meterdata.js?v=20261222j" defer></script>
-  <script src="assets/meterdata-pagina.js?v=20261222j" defer></script>
-  <script src="assets/nav.js?v=20261222j" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222l" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222l" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222l">
+  <script src="assets/prijs.js?v=20261222l" defer></script>
+  <script src="assets/oordeel.js?v=20261222l" defer></script>
+  <script src="assets/rekenkern.js?v=20261222l" defer></script>
+  <script src="assets/terugverdiengrafiek.js?v=20261222l" defer></script>
+  <script src="assets/meterdata.js?v=20261222l" defer></script>
+  <script src="assets/contracten.js?v=20261222l" defer></script>
+  <script src="assets/meterdata-pagina.js?v=20261222l" defer></script>
+  <script src="assets/nav.js?v=20261222l" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -89,7 +90,7 @@
   </style>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222j"></script>
+  <script defer src="/assets/teller.js?v=20261222l"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -179,15 +180,23 @@
 
       <h2>2. Je tarieven</h2>
       <div class="veld">
-        <label for="mdStroomprijs">Stroomprijs per kWh, incl. btw</label>
-        <input type="number" id="mdStroomprijs" value="0.30" min="0" step="0.01">
-      </div>
-      <div class="veld">
         <label for="mdContract">Contract vanaf 2027</label>
         <select id="mdContract">
           <option value="vast">Vast of variabel</option>
-          <option value="dynamisch">Dynamisch</option>
+          <option value="dynamisch">Dynamisch, met goedkope uren</option>
         </select>
+      </div>
+      <div id="mdDynamisch" hidden>
+        <div class="veld">
+          <label for="mdOpslag">Opslag van je leverancier per kWh</label>
+          <input type="number" id="mdOpslag" value="0.02" min="0" step="0.001">
+          <span class="hint">Ik reken met de echte beursprijs van elk uur in je bestand. De opslag <a href="dynamisch-energiecontract-vergelijken.html">verschilt per leverancier</a>, van € 0,015 tot € 0,022.</span>
+        </div>
+      </div>
+      <div id="mdVast">
+      <div class="veld">
+        <label for="mdStroomprijs">Stroomprijs per kWh, incl. btw</label>
+        <input type="number" id="mdStroomprijs" value="0.30" min="0" step="0.01">
       </div>
       <div class="veld-rij">
         <div class="veld">
@@ -200,6 +209,7 @@
         </div>
       </div>
       <div class="veld"><span class="hint">De standaard is wat leveranciers voor 2027 hebben aangekondigd. Op <a href="rekenmodule.html#leveranciers">de rekenmodule</a> staan ze per leverancier.</span></div>
+      </div>
     </form>
 
     <section class="reken-paneel md-resultaat" aria-labelledby="mdResultaatKop">
@@ -230,8 +240,13 @@
     </ul>
     <p>Herkent de pagina een kolom verkeerd? Open dan "Herkende kolommen" en zet hem goed.</p>
 
+    <h2 id="goedkope-uren">Hoe werkt het met goedkope uren?</h2>
+    <p>Kies je een dynamisch contract, dan maakt de batterij elke middag om 14 uur een plan tot en met morgen. Hij kent dan de uurprijzen, en schat je verbruik uit 6 eerdere dagen. Daarna draait hij uur voor uur op wat er echt gebeurde. Achteraf had het dus altijd beter gekund, net als bij een echte batterij.</p>
+    <p>Hij laadt bij als stroom goedkoop is, bewaart zonnestroom voor de dure uren en levert aan het net als dat meer opbrengt. Elke ontladen kWh moet minstens € 0,02 opleveren, anders blijft hij staan. Over stroom uit het net reken ik 21% btw en € 0,1065 energiebelasting per kWh, het tarief van 2027. Een model dat niet op uurprijzen stuurt, vangt alleen zonnestroom op.</p>
+    <p class="datum-stempel">Uurprijzen vanaf januari 2025, van <a href="https://www.smard.de/en/datennutzung" target="_blank" rel="noopener">Bundesnetzagentur | SMARD.de</a> via <a href="https://api.energy-charts.info/" target="_blank" rel="noopener">Energy-Charts</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+
     <h2 id="niet-mee">Wat er niet in zit</h2>
-    <p>Handel op uurprijzen met een dynamisch contract zit niet in deze doorrekening. Daarvoor zijn ook de uurprijzen van dezelfde periode nodig, en die staan niet in een meterexport. Met een dynamisch contract komt de echte opbrengst dus hoger uit dan hier. Het deel uit handel rekent <a href="rekenmodule.html">de rekenmodule</a> met een gemiddelde dag.</p>
+    <p>Bonussen en toeslagen voor teruglevering zitten er niet in, en ook geen handel op de <a href="uitleg.html#onbalansmarkt">onbalansmarkt</a>. Corrigeert je leverancier dubbele energiebelasting, dan verdient de batterij iets meer dan hier staat. Wat je per leverancier kwijt bent, zie je bij <a href="dynamisch-energiecontract-vergelijken.html">de energiecontracten</a>.</p>
     <p>Beslaat je bestand minder dan 12 maanden, dan reken ik de uitkomst om naar een jaar. Een bestand met alleen zomermaanden geeft dan een te gunstig beeld, een bestand met alleen winter een te somber. Binnen een uur kan de batterij hier laden en ontladen, wat bij wisselende bewolking iets te gunstig uitvalt.</p>
 
     <h2>Je gegevens</h2>

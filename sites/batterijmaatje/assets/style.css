@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222j");
-@import url("vergelijker.css?v=20261222j");
+@import url("maatlat.css?v=20261222l");
+@import url("vergelijker.css?v=20261222l");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2200,6 +2200,7 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
 .contract-meting { margin-top: var(--ruimte-14); }
 .contract-meting h2 { margin: 0; }
 .contract-meting .contract-velden { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); max-width: 42rem; }
+.contract-door { margin: 0; font-weight: 600; }
 .contract-uitkomst { margin: 0; font-size: var(--tekst-19); font-weight: 700; }
 .contract-vink { display: flex; align-items: center; gap: var(--ruimte-10); min-height: 44px; }
 .contract-vink input { width: 22px; height: 22px; }

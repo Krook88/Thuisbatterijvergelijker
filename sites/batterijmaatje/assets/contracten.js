@@ -227,6 +227,7 @@
         const uren = metPrijs(v.uren, prijzen);
         if (uren.length < MIN_UREN) return zin("Je eigen verbruik is ingevuld. Voor de periode in je bestand heb ik geen uurprijzen; die beginnen in januari 2025.");
         meting = uren;
+        verzonnen = !!v.verzonnen;
         const d = (ms) => new Date(ms).toLocaleDateString("nl-NL", { month: "long", year: "numeric" });
         teken();
         const eind = uren[uren.length - 1].uur;
@@ -235,6 +236,14 @@
       }).catch(() => { if (mijn === beurt) zin("Je eigen verbruik is ingevuld. De uurprijzen konden niet geladen worden."); });
     };
     let beurt = 0;
+    // Door naar de meterdata-check met dezelfde uren, binnen dit tabblad.
+    let verzonnen = false;
+    const naarBatterij = doc.getElementById("contractNaarBatterij");
+    if (naarBatterij) naarBatterij.addEventListener("click", () => {
+      try {
+        if (meting) sessionStorage.setItem("meterUren", JSON.stringify({ verzonnen, uren: meting.map((u) => ({ uur: u.uur, afname: u.afname, terug: u.terug })) }));
+      } catch (e) { /* dan kiest de bezoeker het bestand daar opnieuw */ }
+    });
     // Zelf een getal invullen of een voorbeeld kiezen: terug naar de schatting.
     const zelf = () => { beurt++; meting = null; melding.textContent = ""; teken(); };
     if (bestand && melding && self.Meterdata) {
@@ -269,5 +278,5 @@
     else koppel(document);
   }
 
-  return { AFNAME_STANDAARD, TERUG_STANDAARD, MAX_KWH, jaarkosten, rangschik, leesKwh, bedrag, tarief, opslagBij, verschil, zonOp, metPrijs, meterkosten, vasteKosten, ENERGIEBELASTING };
+  return { AFNAME_STANDAARD, TERUG_STANDAARD, MAX_KWH, jaarkosten, rangschik, leesKwh, bedrag, tarief, opslagBij, verschil, zonOp, metPrijs, meterkosten, vasteKosten, ENERGIEBELASTING, BTW };
 });

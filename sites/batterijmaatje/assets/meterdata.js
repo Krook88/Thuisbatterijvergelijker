@@ -444,10 +444,147 @@
     };
   }
 
+  /* ------------------------------------------------------------------
+     5. Dezelfde batterij, maar dan op uurprijzen
+
+     Elke middag om 14 uur zijn de prijzen tot en met morgen middernacht
+     bekend. Dan maakt de batterij een plan. Hij kent de prijzen, niet je
+     verbruik: daarvoor neemt hij het gemiddelde van hetzelfde uur op zes
+     eerdere dagen. Daarna draait hij uur voor uur op wat er echt gebeurde.
+     Zo komt hij niet uit op het bedrag dat alleen achteraf te halen was.
+
+     Het plan rekent terug vanaf het laatste bekende uur: wat is een kWh in de
+     batterij op dat moment nog waard? Per uur kiest hij uit niets doen, zon
+     opslaan, je verbruik dekken, die twee samen, vol laden uit het net of
+     vol leveren aan het net. Over stroom uit het net is energiebelasting
+     betaald en die komt bij terugleveren niet terug.
+
+     DREMPEL is wat een ontladen kWh minstens moet opleveren: voor een cent
+     winst slijt een echte sturing de batterij ook niet.
+     ------------------------------------------------------------------ */
+  const DREMPEL = 0.02;
+  const NIVEAUS = 10;
+
+  /* Uren met { uur, afname, terug, beurs } naar een rij zonder gaten, met de
+     koop- en verkoopprijs en de verwachting per uur erbij. Eén keer per
+     bestand, daarna voor elke batterij te gebruiken. */
+  function dagprijzen(uren, prijs) {
+    const u0 = Math.round(uren[0].uur / UUR);
+    const n = Math.round(uren[uren.length - 1].uur / UUR) - u0 + 1;
+    const rij = () => new Float64Array(n);
+    const d = { u0, n, bekend: new Uint8Array(n), klok: new Uint8Array(n), a: rij(), t: rij(), va: rij(), vt: rij(), koop: rij(), terug: rij() };
+    const perKlok = Array.from({ length: 24 }, () => [0, 0, 0]);
+    for (let i = 0; i < n; i++) d.klok[i] = new Date((u0 + i) * UUR).getHours();
+    for (const u of uren) {
+      const i = Math.round(u.uur / UUR) - u0;
+      d.bekend[i] = 1; d.a[i] = u.afname; d.t[i] = u.terug;
+      d.koop[i] = u.beurs * prijs.btw + prijs.opslag + prijs.belasting;
+      d.terug[i] = u.beurs;
+      const k = perKlok[d.klok[i]];
+      k[0] += u.afname; k[1] += u.terug; k[2]++;
+    }
+    for (let i = 0; i < n; i++) {
+      let a = 0, t = 0, m = 0;
+      // Vanaf eergisteren: gisteren is om 14 uur nog niet voor elk uur gemeten.
+      for (let k = 2; k <= 7; k++) {
+        const j = i - 24 * k;
+        if (j >= 0 && d.bekend[j]) { a += d.a[j]; t += d.t[j]; m++; }
+      }
+      if (!m) [a, t, m] = perKlok[d.klok[i]]; // de eerste twee dagen van het bestand
+      if (m) { d.va[i] = a / m; d.vt[i] = t / m; }
+    }
+    return d;
+  }
+
+  function simuleerUurprijzen(d, batterij, opties) {
+    const o = Object.assign({ standbyWatt: 10, handelt: true }, opties);
+    const cap = Math.max(0.01, batterij.bruikbaarKwh || 0);
+    const half = Math.sqrt(Math.min(1, Math.max(0.5, batterij.rendement || 0.9)));
+    const p = batterij.vermogenKw > 0 ? batterij.vermogenKw : 1e9;
+    const standby = o.standbyWatt / 1000;
+    const L = NIVEAUS, stap = cap / L;
+    const plan = new Float64Array(52 * (L + 1));
+
+    // Uitkomst van de laatst doorgerekende keuze: van de zon erin, uit het net
+    // erin, naar het huis, naar het net, en hoe vol hij dan is.
+    let zonIn = 0, netIn = 0, naarHuis = 0, naarNet = 0, na = 0;
+    const doe = (keuze, soc, a, t) => {
+      zonIn = netIn = naarHuis = naarNet = 0;
+      const ruimte = (cap - soc) / half;
+      if (keuze === 1 || keuze === 3) zonIn = Math.min(t, p, ruimte);
+      else if (keuze === 4) { const vol = Math.min(p, ruimte); zonIn = Math.min(t, vol); netIn = vol - zonIn; }
+      na = soc + (zonIn + netIn) * half;
+      if (keuze === 2 || keuze === 3) naarHuis = Math.min(a, p, na * half);
+      else if (keuze === 5) { const leeg = Math.min(p, na * half); naarHuis = Math.min(a, leeg); naarNet = leeg - naarHuis; }
+      na = Math.min(cap, Math.max(0, na - (naarHuis + naarNet) / half));
+    };
+    const kost = (i) => d.koop[i] * (netIn - naarHuis) + d.terug[i] * (zonIn - naarNet) + DREMPEL * (naarHuis + naarNet);
+    const waarde = (rij, soc) => {
+      const x = soc / stap, k = Math.min(L - 1, Math.floor(x));
+      return plan[rij * (L + 1) + k] * (1 - x + k) + plan[rij * (L + 1) + k + 1] * (x - k);
+    };
+    let planStart = 0;
+    const maakPlan = (i) => {
+      planStart = i;
+      let eind = i + 1, nachten = 2; // het tweede middernacht: morgen
+      while (eind < d.n && eind - i < 50) { if (d.klok[eind] === 0 && --nachten === 0) break; eind++; }
+      plan.fill(0, (eind - i) * (L + 1), (eind - i + 1) * (L + 1));
+      for (let j = eind - 1; j >= i; j--) {
+        const r = j - i;
+        for (let k = 0; k <= L; k++) {
+          let beste = waarde(r + 1, k * stap);
+          // Zonder zon zijn "zon opslaan" en "die twee samen" geen aparte keuzes.
+          if (d.bekend[j]) for (let keuze = 1; keuze <= 5; keuze++) {
+            if (d.vt[j] < 0.001 && (keuze === 1 || keuze === 3)) continue;
+            doe(keuze, k * stap, d.va[j], d.vt[j]);
+            const w = kost(j) + waarde(r + 1, na);
+            if (w < beste) beste = w;
+          }
+          plan[r * (L + 1) + k] = beste;
+        }
+      }
+    };
+
+    let soc = 0, euro = 0, geladen = 0, ontladen = 0, uitNet = 0, terugNet = 0, uren = 0, dagen = 0, vol = 0, dagMax = 0;
+    const perMaand = new Map();
+    for (let i = 0; i < d.n; i++) {
+      if (i && d.klok[i] === 0) { dagen++; if (dagMax >= cap * 0.98) vol++; dagMax = 0; }
+      if (o.handelt && (i === 0 || d.klok[i] === 14)) maakPlan(i);
+      if (!d.bekend[i]) continue;
+      let keuze = 3;
+      if (o.handelt) {
+        keuze = 0;
+        let beste = waarde(i - planStart + 1, soc);
+        for (let k = 1; k <= 5; k++) {
+          doe(k, soc, d.a[i], d.t[i]);
+          const w = kost(i) + waarde(i - planStart + 1, na);
+          if (w < beste - 1e-9) { beste = w; keuze = k; }
+        }
+      }
+      doe(keuze, soc, d.a[i], d.t[i]);
+      soc = na;
+      dagMax = Math.max(dagMax, soc);
+      const scheelt = -d.koop[i] * (netIn - naarHuis + standby) - d.terug[i] * (zonIn - naarNet);
+      euro += scheelt;
+      geladen += zonIn + netIn; ontladen += naarHuis + naarNet;
+      uitNet += netIn; terugNet += naarNet; uren++;
+      const dt = new Date((d.u0 + i) * UUR), sleutel = dt.getFullYear() * 12 + dt.getMonth();
+      let m = perMaand.get(sleutel);
+      if (!m) perMaand.set(sleutel, m = { jaar: dt.getFullYear(), maand: dt.getMonth(), euro: 0, ontladen: 0, geladen: 0, afname: 0, terug: 0, uren: 0 });
+      m.euro += scheelt; m.ontladen += naarHuis; m.geladen += zonIn;
+      m.afname += d.a[i]; m.terug += d.t[i]; m.uren++;
+    }
+    return {
+      euro, geladen, ontladen, uitNet, terugNet, uren, dagen, dagenVol: vol, cycli: ontladen / cap,
+      perMaand: [...perMaand.entries()].sort((x, y) => x[0] - y[0]).map(([, m]) => m),
+    };
+  }
+
   /* Wat scheelt dat in euro's over de gemeten periode? Minder afnemen spaart
      de stroomprijs; minder terugleveren kost de vergoeding en scheelt de
      terugleverkosten. */
   function opbrengst(sim, tarief) {
+    if (typeof sim.euro === "number") return sim.euro; // al per uur uitgerekend
     const minderAf = sim.minderAf !== undefined ? sim.minderAf : sim.afnameVoor - sim.afnameNa;
     const minderTerug = sim.minderTerug !== undefined ? sim.minderTerug : sim.terugVoor - sim.terugNa;
     return minderAf * tarief.stroomprijs - minderTerug * (tarief.terugleverVergoeding - (tarief.terugleverKosten || 0));
@@ -520,7 +657,7 @@
     leesCsv, getal, tijdstip,
     soortVanKop, factorVanKop, isOplopend, herken,
     naarUren, samenvatting, laatsteJaar, jaarcijfers, jaarverbruik,
-    simuleer, opbrengst, batterijVoorSimulatie,
+    simuleer, dagprijzen, simuleerUurprijzen, opbrengst, batterijVoorSimulatie,
     voorbeeldCsv, recentVoorbeeldCsv,
   };
 });
