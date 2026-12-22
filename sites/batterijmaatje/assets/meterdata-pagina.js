@@ -61,7 +61,8 @@
   const INFO = document.querySelector(".md-info").outerHTML;
   const isDynamisch = () => el("mdContract").value === "dynamisch";
 
-  // Kan dit model op uurprijzen sturen? Zelfde indeling als op de vergelijker.
+  // Kan dit model op uurprijzen sturen? Onbekend telt hier als nee: dan reken
+  // ik geen opbrengst voor die misschien niet bestaat.
   function stuurt(b) {
     const v = b.dynamisch_contract;
     if (v && typeof v === "object") return v.status || "deels";
@@ -261,10 +262,10 @@
     delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact md-ranglijst">
       <thead><tr><th>Batterij</th><th class="getal">Terugverdiend<br>in</th><th class="getal">Bespaart<br>per jaar</th>${dyn ? `<th class="getal"><span class="md-kop-info">${INFO}Waarvan</span><br>goedkope uren</th>` : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij<br>per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op<br>(dagen)</th>`}</tr></thead>
       <tbody>${zichtbaar.map((r) => `<tr${r.b.id === gekozen ? ' class="md-gekozen"' : ""}>
-        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model).replace(/ kWh/g, "\u00a0kWh")}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>nu nergens te koop</small>" : ""}${dyn && stuurt(r.b) !== "ja" ? ` <small>${stuurt(r.b) === "deels" ? "stuurt via een omweg" : "stuurt niet op uurprijzen"}</small>` : ""}</td>
+        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model).replace(/ kWh/g, "\u00a0kWh")}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>nu nergens te koop</small>" : ""}</td>
         <td class="getal"><b>${tvtTekst(r)}</b></td>
         <td class="getal">${eurFmt.format(r.jaar)}</td>${dyn ? `
-        <td class="getal">${eurFmt.format(r.goedkoop)}</td>` : ""}
+        <td class="getal">${stuurt(r.b) === "nee" ? "-" : eurFmt.format(r.goedkoop)}</td>` : ""}
         <td class="getal">${eurFmt.format(r.investering)}</td>
         <td class="getal">${numFmt.format(r.opgeslagen)} kWh</td>${dyn ? "" : `
         <td class="getal">${numFmt.format(r.volPct * 100)}%</td>`}
@@ -277,7 +278,7 @@
       const eersteVast = alleRijen.findIndex((r) => r.b.installatie === "installateur");
       if (eersteVast >= AANTAL_EERST) noten.push(`De eerste vaste batterij staat op plek ${eersteVast + 1}.`);
     }
-    if (dyn) noten.push('"Via een omweg" betekent dat je er een app, kastje of bepaald contract voor nodig hebt. Hoe dat zit, staat op de productpagina.');
+    if (dyn) noten.push(`${rijen.some((r) => stuurt(r.b) === "nee") ? "Een streepje betekent dat een model niet op uurprijzen stuurt, of dat ik het niet weet. " : ""}Soms heb je er een app of kastje bij nodig, dat staat op de productpagina.`);
     const weg = (aansluiting !== "installateur" ? hybride.length : 0) + zonderPrijs;
     if (weg) noten.push(`${weg} zonder volledige prijs ontbreken.`);
     if (noten.length) delen.push(`<p class="md-leeg">${noten.join(" ")}</p>`);
