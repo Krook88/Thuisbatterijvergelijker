@@ -45,7 +45,7 @@ function registerVan(databestanden, energie = []) {
   }
   for (const l of energie) {
     if (!l.dynamisch) continue;
-    for (const url of [l.dynamisch.bron, l.dynamisch.affiliate_url]) if (url) reg.energie.add(domeinVan(url));
+    for (const url of [l.dynamisch.bron, l.dynamisch.afsluit_url, l.dynamisch.affiliate_url]) if (url) reg.energie.add(domeinVan(url));
     if (l.dynamisch.affiliate_url) reg.betaald.add(domeinVan(l.dynamisch.affiliate_url));
   }
   return reg;

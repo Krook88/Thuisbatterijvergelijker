@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222a");
-@import url("vergelijker.css?v=20261222a");
+@import url("maatlat.css?v=20261222e");
+@import url("vergelijker.css?v=20261222e");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2176,3 +2176,39 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
    als één regel, en hier kies je welke maat de prijs toont. */
 .maat-keuze { display: block; white-space: nowrap; }
 .maat-select { max-width: 100%; min-height: 32px; padding: var(--ruimte-2) var(--ruimte-2) var(--ruimte-2) var(--ruimte-4); font: inherit; font-size: var(--tekst-15); font-weight: 600; border: 1px solid var(--kleur-rand); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); }
+
+/* Dynamische contracten vergelijken: het verbruik in een eigen paneel, en per
+   leverancier een kaart. Op een breed scherm wordt elke kaart een rij, met de
+   bedragen onder elkaar, zodat je ze zonder scrollen kunt vergelijken. */
+.contract-invoer { display: grid; gap: var(--ruimte-10); padding: var(--ruimte-20); border: 1px solid var(--kleur-rand); border-radius: var(--radius); background: var(--kleur-primair-licht); }
+.contract-invoer .datum-stempel { margin: 0; }
+.contract-snel { display: flex; flex-wrap: wrap; gap: var(--ruimte-6); }
+.contract-snel .aansluit-knop { min-height: 44px; border-color: var(--kleur-tekst-licht); }
+.contract-snel [aria-pressed="true"] { background: var(--kleur-primair); border-color: var(--kleur-primair); color: var(--kleur-wit); }
+.contract-velden { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ruimte-14); align-items: end; max-width: 28rem; }
+.contract-velden label { display: grid; gap: var(--ruimte-4); font-size: var(--tekst-15); font-weight: 600; }
+.contract-velden input { width: 100%; min-height: 44px; padding: var(--ruimte-4) var(--ruimte-10); border: 1px solid var(--kleur-tekst-licht); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); font: inherit; font-size: var(--tekst-17); font-variant-numeric: tabular-nums; }
+.contract-lijst { display: grid; gap: var(--ruimte-10); margin: var(--ruimte-14) 0 var(--ruimte-20); padding: 0; list-style: none; }
+.contract-kaart { display: grid; gap: var(--ruimte-14); padding: var(--ruimte-14) var(--ruimte-20); border: 1px solid var(--kleur-rand); border-left: 4px solid var(--kleur-rand); border-radius: var(--radius); background: var(--kleur-wit); }
+.contract-kaart.is-laagste { border-left-color: var(--kleur-primair); }
+.contract-kop { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--ruimte-14); align-items: baseline; }
+.contract-kop h3 { margin: 0; }
+.contract-prijs, .contract-verschil { margin: 0; font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
+.contract-prijs b { font-size: var(--tekst-22); color: var(--kleur-tekst); font-variant-numeric: tabular-nums; }
+.contract-verschil { grid-column: 1 / -1; }
+.is-laagste .contract-verschil { color: var(--kleur-primair); font-weight: 700; }
+.contract-feiten { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ruimte-10) var(--ruimte-14); margin: 0; font-size: var(--tekst-15); }
+.contract-feiten dt { color: var(--kleur-tekst-licht); }
+.contract-feiten dd { margin: 0; font-weight: 600; }
+.contract-kaart .knop { min-height: 44px; }
+.contract-meer { font-size: var(--tekst-15); }
+.contract-meer p { margin: 0 0 var(--ruimte-4); }
+.contract-meer summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+@media (min-width: 1000px) {
+  .container.leespagina > .contract-lijst { max-width: none; }
+  .contract-kaart { grid-template-columns: 13rem 1fr 13rem; gap: var(--ruimte-6) var(--ruimte-20); align-items: center; }
+  .contract-kop { grid-template-columns: 1fr; }
+  .contract-feiten { grid-template-columns: 1fr 1fr 1.6fr 1.6fr; align-items: start; }
+  .contract-meer { grid-column: 2 / -1; }
+  .contract-meer summary { min-height: 28px; line-height: 28px; }
+}

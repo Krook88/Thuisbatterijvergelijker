@@ -298,9 +298,13 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `opslag_zonder_terug_per_kwh` | getal | alleen als de opslag lager is zonder teruglevering |
 | `teruglever_plus_per_kwh` | getal of `null` | vast bedrag per teruggeleverde kWh boven op de beursprijs; 0 = kale beursprijs |
 | `teruglever_plus_max_kwh` | getal | tot hoeveel kWh per jaar die toeslag geldt |
+| `teruglever_plus_excl_btw` | `true` | de leverancier noemt die toeslag exclusief btw; staat dan op de kaart |
+| `bonus_kort` | tekst | de bonus in één regel, voor op de kaart |
+| `dubbele_belasting` | tekst | wat de leverancier zelf toezegt over dubbele energiebelasting op batterijstroom; ontbreekt = niets gevonden |
 | `bonus`, `batterij`, `opzeggen`, `kanttekening` | tekst of `null` | een procentuele bonus staat alleen in de tekst en telt niet mee in de som |
 | `bron`, `peildatum` | URL, `"JJJJ-MM"` | |
-| `affiliate_url` | URL | commissielink; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
+| `afsluit_url` | URL | waar je het contract bekijkt of afsluit; de knop op de kaart gaat hierheen |
+| `affiliate_url` | URL | commissielink, vervangt `afsluit_url` op de knop; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
 
 ---
 
