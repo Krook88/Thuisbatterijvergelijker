@@ -610,11 +610,9 @@
       "vermogen_kw": 3.84,
       "type": "ac-gekoppeld",
       "fase": "beide",
-      "richtprijs_eur": 5426,
-      "prijs_omvat": "vanaf-prijs incl. installatie en btw (via Vattenfall/Feenstra); losse unit ca. 3.700 tot 4.800 euro excl. btw",
-      "prijs_controle": "handmatig",
-      "prijs_controle_reden": "vanaf-prijs incl. installatie via Vattenfall/Feenstra; er staat geen vast bedrag op een pagina",
-      "prijs_datum": "2026-07-13",
+      "richtprijs_eur": 2835,
+      "prijs_omvat": "incl. btw, losse batterij, excl. installatie en IQ Gateway",
+      "prijs_datum": "2026-12-22",
       "installatie": "installateur",
       "zonnepanelen_koppeling": "AC-gekoppeld, dus welk merk omvormer je ook hebt: die mag blijven zitten. Je hebt wel een IQ Gateway (Envoy) nodig. Dankzij FlexPhase past dezelfde hardware zowel op 1- als 3-fase.",
       "koppeling_gemak": 4,
@@ -631,15 +629,23 @@
       "product_url": "https://enphase.com/nl-nl/store/storage/iq-battery-5p-flexphase",
       "aanbiedingen": [
         {
-          "winkel": "Vattenfall (incl. installatie via Feenstra)",
-          "prijs_eur": 5426,
-          "url": "https://www.vattenfall.nl/thuisbatterij/thuisbatterijen-vergelijken/enphase/",
-          "datum": "2026-07-13"
+          "winkel": "SolarKopen",
+          "prijs_eur": 2835,
+          "url": "https://solarkopen.nl/products/enphase-iq-battery-5p-flexphase-5-kwh-3-fase",
+          "datum": "2026-12-22"
+        },
+        {
+          "winkel": "UwSolarInstallatieShop",
+          "btw_inbegrepen": false,
+          "prijs_eur": 2387,
+          "url": "https://uwsolarinstallatieshop.nl/enphase-accu/664-enphase-iq-battery-5p-met-flexphase.html",
+          "datum": "2026-12-22",
+          "prijs_route": "structured data"
         }
       ],
       "totaalprijs_van_eur": 5426,
       "totaalprijs_tot_eur": null,
-      "totaalprijs_toelichting": "vanaf-prijs incl. installatie en btw (Vattenfall/Feenstra)",
+      "totaalprijs_toelichting": "vanaf-prijs van Vattenfall/Feenstra in juli 2026, incl. installatie en btw",
       "noodstroom": "Alleen met de aparte IQ System Controller 3 INT (in NL verkrijgbaar): vormt bij netuitval automatisch een eilandnet voor (een deel van) de woning, ca. 3,84 kW per batterij.",
       "noodstroom_uitleg": "Alleen met de aparte IQ System Controller 3 INT (in NL verkrijgbaar): vormt bij netuitval automatisch een eilandnet voor (een deel van) de woning, ca. 3,84 kW per batterij.",
       "ip_klasse": "IP55",
@@ -649,7 +655,6 @@
       "capaciteit_soort": "bruikbaar",
       "vermogen_conditie": "continu",
       "vermogen_bron": "Enphase-datasheet: 3,84 kVA rated (continuous) output, piek 7,68 kW gedurende 3 seconden",
-      "prijs_uit_offerte": true,
       "maten": [
         {
           "kwh": 5,

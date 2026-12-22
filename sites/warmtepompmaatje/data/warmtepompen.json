@@ -1407,15 +1407,7 @@
       },
       "opmerkingen": "Bi-bloc op propaan, dus het koudemiddel blijft buiten en binnen loopt alleen water. Dat scheelt in de installatie-eisen, want een F-gassencertificaat is niet nodig. Toshiba noemt deze reeks een van de stilste van de markt, en de distributeur geeft 30 dB(A) in nachtmodus, maar zonder meetafstand of norm valt dat niet naast de labelwaarden in deze vergelijking te leggen - vandaar dat het geluidsveld leeg staat in plaats van gevuld met een getal dat anders meet.",
       "product_url": "https://www.toshiba-aircondition.com/en/heat-pumps/estia/bi-bloc-r290",
-      "aanbiedingen": [
-        {
-          "winkel": "Intercool",
-          "url": "https://www.intercool.nl/assortiment/warmtepompen/bi-bloc-r290/toshiba-bi-bloc-r290/",
-          "prijs_eur": 8107,
-          "datum": "2026-10-03",
-          "omvat": "Intercool is de Nederlandse distributeur; prijzen lopen doorgaans via de installateur."
-        }
-      ],
+      "aanbiedingen": [],
       "varianten": [
         {
           "vermogen_kw": 4,
@@ -1448,7 +1440,7 @@
           "meldcode": "KA30465"
         }
       ],
-      "prijs_datum": "2026-10-03",
+      "prijs_datum": null,
       "zoeknamen": [
         "Bi-Bloc R290"
       ],
