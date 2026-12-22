@@ -258,10 +258,10 @@
     const plek = rijen.findIndex((r) => r.b.id === gekozen);
     if (plek >= AANTAL_EERST && !alles) zichtbaar = zichtbaar.concat(rijen[plek]);
     const tvtTekst = (r) => r.tvt === null ? "niet binnen 40 jaar" : `${jaarFmt.format(r.tvt)} jaar`;
-    delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact">
-      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend in</th><th class="getal">Bespaart per jaar</th>${dyn ? `<th class="getal">Waarvan goedkope uren${INFO}</th>` : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op (dagen)</th>`}</tr></thead>
+    delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact md-ranglijst">
+      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend<br>in</th><th class="getal">Bespaart<br>per jaar</th>${dyn ? `<th class="getal"><span class="md-kop-info">${INFO}Waarvan</span><br>goedkope uren</th>` : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij<br>per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op<br>(dagen)</th>`}</tr></thead>
       <tbody>${zichtbaar.map((r) => `<tr${r.b.id === gekozen ? ' class="md-gekozen"' : ""}>
-        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model)}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>(nu nergens te koop)</small>" : ""}${dyn && stuurt(r.b) !== "ja" ? ` <small>(${stuurt(r.b) === "deels" ? "stuurt via een omweg" : "stuurt niet op uurprijzen"})</small>` : ""}</td>
+        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model).replace(/ kWh/g, "\u00a0kWh")}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>nu nergens te koop</small>" : ""}${dyn && stuurt(r.b) !== "ja" ? ` <small>${stuurt(r.b) === "deels" ? "stuurt via een omweg" : "stuurt niet op uurprijzen"}</small>` : ""}</td>
         <td class="getal"><b>${tvtTekst(r)}</b></td>
         <td class="getal">${eurFmt.format(r.jaar)}</td>${dyn ? `
         <td class="getal">${eurFmt.format(r.goedkoop)}</td>` : ""}
