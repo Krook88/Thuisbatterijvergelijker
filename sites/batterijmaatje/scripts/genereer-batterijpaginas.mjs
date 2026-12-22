@@ -2146,6 +2146,7 @@ ${NAV_HTML}
     </div>
     <label class="contract-vink"><input id="contractHeeftBatterij" type="checkbox"> Ik heb een thuisbatterij</label>
     <p class="datum-stempel">Voorbeeldbedragen, inclusief belasting. Vul in wat in je contract staat, en trek terugleverkosten af van wat je terugkrijgt.</p>
+    <p class="contract-door"><a href="/meterdata.html?contract=dynamisch" id="contractNaarBatterij">Wat verdient een thuisbatterij bij jou op goedkope uren?</a></p>
   </section>
 
   <h2>Van goedkoop naar duur</h2>

@@ -18,16 +18,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222j" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222j" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222j">
-  <script src="assets/prijs.js?v=20261222j" defer></script>
-  <script src="assets/oordeel.js?v=20261222j" defer></script>
-  <script src="assets/rekenkern.js?v=20261222j" defer></script>
-  <script src="assets/terugverdiengrafiek.js?v=20261222j" defer></script>
-  <script src="assets/meterdata.js?v=20261222j" defer></script>
-  <script src="assets/meterdata-pagina.js?v=20261222j" defer></script>
-  <script src="assets/nav.js?v=20261222j" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222o" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222o" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222o">
+  <script src="assets/prijs.js?v=20261222o" defer></script>
+  <script src="assets/oordeel.js?v=20261222o" defer></script>
+  <script src="assets/rekenkern.js?v=20261222o" defer></script>
+  <script src="assets/terugverdiengrafiek.js?v=20261222o" defer></script>
+  <script src="assets/meterdata.js?v=20261222o" defer></script>
+  <script src="assets/contracten.js?v=20261222o" defer></script>
+  <script src="assets/meterdata-pagina.js?v=20261222o" defer></script>
+  <script src="assets/nav.js?v=20261222o" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <style>
@@ -81,6 +82,34 @@
     .md-cijfers { margin-top: var(--ruimte-14); }
     .md-cijfers summary { cursor: pointer; font-weight: 700; color: var(--kleur-primair); font-size: var(--tekst-15); }
     .md-aansluitkeuze { margin: 0 0 var(--ruimte-14); }
+    .md-label { display: flex; align-items: center; }
+    /* De knop is 24 px, met een onzichtbaar raakvlak van 44 px eromheen. De
+       marge (--inzet) laat hem in de regel tellen als alleen het icoon. */
+    .md-info { --inzet: calc((1em - 24px) / 2); position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; margin: var(--inzet); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--kleur-primair); font-size: var(--tekst-17); cursor: pointer; }
+    .md-info .icoon { width: 1em; height: 1em; }
+    .md-info::after { content: ""; position: absolute; width: 44px; height: 44px; }
+    .md-info:focus-visible { outline: 2px solid var(--kleur-primair); outline-offset: -2px; }
+    /* Naast het label: het vlak loopt naar boven en rechts, weg van het
+       label en het keuzevak. */
+    .md-label .md-info { margin-left: calc(var(--ruimte-6) + var(--inzet)); }
+    .md-label .md-info::after { left: 0; bottom: 0; }
+    /* Ranglijst. Koppen onderaan uitgelijnd: de laatste regel van elke kop
+       staat op één lijn, vlak boven de cijfers. De naam krijgt alle ruimte die
+       de cijferkolommen niet nodig hebben. */
+    .md-ranglijst th { vertical-align: bottom; cursor: default; }
+    .md-ranglijst th:first-child { width: 100%; }
+    .md-ranglijst small { display: block; font-size: var(--tekst-12); color: var(--kleur-tekst-licht); }
+    @media (min-width: 720px) and (max-width: 860px), (min-width: 1200px) { .md-ranglijst th { white-space: nowrap; } }
+    @media (min-width: 1280px) { .md-resultaat .md-ranglijst th, .md-resultaat .md-ranglijst td { padding-inline: var(--ruimte-10); } }
+    /* De (i) hangt links van "Waarvan" en telt niet mee in de breedte. Zo
+       eindigt de koptekst op dezelfde lijn als de bedragen. */
+    .md-kop-info { white-space: nowrap; }
+    .md-kop-info .md-info { margin: var(--inzet) calc(var(--ruimte-4) + var(--inzet)) var(--inzet) calc(var(--inzet) - 1em - var(--ruimte-4)); font-size: var(--tekst-15); vertical-align: text-bottom; }
+    .md-kop-info .md-info::after { left: 50%; top: -2px; transform: translateX(-50%); }
+    .md-uitleg { max-width: min(460px, calc(100vw - 40px)); padding: var(--ruimte-20); border: 1px solid var(--kleur-rand); border-radius: var(--radius); background: var(--kleur-wit); color: inherit; box-shadow: var(--schaduw); font-size: var(--tekst-15); }
+    .md-uitleg::backdrop { background: rgb(0 0 0 / 0.35); }
+    .md-uitleg h2 { margin: 0; font-size: var(--tekst-19); color: var(--kleur-primair-donker); }
+    .md-uitleg p { margin: var(--ruimte-10) 0; }
     .md-vast-noot { margin: 0 0 var(--ruimte-14); font-size: var(--tekst-15); }
     .md-legenda { display: flex; flex-wrap: wrap; gap: var(--ruimte-6) var(--ruimte-14); margin: 0 0 var(--ruimte-6); font-size: var(--tekst-15); }
     .md-legenda-item { display: inline-flex; align-items: center; gap: var(--ruimte-6); }
@@ -89,7 +118,7 @@
   </style>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222j"></script>
+  <script defer src="/assets/teller.js?v=20261222o"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -179,15 +208,23 @@
 
       <h2>2. Je tarieven</h2>
       <div class="veld">
-        <label for="mdStroomprijs">Stroomprijs per kWh, incl. btw</label>
-        <input type="number" id="mdStroomprijs" value="0.30" min="0" step="0.01">
-      </div>
-      <div class="veld">
-        <label for="mdContract">Contract vanaf 2027</label>
+        <div class="md-label"><label for="mdContract">Contract vanaf 2027</label><button type="button" class="md-info" popovertarget="mdUitlegUren" aria-label="Wat zijn goedkope uren?"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg></button></div>
         <select id="mdContract">
           <option value="vast">Vast of variabel</option>
-          <option value="dynamisch">Dynamisch</option>
+          <option value="dynamisch">Dynamisch, met goedkope uren</option>
         </select>
+      </div>
+      <div id="mdDynamisch" hidden>
+        <div class="veld">
+          <label for="mdOpslag">Opslag van je leverancier per kWh</label>
+          <input type="number" id="mdOpslag" value="0.02" min="0" step="0.001">
+          <span class="hint">Ik reken met de echte beursprijs van elk uur in je bestand. De opslag <a href="dynamisch-energiecontract-vergelijken.html">verschilt per leverancier</a>, van € 0,015 tot € 0,022.</span>
+        </div>
+      </div>
+      <div id="mdVast">
+      <div class="veld">
+        <label for="mdStroomprijs">Stroomprijs per kWh, incl. btw</label>
+        <input type="number" id="mdStroomprijs" value="0.30" min="0" step="0.01">
       </div>
       <div class="veld-rij">
         <div class="veld">
@@ -200,12 +237,22 @@
         </div>
       </div>
       <div class="veld"><span class="hint">De standaard is wat leveranciers voor 2027 hebben aangekondigd. Op <a href="rekenmodule.html#leveranciers">de rekenmodule</a> staan ze per leverancier.</span></div>
+      </div>
     </form>
 
     <section class="reken-paneel md-resultaat" aria-labelledby="mdResultaatKop">
       <h2 id="mdResultaatKop">Wat elke batterij bij jou opvangt</h2>
       <div id="mdResultaat"><p class="md-leeg">Kies een bestand of probeer het verzonnen jaar. Dan zie je hier per batterij wat hij opslaat, bespaart en wanneer hij zich terugverdient.</p></div>
     </section>
+  </div>
+
+  <div popover id="mdUitlegUren" class="md-uitleg" role="dialog" aria-labelledby="mdUitlegKop">
+    <h2 id="mdUitlegKop">Wat zijn goedkope uren?</h2>
+    <p>Met een dynamisch contract verandert de stroomprijs per uur. Goedkope uren zijn de uren waarin stroom die dag het minst kost.</p>
+    <p>Het afgelopen jaar kostte een kWh gemiddeld <b>€ 0,21</b> rond 13 uur en <b>€ 0,27</b> rond 4 uur 's nachts. Rond 19 en 20 uur was dat <b>€ 0,35</b>. In de zomer is het verschil groter door alle zonnestroom, in de winter kleiner.</p>
+    <p>De batterij laadt dan, voor de dure uren. De kolom laat zien wat dat extra oplevert, boven op het opslaan van je zonnestroom.</p>
+    <p><small>Gemiddelden van december 2025 tot en met december 2026, met btw, energiebelasting van 2027 en € 0,02 opslag. <a href="#goedkope-uren" id="mdUitlegMeer">Zo reken ik het uit</a></small></p>
+    <button type="button" class="knop knop-secundair" popovertarget="mdUitlegUren" popovertargetaction="hide">Sluiten</button>
   </div>
 
   <aside class="steun-blok">
@@ -230,8 +277,13 @@
     </ul>
     <p>Herkent de pagina een kolom verkeerd? Open dan "Herkende kolommen" en zet hem goed.</p>
 
+    <h2 id="goedkope-uren">Hoe werkt het met goedkope uren?</h2>
+    <p>Kies je een dynamisch contract, dan maakt de batterij elke middag om 14 uur een plan tot en met morgen. Hij kent dan de uurprijzen, en schat je verbruik uit 6 eerdere dagen. Daarna draait hij uur voor uur op wat er echt gebeurde. Achteraf had het dus altijd beter gekund, net als bij een echte batterij.</p>
+    <p>Hij laadt bij als stroom goedkoop is, bewaart zonnestroom voor de dure uren en levert aan het net als dat meer opbrengt. Elke ontladen kWh moet minstens € 0,02 opleveren, anders blijft hij staan. Over stroom uit het net reken ik 21% btw en € 0,1065 energiebelasting per kWh, het tarief van 2027. Een model dat niet op uurprijzen stuurt, of waarvan dat onbekend is, vangt alleen zonnestroom op.</p>
+    <p class="datum-stempel">Uurprijzen vanaf januari 2025, van <a href="https://www.smard.de/en/datennutzung" target="_blank" rel="noopener">Bundesnetzagentur | SMARD.de</a> via <a href="https://api.energy-charts.info/" target="_blank" rel="noopener">Energy-Charts</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+
     <h2 id="niet-mee">Wat er niet in zit</h2>
-    <p>Handel op uurprijzen met een dynamisch contract zit niet in deze doorrekening. Daarvoor zijn ook de uurprijzen van dezelfde periode nodig, en die staan niet in een meterexport. Met een dynamisch contract komt de echte opbrengst dus hoger uit dan hier. Het deel uit handel rekent <a href="rekenmodule.html">de rekenmodule</a> met een gemiddelde dag.</p>
+    <p>Bonussen en toeslagen voor teruglevering zitten er niet in, en ook geen handel op de <a href="uitleg.html#onbalansmarkt">onbalansmarkt</a>. Corrigeert je leverancier dubbele energiebelasting, dan verdient de batterij iets meer dan hier staat. Wat je per leverancier kwijt bent, zie je bij <a href="dynamisch-energiecontract-vergelijken.html">de energiecontracten</a>.</p>
     <p>Beslaat je bestand minder dan 12 maanden, dan reken ik de uitkomst om naar een jaar. Een bestand met alleen zomermaanden geeft dan een te gunstig beeld, een bestand met alleen winter een te somber. Binnen een uur kan de batterij hier laden en ontladen, wat bij wisselende bewolking iets te gunstig uitvalt.</p>
 
     <h2>Je gegevens</h2>

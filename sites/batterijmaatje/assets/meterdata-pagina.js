@@ -2,8 +2,8 @@
    meterdata.html - het scherm rond assets/meterdata.js
 
    Leest het gekozen bestand met FileReader, in de browser. Er gaat niets
-   naar een server: dit bestand doet geen enkele fetch behalve die naar de
-   eigen batterijlijst.
+   naar een server: dit bestand haalt alleen de eigen batterijlijst en de
+   beursprijzen op.
    ========================================================================== */
 (function () {
   "use strict";
@@ -52,6 +52,73 @@
     toonResultaat();
   }
 
+  /* ------------------------------------------------------------------
+     Dynamisch contract: elke batterij op de echte uurprijzen
+     ------------------------------------------------------------------ */
+  // { uren, sims } voor het huidige bestand en de huidige opslag, of null.
+  let dyn = null, prijzen = null, dynBeurt = 0;
+  // De (i) in de tabelkop opent dezelfde uitleg als die bij de contractkeuze.
+  const INFO = document.querySelector(".md-info").outerHTML;
+  const isDynamisch = () => el("mdContract").value === "dynamisch";
+
+  // Kan dit model op uurprijzen sturen? Onbekend telt hier als nee: dan reken
+  // ik geen opbrengst voor die misschien niet bestaat.
+  function stuurt(b) {
+    const v = b.dynamisch_contract;
+    if (v && typeof v === "object") return v.status || "deels";
+    return v === true ? "ja" : typeof v === "string" && v.trim() ? "deels" : "nee";
+  }
+
+  /* Bijna zestig batterijen maal een jaar aan uren kost een telefoon een paar
+     seconden. Daarom per batterij even ruimte voor de browser, en stoppen
+     zodra er een ander bestand of tarief gekozen is. */
+  async function rekenDynamisch() {
+    const beurt = ++dynBeurt;
+    dyn = null;
+    const doel = el("mdResultaat");
+    const meld = (tekst) => { doel.innerHTML = `<p class="md-leeg" role="status">${tekst}</p>`; };
+    meld("Uurprijzen ophalen…");
+    try {
+      if (!prijzen) {
+        const res = await fetch("data/uurprijzen.json");
+        if (!res.ok) throw new Error(res.status);
+        prijzen = await res.json();
+      }
+    } catch (e) {
+      if (beurt === dynBeurt) meld("De uurprijzen konden niet geladen worden. Probeer het later opnieuw of kies een vast contract.");
+      return;
+    }
+    if (beurt !== dynBeurt) return;
+    const metPrijs = Contracten.metPrijs(uren, prijzen);
+    const lijst = metPrijs.length ? M.laatsteJaar(metPrijs) : [];
+    if (lijst.length < M.MIN_UREN) { meld("Voor de periode in je bestand heb ik geen uurprijzen. Die beginnen in januari 2025."); return; }
+    const d = M.dagprijzen(lijst, { btw: Contracten.BTW, belasting: Contracten.ENERGIEBELASTING, opslag: getal("mdOpslag", 0.02) });
+    const sims = new Map();
+    let i = 0;
+    for (const b of batterijen) {
+      i++;
+      if (!(b.capaciteit_kwh > 0)) continue;
+      const bat = M.batterijVoorSimulatie(b);
+      const gewoon = M.simuleerUurprijzen(d, bat, { handelt: false });
+      sims.set(b.id, { gewoon, sim: stuurt(b) === "nee" ? gewoon : M.simuleerUurprijzen(d, bat) });
+      if (i % 4 === 0) {
+        meld(`Bezig met uur voor uur doorrekenen, ${i} van ${batterijen.length} batterijen…`);
+        await new Promise((klaar) => setTimeout(klaar));
+        if (beurt !== dynBeurt) return;
+      }
+    }
+    dyn = { uren: lijst, sims };
+    toonResultaat();
+  }
+
+  // Een ander bestand, contract of andere opslag: opnieuw rekenen of tonen.
+  function vernieuw() {
+    dyn = null;
+    dynBeurt++;
+    if (!uren) return;
+    if (isDynamisch() && batterijen.length) rekenDynamisch(); else toonResultaat();
+  }
+
   function status(tekst, soort) {
     const s = el("mdStatus");
     s.textContent = tekst || "";
@@ -95,7 +162,7 @@
     if (r.fout) { uren = null; toonFout(r.fout); return; }
     uren = r.uren;
     status(`${bron} ingelezen, met een meting per ${r.stapMinuten} minuten.`);
-    toonResultaat();
+    vernieuw();
   }
 
   function toonFout(tekst) {
@@ -127,8 +194,8 @@
      Uitkomst
      ------------------------------------------------------------------ */
   function toonResultaat() {
-    if (!uren) return;
-    const s = M.samenvatting(uren);
+    if (!uren || (isDynamisch() && !dyn)) return;
+    const s = M.samenvatting(dyn ? dyn.uren : uren);
     const t = tarief();
     const delen = [];
     delen.push(`<p class="md-samenvatting">Gemeten van ${datumFmt.format(new Date(s.van))} tot en met ${datumFmt.format(new Date(s.tot - 1))}, ${numFmt.format(s.uren)} uur. ` +
@@ -137,8 +204,8 @@
     if (s.maandenVanHetJaar < 12) {
       delen.push(`<p class="waarschuwing-kader">Er ${s.maandenVanHetJaar === 1 ? "zit" : "zitten"} ${s.maandenVanHetJaar} van de 12 maanden in je bestand. De bedragen hieronder zijn omgerekend naar een jaar. Ontbreekt de winter, dan valt de opbrengst te hoog uit; ontbreekt de zomer, te laag.</p>`);
     }
-    if (s.terug < Math.max(10, s.afname * 0.02)) {
-      delen.push(`<p class="waarschuwing-kader">Je leverde in deze periode ${numFmt.format(s.terug)} kWh terug. Zonder zonneoverschot heeft een batterij hier niets op te slaan. Met een dynamisch contract kan laden op goedkope uren wel iets opleveren; dat rekent <a href="rekenmodule.html">de rekenmodule</a> uit.</p>`);
+    if (!dyn && s.terug < Math.max(10, s.afname * 0.02)) {
+      delen.push(`<p class="waarschuwing-kader">Je leverde in deze periode ${numFmt.format(s.terug)} kWh terug. Zonder zonneoverschot heeft een batterij hier niets op te slaan. Kies hiernaast een dynamisch contract om te zien wat laden op goedkope uren oplevert.</p>`);
       el("mdResultaat").innerHTML = delen.join("");
       return;
     }
@@ -155,10 +222,12 @@
       if (b.type === "hybride" && !b.totaalprijs_van_eur) { if (telt) hybride.push(b); continue; }
       const investering = investeringVoor(b);
       if (!investering) { if (telt) zonderPrijs++; continue; }
-      const sim = M.simuleer(uren, M.batterijVoorSimulatie(b));
+      const opUur = dyn && dyn.sims.get(b.id);
+      const sim = opUur ? opUur.sim : M.simuleer(uren, M.batterijVoorSimulatie(b));
       const jaar = M.opbrengst(sim, t) * s.jaarFactor;
       alleRijen.push({
         b, investering, sim, jaar,
+        goedkoop: opUur ? (opUur.sim.euro - opUur.gewoon.euro) * s.jaarFactor : 0,
         opgeslagen: sim.ontladen * s.jaarFactor,
         volPct: sim.dagen ? sim.dagenVol / sim.dagen : 0,
         tvt: Rekenkern.terugverdientijd(jaar, investering, 0.02),
@@ -176,7 +245,7 @@
         `<button type="button" class="aansluit-knop${k === aansluiting ? " actief" : ""}" data-installatie="${k}" aria-pressed="${k === aansluiting}">${t}</button>`).join("")}</div>
     </div>`);
     if (aansluiting === "installateur") {
-      delen.push(`<p class="md-vast-noot">Handel op uurprijzen zit hier niet in, dus voor een vaste batterij is dit de ondergrens.${hybride.length ? ` ${hybride.length} hybride modellen zonder prijs met omvormer ontbreken; die staan op <a href="thuisbatterij-met-installateur.html">thuisbatterij met installateur</a>.` : ""}</p>`);
+      if (!dyn || hybride.length) delen.push(`<p class="md-vast-noot">${dyn ? "" : "Met een dynamisch contract kan een vaste batterij ook op goedkope uren laden. Kies dat bij je tarieven."}${hybride.length ? ` ${hybride.length} hybride modellen zonder prijs met omvormer ontbreken; die staan op <a href="thuisbatterij-met-installateur.html">thuisbatterij met installateur</a>.` : ""}</p>`);
     }
     if (!rijen.length) {
       delen.push(`<p class="md-leeg">Geen batterij met een bekende prijs in deze keuze.</p>`);
@@ -190,15 +259,16 @@
     const plek = rijen.findIndex((r) => r.b.id === gekozen);
     if (plek >= AANTAL_EERST && !alles) zichtbaar = zichtbaar.concat(rijen[plek]);
     const tvtTekst = (r) => r.tvt === null ? "niet binnen 40 jaar" : `${jaarFmt.format(r.tvt)} jaar`;
-    delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact">
-      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend in</th><th class="getal">Bespaart per jaar</th><th class="getal">Prijs</th><th class="getal">Uit de batterij per jaar</th><th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op (dagen)</th></tr></thead>
+    delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact md-ranglijst">
+      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend<br>in</th><th class="getal">Bespaart<br>per jaar</th>${dyn ? `<th class="getal"><span class="md-kop-info">${INFO}Waarvan</span><br>goedkope uren</th>` : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij<br>per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op<br>(dagen)</th>`}</tr></thead>
       <tbody>${zichtbaar.map((r) => `<tr${r.b.id === gekozen ? ' class="md-gekozen"' : ""}>
-        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model)}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>(nu nergens te koop)</small>" : ""}</td>
+        <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model).replace(/ kWh/g, "\u00a0kWh")}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>nu nergens te koop</small>" : ""}</td>
         <td class="getal"><b>${tvtTekst(r)}</b></td>
-        <td class="getal">${eurFmt.format(r.jaar)}</td>
+        <td class="getal">${eurFmt.format(r.jaar)}</td>${dyn ? `
+        <td class="getal">${stuurt(r.b) === "nee" ? "-" : eurFmt.format(r.goedkoop)}</td>` : ""}
         <td class="getal">${eurFmt.format(r.investering)}</td>
-        <td class="getal">${numFmt.format(r.opgeslagen)} kWh</td>
-        <td class="getal">${numFmt.format(r.volPct * 100)}%</td>
+        <td class="getal">${numFmt.format(r.opgeslagen)} kWh</td>${dyn ? "" : `
+        <td class="getal">${numFmt.format(r.volPct * 100)}%</td>`}
       </tr>`).join("")}</tbody></table></div>`);
     if (rijen.length > AANTAL_EERST) {
       delen.push(`<p class="md-meer"><button type="button" class="knop knop-secundair" id="mdAlles">${alles ? `Toon de eerste ${AANTAL_EERST}` : `Toon alle ${rijen.length}`}</button></p>`);
@@ -208,6 +278,7 @@
       const eersteVast = alleRijen.findIndex((r) => r.b.installatie === "installateur");
       if (eersteVast >= AANTAL_EERST) noten.push(`De eerste vaste batterij staat op plek ${eersteVast + 1}.`);
     }
+    if (dyn) noten.push(`${rijen.some((r) => stuurt(r.b) === "nee") ? "Een streepje betekent dat een model niet op uurprijzen stuurt, of dat ik het niet weet. " : ""}Soms heb je er een app of kastje bij nodig, dat staat op de productpagina.`);
     const weg = (aansluiting !== "installateur" ? hybride.length : 0) + zonderPrijs;
     if (weg) noten.push(`${weg} zonder volledige prijs ontbreken.`);
     if (noten.length) delen.push(`<p class="md-leeg">${noten.join(" ")}</p>`);
@@ -347,7 +418,7 @@
     <svg viewBox="0 0 ${W} ${HGT}" style="width:100%;height:auto;" role="img" aria-label="${esc(omschrijving)}">
       ${raster}<line x1="${mL}" x2="${W - mR}" y1="${y(0)}" y2="${y(0)}" stroke="#9ca3af" stroke-width="1"/>${staven}${labels}
     </svg>
-    <p class="md-leeg">Per maand links je afname, rechts je teruglevering, in kWh. De meter ziet alleen wat het huis in- en uitgaat. Zonnestroom die je meteen zelf verbruikt, staat er dus niet in.</p>`;
+    <p class="md-leeg">Per maand links je afname, rechts je teruglevering, in kWh. De meter ziet alleen wat het huis in- en uitgaat. Zonnestroom die je meteen zelf verbruikt, staat er dus niet in.${dyn ? " Wat de batterij uit het net bijlaadt of aan het net levert, ook niet." : ""}</p>`;
   }
 
   function toonGrafieken(tarief, s) {
@@ -396,18 +467,24 @@
     lezer.readAsText(f);
   }
 
+  function toonVelden() {
+    el("mdDynamisch").hidden = !isDynamisch();
+    el("mdVast").hidden = isDynamisch();
+  }
+
   function contractGewijzigd() {
     const standaard = Rekenkern.TERUGLEVERING[el("mdContract").value] || Rekenkern.TERUGLEVERING.vast;
     el("mdVergoeding").value = standaard.terugleverVergoeding;
     el("mdKosten").value = standaard.terugleverKosten;
-    toonResultaat();
+    toonVelden();
+    vernieuw();
   }
 
   // Neemt de uren mee naar de contractvergelijker, in hetzelfde tabblad. Die
   // haalt ze er bij het openen meteen weer uit.
   function naarContracten(e) {
     if (!uren || !e.target.closest("#mdContracten")) return;
-    const v = M.jaarcijfers(uren, opzet);
+    const v = M.jaarcijfers(uren, opzet || { kolommen: [] });
     try {
       sessionStorage.setItem("contractVerbruik", JSON.stringify({
         ...v, verzonnen: bron === VERZONNEN,
@@ -430,6 +507,21 @@
     });
     el("mdContract").addEventListener("change", contractGewijzigd);
     for (const id of ["mdStroomprijs", "mdVergoeding", "mdKosten"]) el(id).addEventListener("input", toonResultaat);
+    let wacht;
+    el("mdOpslag").addEventListener("input", () => { clearTimeout(wacht); wacht = setTimeout(vernieuw, 400); });
+    if (new URLSearchParams(location.search).get("contract") === "dynamisch") el("mdContract").value = "dynamisch";
+    toonVelden();
+    el("mdUitlegMeer").addEventListener("click", () => el("mdUitlegUren").hidePopover());
+    // Vanaf de contractvergelijker: dezelfde uren, zonder opnieuw te kiezen.
+    try {
+      const eerder = JSON.parse(sessionStorage.getItem("meterUren"));
+      sessionStorage.removeItem("meterUren");
+      if (eerder && Array.isArray(eerder.uren) && eerder.uren.length >= M.MIN_UREN && !uren) {
+        uren = eerder.uren;
+        bron = eerder.verzonnen ? VERZONNEN : "Je bestand";
+        status(`${bron} is overgenomen uit de contractvergelijker.`);
+      }
+    } catch (e) { /* geen opslag: dan kiest de bezoeker het bestand hier */ }
     try {
       const res = await fetch("data/site/batterijen.json", { cache: "no-cache" });
       const data = await res.json();
@@ -437,7 +529,7 @@
     } catch (e) {
       status("De lijst met batterijen kon niet geladen worden. Probeer de pagina opnieuw te openen.", "fout");
     }
-    if (uren) toonResultaat();
+    if (uren) vernieuw();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
