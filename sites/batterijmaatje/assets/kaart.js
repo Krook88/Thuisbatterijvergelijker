@@ -421,9 +421,17 @@
      eigen kleur omdat ze iets anders betekenen: groen is iets wat hij kan,
      amber is iets van de winkel op dit moment. Geen versiering: staat er
      niets bijzonders, dan staat er niets. */
-  function regelKenmerken(b, o) {
+  /* Komt er bij deze prijs nog een omvormer? Een losse module van € 125 per kWh
+     stond op plek 1, terwijl "laagste prijs per kWh" bij plek 5 stond (€ 217,
+     omdat modules niet meededen). Dat las als een fout. De volgorde laat de
+     laagste prijs al zien; dit label zegt wat er aan die prijs ontbreekt. */
+  function omvormerApart(b) {
+    return /alleen batterij|losse batterij|excl\. [^;,]*omvormer|omvormer[^;,]* apart/i.test(b.prijs_omvat || "");
+  }
+
+  function regelKenmerken(b) {
     const uit = [];
-    if (o.goedkoopstPerKwh && o.goedkoopstPerKwh === b.id) uit.push(`<span class="kenmerk kenmerk-prijs">laagste prijs per kWh</span>`);
+    if (omvormerApart(b)) uit.push(`<span class="kenmerk kenmerk-prijs" title="${escapeHtml(b.prijs_omvat)}">omvormer apart</span>`);
     if (Prijs.heeftKorting(b)) uit.push(`<span class="kenmerk kenmerk-actie">aanbieding</span>`);
     if (vierwaardig(b.noodstroom).status === "ja") uit.push(`<span class="kenmerk kenmerk-kan" title="${escapeHtml(b.noodstroom_uitleg || "Kan noodstroom leveren bij een stroomstoring")}">noodstroom</span>`);
     return uit.length ? `<span class="regel-kenmerken">${uit.join("")}</span>` : "";
@@ -507,7 +515,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/${encodeURIComponent(b.id)}.html">${b.model.toLowerCase().startsWith(b.merk.toLowerCase()) ? "" : `<span class="regel-merk">${escapeHtml(b.merk)}</span> `}${escapeHtml(b.model)}</a></h3>
         <div class="regel-onder">
-        ${regelKenmerken(b, o)}
+        ${regelKenmerken(b)}
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="${escapeHtml(b.id)}" ${geselecteerd ? "checked" : ""}> vergelijk
         </label>
@@ -599,19 +607,7 @@
         <span></span>${koppen.map((k) => `<span>${k}</span>`).join("")}
       </div>
       ${(() => {
-        // Welke batterij in deze lijst het goedkoopst opslaat. Over de lijst
-        // zoals hij nu gefilterd is, zodat het label klopt met wat je ziet.
-        // Alleen batterijen met een eigen omvormer (geen losse module voor een
-        // hybride omvormer) en een nagekeken bruikbare capaciteit dingen mee;
-        // anders won een module van 126 euro per kWh waar nog een omvormer
-        // van duizenden euro's bij moet.
-        let laagste = null;
-        for (const b of lijst) {
-          if (b.type === "hybride" || b.capaciteit_soort !== "bruikbaar" || Prijs.prijsAchteraan(b)) continue;
-          const p = Prijs.prijsPerKwh(b);
-          if (p && (!laagste || p < laagste.p)) laagste = { id: b.id, p };
-        }
-        const o = { ...(opties || {}), goedkoopstPerKwh: laagste && laagste.id };
+        const o = opties || {};
         // Bij de standaardvolgorde (Koppel-score) een tussenkop per score.
         // Zonder die koppen was het één doorlopend bord van 42 regels; met
         // ze zie je waar de 5'en ophouden en de 4'en beginnen, en hoeveel
@@ -782,5 +778,6 @@
     kaartHtml,
     regelHtml,
     lijstHtml,
+    omvormerApart,
   };
 });

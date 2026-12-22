@@ -17,6 +17,7 @@ import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrij
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
+import { zetZoekOveral, schrijfIndex } from "./zoekindex.mjs";
 import { salderingVolgensDatum, OVERGANG, WISSELS_PER_PAGINA } from "./saldering-na-2027.mjs";
 import { kiesParen } from "./paren.mjs";
 import { prijsdalingen, afgeslotenWeken, dagenTerug, rss, DREMPEL as DALING_DREMPEL } from "./prijsdalingen.mjs";
@@ -2469,8 +2470,17 @@ function doorsnede(lijst) {
 }
 const ALLES = doorsnede(data.batterijen);
 
-/** Plek van een prijs per kWh tussen alle batterijen met een prijs (1 = goedkoopst). */
-const plekPerKwh = (p) => ALLES.perKwh.filter((x) => x.p < p).length + 1;
+/* De markt: alleen modellen met een echte winkelprijs, geen richtprijzen. Elke
+   zin die een groep of merk tegen "alle batterijen" afzet gebruikt deze, en
+   de cijfers op uitleg.html ook. Eerst telden de merkpagina's 57 batterijen
+   "met een actuele prijs" (mediaan € 365) en de uitleg 46 (mediaan € 367):
+   elf daarvan hadden alleen een richtprijs. */
+const heeftWinkelprijs = (b) => { const a = bestePrijs(b); return !!a && !a.is_richtprijs; };
+const MARKT = ALLES.perKwh.filter((x) => heeftWinkelprijs(x.b));
+const MARKT_MEDIAAN = mediaan(MARKT.map((x) => x.p));
+
+/** Plek van een prijs per kWh op de markt (1 = goedkoopst). */
+const plekPerKwh = (p) => MARKT.filter((x) => x.p < p).length + 1;
 
 function noodZin(d) {
   const delen = [
@@ -2605,7 +2615,7 @@ function merkPagina(merk, lijst) {
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>Per kWh opslag is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> de voordeligste van ${esc(merk)}, met ${eur(g.p)} per kWh. Dat is plek ${plekPerKwh(g.p)} van de ${ALLES.perKwh.length} batterijen met een actuele prijs; de mediaan van de hele vergelijker is ${eur(ALLES.mediaanPerKwh)}.</li>
+    <li>Per kWh opslag is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> de voordeligste van ${esc(merk)}, met ${eur(g.p)} per kWh. ${heeftWinkelprijs(g.b) ? `Dat is plek ${plekPerKwh(g.p)} van de ${MARKT.length} batterijen met een winkelprijs; de mediaan daarvan is ${eur(MARKT_MEDIAAN)}.` : `Dat is een richtprijs. De mediaan van de ${MARKT.length} batterijen met een winkelprijs is ${eur(MARKT_MEDIAAN)}.`}</li>
     <li>De Koppel-score loopt ${Math.min(...scores) === Math.max(...scores) ? `niet uiteen, ${alleN(d.aantal)} scoren ${scores[0]}/6` : `van ${Math.min(...scores)} tot ${Math.max(...scores)} van de 6 punten`}. Die score telt Homey, Home Assistant en sturen op een dynamisch contract.</li>
     <li>${noodZin(d)}</li>
     ${garanties.length ? `<li>Garantie ${Math.min(...garanties) === Math.max(...garanties) ? `${garanties[0]} jaar` : `${Math.min(...garanties)} tot ${Math.max(...garanties)} jaar`}${garanties.length < d.aantal ? `, bij ${d.aantal - garanties.length} niet opgegeven` : ""}.</li>` : ""}
@@ -2640,12 +2650,12 @@ function capaciteitPagina(k, lijst) {
   const d = doorsnede(lijst);
   const g = d.goedkoopst;
   const andere = CAPACITEIT_PAGINAS.filter((x) => x.pad !== k.pad && GEMAAKT.has(x.pad));
-  const verschil = d.mediaanPerKwh && ALLES.mediaanPerKwh ? Math.round((d.mediaanPerKwh / ALLES.mediaanPerKwh - 1) * 100) : null;
+  const verschil = d.mediaanPerKwh && MARKT_MEDIAAN ? Math.round((d.mediaanPerKwh / MARKT_MEDIAAN - 1) * 100) : null;
   const body = `  <p class="intro">${d.aantal} thuisbatterijen in mijn vergelijker hebben een capaciteit ${esc(k.inZin)}. Ze kosten ${eur(d.prijsMin)} tot ${eur(d.prijsMax)} incl. btw.</p>
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}${verschil != null ? `, ${verschil === 0 ? "gelijk aan" : `${Math.abs(verschil)} procent ${verschil < 0 ? "lager" : "hoger"} dan`} de mediaan van alle ${ALLES.perKwh.length} batterijen met een prijs (${eur(ALLES.mediaanPerKwh)})` : ""}. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}${verschil != null ? `, ${verschil === 0 ? "gelijk aan" : `${Math.abs(verschil)} procent ${verschil < 0 ? "lager" : "hoger"} dan`} de mediaan van alle ${MARKT.length} batterijen met een winkelprijs (${eur(MARKT_MEDIAAN)})` : ""}. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
     <li>${installatieZin(d)}</li>
     <li>${koppelZin(d)}</li>
     <li>${noodZin(d)}</li>
@@ -2676,7 +2686,7 @@ function aansluitingPagina(a, lijst) {
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}, tegen ${eur(ALLES.mediaanPerKwh)} voor alle ${ALLES.perKwh.length} batterijen met een prijs. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}, tegen ${eur(MARKT_MEDIAAN)} voor alle ${MARKT.length} batterijen met een winkelprijs. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
     <li>${installatieZin(d)}</li>
     <li>${koppelZin(d)}</li>
     <li>${noodZin(d)}</li>
@@ -3011,6 +3021,9 @@ index = index.replace(
   `$1${datumNL(data.laatst_bijgewerkt || VANDAAG)}$2`,
 );
 
+// Het jaartal in de titel rolt mee met de kalender, net als op de gemaakte pagina's.
+index = index.replace(/(<title>Thuisbatterij vergelijken \()\d{4}(\))/, `$1${JAAR}$2`);
+
 // Wat er niet in de lijst staat, en waarom (zie zichtbaar.mjs).
 index = zetZonderPrijs(index, zonderPrijsHtml(VERBORGEN, { meervoud: "modellen", pad: "batterij", naamVan: volledigeNaam }));
 writeFileSync(resolve(ROOT, "index.html"), index, "utf8");
@@ -3043,7 +3056,7 @@ let CIJFERS = null;
     if (st === "ja") onb.ja += 1; else if (st === "nee") onb.nee += 1; else onb.open += 1;
   }
   const garanties = lijst.map((b) => b.garantie_jaar).filter((n) => typeof n === "number");
-  const perKwh = lijst.map((b) => ({ b, p: perKwhInclBtw(b), echt: bestePrijs(b) && !bestePrijs(b).is_richtprijs })).filter((x) => x.p && x.echt);
+  const perKwh = MARKT;
   const goedkoopstePerKwh = perKwh.slice().sort((x, y) => x.p - y.p)[0];
   const verloop = JSON.parse(readFileSync(resolve(ROOT, "data/prijsverloop.json"), "utf8"));
   const beweging = Uitleg.prijsbeweging(verloop, { dagen: 30 });
@@ -3203,6 +3216,25 @@ const urls = [
 // pagina elke dag als veranderd gelden.
 const metTag = zetStatistiekOveral(ROOT, ASSET_VERSIE);
 if (metTag) console.log(`statistiekscript op ${metTag} pagina('s) gezet`);
+// Het vergrootglas in de kop en de index erachter; zie scripts/zoekindex.mjs.
+const metZoekknop = zetZoekOveral(ROOT, ASSET_VERSIE);
+if (metZoekknop) console.log(`zoekknop op ${metZoekknop} pagina('s) gezet`);
+/* Wie op een functie zoekt, wil meestal de batterijen die het hebben: een link
+   naar de lijst met dat filter aan, met hetzelfde aantal als de lijst telt. */
+const metFunctie = (veld, lees) => gesorteerdeBatterijen.filter((b) => ["ja", "deels"].includes(lees(b[veld]).status)).length;
+const zoekFilters = [
+  ["noodstroom", "noodstroom", metFunctie("noodstroom", vierwaardig)],
+  ["ha", "Home Assistant", metFunctie("home_assistant", driewaardig)],
+  ["homey", "Homey", metFunctie("homey", driewaardig)],
+].map(([sleutel, naam, n]) => ({ s: "p", t: `Batterijen met ${naam}`, u: `?${sleutel}=1`, x: `${n} modellen, direct gefilterd in de vergelijker` }));
+const zoekAantal = schrijfIndex(ROOT, [...gesorteerdeBatterijen.map((b) => {
+  const prijs = bestePrijs(b) ? Prijs.vergelijkPrijs(bestePrijs(b)) : null;
+  return {
+    s: "b", t: volledigeNaam(b), u: `batterij/${b.id}.html`,
+    x: [b.installatie === "zelf" ? "in het stopcontact" : "door een installateur", prijs ? `${bestePrijs(b).is_richtprijs ? "richtprijs" : "vanaf"} ${eur(prijs)}` : ""].filter(Boolean).join(", "),
+  };
+}), ...zoekFilters]);
+console.log(`zoekindex met ${zoekAantal} items geschreven`);
 // Preload-hints voor de @imports van style.css; zie kern/scripts/voorladen.mjs.
 const metHint = zetVoorladenOveral(ROOT);
 if (metHint) console.log(`preload-hints op ${metHint} pagina('s) gezet`);

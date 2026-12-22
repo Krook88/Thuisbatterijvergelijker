@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222o");
-@import url("vergelijker.css?v=20261222o");
+@import url("maatlat.css?v=20261222s");
+@import url("vergelijker.css?v=20261222s");
 
 :root {
   --kleur-primair: #0f766e;
@@ -244,6 +244,7 @@ a { color: var(--kleur-primair); }
    klasse in de <head> is de kop vanaf de eerste opmaak goed.
    -------------------------------------------------------------------------- */
 
+.zoek-knop,
 .menu-knop {
   display: none;
   align-items: center;
@@ -258,8 +259,73 @@ a { color: var(--kleur-primair); }
   cursor: pointer;
 }
 
+.zoek-knop:hover,
 .menu-knop:hover { background: var(--kleur-achtergrond); }
+.zoek-knop .icoon,
 .menu-knop .icoon { width: 22px; height: 22px; }
+
+/* Het vergrootglas werkt alleen met JavaScript, dus zonder staat het er niet.
+   Naast de menuknop, en op een breed scherm achter het menu. */
+html.js .zoek-knop { display: inline-flex; margin-left: auto; }
+@media (min-width: 1080px) {
+  html.js .zoek-knop { order: 1; margin-left: 0; }
+}
+
+.zoek-venster {
+  width: min(640px, calc(100vw - 24px));
+  max-height: min(80vh, 720px);
+  margin: 10vh auto auto;
+  padding: 0;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius);
+  background: var(--kleur-wit);
+  color: var(--kleur-tekst);
+  overflow: auto;
+}
+.zoek-venster::backdrop { background: rgba(15, 23, 42, 0.45); }
+.zoek-balk {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: var(--ruimte-10);
+  padding: var(--ruimte-14);
+  background: var(--kleur-wit);
+  border-bottom: 1px solid var(--kleur-rand);
+}
+.zoek-balk input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--ruimte-14);
+  font: inherit;
+  font-size: var(--tekst-17);
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--radius-klein);
+}
+.zoek-sluit {
+  min-height: 44px;
+  padding: 0 var(--ruimte-10);
+  border: 0;
+  background: none;
+  color: var(--kleur-primair-donker);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zoek-lijst { padding: var(--ruimte-6) var(--ruimte-14) var(--ruimte-14); }
+.zoek-lijst h3 { margin: var(--ruimte-14) 0 var(--ruimte-4); font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
+.zoek-lijst ul { list-style: none; margin: 0; padding: 0; }
+.zoek-item {
+  display: block;
+  padding: var(--ruimte-10);
+  border-radius: var(--radius-klein);
+  color: var(--kleur-tekst);
+  text-decoration: none;
+}
+.zoek-item:hover,
+.zoek-item:focus-visible { background: var(--kleur-primair-licht); }
+.zoek-item span { display: block; font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
+.zoek-leeg { margin: var(--ruimte-14) 0; }
 
 /* Waarom 879 en niet 767.
  *
@@ -1023,6 +1089,9 @@ table.vergelijk-tabel {
    dan schoof hij juist de prijzen mét korting uit de rechterlijn - precies de
    regels die je wilt kunnen vergelijken. */
 .vergelijk-tabel td.getal .aanbieding-vlag { float: left; }
+/* Als flexblok telt de knop zijn tussenruimte mee en past de tabel net niet
+   meer in zijn kader op een bureaublad. */
+.vergelijk-tabel td .knop { display: inline-block; }
 .vergelijk-tabel tr:hover td { background: #f0fdfa; }
 .vergelijk-tabel .tabel-prijs { font-weight: 700; white-space: nowrap; }
 .vergelijk-tabel .check-ja { color: var(--kleur-groen); font-weight: 700; }

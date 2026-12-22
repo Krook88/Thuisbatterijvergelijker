@@ -807,21 +807,20 @@ a.regel-bedrag:hover { text-decoration-thickness: 2px; }
    uitzondering - een losse "Alle batterijen vergelijken", een productnaam in
    een kop of in een tabelcel. Die waren 18 tot 20 px hoog.
 
-   Waarom :only-child en niet gewoon alle links: een inline-block breekt niet
-   meer netjes over twee regels. Bij een link die alleen in zijn blok staat
-   maakt dat niet uit; midden in een zin wel.
+   Waarom binnenmarge en geen inline-block. :only-child kijkt alleen naar
+   elementen en niet naar losse tekst, dus een link midden in een zin telt ook
+   mee zodra het de enige link in die alinea is. Als inline-block brak zo'n
+   link niet over twee regels: op een telefoon stond de komma erachter alleen
+   op een regel, en bij opsommingen zakte het bolletje naar de laatste regel.
+   Verticale binnenmarge op een gewone link vergroot het raakvlak zonder de
+   regelafstand of het afbreken te veranderen. :where() houdt de regel licht,
+   zodat een knop zijn eigen binnenmarge houdt.
    ========================================================================== */
-p > a:only-child,
-li > a:only-child,
-td > a:only-child,
-th > a:only-child,
-h1 > a:only-child,
-h2 > a:only-child,
-h3 > a:only-child,
-h4 > a:only-child,
-/* En drie plekken waar een link naast andere tekst in een cel of regel staat,
+:where(p, li, td, th, h1, h2, h3, h4) > :where(a:only-child) { padding-block: 5px; }
+
+/* Drie plekken waar een link naast andere tekst in een cel of regel staat,
    maar er duidelijk los van: een woordenlijstlink in een tabel, en het
-   "bekijk" achter een winkelprijs. Ook die zijn geen zin. */
+   "bekijk" achter een winkelprijs. Die zijn geen zin en mogen een blok zijn. */
 td a.term-link,
 th a.term-link,
 .winkel-lijst a {
@@ -1026,4 +1025,19 @@ html.venster-open { overflow: hidden; }
   .vergelijk-tabel.compact th, .vergelijk-tabel.compact td { padding-left: var(--ruimte-10); padding-right: var(--ruimte-10); }
   /* Een bedrag blijft bij elkaar: "– € 26" brak anders na het minteken. */
   #resultaat .vergelijk-tabel td[style*="text-align:right"] { white-space: nowrap; }
+}
+
+/* Een brede tabel schuift in zijn eigen kader, maar op een telefoon was dat
+   nergens aan te zien: de laatste kolom leek afgesneden. De rechterrand
+   vervaagt nu zolang er nog iets te schuiven valt. Zonder scroll-animaties in
+   de browser, of als de tabel past, verandert er niets. */
+@property --schuifrand { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .tabel-blok, .tabel-wrap {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--schuifrand)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--schuifrand)), transparent);
+    animation: schuifrand linear both;
+    animation-timeline: scroll(self inline);
+  }
+  @keyframes schuifrand { 0%, 85% { --schuifrand: 48px; } 100% { --schuifrand: 0px; } }
 }

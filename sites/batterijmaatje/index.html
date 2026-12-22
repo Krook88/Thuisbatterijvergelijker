@@ -131,17 +131,18 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222o" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222o" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222o">
-  <script src="assets/dagmaat.js?v=20261222o" defer></script>
-  <script src="assets/iconen.js?v=20261222o" defer></script>
-  <script src="assets/prijs.js?v=20261222o" defer></script>
-  <script src="assets/prijsgrafiek.js?v=20261222o" defer></script>
-  <script src="assets/kaart.js?v=20261222o" defer></script>
-  <script src="assets/vergelijktabel.js?v=20261222o" defer></script>
-  <script src="assets/app.js?v=20261222o" defer></script>
-  <script src="assets/nav.js?v=20261222o" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222s" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222s" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222s">
+  <script src="assets/dagmaat.js?v=20261222s" defer></script>
+  <script src="assets/iconen.js?v=20261222s" defer></script>
+  <script src="assets/prijs.js?v=20261222s" defer></script>
+  <script src="assets/prijsgrafiek.js?v=20261222s" defer></script>
+  <script src="assets/kaart.js?v=20261222s" defer></script>
+  <script src="assets/vergelijktabel.js?v=20261222s" defer></script>
+  <script src="assets/zoek.js?v=20261222s" defer></script>
+  <script src="assets/app.js?v=20261222s" defer></script>
+  <script src="assets/nav.js?v=20261222s" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script type="application/ld+json" data-lijst>
@@ -499,7 +500,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222o"></script>
+  <script defer src="/assets/teller.js?v=20261222s"></script>
 </head>
 <body>
 
@@ -509,6 +510,7 @@
       <span class="logo-icoon"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg></span>
       <span>Batterij<b>maatje</b></span>
     </a>
+    <button class="zoek-knop" type="button" aria-haspopup="dialog" aria-label="Zoeken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></button>
     <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdnav" aria-label="Menu openen"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg></button>
     <nav class="hoofdnav" id="hoofdnav">
       <a href="/" class="actief">Thuisbatterijen</a>
@@ -601,7 +603,7 @@
     <div class="filter-rij">
       <div class="filter-zoek">
         <label for="zoekVeld">Zoeken</label>
-        <input type="search" id="zoekVeld" placeholder="Zoek op merk of model, bijv. Marstek" autocomplete="off" enterkeyhint="search">
+        <input type="search" id="zoekVeld" placeholder="Merk, model of noodstroom" autocomplete="off" enterkeyhint="search">
       </div>
       <div class="filter-groep">
         <label for="filterType">Hoe hij aansluit</label>
@@ -691,7 +693,7 @@
       <div class="legenda-rij"><span><span class="koppel-deel deel-2"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Home Assistant</span></span></span><span>Werkt volledig, officieel ondersteund.</span></div>
       <div class="legenda-rij"><span><span class="koppel-deel deel-1"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 18a6 6 0 0 0 0-12v12z" /></svg><span>Homey</span></span></span><span>Werkt via een omweg: een app, een community-integratie of extra hardware.</span></div>
       <div class="legenda-rij"><span><span class="koppel-deel deel-0"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Homey</span></span></span><span>Werkt niet.</span></div>
-      <div class="legenda-rij"><span><span class="kenmerk kenmerk-prijs">laagste prijs per kWh</span></span><span>De goedkoopste opslag in de lijst zoals je hem nu gefilterd hebt. Alleen batterijen met een eigen omvormer en een nagekeken bruikbare capaciteit tellen mee; een losse module voor een hybride omvormer niet, want daar moet nog een omvormer bij.</span></div>
+      <div class="legenda-rij"><span><span class="kenmerk kenmerk-prijs">omvormer apart</span></span><span>De prijs is van de losse batterij. Er moet nog een hybride omvormer bij, dus vergelijk de prijs per kWh niet rechtstreeks met een stekkerbatterij.</span></div>
       <div class="legenda-rij"><span><span class="kenmerk kenmerk-actie">aanbieding</span></span><span>Nu goedkoper dan de gewone prijs van dit model.</span></div>
       <div class="legenda-rij"><span><span class="kenmerk kenmerk-kan">noodstroom</span></span><span>Houdt bij een stroomstoring een deel van je huis aan de gang, zonder extra hardware.</span></div>
       <div class="legenda-rij"><span><span class="dagmaat"><span class="dagmaat-baan"><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-2"></span><span class="dagmaat-vak vak-1"></span><span class="dagmaat-vak vak-0"></span></span></span><span class="dagmaat-label">dekt 83% van een dag</span></span><span>Hoeveel van een gemiddelde dag buiten de zonuren de batterij opvangt, bij het verbruik dat je hieronder invult.</span></div>
@@ -716,7 +718,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/dyness-powerbrick-plus.html"><span class="regel-merk">Dyness</span> PowerBrick Plus (16 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="incl. btw (1.590,87 euro excl. btw); losse batterij, omvormer en installatie apart">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="dyness-powerbrick-plus" > vergelijk
         </label>
@@ -749,7 +751,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/dyness-powerbox-g2.html"><span class="regel-merk">Dyness</span> Powerbox G2 (9,73 kWh bruikbaar)</a></h3>
         <div class="regel-onder">
-        <span class="regel-kenmerken"><span class="kenmerk kenmerk-actie">aanbieding</span></span>
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="prijs excl. btw; losse batterijmodule, omvormer en installatie apart">omvormer apart</span><span class="kenmerk kenmerk-actie">aanbieding</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="dyness-powerbox-g2" > vergelijk
         </label>
@@ -848,7 +850,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/marstek-venus-e-3.html"><span class="regel-merk">Marstek</span> Venus E 3.0 (4,6 kWh bruikbaar)</a></h3>
         <div class="regel-onder">
-        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs">laagste prijs per kWh</span><span class="kenmerk kenmerk-actie">aanbieding</span><span class="kenmerk kenmerk-kan" title="Ingebouwd noodstroom-stopcontact op het apparaat (tot 2,5 kW): neemt bij netuitval binnen ca. 15 ms over voor direct aangesloten apparaten. Voedt niet de hele huisinstallatie.">noodstroom</span></span>
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-actie">aanbieding</span><span class="kenmerk kenmerk-kan" title="Ingebouwd noodstroom-stopcontact op het apparaat (tot 2,5 kW): neemt bij netuitval binnen ca. 15 ms over voor direct aangesloten apparaten. Voedt niet de hele huisinstallatie.">noodstroom</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="marstek-venus-e-3" > vergelijk
         </label>
@@ -1343,7 +1345,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/solaredge-home-battery-48v.html"><span class="regel-merk">SolarEdge</span> Home Battery 48V (9,2 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="alleen batterijmodules (2x 4,6 kWh); Home Hub-omvormer (ca. 1.500 tot 2.500 euro) en installatie komen erbij">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="solaredge-home-battery-48v" > vergelijk
         </label>
@@ -1574,7 +1576,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/goodwe-lynx-home-u-54.html"><span class="regel-merk">GoodWe</span> Lynx Home U (5,4 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="incl. btw; losse batterijmodule, hybride omvormer en installatie apart">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="goodwe-lynx-home-u-54" > vergelijk
         </label>
@@ -1706,7 +1708,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/lg-enblock-flex-129.html"><span class="regel-merk">LG Energy Solution</span> Enblock FLEX 12.9 (12,9 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="alleen batterij; excl. hybride omvormer en installatie (compleet NL-systeem incl. omvormer en installatie ca. 4.400 tot 14.500 euro afhankelijk van capaciteit)">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="lg-enblock-flex-129" > vergelijk
         </label>
@@ -1805,7 +1807,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/solax-triple-power-t58.html"><span class="regel-merk">SolaX</span> Triple Power T-BAT H 5.8 (5,22 kWh bruikbaar)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="vanaf-prijs master-module; hybride omvormer en installatie apart">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="solax-triple-power-t58" > vergelijk
         </label>
@@ -2036,7 +2038,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/huawei-luna2000-10.html"><span class="regel-merk">Huawei</span> LUNA2000-10-S0 (10 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="alleen batterijmodules, incl. btw (4.552 euro excl. btw bij Groothandel Solar); excl. SUN2000-omvormer en installatie. Compleet geïnstalleerd ca. 7.500 tot 8.500 euro incl. btw">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="huawei-luna2000-10" > vergelijk
         </label>
@@ -2069,7 +2071,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/solaredge-home-battery-400v.html"><span class="regel-merk">SolarEdge</span> Home Battery 400V (9,7 kWh)</a></h3>
         <div class="regel-onder">
-        
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="incl. btw; één batterij, excl. omvormer en installatie; Wattuneed rekent er per batterij een recyclingbijdrage van 349,69 euro excl. btw bij">omvormer apart</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="solaredge-home-battery-400v" > vergelijk
         </label>
@@ -2333,7 +2335,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/sungrow-sbr096.html"><span class="regel-merk">Sungrow</span> SBR096 (9,6 kWh) + SH-omvormer</a></h3>
         <div class="regel-onder">
-        <span class="regel-kenmerken"><span class="kenmerk kenmerk-kan" title="Backup-poort standaard op de SH-omvormers: voedt een aparte noodstroomgroep (of, afhankelijk van de installatie, de woning) bij netuitval, omschakeling binnen ca. 20 ms.">noodstroom</span></span>
+        <span class="regel-kenmerken"><span class="kenmerk kenmerk-prijs" title="alleen batterij incl. btw; excl. omvormer (SH10RT ca. 1.400 euro incl. btw) en installatie">omvormer apart</span><span class="kenmerk kenmerk-kan" title="Backup-poort standaard op de SH-omvormers: voedt een aparte noodstroomgroep (of, afhankelijk van de installatie, de woning) bij netuitval, omschakeling binnen ca. 20 ms.">noodstroom</span></span>
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="sungrow-sbr096" > vergelijk
         </label>

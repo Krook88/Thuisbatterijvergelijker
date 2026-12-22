@@ -40,6 +40,12 @@ const VLUCHTIG = [
   /(laatst (?:gecontroleerd|bijgewerkt) op )[^<.]+/g,
   // JSON-LD: prijs_datum + 30 dagen. Schuift mee met de prijscontrole.
   /"priceValidUntil":\s*"[^"]*"/g,
+  // De cachestempel achter css en js, de kop met het menu en het zoekscript:
+  // die staan op elke pagina, en een nieuwe knop in de kop maakt een pagina
+  // over een batterij niet anders.
+  /\?v=[A-Za-z0-9]+/g,
+  /<header class="site-header">[\s\S]*?<\/header>/g,
+  /\s*<script defer src="\/assets\/zoek\.js"><\/script>/g,
 ];
 
 /** De inhoud waarop we vergelijken: zonder de stukken die de kalender schrijft. */
