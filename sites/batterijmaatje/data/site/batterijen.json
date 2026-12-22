@@ -164,6 +164,12 @@
       "product_url": "https://www.sessy.nl/sessy-5-kwh/",
       "aanbiedingen": [
         {
+          "winkel": "Sessy.nl (direct)",
+          "prijs_eur": 3550,
+          "url": "https://www.sessy.nl/sessy-5-kwh/",
+          "datum": "2026-12-22"
+        },
+        {
           "winkel": "Frank Energie (met slimme sturing)",
           "btw_inbegrepen": false,
           "prijs_eur": 2933,
@@ -1604,7 +1610,8 @@
           "winkel": "Batterijenhuis",
           "prijs_eur": 5000,
           "url": "https://www.batterijenhuis.nl/duracell-thuisbatterij-5kwh-inclusief-installatie",
-          "datum": "2026-12-22"
+          "datum": "2026-12-22",
+          "weg_sinds": "2026-12-22"
         }
       ],
       "totaalprijs_van_eur": 5000,
@@ -2013,7 +2020,8 @@
           "winkel": "Thuisbatterij.io",
           "prijs_eur": 999,
           "url": "https://thuisbatterij.io/product/mova-lumegret-a4000/",
-          "datum": "2026-12-22"
+          "datum": "2026-12-22",
+          "weg_sinds": "2026-12-22"
         }
       ],
       "totaalprijs_van_eur": 1349,
