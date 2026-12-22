@@ -93,8 +93,8 @@ test("een anker dat verhuisde stuurt door, een anker dat bleef niet", () => {
   const een = U.zetVerhuisd(oud, ankers);
   assert.equal(U.zetVerhuisd(een, ankers), een);
   const code = een.match(/<script data-verhuisd>([\s\S]*?)<\/script>/)[1];
-  const naar = (hash) => { let doel = null; new Function("location", code)({ hash, replace: (u) => { doel = u; } }); return doel; };
-  assert.equal(naar("#weg"), "b.html#weg");
+  const naar = (hash) => { let doel = null; new Function("location", code)({ hash, search: "?utm_source=x", replace: (u) => { doel = u; } }); return doel; };
+  assert.equal(naar("#weg"), "b.html?utm_source=x#weg");
   assert.equal(naar("#blijft"), null);
   assert.equal(naar(""), null);
 });

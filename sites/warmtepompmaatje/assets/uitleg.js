@@ -94,10 +94,10 @@
       const groot = lijst.filter((x) => D.bereken({ capaciteit: x.k, bevestigd: !!x.b }, jaar).deel >= 1);
       const aanbod = uit("aanbod");
       if (!groot.length) {
-        aanbod.innerHTML = `Geen van de ${lijst.length} batterijen met een prijs is zo groot; met twee kom je er wel.`;
+        aanbod.innerHTML = `Geen van de ${lijst.length} batterijen met een winkel- of richtprijs is zo groot; met twee kom je er wel.`;
       } else {
         const g = groot.slice().sort((x, y) => x.p - y.p)[0];
-        aanbod.innerHTML = `${groot.length} van de ${lijst.length} batterijen met een prijs zijn groot genoeg. De goedkoopste daarvan is de <a href="${esc(g.u)}">${esc(g.n)}</a> voor ${eur(g.p)}.`;
+        aanbod.innerHTML = `${groot.length} van de ${lijst.length} batterijen met een winkel- of richtprijs zijn groot genoeg. De goedkoopste daarvan is de <a href="${esc(g.u)}">${esc(g.n)}</a> voor ${eur(g.p)}.`;
       }
     }
 

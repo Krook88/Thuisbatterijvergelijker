@@ -595,6 +595,8 @@ const NAV_HTML = `<header class="site-header">
       <details class="nav-meer">
         <summary>Meer ▾</summary>
         <div class="nav-meer-paneel">
+          <a href="/thuisbatterij-slim-laden.html">Slim laden</a>
+          <a href="/woordenlijst.html">Woordenlijst</a>
           <a href="/dynamisch-energiecontract-vergelijken.html">Energiecontract vergelijken</a>
           <a href="/saldering-stopt.html">Saldering stopt</a>
           <a href="/regelgeving.html">Regels &amp; subsidies</a>
@@ -619,7 +621,7 @@ const VOET_HTML = `<footer class="site-footer">
   <div class="container">
     <b>${ICOON_LOGO} Batterijmaatje</b>
     <p>Onafhankelijke vergelijking van thuisbatterijen voor Nederlandse huishoudens.</p>
-    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
+    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/thuisbatterij-slim-laden.html">Slim laden</a> · <a href="/woordenlijst.html">Woordenlijst</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
     <p class="disclaimer">Disclaimer: prijzen en specificaties veranderen regelmatig; er kunnen geen rechten aan worden ontleend. De prijs en voorwaarden op de website van de aanbieder zijn altijd leidend.</p>
   </div>
 </footer>`;
@@ -880,7 +882,7 @@ ${NAV_HTML}
       b.installatie === "zelf" ? `<a href="/${STEKKER_BESTAND}">alle batterijen met stekker</a>` : `<a href="/${VAST_BESTAND}">alle batterijen met installateur</a>`,
       homey.status === "ja" && `<a href="/beste-thuisbatterij-homey.html">de beste batterijen voor Homey</a>`,
       ha.status === "ja" && `<a href="/beste-thuisbatterij-home-assistant.html">de beste batterijen voor Home Assistant</a>`,
-      dyn.status === "ja" && `<a href="/${ZONDER_PV_BESTAND}">wat batterijen zonder zonnepanelen opleveren</a>`,
+      dyn.status === "ja" && (b.type === "hybride" ? `<a href="/${DYNAMISCH_BESTAND}">thuisbatterijen met een dynamisch contract</a>` : `<a href="/${ZONDER_PV_BESTAND}">wat batterijen zonder zonnepanelen opleveren</a>`),
     ].filter(Boolean);
     return links.length ? `<p>Bekijk ook ${opsomming(links)}.</p>\n\n  ` : "";
   })()}<p>Twijfel je of deze batterij bij je past? Doe de <a href="/advies.html">keuzehulp</a> voor een maatadvies, of <a href="/">vergelijk alle thuisbatterijen</a> op prijs, capaciteit en aansluitgemak.</p>
@@ -917,6 +919,7 @@ const OVERZICHTEN = [
     naam: "Home Assistant",
     anker: "home-assistant",
     intro: "Home Assistant is het populairste gratis smart-home-platform voor wie zijn huis zelf wil automatiseren. Een thuisbatterij die je in Home Assistant kunt uitlezen en aansturen, kun je laten samenwerken met je zonnepanelen, dynamische stroomprijzen en de rest van je slimme huis. De ondersteuning verschilt enorm per merk.",
+    jaUitleg: "Bij deze batterijen zit de koppeling in Home Assistant zelf. Per batterij staat erbij wat je ermee kunt.",
     telling: (n) => `Van de ${n.alle} batterijen hier hebben er ${n.ja} een officiële integratie, werken er ${n.deels} via een omweg en doen er ${n.neeEcht} helemaal niets${n.onbekend ? `; van ${n.onbekend} heb ik het niet kunnen nagaan` : ""}.`,
     deelsUitleg: "Bij deze batterijen loopt de koppeling via een omweg, zoals een community-integratie (HACS), een lokale API of Modbus. Dat werkt vaak prima, maar vraagt wat meer handigheid en kan na een firmware-update van de fabrikant haperen.",
   },
@@ -926,6 +929,7 @@ const OVERZICHTEN = [
     naam: "Homey",
     anker: "homey",
     intro: "Homey is het laagdrempelige smart-home-kastje waarmee je apparaten in huis laat samenwerken zonder te programmeren. Een thuisbatterij met een goede Homey-app kun je automatisch laten laden op goedkope uren en meenemen in je energie-overzicht. De ondersteuning verschilt per merk.",
+    jaUitleg: "Deze batterijen hebben een officiële Homey-app. Installeren, koppelen en klaar.",
     telling: (n) => `Van de ${n.alle} batterijen hier hebben er ${n.ja} een officiële Homey-app, werken er ${n.deels} via een community-app of de Homey Energy Dongle, en doen er ${n.neeEcht} niets${n.onbekend ? `; van ${n.onbekend} heb ik het niet kunnen nagaan` : ""}.`,
     deelsUitleg: "Bij deze batterijen loopt de koppeling via een community-app, een extra kastje (zoals de Homey Energy Dongle) of een beperkte integratie. Vaak goed werkbaar, maar zonder officiële ondersteuning van de fabrikant.",
   },
@@ -1024,7 +1028,7 @@ ${NAV_HTML}
   <p>Hieronder zie je alle ${data.batterijen.length} thuisbatterijen uit mijn vergelijker, ingedeeld naar ${esc(cfg.naam)}-ondersteuning. De prijzen worden dagelijks automatisch gecontroleerd bij de winkels. De <a href="/woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten) telt daarnaast ook de ondersteuning voor ${cfg.veld === "homey" ? "Home Assistant" : "Homey"} en een dynamisch energiecontract mee.</p>
 
   <h2>${Iconen.svg("ja")} Volledige ${esc(cfg.naam)}-ondersteuning (${ja.length})</h2>
-  <p>Deze batterijen hebben een officiële ${esc(cfg.naam)}-koppeling van de fabrikant. Installeren, koppelen en klaar.</p>
+  <p>${cfg.jaUitleg}</p>
   ${overzichtTabel(ja, cfg.veld)}
 
   <h2>~ Gedeeltelijke ondersteuning (${deels.length})</h2>
@@ -1036,7 +1040,7 @@ ${NAV_HTML}
 
   <h2>Zo kies je</h2>
   <ul>
-    <li><b>Wil je zekerheid?</b> Kies een batterij uit de eerste tabel, want officiële ondersteuning blijft werken na updates en de fabrikant helpt bij problemen.</li>
+    <li><b>Wil je zekerheid?</b> Kies een batterij uit de eerste tabel, want daar heb je geen extra kastje of zelf geïnstalleerde koppeling bij nodig.</li>
     <li><b>Ben je handig?</b> De tweede tabel biedt vaak meer batterij voor je geld; community-integraties werken meestal goed, maar zonder garantie.</li>
     <li><b>Twijfel je over de maat?</b> Doe de <a href="/advies.html">keuzehulp</a>: die rekent uit welke capaciteit bij je verbruik past.</li>
     <li><b>Wat is ${esc(cfg.naam)} eigenlijk?</b> Lees de eenvoudige uitleg in mijn <a href="/woordenlijst.html#${cfg.anker}">woordenlijst</a>.</li>
@@ -3093,9 +3097,9 @@ let CIJFERS = null;
   const Dagmaat = vereis("../assets/dagmaat.js");
   const aanbodZin = (jaar) => {
     const groot = rekenData.filter((x) => Dagmaat.bereken({ capaciteit: x.k, bevestigd: !!x.b }, jaar).deel >= 1);
-    if (!groot.length) return `Geen van de ${rekenData.length} batterijen met een prijs is zo groot; met twee kom je er wel.`;
+    if (!groot.length) return `Geen van de ${rekenData.length} batterijen met een winkel- of richtprijs is zo groot; met twee kom je er wel.`;
     const g = groot.slice().sort((x, y) => x.p - y.p)[0];
-    return `${groot.length} van de ${rekenData.length} batterijen met een prijs zijn groot genoeg. De goedkoopste daarvan is de <a href="${esc(g.u)}">${esc(g.n)}</a> voor ${eur(g.p)}.`;
+    return `${groot.length} van de ${rekenData.length} batterijen met een winkel- of richtprijs zijn groot genoeg. De goedkoopste daarvan is de <a href="${esc(g.u)}">${esc(g.n)}</a> voor ${eur(g.p)}.`;
   };
   const cijfers = {
     "aantal": lijst.length,

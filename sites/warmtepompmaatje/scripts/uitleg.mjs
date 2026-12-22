@@ -269,7 +269,7 @@ export function verhuisdeAnkers(html, andere) {
 export function zetVerhuisd(html, ankers) {
   const perPagina = {};
   for (const [id, bestand] of Object.entries(ankers)) (perPagina[bestand] ||= []).push(id);
-  const script = `<script data-verhuisd>(function(){var p=${JSON.stringify(perPagina)},h=location.hash.slice(1);if(h)for(var b in p)if(p[b].indexOf(h)>=0)location.replace(b+"#"+h)})()</script>`;
+  const script = `<script data-verhuisd>(function(){var p=${JSON.stringify(perPagina)},h=location.hash.slice(1);if(h)for(var b in p)if(p[b].indexOf(h)>=0)location.replace(b+location.search+"#"+h)})()</script>`;
   if (html.includes("<script data-verhuisd>")) return html.replace(/<script data-verhuisd>[\s\S]*?<\/script>/, () => script);
   return html.replace(/(<meta charset="[^"]*">)/, (m) => `${m}\n  ${script}`);
 }

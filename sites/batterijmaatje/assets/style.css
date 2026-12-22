@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222z");
-@import url("vergelijker.css?v=20261222z");
+@import url("maatlat.css?v=20261223b");
+@import url("vergelijker.css?v=20261223b");
 
 :root {
   --kleur-primair: #0f766e;
@@ -798,7 +798,7 @@ h1 .merk-logo { height: 28px; vertical-align: -4px; }
   font-weight: 600;
 }
 .woordenlijst-nav a:hover { background: var(--kleur-primair-licht); border-color: var(--kleur-primair); }
-.woord { scroll-margin-top: 90px; }
+.woord, .content-pagina h2[id], .markt-cijfer[id] { scroll-margin-top: 90px; }
 
 /* Lees-meer: lange tekstblokken standaard ingeklapt */
 details.lees-meer summary {
@@ -1559,7 +1559,7 @@ details.faq-item p { margin-top: 0; }
    van ~140px eet dan blijvend een zesde van het scherm op. Daarom niet-sticky. */
 @media (max-width: 700px) {
   .site-header { position: static; }
-  .woord { scroll-margin-top: 12px; }
+  .woord, .content-pagina h2[id], .markt-cijfer[id] { scroll-margin-top: 12px; }
 }
 
 /* Ruimte onderaan zolang de vergelijk-balk over de pagina zweeft,
@@ -2370,3 +2370,10 @@ html.js .ds-bediening { display: flex; flex-wrap: wrap; align-items: center; gap
 /* De vragen op de uitlegpagina: de vraag is de knop, het antwoord klapt open. */
 .klopt { border-bottom: 1px solid var(--kleur-rand); }
 details.lees-meer.klopt summary { padding: var(--ruimte-10) 0; }
+
+/* Het paneel onder "Meer" telt vijftien links en is op een laag laptopscherm
+   hoger dan het venster. De kop plakt bovenaan, dus zonder eigen schuifbalk
+   zijn de onderste links dan niet te bereiken. */
+@media (min-width: 1140px) {
+  .nav-meer-paneel { max-height: calc(100vh - 80px); overflow-y: auto; }
+}
