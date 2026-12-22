@@ -57,6 +57,8 @@
      ------------------------------------------------------------------ */
   // { uren, sims } voor het huidige bestand en de huidige opslag, of null.
   let dyn = null, prijzen = null, dynBeurt = 0;
+  // De (i) in de tabelkop opent dezelfde uitleg als die bij de contractkeuze.
+  const INFO = document.querySelector(".md-info").outerHTML;
   const isDynamisch = () => el("mdContract").value === "dynamisch";
 
   // Kan dit model op uurprijzen sturen? Zelfde indeling als op de vergelijker.
@@ -257,7 +259,7 @@
     if (plek >= AANTAL_EERST && !alles) zichtbaar = zichtbaar.concat(rijen[plek]);
     const tvtTekst = (r) => r.tvt === null ? "niet binnen 40 jaar" : `${jaarFmt.format(r.tvt)} jaar`;
     delen.push(`<div class="tabel-wrap"><table class="vergelijk-tabel compact">
-      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend in</th><th class="getal">Bespaart per jaar</th>${dyn ? '<th class="getal">Waarvan goedkope uren</th>' : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op (dagen)</th>`}</tr></thead>
+      <thead><tr><th>Batterij</th><th class="getal">Terugverdiend in</th><th class="getal">Bespaart per jaar</th>${dyn ? `<th class="getal">Waarvan goedkope uren${INFO}</th>` : ""}<th class="getal">Prijs</th><th class="getal">Uit de batterij per jaar</th>${dyn ? "" : `<th class="getal" title="Op welk deel van de dagen de batterij helemaal volliep. Hoog: een grotere levert meer op. Laag: je betaalt voor capaciteit die je niet vult.">Vol op (dagen)</th>`}</tr></thead>
       <tbody>${zichtbaar.map((r) => `<tr${r.b.id === gekozen ? ' class="md-gekozen"' : ""}>
         <td><a href="batterij/${encodeURIComponent(r.b.id)}.html">${esc(r.b.merk)} ${esc(r.b.model)}</a>${Prijs.nergensLeverbaar && Prijs.nergensLeverbaar(r.b) ? " <small>(nu nergens te koop)</small>" : ""}${dyn && stuurt(r.b) !== "ja" ? ` <small>(${stuurt(r.b) === "deels" ? "stuurt via een omweg" : "stuurt niet op uurprijzen"})</small>` : ""}</td>
         <td class="getal"><b>${tvtTekst(r)}</b></td>
@@ -508,6 +510,7 @@
     el("mdOpslag").addEventListener("input", () => { clearTimeout(wacht); wacht = setTimeout(vernieuw, 400); });
     if (new URLSearchParams(location.search).get("contract") === "dynamisch") el("mdContract").value = "dynamisch";
     toonVelden();
+    el("mdUitlegMeer").addEventListener("click", () => el("mdUitlegUren").hidePopover());
     // Vanaf de contractvergelijker: dezelfde uren, zonder opnieuw te kiezen.
     try {
       const eerder = JSON.parse(sessionStorage.getItem("meterUren"));
