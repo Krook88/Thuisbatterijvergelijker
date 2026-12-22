@@ -1441,14 +1441,6 @@
       "product_url": "https://dyness.com/products/powerbox-g2",
       "aanbiedingen": [
         {
-          "winkel": "Zonnige Winkel",
-          "btw_inbegrepen": false,
-          "prijs_eur": 1495,
-          "url": "https://zonnigewinkel.nl/product/dyness-powerbox-g2-lv-1024-kwh/",
-          "datum": "2026-10-09",
-          "weg_sinds": "2026-12-22"
-        },
-        {
           "winkel": "Thuisaccu Webshop",
           "btw_inbegrepen": false,
           "prijs_eur": 1650,
@@ -4239,14 +4231,6 @@
       "opmerkingen": "Een grote laagspanningsbatterij in één kast op wieltjes: 16,07 kWh nominaal, waarvan 15,27 kWh bruikbaar, en 119 kg zwaar. Per kWh is dit de goedkoopste batterij in deze lijst, maar zonder omvormer doet hij niets, en die bepaalt wat je ermee kunt. Dyness zet er tot 50 parallel, dus de grens zit in je omvormer en je ruimte. Op bol.com staat een 'Dyness thuisbatterij 16,1 kWh' zonder modelnaam; aan de maat te zien is dat waarschijnlijk deze.",
       "product_url": "https://www.nkon.nl/dyness-powerbrick-plus-51-2v-16-07kwh-thuisbatterij.html",
       "aanbiedingen": [
-        {
-          "winkel": "NKON",
-          "prijs_eur": 1925,
-          "url": "https://www.nkon.nl/dyness-powerbrick-plus-51-2v-16-07kwh-thuisbatterij.html",
-          "datum": "2026-11-14",
-          "prijs_controle": "handmatig",
-          "prijs_controle_reden": "NKON weigert de prijsupdate sinds 15 november 2026 (HTTP 403). Het bedrag is €1.924,95 incl. btw (€1.590,87 excl.), zoals NKON het toonde en de prijsupdate het op 14 november als richtprijs las."
-        },
         {
           "winkel": "Multi Solar",
           "prijs_eur": 1979,

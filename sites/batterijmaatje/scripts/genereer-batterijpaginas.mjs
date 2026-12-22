@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { paginaStand, lastmodMaker } from "./sitemap-datum.mjs";
 import { houdbaarTot } from "./prijs-houdbaarheid.mjs";
-import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrijs } from "./zichtbaar.mjs";
+import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrijs, zonderOudeWinkelprijzen, vergeetWinkels } from "./zichtbaar.mjs";
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import { zetKruimelpadOveral, indexeerbarePaginas } from "./kruimelpad.mjs";
@@ -154,6 +154,14 @@ for (const v of verbergVerouderd(data.batterijen || [], data.winkels, VANDAAG)) 
 }
 const { zichtbaar: ZICHTBAAR, verborgen: VERBORGEN } = verdeel(data.batterijen || [], VANDAAG);
 data.batterijen = ZICHTBAAR;
+
+/* Een winkelprijs die langer dan een maand niet bevestigd is gaat eruit zolang
+   een andere winkel wel een verse heeft; zie kern/scripts/zichtbaar.mjs. */
+{
+  const weg = zonderOudeWinkelprijzen(data.batterijen, VANDAAG);
+  for (const w of weg) console.log(`  ~ ${w.id} @ ${w.winkel}: prijs van ${w.datum} ouder dan een maand, niet getoond`);
+  PrijsGrafiek.laad(vergeetWinkels(JSON.parse(readFileSync(new URL("../data/prijsverloop.json", import.meta.url), "utf8")), data.batterijen, weg));
+}
 for (const { product, reden } of VERBORGEN) console.log(`  ~ ${product.id} staat er niet op: ${reden}`);
 
 /* Hoeveel batterijen noodstroom kunnen, geteld zoals de kaart het toont.

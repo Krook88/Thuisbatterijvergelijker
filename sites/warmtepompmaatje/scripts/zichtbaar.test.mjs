@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { beoordeel, verdeel, laatstePrijsdatum, verborgenPagina, aantalWinkels, HOUDBAAR_DAGEN } from "./zichtbaar.mjs";
+import { beoordeel, verdeel, laatstePrijsdatum, verborgenPagina, aantalWinkels, HOUDBAAR_DAGEN, zonderOudeWinkelprijzen, vergeetWinkels } from "./zichtbaar.mjs";
 
 const VANDAAG = "2026-10-14";
 const winkel = (prijs, datum, extra = {}) => ({ winkel: "W", url: "https://example.nl/p", prijs_eur: prijs, datum, ...extra });
@@ -57,4 +57,20 @@ test("winkels tellen per domein, over meer lijsten", () => {
   const a = [{ aanbiedingen: [{ url: "https://www.techpunt.nl/a" }, { url: "https://techpunt.nl/b" }] }];
   const b = [{ aanbiedingen: [{ url: "https://bol.com/x" }, { url: "geen adres" }] }, {}];
   assert.equal(aantalWinkels(a, b), 2);
+});
+
+test("een winkelprijs ouder dan een maand gaat eruit, behalve als hij de enige is", () => {
+  const a = (winkel, datum, extra = {}) => ({ winkel, prijs_eur: 1925, datum, ...extra });
+  const lijst = [
+    { id: "x", aanbiedingen: [a("NKON", "2026-11-21"), a("Rebor", "2026-12-22"), a("Dertig", "2026-11-22"), a("Weg", "2026-08-01", { niet_leverbaar: true })] },
+    { id: "enige", aanbiedingen: [a("Sessy", "2026-07-13")] },
+    { id: "uitverkocht", aanbiedingen: [a("Oud", "2026-07-13"), a("Vers", "2026-12-22", { niet_leverbaar: true })] },
+  ];
+  const weg = zonderOudeWinkelprijzen(lijst, "2026-12-22");
+  assert.deepEqual(weg, [{ id: "x", winkel: "NKON", datum: "2026-11-21" }]);
+  assert.deepEqual(lijst[0].aanbiedingen.map((x) => x.winkel), ["Rebor", "Dertig", "Weg"]);
+  assert.equal(lijst[1].aanbiedingen.length, 1);
+  assert.equal(lijst[2].aanbiedingen.length, 2);
+  const verloop = { winkels: { x: { NKON: [["2026-10-08", 1925]], Rebor: [["2026-12-21", 1906]] } } };
+  assert.deepEqual(Object.keys(vergeetWinkels(verloop, lijst, weg).winkels.x), ["Rebor"]);
 });
