@@ -2446,20 +2446,26 @@ const TYPE_KORT = { "plug-in": "Stekker", "hybride": "Hybride", "ac-gekoppeld": 
 const faseTekst = (b) => (b.fase === "beide" ? "1- en 3-fase" : b.fase || "onbekend");
 const opsomming = (delen) => (delen.length > 1 ? `${delen.slice(0, -1).join(", ")} en ${delen.at(-1)}` : delen[0] || "");
 
+/* Een echte winkelprijs, geen richtprijs. */
+const heeftWinkelprijs = (b) => { const a = bestePrijs(b); return !!a && !a.is_richtprijs; };
+
 /** De cijfers van een doorsnede, in één keer uitgerekend. */
 function doorsnede(lijst) {
   const metPrijs = lijst.filter((b) => perKwhInclBtw(b));
   const prijzen = metPrijs.map((b) => Prijs.vergelijkPrijs(bestePrijs(b)));
   const perKwh = metPrijs.map((b) => ({ b, p: perKwhInclBtw(b) })).sort((x, y) => x.p - y.p);
+  /* Wat tegen de markt afgezet wordt, telt alleen winkelprijzen, net als de markt
+     zelf. Anders vergelijkt de zin twee verschillende soorten prijzen. */
+  const winkel = perKwh.filter((x) => heeftWinkelprijs(x.b));
   const caps = lijst.map((b) => b.capaciteit_kwh).filter(Boolean);
   return {
-    lijst, metPrijs, perKwh,
+    lijst, metPrijs, perKwh, winkel,
     aantal: lijst.length,
     prijsMin: prijzen.length ? Math.min(...prijzen) : null,
     prijsMax: prijzen.length ? Math.max(...prijzen) : null,
     capMin: caps.length ? Math.min(...caps) : null,
     capMax: caps.length ? Math.max(...caps) : null,
-    mediaanPerKwh: mediaan(perKwh.map((x) => x.p)),
+    mediaanPerKwh: winkel.length ? mediaan(winkel.map((x) => x.p)) : null,
     goedkoopst: perKwh[0] || null,
     koppelHoog: lijst.filter((b) => koppelScore(b) >= 5).length,
     nood: { ja: lijst.filter((b) => noodStatus(b) === "ja").length, deels: lijst.filter((b) => noodStatus(b) === "deels").length, nee: lijst.filter((b) => noodStatus(b) === "nee").length, onbekend: lijst.filter((b) => noodStatus(b) === "onbekend").length },
@@ -2475,7 +2481,6 @@ const ALLES = doorsnede(data.batterijen);
    de cijfers op uitleg.html ook. Eerst telden de merkpagina's 57 batterijen
    "met een actuele prijs" (mediaan € 365) en de uitleg 46 (mediaan € 367):
    elf daarvan hadden alleen een richtprijs. */
-const heeftWinkelprijs = (b) => { const a = bestePrijs(b); return !!a && !a.is_richtprijs; };
 const MARKT = ALLES.perKwh.filter((x) => heeftWinkelprijs(x.b));
 const MARKT_MEDIAAN = mediaan(MARKT.map((x) => x.p));
 
@@ -2646,16 +2651,25 @@ const AANSLUITING_PAGINAS = [
   { fase: "3-fase", pad: "aansluiting/3-fase.html", naam: "3-fase" },
 ];
 
+/* De prijszin op de maat- en aansluitpagina's: groep en markt tellen allebei
+   alleen winkelprijzen. Is een richtprijs lager, dan staat dat erbij, want die
+   batterij staat wel bovenaan in de tabel eronder. */
+function winkelprijsZin(d) {
+  if (!d.winkel.length) return "";
+  const g = d.winkel[0], laagst = d.goedkoopst;
+  const verschil = Math.round((d.mediaanPerKwh / MARKT_MEDIAAN - 1) * 100);
+  const naam = (x) => `<a href="/batterij/${esc(x.b.id)}.html">${esc(volledigeNaam(x.b))}</a>`;
+  return `<li>Van ${d.winkel.length} van deze batterijen heb ik een winkelprijs. De mediaan daarvan is ${eur(d.mediaanPerKwh)} per kWh opslag, ${verschil === 0 ? "gelijk aan" : `${Math.abs(verschil)} procent ${verschil < 0 ? "lager" : "hoger"} dan`} de mediaan van alle ${MARKT.length} batterijen met een winkelprijs (${eur(MARKT_MEDIAAN)}). De voordeligste is de ${naam(g)} met ${eur(g.p)} per kWh.${laagst.b !== g.b ? ` De ${naam(laagst)} komt lager uit met ${eur(laagst.p)}, maar dat is een richtprijs.` : ""}</li>`;
+}
+
 function capaciteitPagina(k, lijst) {
   const d = doorsnede(lijst);
-  const g = d.goedkoopst;
   const andere = CAPACITEIT_PAGINAS.filter((x) => x.pad !== k.pad && GEMAAKT.has(x.pad));
-  const verschil = d.mediaanPerKwh && MARKT_MEDIAAN ? Math.round((d.mediaanPerKwh / MARKT_MEDIAAN - 1) * 100) : null;
   const body = `  <p class="intro">${d.aantal} thuisbatterijen in mijn vergelijker hebben een capaciteit ${esc(k.inZin)}. Ze kosten ${eur(d.prijsMin)} tot ${eur(d.prijsMax)} incl. btw.</p>
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}${verschil != null ? `, ${verschil === 0 ? "gelijk aan" : `${Math.abs(verschil)} procent ${verschil < 0 ? "lager" : "hoger"} dan`} de mediaan van alle ${MARKT.length} batterijen met een winkelprijs (${eur(MARKT_MEDIAAN)})` : ""}. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    ${winkelprijsZin(d)}
     <li>${installatieZin(d)}</li>
     <li>${koppelZin(d)}</li>
     <li>${noodZin(d)}</li>
@@ -2678,7 +2692,6 @@ function capaciteitPagina(k, lijst) {
 
 function aansluitingPagina(a, lijst) {
   const d = doorsnede(lijst);
-  const g = d.goedkoopst;
   const alleenDeze = lijst.filter((b) => b.fase === a.fase).length;
   const beide = lijst.filter((b) => b.fase === "beide").length;
   const ander = AANSLUITING_PAGINAS.find((x) => x.pad !== a.pad && GEMAAKT.has(x.pad));
@@ -2686,7 +2699,7 @@ function aansluitingPagina(a, lijst) {
 
   <h2>Wat de cijfers zeggen</h2>
   <ul>
-    <li>De mediaanprijs per kWh opslag is ${eur(d.mediaanPerKwh)}, tegen ${eur(MARKT_MEDIAAN)} voor alle ${MARKT.length} batterijen met een winkelprijs. Het voordeligst per kWh is de <a href="/batterij/${esc(g.b.id)}.html">${esc(volledigeNaam(g.b))}</a> met ${eur(g.p)}.</li>
+    ${winkelprijsZin(d)}
     <li>${installatieZin(d)}</li>
     <li>${koppelZin(d)}</li>
     <li>${noodZin(d)}</li>
@@ -3226,11 +3239,13 @@ const zoekFilters = [
   ["noodstroom", "noodstroom", metFunctie("noodstroom", vierwaardig)],
   ["ha", "Home Assistant", metFunctie("home_assistant", driewaardig)],
   ["homey", "Homey", metFunctie("homey", driewaardig)],
-].map(([sleutel, naam, n]) => ({ s: "p", t: `Batterijen met ${naam}`, u: `?${sleutel}=1`, x: `${n} modellen, direct gefilterd in de vergelijker` }));
+].map(([sleutel, naam, n]) => ({ s: "p", t: `Batterijen met ${naam}`, u: `?${sleutel}=1#vergelijker`, x: `${n} modellen, direct gefilterd in de vergelijker` }));
 const zoekAantal = schrijfIndex(ROOT, [...gesorteerdeBatterijen.map((b) => {
   const prijs = bestePrijs(b) ? Prijs.vergelijkPrijs(bestePrijs(b)) : null;
   return {
     s: "b", t: volledigeNaam(b), u: `batterij/${b.id}.html`,
+    // "marstek 5 kwh" hoort de 4,6 kWh te vinden.
+    w: `${Math.round(b.capaciteit_kwh)} kWh`,
     x: [b.installatie === "zelf" ? "in het stopcontact" : "door een installateur", prijs ? `${bestePrijs(b).is_richtprijs ? "richtprijs" : "vanaf"} ${eur(prijs)}` : ""].filter(Boolean).join(", "),
   };
 }), ...zoekFilters]);

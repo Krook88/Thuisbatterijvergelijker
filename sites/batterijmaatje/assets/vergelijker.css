@@ -1039,5 +1039,5 @@ html.venster-open { overflow: hidden; }
     animation: schuifrand linear both;
     animation-timeline: scroll(self inline);
   }
-  @keyframes schuifrand { 0%, 85% { --schuifrand: 48px; } 100% { --schuifrand: 0px; } }
+  @keyframes schuifrand { 0%, 85% { --schuifrand: 20px; } 100% { --schuifrand: 0px; } }
 }

@@ -91,6 +91,7 @@
         ? "De zon levert meer dan je huis gebruikt. De rest gaat de batterij in."
         : "De batterij is vol. Wat je nu over hebt, gaat het net op.";
     }
+    if (uur < 19.5) return met ? "De zon gaat onder. Je huis draait nu op de batterij." : "De zon gaat onder. Alle stroom komt nu van het net.";
     if (!met) return "De zon is weg. Alle stroom komt nu van het net.";
     if (s.inhoud < 0.05) return "De batterij is leeg. Het laatste beetje komt van het net.";
     if (uur < 23) return "De zon is weg. Je huis draait op de stroom van vanmiddag.";
@@ -114,9 +115,9 @@
     const q = (s) => el.querySelector(s);
     const deel = { lucht: q(".ds-lucht"), zon: q(".ds-zon"), nacht: q(".ds-nacht"), raam: q(".ds-raam"), accu: q(".ds-accu"), lading: q(".ds-lading"),
       sZon: q(".ds-s-zon"), sHuis: q(".ds-s-huis"), sAccu: q(".ds-s-accu"), sNet: q(".ds-s-net") };
-    const tijd = q(".ds-klok"), vol = q(".ds-vol"), net = q(".ds-net"), tekst = q(".ds-tekst"), schuif = q("input"), knop = q(".ds-speel");
+    const tijd = q(".ds-klok"), vol = q(".ds-vol"), net = q(".ds-net"), ander = q(".ds-ander"), tekst = q(".ds-tekst"), schuif = q("input"), knop = q(".ds-speel");
     const keuzes = [...el.querySelectorAll("[data-batterij]")];
-    const DUUR = 20000; // ms voor een heel etmaal
+    const DUUR = 12000; // ms voor een heel etmaal
     let uur = BEGIN, met = true, speelt = false, vorige = 0;
 
     function stroom(lijn, kw) {
@@ -129,10 +130,10 @@
       const s = stand(uur, met);
       deel.lucht.style.fill = lucht(uur);
       // De zon beschrijft een boog van links naar rechts en zakt achter de grond.
-      const t = (uur - 8) / 11, weer = (uur - 32) / 11;
+      const t = (uur - 8.5) / 10, weer = (uur - 32.5) / 10;
       const p = uur > 31 ? weer : t;
       deel.zon.style.transform = `translate(${40 + p * 400}px, ${210 - 175 * Math.sin(Math.PI * p)}px)`;
-      deel.zon.style.opacity = p < -0.05 || p > 1.05 ? 0 : 1;
+      deel.zon.style.opacity = p < -0.15 || p > 1.15 ? 0 : 1;
       deel.nacht.style.opacity = Math.max(0, Math.min(1, Math.min(uur - 19, 31 - uur)));
       deel.raam.style.fill = uur > 17.5 && uur < 23.5 || uur > 30 && uur < 32.5 ? "var(--kleur-accent)" : "var(--kleur-rand)";
       deel.accu.style.opacity = met ? 1 : 0;
@@ -146,6 +147,7 @@
       tijd.textContent = nu;
       vol.textContent = met ? procent : "geen";
       net.textContent = `${komma(s.vanNet)} kWh`;
+      ander.textContent = `${met ? "zonder" : "met"} ${komma(stand(uur, !met).vanNet)} kWh`;
       if (tekst.textContent !== zin) tekst.textContent = zin;
       schuif.value = uur;
       schuif.setAttribute("aria-valuetext", `${nu}. ${zin}`);

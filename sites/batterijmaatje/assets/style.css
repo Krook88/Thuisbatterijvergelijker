@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222v");
-@import url("vergelijker.css?v=20261222v");
+@import url("maatlat.css?v=20261222x");
+@import url("vergelijker.css?v=20261222x");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2316,7 +2316,7 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
 .dagscene svg { display: block; width: 100%; height: auto; }
 .ds-lucht { fill: var(--kleur-primair-licht); }
 .ds-nacht { fill: var(--kleur-accent-licht); opacity: 0; }
-.ds-zon { fill: var(--kleur-accent); transform: translate(76px, 161px); }
+.ds-zon { fill: var(--kleur-accent); transform: translate(60px, 183px); }
 .ds-gloed { opacity: 0.25; }
 .ds-grond { fill: var(--kleur-rand); }
 .ds-mast { fill: none; stroke: var(--kleur-tekst-licht); stroke-width: 2.5; stroke-linecap: round; }
@@ -2336,6 +2336,7 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
 .ds-meters div { padding: var(--ruimte-10) var(--ruimte-14); }
 .ds-meters dt { font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
 .ds-meters dd { margin: 0; font-size: var(--tekst-22); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-meters .ds-ander { font-size: var(--tekst-15); font-weight: 400; color: var(--kleur-tekst-licht); }
 /* Twee regels hoog, ook als de zin er maar één vult: anders verspringt alles
    eronder terwijl de dag loopt. */
 .hero .ds-tekst { min-height: 3.2em; margin: var(--ruimte-14) var(--ruimte-14) 0; font-size: var(--tekst-17); line-height: 1.5; color: var(--kleur-tekst); }
@@ -2347,12 +2348,21 @@ html.js .ds-bediening { display: flex; flex-wrap: wrap; align-items: center; gap
 .ds-speel { min-width: 92px; }
 .ds-keuze { display: flex; gap: var(--ruimte-6); }
 .ds-bediening .ds-keuze [aria-pressed="true"] { background: var(--kleur-primair); border-color: var(--kleur-primair); color: var(--kleur-wit); }
-.hero .ds-noot { margin: 0 var(--ruimte-14) var(--ruimte-14); font-size: var(--tekst-15); }
+.dagscene details { padding: 0 var(--ruimte-14); font-size: var(--tekst-15); }
+.dagscene summary { min-height: 44px; display: flex; align-items: center; color: var(--kleur-primair); font-weight: 600; cursor: pointer; }
+.dagscene summary::after { content: "\2193"; margin-left: var(--ruimte-6); }
+.dagscene details[open] summary::after { content: "\2191"; }
+.hero .ds-noot { margin: 0 0 var(--ruimte-14); font-size: var(--tekst-15); }
 @media (max-width: 600px) {
   .ds-meters { grid-template-columns: 1fr 1fr auto; }
   .ds-meters div { padding: var(--ruimte-10); }
   .ds-meters dd { font-size: var(--tekst-19); }
   .ds-keuze { flex-basis: 100%; }
   .ds-keuze button { flex: 1; }
+}
+/* Twee korte knoppen naast elkaar: dat scheelt een regel voor de lijst. */
+@media (max-width: 700px) {
+  .hero-dag .hero-acties { gap: var(--ruimte-10); }
+  .hero-dag .hero-acties .knop { flex: 1 1 auto; width: auto; justify-content: center; text-align: center; }
 }
 @media (max-width: 370px) { .hero .ds-tekst { min-height: 4.6em; } }

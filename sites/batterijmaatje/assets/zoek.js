@@ -22,7 +22,7 @@
   "use strict";
 
   /* Woorden die in een vraag staan maar niets zeggen over wat je zoekt. */
-  const VULWOORDEN = new Set("een de het der van voor met bij op is zijn er ik mijn je jouw en of wat welke hoe hoeveel kan moet heb te in aan dat die".split(" "));
+  const VULWOORDEN = new Set("een de het der van voor met bij op is zijn er ik mij mijn je jou jouw na vs versus en of wat welke hoe hoeveel kan moet heb te in aan dat die".split(" "));
 
   /* Andere woorden voor hetzelfde. De sleutel is wat iemand typt, de waarde
      wat er op de site staat. */
@@ -36,6 +36,9 @@
     terugverdienen: ["terugverdientijd"], rendabel: ["terugverdientijd", "loont"],
     terugleverboete: ["terugleverkosten"], btw: ["belasting", "subsidies"], isde: ["subsidies"], subsidie: ["subsidies"],
     brand: ["veilig"], brandveiligheid: ["veilig"], brandgevaar: ["veilig"],
+    einde: ["stopt", "gestopt"], eindigt: ["stopt", "gestopt"], afgeschaft: ["stopt", "gestopt"], stoppen: ["stopt", "gestopt"], stopt: ["gestopt"],
+    veiligheid: ["veilig"], driefase: ["3 fase"], eenfase: ["1 fase"], goedkoopste: ["prijs", "kost"], goedkoop: ["prijs", "kost"], goedkope: ["prijs", "kost"],
+    installatie: ["installateur"], installeren: ["installateur"], levensduur: ["cycli"],
     zonnepaneel: ["zonnepanelen"], monteur: ["installateur"], p1: ["slimme meter"],
   };
 
@@ -54,16 +57,23 @@
     return nuttig.length ? nuttig : alle;
   }
 
-  /* Zit er hooguit één typefout tussen: een letter anders, te veel, te weinig
-     of twee omgedraaid? */
-  function bijnaGelijk(a, b) {
-    if (a === b) return true;
-    if (Math.abs(a.length - b.length) > 1) return false;
-    let i = 0;
-    while (i < a.length && a[i] === b[i]) i++;
-    const ra = a.slice(i), rb = b.slice(i);
-    return ra.slice(1) === rb.slice(1) || ra.slice(1) === rb || ra === rb.slice(1)
-      || (ra.length > 1 && ra[0] === rb[1] && ra[1] === rb[0] && ra.slice(2) === rb.slice(2));
+  /* Hoeveel typefouten zitten ertussen? Een letter anders, te veel, te weinig
+     of twee omgedraaid telt als één. */
+  function typefouten(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+
+  /* `vaag` is hoeveel typefouten er mogen: 0, 1 of 2. Twee alleen vanaf zeven
+     letters, want "mastrek" is Marstek. */
+  function bijnaGelijk(a, b, vaag) {
+    const mag = a.length > 6 ? vaag : 1;
+    return Math.abs(a.length - b.length) <= mag && typefouten(a, b) <= mag;
   }
 
   /* Hoe goed past één zoekwoord op een genormaliseerde tekst? 0 is niet. */
@@ -75,7 +85,7 @@
     if (woord.length > 2 && !/^\d+$/.test(woord) && vol.includes(woord)) return 2;
     // Typefouten alleen vanaf vijf letters; korter lijkt alles op elkaar.
     if (vaag && woord.length > 4 && /^[a-z]+$/.test(woord)) {
-      const past = tekst.split(" ").some((t) => t.length > 3 && (bijnaGelijk(woord, t) || bijnaGelijk(woord, t.slice(0, woord.length))));
+      const past = tekst.split(" ").some((t) => t.length > 3 && (bijnaGelijk(woord, t, vaag) || bijnaGelijk(woord, t.slice(0, woord.length), vaag)));
       if (past) return 1;
     }
     return 0;
@@ -85,7 +95,11 @@
     let beste = woordScore(woord, tekst, vaag);
     // Object.hasOwn: "constructor" is ook een zoekwoord.
     const anders = Object.prototype.hasOwnProperty.call(SYNONIEMEN, woord) ? SYNONIEMEN[woord] : [];
-    for (const s of anders) if (` ${tekst}`.includes(` ${s}`)) beste = Math.max(beste, 2.5);
+    for (const s of anders) {
+      // Een heel woord gaat vóór een woordbegin: "ha" is Home Assistant en niet Halo.
+      if (` ${tekst} `.includes(` ${s} `)) beste = Math.max(beste, 3.5);
+      else if (` ${tekst}`.includes(` ${s}`)) beste = Math.max(beste, 2.5);
+    }
     return beste;
   }
 
@@ -97,29 +111,42 @@
     return woorden.every((w) => metSynoniemen(w, t, vaag) > 0);
   }
 
-  /** Filter een lijst: eerst letterlijk, en alleen bij nul treffers met een typefout. */
+  /** Filter een lijst: eerst letterlijk, en alleen bij nul treffers met een of twee typefouten. */
   function filter(vraag, lijst, tekstVan) {
-    const strikt = lijst.filter((x) => past(vraag, tekstVan(x), false));
-    return strikt.length ? strikt : lijst.filter((x) => past(vraag, tekstVan(x), true));
+    for (const vaag of [0, 1, 2]) {
+      const uit = lijst.filter((x) => past(vraag, tekstVan(x), vaag));
+      if (uit.length) return uit;
+    }
+    return [];
   }
 
-  /** Zoek in de index. De titel weegt drie keer zo zwaar als de omschrijving. */
+  /** Zoek in de index. De titel weegt drie keer zo zwaar als de omschrijving,
+      een trefwoord dat niet in beeld staat de helft. Past nergens elk woord,
+      dan komt wat op de meeste woorden past: een hele vraag intypen mag. */
   function zoek(index, vraag) {
     const woorden = termen(vraag);
     if (!woorden.length) return [];
-    const ronde = (vaag) => index.map((item, i) => {
-      const titel = normaal(item.t), rest = normaal(`${item.x || ""} ${item.w || ""}`);
-      let score = 0;
+    const ronde = (vaag, deels) => index.map((item, i) => {
+      const titel = normaal(item.t), rest = normaal(item.x), extra = normaal(item.w);
+      let score = 0, raak = 0;
       for (const w of woorden) {
-        const s = Math.max(3 * metSynoniemen(w, titel, vaag), metSynoniemen(w, rest, vaag));
-        if (!s) return null;
+        const s = Math.max(3 * metSynoniemen(w, titel, vaag), metSynoniemen(w, rest, vaag), metSynoniemen(w, extra, vaag) / 2);
+        if (s) raak++;
+        else if (!deels) return null;
         score += s;
       }
+      if (!raak) return null;
+      if (deels) score += raak * 100;
       // Bij gelijke stand de kortste titel: "Marstek Venus A" vóór "Marstek Venus A vs ...".
       return { item, score: score - titel.length / 100, i };
-    }).filter(Boolean).sort((a, b) => b.score - a.score || a.i - b.i).map((r) => r.item);
-    const strikt = ronde(false);
-    return strikt.length ? strikt : ronde(true);
+    }).filter(Boolean)
+      // Een vergelijking noemt twee batterijen en past dus snel; de batterij zelf gaat voor.
+      .sort((a, b) => (a.item.s === "v") - (b.item.s === "v") || b.score - a.score || a.i - b.i).map((r) => r.item);
+    for (const vaag of [0, 1, 2]) {
+      const uit = ronde(vaag);
+      if (uit.length) return uit;
+    }
+    return ronde(1, true);
   }
 
   /* ------------------------------------------------------------------
@@ -135,9 +162,10 @@
   const groepHtml = (kop, items) => `<h3>${kop}</h3><ul>${items.map(itemHtml).join("")}</ul>`;
 
   function resultaatHtml(index, vraag) {
-    if (!vraag.trim()) return groepHtml("Vaak bekeken", BEGIN.map((u) => index.find((i) => i.u === u)).filter(Boolean));
+    const begin = groepHtml("Vaak bekeken", BEGIN.map((u) => index.find((i) => i.u === u)).filter(Boolean));
+    if (!vraag.trim()) return begin;
     const treffers = zoek(index, vraag);
-    if (!treffers.length) return `<p class="zoek-leeg">Niets gevonden voor "${ontsnap(vraag.trim())}". Probeer een merk, een model of een woord als noodstroom.</p>`;
+    if (!treffers.length) return `<p class="zoek-leeg">Niets gevonden voor "${ontsnap(vraag.trim())}". Probeer een merk, een model of een woord als noodstroom.</p>${begin}`;
     // De groep met de beste treffer staat bovenaan.
     const volgorde = [...GROEPEN].sort((a, b) => plek(a[0]) - plek(b[0]));
     function plek(s) { const n = treffers.findIndex((t) => t.s === s); return n < 0 ? Infinity : n; }
@@ -155,7 +183,7 @@
     function teken() {
       if (!index) return;
       lijst.innerHTML = resultaatHtml(index, veld.value);
-      const n = lijst.querySelectorAll(".zoek-item").length;
+      const n = lijst.querySelector(".zoek-leeg") ? 0 : lijst.querySelectorAll(".zoek-item").length;
       melding.textContent = veld.value.trim() ? `${n} ${n === 1 ? "resultaat" : "resultaten"}` : "";
     }
 
@@ -184,7 +212,7 @@
       // Enter opent de bovenste treffer.
       venster.querySelector("form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const eerste = veld.value.trim() && lijst.querySelector(".zoek-item");
+        const eerste = veld.value.trim() && !lijst.querySelector(".zoek-leeg") && lijst.querySelector(".zoek-item");
         if (eerste) eerste.click();
       });
       venster.querySelector(".zoek-sluit").addEventListener("click", () => venster.close());

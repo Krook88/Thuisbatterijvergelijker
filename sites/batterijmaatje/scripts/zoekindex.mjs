@@ -19,13 +19,22 @@ const ONTSNAP = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;"
 export const kaal = (html) => html.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, (m) => ONTSNAP[m] ?? m).replace(/\s+/g, " ").trim();
 const kort = (s, max = 90) => (s.length <= max ? s : `${s.slice(0, s.lastIndexOf(" ", max)).replace(/[,.;:]$/, "")}…`);
 
+/* Woorden waar mensen op zoeken en die zelden in een titel staan. Een pagina
+   krijgt er een mee als de tekst het vaker noemt; één losse vermelding is geen
+   antwoord op een vraag. */
+const TREFWOORDEN = ["garantie", "levensduur", "warmtepomp", "installatie", "elektrische auto", "laadpaal", "geluid", "verzekering", "winter", "buiten", "rendement", "omvormer", "subsidie", "budget"];
+export function trefwoorden(html, minstens) {
+  const tekst = kaal(html.replace(/<(script|style|header|footer)[\s\S]*?<\/\1>/g, " ")).toLowerCase();
+  return TREFWOORDEN.filter((w) => tekst.split(w).length > minstens).join(" ");
+}
+
 /** De hoofdstukken en de woordenlijst van uitleg.html. */
 export function uitlegItems(html) {
   const items = [];
   for (const [, id, kop, na] of html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2|$)/g)) {
     if (id === "markt-kop") continue;
     const alinea = na.match(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/);
-    items.push({ s: "p", t: kaal(kop), u: `uitleg.html#${id}`, ...(alinea && kaal(alinea[1]).length > 20 ? { x: kort(kaal(alinea[1])) } : {}) });
+    items.push({ s: "p", t: kaal(kop), u: `uitleg.html#${id}`, ...(alinea && kaal(alinea[1]).length > 20 ? { x: kort(kaal(alinea[1])) } : {}), ...(trefwoorden(na, 2) ? { w: trefwoorden(na, 2) } : {}) });
   }
   for (const [, id, dt, dd] of html.matchAll(/<div class="woord" id="([^"]+)"><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)) {
     items.push({ s: "w", t: kaal(dt), u: `uitleg.html#${id}`, x: kort(kaal(dd)) });
@@ -46,10 +55,12 @@ export function bouwIndex(root, batterijItems) {
     // De naam in het menu en het kruimelpad zegt soms iets wat de h1 niet zegt
     // ("Regels en subsidies"), en daar zoeken mensen op.
     const naam = kruimelNaam(rel, html);
+    // De voorpagina en de vergelijkingen noemen alles; daar zegt een trefwoord niets.
+    const extra = [naam !== kaal(h1[1]) ? naam : "", vs || rel === "index.html" ? "" : trefwoorden(html, 3)].filter(Boolean).join(" ");
     paginas.push({
       s: vs ? "v" : "p", t: kaal(h1[1]), u: rel === "index.html" ? "" : rel,
       ...(omschrijving && !vs ? { x: kort(kaal(omschrijving[1])) } : {}),
-      ...(naam !== kaal(h1[1]) ? { w: naam } : {}),
+      ...(extra ? { w: extra } : {}),
     });
   }
   return [...batterijItems, ...paginas, ...uitlegItems(readFileSync(resolve(root, "uitleg.html"), "utf8"))];

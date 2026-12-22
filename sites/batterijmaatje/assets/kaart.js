@@ -431,7 +431,7 @@
 
   function regelKenmerken(b) {
     const uit = [];
-    if (omvormerApart(b)) uit.push(`<span class="kenmerk kenmerk-prijs" title="${escapeHtml(b.prijs_omvat)}">omvormer apart</span>`);
+    if (omvormerApart(b)) uit.push(`<span class="kenmerk kenmerk-prijs" title="Dit is de prijs van de losse batterij. Er moet nog een hybride omvormer bij.">omvormer apart</span>`);
     if (Prijs.heeftKorting(b)) uit.push(`<span class="kenmerk kenmerk-actie">aanbieding</span>`);
     if (vierwaardig(b.noodstroom).status === "ja") uit.push(`<span class="kenmerk kenmerk-kan" title="${escapeHtml(b.noodstroom_uitleg || "Kan noodstroom leveren bij een stroomstoring")}">noodstroom</span>`);
     return uit.length ? `<span class="regel-kenmerken">${uit.join("")}</span>` : "";
