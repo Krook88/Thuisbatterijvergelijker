@@ -810,7 +810,7 @@ ${NAV_HTML}
     return `<h2>${g ? "Prijsverloop" : "Prijzen per winkel"}</h2>
   ${g ? PrijsGrafiek.dealHtml(b.id) : ""}
   ${g}${g && t ? `\n  <h3>Prijzen per winkel</h3>` : ""}
-  ${t}${t ? `\n  <p class="datum-stempel">Prijzen worden dagelijks automatisch gecontroleerd; de prijs op de website van de winkel is altijd leidend.</p>${teKoop(b).some((a) => a.affiliate_url) ? `\n  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>` : ""}` : ""}`;
+  ${t}${t ? `\n  <p class="datum-stempel">De prijs op de website van de winkel is altijd leidend.</p>${teKoop(b).some((a) => a.affiliate_url) ? `\n  <p class="datum-stempel disclosure">${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a></p>` : ""}` : ""}`;
   })()}
 
   ${prijsalarmHtml(b)}
@@ -1025,7 +1025,7 @@ ${NAV_HTML}
   <h1>Beste thuisbatterij voor ${esc(cfg.naam)} (${JAAR})</h1>
   <p class="datum-stempel">Dagelijks automatisch bijgewerkt · laatst gecontroleerd op ${datumNL(data.laatst_bijgewerkt || VANDAAG)}</p>
   <p>${esc(cfg.intro)} ${esc(cfg.telling({ alle: data.batterijen.length, ja: ja.length, deels: deels.length, nee: nee.length, neeEcht: nee.filter((b) => driewaardig(b[cfg.veld]).status === "nee").length, onbekend: nee.filter((b) => driewaardig(b[cfg.veld]).status === "onbekend").length }))}</p>
-  <p>Hieronder zie je alle ${data.batterijen.length} thuisbatterijen uit mijn vergelijker, ingedeeld naar ${esc(cfg.naam)}-ondersteuning. De prijzen worden dagelijks automatisch gecontroleerd bij de winkels. De <a href="/woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten) telt daarnaast ook de ondersteuning voor ${cfg.veld === "homey" ? "Home Assistant" : "Homey"} en een dynamisch energiecontract mee.</p>
+  <p>Hieronder zie je alle ${data.batterijen.length} thuisbatterijen uit mijn vergelijker, ingedeeld naar ${esc(cfg.naam)}-ondersteuning. De prijzen worden dagelijks automatisch gecontroleerd bij de winkels. Lukt dat ergens niet, dan zie je op de productpagina van welke dag de prijs is. De <a href="/woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten) telt daarnaast ook de ondersteuning voor ${cfg.veld === "homey" ? "Home Assistant" : "Homey"} en een dynamisch energiecontract mee.</p>
 
   <h2>${Iconen.svg("ja")} Volledige ${esc(cfg.naam)}-ondersteuning (${ja.length})</h2>
   <p>${cfg.jaUitleg}</p>
@@ -1198,7 +1198,7 @@ ${NAV_HTML}
 
   <p>Een stekkerbatterij steek je zelf in een gewoon stopcontact. Geen wachtlijst, en tot 800 W ook geen ingreep in de meterkast. Van de ${data.batterijen.length} batterijen op deze site zijn er ${stekker.length} zo aan te sluiten. Je komt hem ook tegen als <b>plug-and-play thuisbatterij</b>, als <b>balkonbatterij</b> of gewoon als <b>thuisbatterij met stekker</b>. Vier namen voor hetzelfde apparaat.</p>
 
-  <p>Hieronder staan alle ${stekker.length} modellen uit mijn vergelijker die je zonder monteur aansluit, gesorteerd op prijs per kilowattuur. De prijzen worden dagelijks automatisch bij de winkels gecontroleerd.</p>
+  <p>Hieronder staan alle ${stekker.length} modellen uit mijn vergelijker die je zonder monteur aansluit, gesorteerd op prijs per kilowattuur. De prijzen worden dagelijks automatisch bij de winkels gecontroleerd. Lukt dat ergens niet, dan zie je op de productpagina van welke dag de prijs is.</p>
 
   ${stekkerTabel(stekker)}
 

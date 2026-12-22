@@ -120,3 +120,15 @@ test("dealHtml geeft een zin met kop en link naar de uitleg", () => {
   assert.match(html, /href="\/black-friday.html"/);
   assert.equal(G.dealHtml("onbekend"), "");
 });
+
+test("een winkel die niet meer te controleren is, staat niet als prijs van nu tussen de rest", () => {
+  G.laad({ bijgewerkt: "2026-12-22", producten: {}, winkels: {} });
+  const rij = (winkel, prijs, datum) => ({ winkel, url: "https://a.example", prijs, datum, leverbaar: true });
+  const t = G.winkelTabel("x", [rij("NKON", 1925, "2026-11-14"), rij("Rebor", 1906, "2026-12-22"), rij("Multi Solar", 1979, "2026-12-22")]);
+  assert.ok(t.indexOf(">Rebor<") < t.indexOf(">Multi Solar<") && t.indexOf(">Multi Solar<") < t.indexOf(">NKON<"), "oud bedrag achteraan");
+  assert.match(t, /38 dagen oud/);
+  assert.match(t, /lukt nu niet bij NKON \(laatste keer 14 november\)/);
+  const vers = G.winkelTabel("x", [rij("Rebor", 1906, "2026-12-21")]);
+  assert.match(vers, /elke dag automatisch\./);
+  assert.doesNotMatch(vers, /dagen oud/);
+});
