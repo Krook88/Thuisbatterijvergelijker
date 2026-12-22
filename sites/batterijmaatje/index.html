@@ -131,18 +131,19 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261222s" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261222s" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261222s">
-  <script src="assets/dagmaat.js?v=20261222s" defer></script>
-  <script src="assets/iconen.js?v=20261222s" defer></script>
-  <script src="assets/prijs.js?v=20261222s" defer></script>
-  <script src="assets/prijsgrafiek.js?v=20261222s" defer></script>
-  <script src="assets/kaart.js?v=20261222s" defer></script>
-  <script src="assets/vergelijktabel.js?v=20261222s" defer></script>
-  <script src="assets/zoek.js?v=20261222s" defer></script>
-  <script src="assets/app.js?v=20261222s" defer></script>
-  <script src="assets/nav.js?v=20261222s" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261222v" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261222v" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261222v">
+  <script src="assets/dagmaat.js?v=20261222v" defer></script>
+  <script src="assets/iconen.js?v=20261222v" defer></script>
+  <script src="assets/prijs.js?v=20261222v" defer></script>
+  <script src="assets/prijsgrafiek.js?v=20261222v" defer></script>
+  <script src="assets/kaart.js?v=20261222v" defer></script>
+  <script src="assets/vergelijktabel.js?v=20261222v" defer></script>
+  <script src="assets/dagscene.js?v=20261222v" defer></script>
+  <script src="assets/zoek.js?v=20261222v" defer></script>
+  <script src="assets/app.js?v=20261222v" defer></script>
+  <script src="assets/nav.js?v=20261222v" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script type="application/ld+json" data-lijst>
@@ -500,7 +501,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261222s"></script>
+  <script defer src="/assets/teller.js?v=20261222v"></script>
 </head>
 <body>
 
@@ -541,25 +542,60 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero hero-dag">
   <div class="container">
-    <h1>Thuisbatterijen vergelijken: wat ze kosten en wat je ermee kunt sturen</h1>
-    <p>Een thuisbatterij bewaart je zonnestroom van overdag voor de avond. Hier zie je per batterij wat hij kost, hoeveel stroom erin past en of je hem zelf in het stopcontact steekt of een installateur nodig hebt. Stuur je je huis slim aan, dan zie je ook of hij samenwerkt met Homey of Home Assistant (de <a href="uitleg.html#koppel-score">Koppel-score</a>).</p>
-    <details class="hero-meer">
-      <summary>Lees verder</summary>
-      <p>Zelf stuur ik thuis zes slimme stekkers aan met Home Assistant, op een dynamisch contract. Vandaar de nadruk op aansturen. Heb je geen slim huis, dan maakt de Koppel-score weinig uit: elke batterij werkt ook met zijn eigen app.</p>
-      <p>Thuisaccu, stekkerbatterij en energieopslag thuis zijn andere namen voor hetzelfde apparaat; de <a href="uitleg.html#thuisaccu">woordenlijst</a> zet ze naast elkaar.</p>
-    </details>
+    <div class="hero-woord">
+    <h1>Thuisbatterijen vergelijken op prijs, maat en aansturing</h1>
+    <p>Bewaar de zon van overdag voor de avond. Hier zie je welke batterij bij je huis past en wat hij kost.</p>
+    <div class="hero-acties">
+      <a class="knop" href="advies.html" data-nadruk="primair">Welke past bij mij?</a>
+      <a class="knop" href="#vergelijker" data-nadruk="secundair">Bekijk alle batterijen</a>
+    </div>
     <div class="hero-badges">
       <span class="update-info"><b id="tellerBatterijen">57</b> batterijen</span>
       <span class="update-info">Prijzen gecontroleerd: <b id="updateDatum">22 december 2026</b></span>
       <span class="update-info"><a href="over-ons.html">Geen betaalde plaatsing</a></span>
     </div>
-    <div class="hero-acties">
-      <a class="knop" href="advies.html" data-nadruk="primair">Hulp bij kiezen? Doe de keuzehulp</a>
-      <a class="knop" href="uitleg.html" data-nadruk="secundair">Nieuw? Zo werkt een thuisbatterij</a>
-      <a class="knop" href="meterdata.html" data-nadruk="secundair">Slimme meter? Reken met je data</a>
-      <a class="knop" href="dynamisch-energiecontract-vergelijken.html" data-nadruk="secundair">Energiecontract vergelijken</a>
+    </div>
+
+    <!-- Het beeld rekent mee; de som staat in assets/dagscene.js. Zonder
+         javascript blijft de ochtend staan, met de uitkomst eronder. -->
+    <div class="dagscene">
+      <svg viewBox="0 0 480 270" role="img" aria-label="Een huis met zonnepanelen, een thuisbatterij en een aansluiting op het stroomnet">
+        <rect class="ds-lucht" width="480" height="270" />
+        <g class="ds-nacht"><circle cx="396" cy="52" r="15" /><circle cx="60" cy="46" r="2" /><circle cx="118" cy="88" r="1.5" /><circle cx="168" cy="34" r="2" /><circle cx="300" cy="28" r="1.5" /><circle cx="344" cy="92" r="2" /><circle cx="446" cy="104" r="1.5" /></g>
+        <g class="ds-zon"><circle r="34" class="ds-gloed" /><circle r="21" /></g>
+        <rect class="ds-grond" y="232" width="480" height="38" />
+        <path class="ds-mast" d="M412 232 L424 118 L436 232 M402 136 H446 M407 154 H441 M418 178 L434 212 M430 178 L414 212" />
+        <path class="ds-muur" d="M120 138 H316 V232 H120 Z" />
+        <path class="ds-dak" d="M102 140 L218 62 L334 140 Z" />
+        <path class="ds-paneel" d="M128 117 L204 66" />
+        <rect class="ds-raam" x="136" y="160" width="40" height="34" />
+        <path class="ds-kozijn" d="M156 160 V194 M136 177 H176" />
+        <g class="ds-stroom">
+          <path class="ds-s-zon" d="M170 96 L218 128 V176" />
+          <path class="ds-s-huis" d="M218 176 H178" />
+          <path class="ds-s-accu" d="M218 176 H262" />
+          <path class="ds-s-net" d="M424 214 H218 V176" />
+        </g>
+        <circle class="ds-kast" cx="218" cy="176" r="7" />
+        <g class="ds-accu"><rect class="ds-kop" x="275" y="150" width="14" height="6" /><rect class="ds-huls" x="264" y="156" width="36" height="52" /><rect class="ds-lading" x="268" y="160" width="28" height="44" /></g>
+      </svg>
+      <dl class="ds-meters">
+        <div><dt>Tijd</dt><dd class="ds-klok">09:00</dd></div>
+        <div><dt>Batterij</dt><dd class="ds-vol">0%</dd></div>
+        <div><dt>Van het net</dt><dd class="ds-net">0,0 kWh</dd></div>
+      </dl>
+      <p class="ds-tekst">Op deze dag haalt het huis met batterij 0,6 kWh van het net in plaats van 5,6 kWh.</p>
+      <div class="ds-bediening">
+        <button type="button" class="ds-speel">Speel af</button>
+        <input type="range" min="9" max="33" step="0.25" value="9" aria-label="Tijd van de dag">
+        <div class="ds-keuze" role="group" aria-label="Vergelijk met en zonder batterij">
+          <button type="button" data-batterij="met" aria-pressed="true">Met batterij</button>
+          <button type="button" data-batterij="zonder" aria-pressed="false">Zonder</button>
+        </div>
+      </div>
+      <p class="ds-noot">Voorbeeld op een zonnige dag, met 2.900 kWh verbruik per jaar en een batterij van 5 kWh. In de winter is er minder zon om op te slaan. <a href="uitleg.html">Zo werkt een thuisbatterij</a></p>
     </div>
   </div>
 </section>
@@ -570,7 +606,7 @@
     <p><b>Salderingsregeling stopt per 1 januari 2027.</b> Wat je teruglevert brengt daarna minder op, dus elke kWh die je overdag opslaat en 's avonds zelf gebruikt, telt zwaarder. <a href="saldering-stopt.html">Loont een batterij voor jou? <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a> Batterij, zonnepanelen én warmtepomp in één keer bekijken? <a href="https://zonnestroommaatje.nl/energieplan.html" target="_blank" rel="noopener">Maak je energieplan <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></p>
   </div>
 
-  <div class="situatie">
+  <div class="situatie" id="vergelijker">
     <!-- De belangrijkste vraag staat boven de lijst en niet in het filterpaneel.
          Van de batterijen valt ruim de helft af zodra je weet of iemand zelf
          een stekker in het stopcontact steekt of een installateur laat komen -
@@ -2625,6 +2661,8 @@
     </ul>
     </details>
     <p>De prijzen en aanbiedingen in mijn vergelijker worden <b>dagelijks automatisch gecontroleerd</b> bij de winkels. Weet je nog niet welke maat of welk type bij je past? Begin dan met de <a href="advies.html">keuzehulp</a>: die adviseert in een paar vragen de juiste accugrootte en de best passende modellen. Twijfel je nog wat een batterij voor jou kan betekenen? Lees dan <a href="uitleg.html#wat-kun-je-ermee">wat je er allemaal mee kunt</a> en <a href="uitleg.html#waar-op-letten">waar je op moet letten vóór je koopt</a>.</p>
+    <p>Zelf stuur ik thuis zes slimme stekkers aan met Home Assistant, op een dynamisch contract. Vandaar de nadruk op aansturen. Heb je geen slim huis, dan maakt de <a href="uitleg.html#koppel-score">Koppel-score</a> weinig uit, want elke batterij werkt ook met zijn eigen app. Thuisaccu, stekkerbatterij en energieopslag thuis zijn andere namen voor hetzelfde apparaat; de <a href="uitleg.html#thuisaccu">woordenlijst</a> zet ze naast elkaar.</p>
+    <p>Heb je een slimme meter, <a href="meterdata.html">reken dan met je eigen meterdata</a>. Je kunt ook <a href="dynamisch-energiecontract-vergelijken.html">dynamische energiecontracten vergelijken</a>.</p>
   </section>
 
   <section id="veelgestelde-vragen">

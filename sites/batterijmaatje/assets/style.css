@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261222s");
-@import url("vergelijker.css?v=20261222s");
+@import url("maatlat.css?v=20261222v");
+@import url("vergelijker.css?v=20261222v");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2297,3 +2297,62 @@ body.vergelijkbalk-actief { padding-bottom: 150px; }
   .contract-meer { grid-column: 2 / -1; }
   .contract-meer summary { min-height: 28px; line-height: 28px; }
 }
+
+/* --------------------------------------------------------------------------
+   De opening van de voorpagina: links de belofte, rechts één dag in beeld
+   (assets/dagscene.js). Op een telefoon onder elkaar.
+   -------------------------------------------------------------------------- */
+.hero-dag .container { display: grid; gap: var(--ruimte-28); }
+.hero-dag .container > * { min-width: 0; }
+@media (min-width: 900px) {
+  .hero-dag .container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--ruimte-56); align-items: center; }
+}
+/* In de halve breedte passen de drie feiten niet op één regel; een haarlijn
+   blijft dan los aan het eind hangen. */
+.hero-dag .update-info { padding-right: 0; border-right: 0; }
+#vergelijker { scroll-margin-top: 90px; }
+
+.dagscene { border: 1px solid var(--kleur-rand); border-radius: var(--radius); overflow: hidden; }
+.dagscene svg { display: block; width: 100%; height: auto; }
+.ds-lucht { fill: var(--kleur-primair-licht); }
+.ds-nacht { fill: var(--kleur-accent-licht); opacity: 0; }
+.ds-zon { fill: var(--kleur-accent); transform: translate(76px, 161px); }
+.ds-gloed { opacity: 0.25; }
+.ds-grond { fill: var(--kleur-rand); }
+.ds-mast { fill: none; stroke: var(--kleur-tekst-licht); stroke-width: 2.5; stroke-linecap: round; }
+.ds-muur { fill: var(--kleur-wit); }
+.ds-dak { fill: var(--kleur-primair); }
+.ds-paneel { fill: none; stroke: #7fb2e5; stroke-width: 9; }
+.ds-raam { fill: var(--kleur-rand); transition: fill 0.4s; }
+.ds-kozijn { fill: none; stroke: var(--kleur-wit); stroke-width: 3; }
+.ds-stroom path { fill: none; stroke: var(--kleur-accent-donker); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 11; opacity: 0; }
+.ds-kast { fill: var(--kleur-primair-donker); }
+.ds-accu { transition: opacity 0.3s; }
+.ds-kop { fill: var(--kleur-primair-donker); }
+.ds-huls { fill: var(--kleur-wit); stroke: var(--kleur-primair-donker); stroke-width: 3; }
+.ds-lading { fill: var(--kleur-groen); transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; }
+
+.ds-meters { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-bottom: 1px solid var(--kleur-rand); }
+.ds-meters div { padding: var(--ruimte-10) var(--ruimte-14); }
+.ds-meters dt { font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
+.ds-meters dd { margin: 0; font-size: var(--tekst-22); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Twee regels hoog, ook als de zin er maar één vult: anders verspringt alles
+   eronder terwijl de dag loopt. */
+.hero .ds-tekst { min-height: 3.2em; margin: var(--ruimte-14) var(--ruimte-14) 0; font-size: var(--tekst-17); line-height: 1.5; color: var(--kleur-tekst); }
+.ds-bediening { display: none; }
+html.js .ds-bediening { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ruimte-10); padding: var(--ruimte-10) var(--ruimte-14); }
+.ds-bediening input { flex: 1 1 120px; min-width: 0; height: 44px; margin: 0; accent-color: var(--kleur-primair); cursor: pointer; }
+.ds-bediening button { min-height: 44px; padding: 0 var(--ruimte-14); border: 1.5px solid var(--kleur-rand); border-radius: var(--radius-klein); background: var(--kleur-wit); color: var(--kleur-tekst); font: inherit; font-size: var(--tekst-15); font-weight: 600; cursor: pointer; }
+.ds-bediening button:hover { border-color: var(--kleur-primair); }
+.ds-speel { min-width: 92px; }
+.ds-keuze { display: flex; gap: var(--ruimte-6); }
+.ds-bediening .ds-keuze [aria-pressed="true"] { background: var(--kleur-primair); border-color: var(--kleur-primair); color: var(--kleur-wit); }
+.hero .ds-noot { margin: 0 var(--ruimte-14) var(--ruimte-14); font-size: var(--tekst-15); }
+@media (max-width: 600px) {
+  .ds-meters { grid-template-columns: 1fr 1fr auto; }
+  .ds-meters div { padding: var(--ruimte-10); }
+  .ds-meters dd { font-size: var(--tekst-19); }
+  .ds-keuze { flex-basis: 100%; }
+  .ds-keuze button { flex: 1; }
+}
+@media (max-width: 370px) { .hero .ds-tekst { min-height: 4.6em; } }
