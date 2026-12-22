@@ -358,17 +358,28 @@
   /* Van bestand naar afname en teruglevering per jaar, voor de contract-
      vergelijker. Die heeft geen scherm om kolommen bij te stellen, dus twijfel
      is hier een fout: dan verwijst de pagina door naar de meterdata-check. */
+  // Alleen het laatste jaar uit een langer bestand: een ouder jaar vertekent.
+  function laatsteJaar(uren) {
+    const vanaf = uren[uren.length - 1].uur - 365 * 24 * UUR;
+    return uren.filter((u) => u.uur > vanaf);
+  }
+
+  function jaarcijfers(alleUren, opzet) {
+    const uren = laatsteJaar(alleUren);
+    const s = samenvatting(uren);
+    return {
+      afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
+      maanden: s.maandenVanHetJaar, uren,
+      heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
+    };
+  }
+
   function jaarverbruik(tekst) {
     const csv = leesCsv(tekst);
     const opzet = herken(csv);
     const r = naarUren(csv, opzet);
     if (r.fout) return { fout: r.fout };
-    const s = samenvatting(r.uren);
-    return {
-      afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
-      maanden: s.maandenVanHetJaar,
-      heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
-    };
+    return jaarcijfers(r.uren, opzet);
   }
 
   /* ------------------------------------------------------------------
@@ -494,12 +505,22 @@
     return regels.join("\n");
   }
 
+  /* Hetzelfde verzonnen huishouden over de 365 dagen tot en met gisteren, zodat
+     de contractvergelijker er de nieuwste beursprijzen naast kan leggen. */
+  function recentVoorbeeldCsv(nu) {
+    const d = new Date(nu);
+    const [kop, ...vorig] = voorbeeldCsv(d.getFullYear() - 1).split("\n");
+    const vandaag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const dit = voorbeeldCsv(d.getFullYear()).split("\n").slice(1).filter((r) => r.slice(0, 10) < vandaag);
+    return [kop, ...vorig.concat(dit).slice(-365 * 24)].join("\n");
+  }
+
   return {
     UUR, MAX_GAT, MIN_UREN,
     leesCsv, getal, tijdstip,
     soortVanKop, factorVanKop, isOplopend, herken,
-    naarUren, samenvatting, jaarverbruik,
+    naarUren, samenvatting, laatsteJaar, jaarcijfers, jaarverbruik,
     simuleer, opbrengst, batterijVoorSimulatie,
-    voorbeeldCsv,
+    voorbeeldCsv, recentVoorbeeldCsv,
   };
 });

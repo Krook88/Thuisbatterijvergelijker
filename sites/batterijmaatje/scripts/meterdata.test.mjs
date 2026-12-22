@@ -249,3 +249,17 @@ test("jaarverbruik voor de contractvergelijker: het verzonnen jaar, en geen gok 
   assert.equal(half.maanden, 6);
   assert.ok(half.afname > v.afname * 0.8 && half.afname < v.afname * 1.4);
 });
+
+test("uit een bestand van twee jaar telt alleen het laatste jaar", () => {
+  const oud = M.voorbeeldCsv(2024).split("\n").map((r, i) => i ? r.replace(/;[^;]+;/, ";9,000;") : r);
+  const v = M.jaarverbruik([...oud, ...M.voorbeeldCsv(2025).split("\n").slice(1)].join("\n"));
+  assert.equal(new Date(v.uren[0].uur).getFullYear(), 2025);
+  assert.ok(Math.abs(v.afname - M.jaarverbruik(M.voorbeeldCsv(2025)).afname) < 2);
+});
+test("het verzonnen jaar loopt tot en met gisteren en is een heel jaar", () => {
+  const regels = M.recentVoorbeeldCsv(new Date(2026, 11, 22, 15).getTime()).split("\n");
+  assert.equal(regels.length, 1 + 365 * 24);
+  assert.match(regels[1], /^2025-12-22 00:00/);
+  assert.match(regels.at(-1), /^2026-12-21 23:00/);
+  assert.equal(M.jaarverbruik(regels.join("\n")).maanden, 12);
+});

@@ -300,6 +300,8 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `teruglever_plus_max_kwh` | getal | tot hoeveel kWh per jaar die toeslag geldt |
 | `teruglever_plus_excl_btw` | `true` | de leverancier noemt die toeslag exclusief btw; staat dan op de kaart |
 | `bonus_kort` | tekst | de bonus in één regel, voor op de kaart |
+| `teruglever_plus_alleen_zon` | `true` | de toeslag geldt alleen tussen zonsopkomst en zonsondergang |
+| `bonus_som` | object | de bonus om mee te rekenen bij een meterbestand: `deel` (0,5 = 50% van de beursprijs), `over_plus` (ook over de toeslag), `venster` (`"zon"` of `[6, 22]`), `max_eur` en `max_kwh` per jaar, `niet_met_batterij` |
 | `dubbele_belasting` | tekst | wat de leverancier zelf toezegt over dubbele energiebelasting op batterijstroom; ontbreekt = niets gevonden |
 | `bonus`, `batterij`, `opzeggen`, `kanttekening` | tekst of `null` | een procentuele bonus staat alleen in de tekst en telt niet mee in de som |
 | `bron`, `peildatum` | URL, `"JJJJ-MM"` | |
@@ -415,6 +417,7 @@ Niet met de hand bewerken, behalve waar het erbij staat.
 | bestand | geschreven door | vorm |
 | --- | --- | --- |
 | `sites/<site>/data/prijsverloop.json` | `npm run prijsverloop` (dagelijks) | `{toelichting, bijgewerkt, producten: {id: [[datum, prijs\|null], ...]}, winkels: {id: {winkel: [[datum, prijs\|null]]}}}`. Alleen wijzigingspunten; `null` = die dag geen winkelprijs. Opnieuw op te bouwen met `--uit-git`. |
+| `sites/batterijmaatje/data/uurprijzen.json` | `npm run uurprijzen` (dagelijks) | `{bron, licentie, eenheid, start, prijzen}`: Nederlandse beursprijzen vanaf 2025, hele euro's per MWh zonder btw. `start` is het aantal uren sinds 1970 (UTC) van de eerste prijs, daarna één getal per uur, `null` = ontbreekt. |
 | `sites/<site>/data/prijs-aandacht.json` | `update-prices.mjs` via `kern/scripts/prijs-aandacht.mjs` | `{bijgewerkt, punten: {"<familie>\|<id>\|<winkel>": {sinds, soort, tekst, bevestigd}}}`. Soorten: `verouderd`, `onbereikbaar`, `te controleren`, `geweigerd` en `zonder bedrag` (die twee delen de familie `zonder prijs`). Een punt verwijderen = het vergeten. |
 | `sites/<site>/data/nieuwe-modellen.json` | `npm run nieuwe-modellen` (dagelijks) | `{toelichting, kandidaten: [{titel, bron, url, ean, prijs_eur, lijkt_op, maat_uit_titel, eerst_gezien}]}`. |
 | `sites/<site>/data/site/*.json` | de generator (`npm run genereer`) | Dezelfde vorm als het productbestand, met alleen de producten die op de site staan (zie paragraaf 1). Dit is wat `assets/*.js` ophaalt en wat de tellingproeven lezen; met de hand bewerken heeft geen zin, de volgende generatie overschrijft het. |
