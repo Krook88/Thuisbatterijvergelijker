@@ -158,7 +158,9 @@ domein dat in de root staat.
 
 Met Vercel krijg je dat gratis:
 
-- Elke push naar een niet-productiebranch krijgt een eigen preview-URL op de root van een
+- Previews staan standaard uit, om binnen de daglimiet van Vercel te blijven. Zet je branch
+  tijdelijk op `true` bij `git.deploymentEnabled` in `vercel.json` van de site.
+- Elke push naar zo'n branch krijgt een eigen preview-URL op de root van een
   `*.vercel.app`-hostnaam. Alles werkt daar identiek aan productie.
 - Wil je een vaste dev-URL: voeg in **Settings → Domains** bijvoorbeeld
   `dev.batterijmaatje.nl` toe en koppel die aan een branch (`dev`). DNS: `CNAME dev` naar

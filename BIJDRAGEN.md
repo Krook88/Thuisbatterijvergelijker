@@ -51,7 +51,7 @@ GitHub, zie paragraaf 9. `npm run bronnen -- --tellen` en
 | tak | rol |
 | --- | --- |
 | `claude/home-battery-comparison-nl-qxolhe` | **Productie.** De standaardtak van de repository. Vercel publiceert elke push hierop naar de drie domeinen; alle drie de projecten bouwen bij elke push, ook als maar één site veranderde. De dagelijkse prijsupdate duwt hier elke ochtend drie commits op ("Dagelijkse prijsupdate <site> <datum>", auteur `prijsupdate-bot`). |
-| een eigen werktak, bijvoorbeeld `claude/websites-status-check-a9vguz` | Waar je werkt. Elke push krijgt per site een preview-URL op `*.vercel.app` (met `X-Robots-Tag: noindex`). |
+| een eigen werktak, bijvoorbeeld `claude/websites-status-check-a9vguz` | Waar je werkt. Vercel bouwt hier niets: `git.deploymentEnabled` in de drie `vercel.json`-bestanden laat alleen de productietak door. Elke push bouwde anders drie sites, en op 22 december 2026 liep daardoor de daglimiet vol en bleef een productiepush hangen. Toch een preview nodig? Zet je tak er tijdelijk bij met `true`. |
 | `claude/productfotos-<runnummer>` | Gemaakt door de werkstroom *Productfoto's ophalen*. Nooit rechtstreeks naar productie; eerst nakijken. |
 
 **Naar productie.** Zo gaat het in dit project: haal productie op, voeg die in
@@ -78,7 +78,8 @@ los samenvoegen is zinloos, want de generator overschrijft ze toch.
 
 **Let op bij een andere productietak.** De naam van de productietak staat
 hard in `.github/workflows/kern-gelijk.yml` (`on.push.branches`). Wie de
-standaardtak hernoemt, past die regel en Branch Tracking in Vercel mee aan.
+standaardtak hernoemt, past die regel, Branch Tracking in Vercel en
+`git.deploymentEnabled` in de drie `vercel.json`-bestanden mee aan.
 `update-prijzen.yml` noemt geen taknaam: een geplande run draait op de
 standaardtak en duwt daarnaar terug.
 

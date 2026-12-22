@@ -161,7 +161,7 @@ P1-meter"`; dan wordt het verschil niet als korting getoond.
 
 De site staat op Vercel en is gekoppeld aan deze repository: elke push naar de
 productiebranch levert automatisch een nieuwe versie op `https://batterijmaatje.nl/`.
-Andere branches krijgen een preview-URL die als testomgeving dient.
+Andere branches bouwt Vercel niet; zie `git.deploymentEnabled` in `vercel.json`.
 
 Eén ding gebeurt alleen bij Vercel: `vercel.json` draait als buildCommand
 `scripts/css-zonder-commentaar.mjs`, dat het commentaar uit de css van de

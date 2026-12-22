@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "claude/home-battery-comparison-nl-qxolhe": true
+    }
+  },
   "functions": {
     "api/vergelijkkaart.js": { "includeFiles": "api/fonts/**" }
   },

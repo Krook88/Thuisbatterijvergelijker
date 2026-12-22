@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "claude/home-battery-comparison-nl-qxolhe": true
+    }
+  },
   "framework": null,
   "buildCommand": "node scripts/css-zonder-commentaar.mjs && rm -rf scripts",
   "outputDirectory": ".",
