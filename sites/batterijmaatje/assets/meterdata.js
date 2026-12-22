@@ -366,7 +366,7 @@
     const s = samenvatting(r.uren);
     return {
       afname: Math.round(s.afname * s.jaarFactor), terug: Math.round(s.terug * s.jaarFactor),
-      maanden: s.maandenVanHetJaar,
+      maanden: s.maandenVanHetJaar, uren: r.uren,
       heeftTerug: opzet.kolommen.some((k) => k.soort === "teruglevering") || s.terug > 0,
     };
   }

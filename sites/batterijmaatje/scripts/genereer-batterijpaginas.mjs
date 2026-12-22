@@ -2059,7 +2059,7 @@ function contractenPagina() {
       </dl>
       <a class="knop${kosten == null ? " knop-secundair" : ""}" href="${esc(d.affiliate_url || d.afsluit_url)}" target="_blank" rel="${d.affiliate_url ? "sponsored nofollow noopener" : "nofollow noopener"}">Bekijk bij ${esc(l.naam)}</a>
       <div class="contract-meer">${d.bonus_kort ? `
-        <p><b>Bonus, niet meegeteld.</b> ${esc(groot(d.bonus_kort))}.</p>` : ""}
+        <p><b data-bonus>Bonus, niet meegeteld.</b> ${esc(groot(d.bonus_kort))}.</p>` : ""}
         <p><b>Met een thuisbatterij.</b> ${esc(groot(d.batterij))}. ${d.dubbele_belasting ? `Dubbele energiebelasting ${esc(d.dubbele_belasting)}` : "Ik vond geen toezegging over dubbele energiebelasting"}.</p>
         <details><summary>Voorwaarden en bron</summary>
           <p>${esc(d.kanttekening)} <a href="${esc(d.bron)}" target="_blank" rel="nofollow noopener">Bron</a></p>
@@ -2133,7 +2133,19 @@ ${NAV_HTML}
       <label>Teruglevering (kWh/jaar) <input id="contractTerug" type="text" inputmode="numeric" autocomplete="off" value="${T}"></label>
     </div>
     <p id="contractBestandStatus" class="contract-melding" role="status"></p>
-    <p class="datum-stempel">De eerste drie zijn voorbeelden. Je eigen getallen staan op je jaarnota, of kies de export van je P1-meter of energieapp. Dat bestand blijft in je browser.</p>
+    <p class="datum-stempel">De eerste drie zijn voorbeelden. Je eigen getallen staan op je jaarnota, of kies de export van je P1-meter of energieapp. Met zo'n bestand reken ik elk uur door tegen de echte beursprijs. Het blijft in je browser.</p>
+  </section>
+
+  <section class="contract-invoer contract-meting" id="contractMeting" aria-label="Vergelijk met je vaste contract" hidden>
+    <h2>Dynamisch of vast?</h2>
+    <p id="contractVast" class="contract-uitkomst" role="status"></p>
+    <div class="contract-velden">
+      <label>Vast, per kWh (€) <input id="contractVastPrijs" type="text" inputmode="decimal" autocomplete="off" value="0,30"></label>
+      <label>Vast, per maand (€) <input id="contractVastMaand" type="text" inputmode="decimal" autocomplete="off" value="7,00"></label>
+      <label>Je krijgt per kWh terug (€) <input id="contractVastTerug" type="text" inputmode="decimal" autocomplete="off" value="0,01"></label>
+    </div>
+    <label class="contract-vink"><input id="contractHeeftBatterij" type="checkbox"> Ik heb een thuisbatterij</label>
+    <p class="datum-stempel">Voorbeeldbedragen, inclusief belasting. Vul in wat in je contract staat, en trek terugleverkosten af van wat je terugkrijgt.</p>
   </section>
 
   <h2>Van goedkoop naar duur</h2>
@@ -2145,6 +2157,8 @@ ${NAV_HTML}
 
   <h2>Zo reken ik</h2>
   <p>De kosten per jaar zijn 12 keer het vaste bedrag plus de opslag, min de vaste toeslag die je bij terugleveren krijgt. De beursprijs, de energiebelasting op je verbruik en de netbeheerkosten zitten er niet in. Bonussen van 10 tot 50% tellen niet mee, omdat die afhangen van de beursprijs op dat moment. Voor zonnepanelen zonder batterij kan een bonus de volgorde veranderen.</p>
+  <p>Kies je een meterbestand, dan telt elk uur mee tegen de beursprijs van dat uur, met 21% btw, de opslag en € ${String(Contracten.ENERGIEBELASTING).replace(".", ",")} energiebelasting per kWh. Voor teruglevering reken ik de beursprijs zonder btw, plus de toeslag en de bonus van de leverancier. De beursprijzen zijn die van toen, de tarieven die van 2027. Salderen telt dus niet meer mee.</p>
+  <p class="datum-stempel">Uurprijzen van <a href="https://www.smard.de/en/datennutzung" target="_blank" rel="noopener">Bundesnetzagentur | SMARD.de</a> via <a href="https://api.energy-charts.info/" target="_blank" rel="noopener">Energy-Charts</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>, afgerond en per uur gemiddeld.</p>
   <p>Sommige leveranciers rekenen per uur af, andere per kwartier. Dat maakt vooral uit als je batterij op de goedkoopste momenten stuurt.</p>
 
   <h2>Voor je overstapt</h2>

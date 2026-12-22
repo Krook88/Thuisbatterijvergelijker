@@ -119,6 +119,14 @@ jobs:
         working-directory: sites/${{ matrix.site }}
         run: npm run prijsverloop
 
+      # Beursprijzen per uur voor de contractvergelijker. Lukt het niet, of is
+      # de licentie veranderd, dan blijven de oude prijzen gewoon staan.
+      - name: Uurprijzen bijwerken
+        if: steps.keuze.outputs.doen == 'true' && github.event.inputs.droog != 'true' && matrix.site == 'batterijmaatje'
+        continue-on-error: true
+        working-directory: sites/batterijmaatje
+        run: npm run uurprijzen
+
       # Prijzen werken zichzelf bij, maar een nieuw model verschijnt nergens
       # vanzelf. Deze stap zoekt ernaar en meldt alleen: toevoegen blijft
       # mensenwerk, want een verkeerd toegevoegd model krijgt een pagina en een

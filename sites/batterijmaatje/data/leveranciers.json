@@ -233,7 +233,11 @@
         "peildatum": "2026-12",
         "afsluit_url": "https://www.frankenergie.nl/nl/aanmelden/samenstellen",
         "bonus_kort": "ongeveer 15% overdag met Slim Terugleveren",
-        "dubbele_belasting": "wordt over 2027 gecorrigeerd zodra de methode met de Belastingdienst rond is"
+        "dubbele_belasting": "wordt over 2027 gecorrigeerd zodra de methode met de Belastingdienst rond is",
+        "bonus_som": {
+          "deel": 0.15,
+          "venster": "zon"
+        }
       }
     },
     {
@@ -262,7 +266,16 @@
         "peildatum": "2026-12",
         "afsluit_url": "https://www.nextenergy.nl/",
         "bonus_kort": "50% van 6:00 tot 22:00, hooguit € 75 per jaar en alleen zonder thuisbatterij",
-        "dubbele_belasting": "wordt vanaf 1 januari 2027 voorkomen"
+        "dubbele_belasting": "wordt vanaf 1 januari 2027 voorkomen",
+        "bonus_som": {
+          "deel": 0.5,
+          "venster": [
+            6,
+            22
+          ],
+          "max_eur": 75,
+          "niet_met_batterij": true
+        }
       }
     },
     {
@@ -320,7 +333,14 @@
         "afsluit_url": "https://www.zonneplan.nl/energie/dynamisch-energiecontract",
         "teruglever_plus_excl_btw": true,
         "bonus_kort": "10% overdag, niet over stroom uit de Zonneplan-batterij",
-        "dubbele_belasting": "wordt in 2027 voorkomen met de Zonneplan-batterij, aan andere merken wordt gewerkt"
+        "dubbele_belasting": "wordt in 2027 voorkomen met de Zonneplan-batterij, aan andere merken wordt gewerkt",
+        "teruglever_plus_alleen_zon": true,
+        "bonus_som": {
+          "deel": 0.1,
+          "over_plus": true,
+          "venster": "zon",
+          "max_kwh": 7500
+        }
       }
     }
   ]
