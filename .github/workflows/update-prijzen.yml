@@ -5,7 +5,12 @@ name: Dagelijkse prijsupdate
 
 on:
   schedule:
-    - cron: "30 5 * * *"
+    # Elke twee uur een kans, één ronde per dag. Hier stond één tijdstip, 05:30
+    # UTC, en GitHub begon daar in november en december 2026 vier tot twintig
+    # uur te laat mee: de prijzen van vandaag stonden er pas 's middags. Zo'n
+    # vertraging is niet uit te zetten. Met een kans per twee uur landt er wel
+    # altijd een vroeg op de dag; de baan "nodig" slaat de rest over.
+    - cron: "13 */2 * * *"
   workflow_dispatch:
     inputs:
       site:
@@ -36,7 +41,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Welke sites vandaag (UTC) nog geen prijsupdate kregen. Mislukt er één, dan
+  # probeert de volgende kans alleen die opnieuw. Met de hand gestart doet
+  # altijd alles, want dan vraagt er iemand om.
+  nodig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sites: ${{ steps.kijk.outputs.sites }}
+    steps:
+      - name: Kijken wat er vandaag al gedaan is
+        id: kijk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          vandaag=$(date -u +%F)
+          lijst=""
+          for site in batterijmaatje zonnestroommaatje warmtepompmaatje; do
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              n=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_REF_NAME&path=sites/$site&since=${vandaag}T00:00:00Z&per_page=100" \
+                --jq "[.[] | select(.commit.message | startswith(\"Dagelijkse prijsupdate $site $vandaag\"))] | length")
+              if [ "$n" -gt 0 ]; then echo "$site: vandaag al bijgewerkt"; continue; fi
+            fi
+            echo "$site: aan de beurt"
+            lijst="$lijst,\"$site\""
+          done
+          echo "sites=[${lijst#,}]" >> "$GITHUB_OUTPUT"
+
   prijzen:
+    needs: nodig
+    if: needs.nodig.outputs.sites != '[]'
     runs-on: ubuntu-latest
     # Een browserpagina die blijft hangen hield de matrix anders tot zes uur
     # vast, en met max-parallel 1 wachten de andere sites mee.
@@ -47,7 +82,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        site: [batterijmaatje, zonnestroommaatje, warmtepompmaatje]
+        site: ${{ fromJSON(needs.nodig.outputs.sites) }}
     steps:
       - name: Bepalen of deze site meedoet
         id: keuze
@@ -263,8 +298,8 @@ jobs:
   # plaats van naar de stappen, en draait dus over alle drie de sites tegelijk.
   verse-data:
     runs-on: ubuntu-latest
-    needs: prijzen
-    if: always()
+    needs: [nodig, prijzen]
+    if: always() && needs.nodig.outputs.sites != '[]'
     steps:
       - name: Code ophalen
         uses: actions/checkout@v4

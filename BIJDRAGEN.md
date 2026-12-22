@@ -251,8 +251,10 @@ Alles onder `/assets/` ligt zeven dagen in de cache van de bezoeker.
 
 ## 8. De dagelijkse prijsupdate
 
-`.github/workflows/update-prijzen.yml`, elke dag om 05:30 UTC op de
-standaardtak. De drie sites draaien na elkaar (niet tegelijk, want ze duwen
+`.github/workflows/update-prijzen.yml`, één keer per dag op de standaardtak.
+GitHub start geplande werkstromen uren te laat, dus er is elke twee uur een
+kans; de baan `nodig` laat alleen sites door die vandaag (UTC) nog geen
+prijsupdate kregen. De drie sites draaien na elkaar (niet tegelijk, want ze duwen
 naar dezelfde tak), met 45 minuten per site als bovengrens. Een tweede run op
 dezelfde tak wacht tot de eerste klaar is. Per site:
 
@@ -289,7 +291,7 @@ duwen). Draai je hem op een andere tak dan productie, dan duwt hij naar die tak.
 
 | werkstroom | bestand | wanneer | invoer | schrijft |
 | --- | --- | --- | --- | --- |
-| Dagelijkse prijsupdate | `update-prijzen.yml` | dagelijks 05:30 UTC, of met de hand | `site` (alle, of een site), `droog` (ja/nee) | commit op de tak waarop hij draait |
+| Dagelijkse prijsupdate | `update-prijzen.yml` | elke twee uur een kans, één ronde per dag; of met de hand | `site` (alle, of een site), `droog` (ja/nee) | commit op de tak waarop hij draait |
 | Kern en sites lopen gelijk | `kern-gelijk.yml` | pull request; push naar productie; met de hand | - | niets |
 | Bronnen nakijken | `bronnen.yml` | zondag 06:47 UTC, of met de hand | `site`, `alleen` (id's met komma's) | niets; uitkomst in de samenvatting |
 | Productfoto's ophalen | `productfotos.yml` | met de hand | `site`, `alleen`, `droog` (standaard aan), `beeld` (`id=adres` of `id=adres\|pagina`), `toon` (stuk adres, meerdere met \|), `tak` (standaard `claude/productfotos`) | eigen tak `<tak>-<runnummer>` |
