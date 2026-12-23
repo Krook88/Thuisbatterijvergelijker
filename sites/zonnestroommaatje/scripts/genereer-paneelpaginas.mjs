@@ -9,6 +9,7 @@
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { opDatum, OVERGANG } from "./na-2026.mjs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -73,7 +74,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const SITE = "https://zonnestroommaatje.nl";
 const deelbeeld = deelbeeldMaker(ROOT, SITE);
-const VANDAAG = new Date().toISOString().slice(0, 10);
+// MAATJE_VANDAAG=2027-01-02 laat de generator rekenen alsof het die dag is.
+const VANDAAG = process.env.MAATJE_VANDAAG || new Date().toISOString().slice(0, 10);
 /* Het jaartal in een titel is een verskeurmerk: "(2026)" nodigt uit tot
    klikken zolang het 2026 is, en werkt op 1 januari tegen ons. Daarom komt het
    uit de kalender en niet uit de tekst - de dagelijkse prijsrun bouwt deze
@@ -1073,7 +1075,7 @@ for (const cfg of OVERZICHTEN) {
 }
 console.log(`${OVERZICHTEN.length} overzichtspagina's gegenereerd (klein dak, glas-glas)`);
 
-writeFileSync(resolve(ROOT, NOG_ZIN_BESTAND), nogZinPagina(), "utf8");
+writeFileSync(resolve(ROOT, NOG_ZIN_BESTAND), opDatum(nogZinPagina(), VANDAAG, NOG_ZIN_BESTAND), "utf8");
 console.log(`${NOG_ZIN_BESTAND} gegenereerd`);
 
 mkdirSync(resolve(ROOT, "vergelijk"), { recursive: true });
@@ -1290,9 +1292,9 @@ let CIJFERS = null;
   const pad = resolve(ROOT, "uitleg.html");
   const oud = readFileSync(pad, "utf8");
   const titel = "Zo werken zonnepanelen: hoeveel heb je nodig na 2027?";
-  const beschrijving = `Hoe zonnepanelen werken, hoeveel je er nodig hebt en wat er verandert als salderen stopt. Met de cijfers van ${panelen.length} panelen, elke dag bijgewerkt.`;
+  const beschrijving = `Hoe zonnepanelen werken, hoeveel je er nodig hebt en ${VANDAAG < OVERGANG ? "wat er verandert als salderen stopt" : "wat er veranderde toen salderen stopte"}. Met de cijfers van ${panelen.length} panelen, elke dag bijgewerkt.`;
   const uit = Uitleg.bouwMetEerlijkeDatum(oud, VANDAAG, (datum) => {
-    let h = Uitleg.vulCijfers(oud, cijfers);
+    let h = Uitleg.vulCijfers(opDatum(oud, VANDAAG, "uitleg.html"), cijfers);
     h = Uitleg.vervangBlok(h, "markt", Uitleg.marktBlok({
       kop: "Zonnepanelen in cijfers", iso: datum, datumTekst: datumNL(datum), cijfers: marktCijfers,
       voet: "Prijzen incl. btw uit de dagelijkse prijscontrole, alleen het paneel. Elk cijfer heeft een eigen link.",
@@ -1316,10 +1318,10 @@ let CIJFERS = null;
 /* De met de hand geschreven pagina's met aantallen erin. Die tellen wat er nu
    op staat, dus ze worden elke dag ingevuld, en de FAQ-markup volgt de
    zichtbare antwoorden. */
-for (const bestand of ["index.html", "steun.html", "omvormers.html", "over-ons.html"]) {
+for (const bestand of ["index.html", "steun.html", "omvormers.html", "over-ons.html", "regelgeving.html", "rekenmodule.html"]) {
   const pad = resolve(ROOT, bestand);
   const oud = readFileSync(pad, "utf8");
-  const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(oud, CIJFERS, bestand));
+  const nieuw = Uitleg.faqVolgensTekst(Uitleg.vulCijfers(opDatum(oud, VANDAAG, bestand), CIJFERS, bestand));
   if (nieuw !== oud) writeFileSync(pad, nieuw, "utf8");
 }
 

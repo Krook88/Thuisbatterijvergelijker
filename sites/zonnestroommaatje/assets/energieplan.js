@@ -35,7 +35,9 @@
   };
   // Koop je na 2026, dan daalt de ISDE voor lucht-water pompen van 225 naar
   // 120 euro per kW (RVO, voorlopige bedragen). Dat staat in het advies.
-  const ISDE_2027_ZIN = " De subsidie geldt voor aankoop tot en met 31 december 2026; daarna daalt het bedrag per kW bijna met de helft.";
+  const ISDE_2027_ZIN = new Date() < new Date("2027-01-01")
+    ? " De subsidie geldt voor aankoop tot en met 31 december 2026; daarna daalt het bedrag per kW bijna met de helft."
+    : " Het subsidiebedrag is het tarief van 2026; in 2027 is het bedrag per kW bijna gehalveerd.";
   // Zonnepanelen (zelfde schatting als onze rekenmodule)
   const WP_PANEEL = 440;            // wattpiek per paneel
   const OPBRENGST_FACTOR = 0.9;     // kWh per Wp per jaar (zuidoost/zuidwest)

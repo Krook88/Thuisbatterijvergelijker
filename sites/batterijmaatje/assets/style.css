@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261223h");
-@import url("vergelijker.css?v=20261223h");
+@import url("maatlat.css?v=20261223j");
+@import url("vergelijker.css?v=20261223j");
 
 :root {
   --kleur-primair: #0f766e;
@@ -1299,7 +1299,26 @@ table.vergelijk-tabel {
 .info-prijs-bron { font-size: var(--tekst-15); font-weight: 400; color: var(--kleur-tekst-licht); }
 .info-dekking { font-size: var(--tekst-15); color: var(--kleur-tekst-licht); }
 .info-totaal { font-size: var(--tekst-15); margin-top: var(--ruimte-6); }
-.info-acties { margin: var(--ruimte-14) 0 0; }
+.info-acties { margin: var(--ruimte-14) 0 0; display: flex; flex-wrap: wrap; gap: var(--ruimte-10); }
+
+/* Op een telefoon stond de knop naar de winkel 890 pixels naar beneden, op een
+   scherm van 664. Kop en foto krijgen daar minder hoogte, zodat de prijs en de
+   knop zonder scrollen in beeld staan. De vaste hoogte houdt de plek van de
+   foto vrij tot hij geladen is. Wat de prijs dekt, komt direct onder de knop. */
+@media (max-width: 640px) {
+  .content-pagina:has(> .product-kop) { padding-top: var(--ruimte-14); }
+  .content-pagina:has(> .product-kop) > .datum-stempel:first-child { margin-top: 0; }
+  .product-kop { gap: var(--ruimte-14); }
+  .product-kop h1 { font-size: var(--tekst-22); margin: 0 0 var(--ruimte-6); }
+  .product-kop .intro { font-size: var(--tekst-15); margin: 0; }
+  .product-kop > .batterij-foto-groot { aspect-ratio: auto; height: 150px; }
+  .product-kop + .info-kader { margin-top: var(--ruimte-14); display: flex; flex-direction: column; }
+  .product-kop + .info-kader > .info-dekking, .product-kop + .info-kader > .info-totaal { order: 1; }
+  .product-kop + .info-kader .info-prijs { line-height: 1.2; }
+  .product-kop + .info-kader .info-prijs-bron { display: block; line-height: 1.5; }
+  .product-kop + .info-kader .info-acties { flex-direction: column; margin: var(--ruimte-10) 0 var(--ruimte-14); }
+  .product-kop + .info-kader .knop { justify-content: center; text-align: center; }
+}
 
 /* Sterrenreeks in lopende tekst; op de kaart heeft .koppelgemak zijn eigen. */
 .sterren-reeks { color: var(--kleur-accent); letter-spacing: 2px; }

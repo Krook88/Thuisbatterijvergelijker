@@ -800,7 +800,7 @@ ${NAV_HTML}
     ${b.prijs_omvat ? `<div class="info-dekking">Deze prijs dekt: ${esc(b.prijs_omvat)}</div>` : ""}
     <div class="info-totaal" title="${esc(b.totaalprijs_toelichting || "")}">Compleet gebruiksklaar (indicatie): <b>${totaal || "op aanvraag"}</b></div>
     <p class="info-acties">
-      ${beste && beste.url ? `<a class="knop" href="${esc(beste.affiliate_url || beste.url)}" target="_blank" rel="${Kaart.koopRel(beste)}">Bekijk aanbieding ${Iconen.svg("pijl-rechts")}</a>&nbsp;` : ""}
+      ${beste && beste.url ? `<a class="knop" href="${esc(beste.affiliate_url || beste.url)}" target="_blank" rel="${Kaart.koopRel(beste)}">Bekijk aanbieding ${Iconen.svg("pijl-rechts")}</a>` : ""}
       <a class="knop knop-secundair" href="/rekenmodule.html?batterij=${encodeURIComponent(b.id)}">Bereken terugverdientijd</a>
     </p>
     <div class="info-dekking">Heb je een export van je slimme meter? <a href="/meterdata.html?batterij=${encodeURIComponent(b.id)}">Reken deze batterij door op je eigen meterdata</a>.</div>

@@ -97,7 +97,7 @@
       <div class="resultaat-rij"><span>Opgesteld vermogen</span><b>${kwhFmt.format(s.wpTotaal)} Wp (${s.aantal} × ${p ? p.vermogen_wp : 440} Wp)</b></div>
       <div class="resultaat-rij"><span>Jaaropbrengst (jaar 1)</span><b>${kwhFmt.format(opwek)} kWh</b></div>
       <div class="resultaat-rij"><span>Dekking van je verbruik</span><b>${dekking}%</b></div>
-      <div class="resultaat-rij"><span>Besparing per jaar t/m 2026 <small>(met saldering)</small></span><b>${eurFmt.format(metSaldering)}</b></div>
+      ${new Date() < new Date("2027-01-01") ? `<div class="resultaat-rij"><span>Besparing per jaar t/m 2026 <small>(met saldering)</small></span><b>${eurFmt.format(metSaldering)}</b></div>` : ""}
       <div class="resultaat-rij"><span>Besparing per jaar vanaf 2027</span><b>${eurFmt.format(zonderSaldering)} <small style="font-weight:400;color:var(--kleur-tekst-licht);">(≈ ${eurFmt.format(zonderSaldering / 12)} per maand)</small></b></div>
       <div class="resultaat-rij"><span>Investering ${s.kostenGeschat ? "<small>(schatting incl. montage en omvormer)</small>" : ""}</span><b>${eurFmt.format(s.kosten)}</b></div>
       ${s.kostenGeschat && s.omvormer ? `<p class="hint" style="margin: 0 0 var(--ruimte-6);">Inclusief de ${escapeHtml(s.omvormer.merk)} ${escapeHtml(s.omvormer.model)} uit je advies: ${eurFmt.format(s.omvormerPrijs)}${s.omvormer.panelen_per_eenheid ? ` voor ${Math.ceil(s.aantal / s.omvormer.panelen_per_eenheid)} stuks` : ""}, plus ${eurFmt.format(BEKABELING_EN_VOORRIJDEN)} bekabeling en voorrijden.</p>` : ""}

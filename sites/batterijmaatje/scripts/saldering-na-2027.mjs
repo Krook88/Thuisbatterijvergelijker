@@ -13,6 +13,8 @@
  * er ongemerkt een "stopt" staan. Pas dan de zin hieronder aan.
  */
 
+import { wisselOpDatum } from "./datumwissels.mjs";
+
 export const OVERGANG = "2027-01-01";
 
 /* [oude tekst, nieuwe tekst]. Elke plek in het bestand verandert, dus ook de
@@ -85,14 +87,5 @@ export const WISSELS_PER_PAGINA = {
 };
 
 /** Geeft de pagina terug zoals hij op `vandaag` (ISO-datum) hoort te zijn. */
-export function salderingVolgensDatum(html, vandaag, wissels = WISSELS, bestand = "saldering-stopt.html") {
-  if (vandaag < OVERGANG) return html;
-  let uit = html;
-  const zoek = [];
-  for (const [oud, nieuw] of wissels) {
-    if (uit.includes(oud)) uit = uit.replaceAll(oud, nieuw);
-    else if (!uit.includes(nieuw)) zoek.push(oud);
-  }
-  if (zoek.length) throw new Error(`${bestand}: deze zinnen staan er in geen van beide vormen meer, pas scripts/saldering-na-2027.mjs aan:\n  ${zoek.join("\n  ")}`);
-  return uit;
-}
+export const salderingVolgensDatum = (html, vandaag, wissels = WISSELS, bestand = "saldering-stopt.html") =>
+  wisselOpDatum(html, vandaag, OVERGANG, wissels, bestand, "scripts/saldering-na-2027.mjs");
