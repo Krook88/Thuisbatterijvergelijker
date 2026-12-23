@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20261223j");
-@import url("vergelijker.css?v=20261223j");
+@import url("maatlat.css?v=20261223l");
+@import url("vergelijker.css?v=20261223l");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2395,4 +2395,45 @@ details.lees-meer.klopt summary { padding: var(--ruimte-10) 0; }
    zijn de onderste links dan niet te bereiken. */
 @media (min-width: 1140px) {
   .nav-meer-paneel { max-height: calc(100vh - 80px); overflow-y: auto; }
+}
+
+/* ==========================================================================
+   De voorpagina op een telefoon
+
+   Hij was 17 schermen lang, en 9 daarvan waren tien batterijen van elk 580
+   pixels hoog. Een regel laat hier alleen zien waarop je kiest: foto, naam,
+   maat, vermogen, wie hem aansluit, Koppel-score en prijs. Het prijsverloop,
+   de losse koppelingen en de slijtage staan op de pagina van de batterij, een
+   tik verder. Op een breed scherm verandert er niets.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .resultaat-lijst .resultaat-regel {
+    position: relative;
+    grid-template-columns: 1.15fr 0.9fr 1.1fr auto;
+    gap: var(--ruimte-10) var(--ruimte-6);
+    padding: var(--ruimte-10) var(--ruimte-14);
+  }
+  .resultaat-lijst .regel-label { white-space: nowrap; }
+  .resultaat-lijst .regel-kop { display: none; }
+  .resultaat-lijst .regel-plek { display: none; }
+  .resultaat-lijst .regel-foto { width: 64px; height: 56px; }
+  .resultaat-lijst .regel-naam { gap: var(--ruimte-10); }
+  .resultaat-lijst .regel-naam h3 { margin: 0; font-size: var(--tekst-17); }
+  .resultaat-lijst .regel-waarde { border-top: 0; padding-top: 0; font-size: var(--tekst-15); }
+  .resultaat-lijst .regel-verloop,
+  .resultaat-lijst .koppel-delen,
+  .resultaat-lijst .dagmaat,
+  .resultaat-lijst .dagmaat-label,
+  .resultaat-lijst .regel-waarde .maten,
+  .resultaat-lijst .regel-per[title] { display: none; }
+  .resultaat-lijst .regel-slot { padding-top: var(--ruimte-6); column-gap: var(--ruimte-10); min-height: 50px; padding-right: 104px; }
+  .resultaat-lijst .regel-slot > * { grid-column: 1; }
+  /* Het vinkje rechtsonder, naast de prijs: zo kost het geen eigen regel. */
+  .resultaat-lijst .regel-vergelijk { position: absolute; right: var(--ruimte-14); bottom: var(--ruimte-10); padding-right: 0; }
+
+  .faq-item summary { padding-top: var(--ruimte-10); padding-bottom: var(--ruimte-10); font-size: var(--tekst-15); }
+}
+/* Op een smalle telefoon (320 breed) passen de vier feiten niet naast elkaar. */
+@media (max-width: 359px) {
+  .resultaat-lijst .resultaat-regel { grid-template-columns: 1fr 1fr; }
 }

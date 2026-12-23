@@ -131,19 +131,19 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/maatlat.css?v=20261223j" as="style">
-  <link rel="preload" href="assets/vergelijker.css?v=20261223j" as="style">
-  <link rel="stylesheet" href="assets/style.css?v=20261223j">
-  <script src="assets/dagmaat.js?v=20261223j" defer></script>
-  <script src="assets/iconen.js?v=20261223j" defer></script>
-  <script src="assets/prijs.js?v=20261223j" defer></script>
-  <script src="assets/prijsgrafiek.js?v=20261223j" defer></script>
-  <script src="assets/kaart.js?v=20261223j" defer></script>
-  <script src="assets/vergelijktabel.js?v=20261223j" defer></script>
-  <script src="assets/dagscene.js?v=20261223j" defer></script>
-  <script src="assets/zoek.js?v=20261223j" defer></script>
-  <script src="assets/app.js?v=20261223j" defer></script>
-  <script src="assets/nav.js?v=20261223j" defer></script>
+  <link rel="preload" href="assets/maatlat.css?v=20261223l" as="style">
+  <link rel="preload" href="assets/vergelijker.css?v=20261223l" as="style">
+  <link rel="stylesheet" href="assets/style.css?v=20261223l">
+  <script src="assets/dagmaat.js?v=20261223l" defer></script>
+  <script src="assets/iconen.js?v=20261223l" defer></script>
+  <script src="assets/prijs.js?v=20261223l" defer></script>
+  <script src="assets/prijsgrafiek.js?v=20261223l" defer></script>
+  <script src="assets/kaart.js?v=20261223l" defer></script>
+  <script src="assets/vergelijktabel.js?v=20261223l" defer></script>
+  <script src="assets/dagscene.js?v=20261223l" defer></script>
+  <script src="assets/zoek.js?v=20261223l" defer></script>
+  <script src="assets/app.js?v=20261223l" defer></script>
+  <script src="assets/nav.js?v=20261223l" defer></script>
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script type="application/ld+json" data-lijst>
@@ -501,7 +501,7 @@
   </script>
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261223j"></script>
+  <script defer src="/assets/teller.js?v=20261223l"></script>
 </head>
 <body>
 
@@ -2662,8 +2662,8 @@
       <li><b>Slim aansturen.</b> Met een dynamisch energiecontract kan een slimme batterij goedkoop laden en duur ontladen. Ook koppeling met <b>Homey of Home Assistant</b> bepaalt hoeveel je uit je batterij haalt. Ik vat dit per model samen in de <a href="woordenlijst.html#koppel-score">Koppel-score</a> (0 tot 6 punten), met per batterij de uitleg wélke app of integratie er is. Zie ook mijn overzichten <a href="beste-thuisbatterij-home-assistant.html">beste thuisbatterij voor Home Assistant</a> en <a href="beste-thuisbatterij-homey.html">beste thuisbatterij voor Homey</a>.</li>
       <li><b>Terugverdientijd.</b> Onderzoeken komen uit op 4 tot 22 jaar, afhankelijk van je situatie. <a href="https://ce.nl/publicaties/proefopstellingen-thuisbatterijen-vereniging-eigen-huis/" target="_blank" rel="noopener">CE Delft</a> kwam voor Vereniging Eigen Huis op 6,5 tot 22 jaar, <a href="https://www.berenschot.nl/media/3bvn1v3s/berenschotrapport_74239_een-gebalanceerd-verhaal-over-thuisbatterijen.pdf" target="_blank" rel="noopener">Berenschot</a> in opdracht van Zonneplan op 4 tot 12 jaar. Reken het voor jouw huishouden door met mijn gratis <a href="rekenmodule.html">terugverdientijd-berekening</a>.</li>
     </ul>
-    </details>
     <p>De prijzen en aanbiedingen in mijn vergelijker worden <b>dagelijks automatisch gecontroleerd</b> bij de winkels. Lukt dat ergens niet, dan zie je op de productpagina van welke dag de prijs is. Weet je nog niet welke maat of welk type bij je past? Begin dan met de <a href="advies.html">keuzehulp</a>: die adviseert in een paar vragen de juiste accugrootte en de best passende modellen. Twijfel je nog wat een batterij voor jou kan betekenen? Lees dan <a href="uitleg.html#wat-kun-je-ermee">wat je er allemaal mee kunt</a> en <a href="uitleg.html#waar-op-letten">waar je op moet letten vóór je koopt</a>.</p>
+    </details>
     <p>Zelf stuur ik thuis zes slimme stekkers aan met Home Assistant, op een dynamisch contract. Vandaar de nadruk op aansturen. Heb je geen slim huis, dan maakt de <a href="woordenlijst.html#koppel-score">Koppel-score</a> weinig uit, want elke batterij werkt ook met zijn eigen app. Thuisaccu, stekkerbatterij en energieopslag thuis zijn andere namen voor hetzelfde apparaat; de <a href="woordenlijst.html#thuisaccu">woordenlijst</a> zet ze naast elkaar.</p>
     <p>Heb je een slimme meter, <a href="meterdata.html">reken dan met je eigen meterdata</a>. Je kunt ook <a href="dynamisch-energiecontract-vergelijken.html">dynamische energiecontracten vergelijken</a>.</p>
   </section>
