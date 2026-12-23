@@ -52,6 +52,6 @@ bezoekersaantallen in uit de eigen statistieken, niet uit een schatting.
 1. Batterijwinkel: zet de link als `affiliate_url` bij de aanbieding, of `affiliate` en `affiliate_param` bij de winkel in `data/batterijen.json`.
 2. Energieleverancier: zet `affiliate_url` in `dynamisch` in `data/leveranciers.json`.
 3. Noem de partij op `over-ons.html` en `privacy.html`. Voor batterijwinkels faalt `contracten.test.mjs` als dat ontbreekt.
-4. Bij de eerste energieleverancier: op `over-ons.html` staat dat de site geen banden heeft met energieleveranciers. Die zin moet dan anders.
+4. Bij de eerste energieleverancier: noem hem ook bij "Commerciële relaties" op `over-ons.html`; de zin bovenaan die pagina houdt daar al rekening mee.
 
 Zet geen wachtwoorden of API-sleutels in deze repository. Een partnerlink zelf is openbaar en mag wel.
