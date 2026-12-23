@@ -11,6 +11,7 @@ want daar horen een account, uitbetaalgegevens en een akkoord op voorwaarden bij
 | SAMDUO | https://ui.awin.com/merchant-profile/132086 (Awin) | vanaf 5%, cookie 30 dagen; staat al op de site |
 | AlphaESS VitaPower | https://ui.awin.com/merchant-profile/131024 (Awin) | cookie 30 dagen, percentage niet openbaar; zoekt vergelijkingssites |
 | Zendure | https://www.daisycon.com/nl/campagnes/20779-zendure-nl (Daisycon) | goedgekeurd op 23 december 2026 en ingebouwd: `affiliate_url` met si=20779, li=1881195, wi=464249 en het pad in `dl` |
+| HomeWizard | Daisycon, campagne 18407 (HomeWizard INT) | goedgekeurd op 23 december 2026 en ingebouwd: `affiliate_url` op partner.homewizard.com met si=18407, li=1795784, wi=464249 |
 | easyEnergy | https://www.daisycon.com/nl/campagnes/19921-easyenergy (Daisycon) | vergoeding niet gevonden; staat in de contractvergelijker |
 | NextEnergy | https://www.daisycon.com/nl/campagnes/17689-nextenergy (Daisycon) | € 20 tot € 40 per contract volgens een zoekresultaat; staat in de contractvergelijker |
 
