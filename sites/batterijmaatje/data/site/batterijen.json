@@ -1805,7 +1805,11 @@
           ]
         }
       ],
-      "ip_klasse": "IP66"
+      "ip_klasse": "IP66",
+      "afbeelding": "assets/producten/anker-solix-solarbank-max-ac.webp",
+      "afbeelding_bron": "foto: Voltbaas",
+      "afbeelding_herkomst": "https://voltbaas.nl/images/anker-solix-solarbank-max-ac.webp",
+      "afbeelding_via": "https://voltbaas.nl/shop/anker-solix-solarbank-max-ac.html"
     },
     {
       "id": "zendure-solarflow-3000-mix-ac",
@@ -2814,7 +2818,11 @@
           ]
         }
       ],
-      "ip_klasse": "IP65"
+      "ip_klasse": "IP65",
+      "afbeelding": "assets/producten/zendure-solarflow-2400-pro.webp",
+      "afbeelding_bron": "foto: Voltbaas",
+      "afbeelding_herkomst": "https://voltbaas.nl/images/zendure-solarflow-2400-pro.webp",
+      "afbeelding_via": "https://voltbaas.nl/shop/zendure-solarflow-2400-pro.html"
     },
     {
       "id": "marstek-venus-a",
@@ -2997,7 +3005,7 @@
       "capaciteit_soort": "onbekend",
       "vermogen_conditie": "continu",
       "vermogen_bron": "Marstek noemt 1,5 kW bidirectioneel laad- en ontlaadvermogen; of dat op een gedeelde groep mag, staat er niet bij",
-      "afbeelding": null,
+      "afbeelding": "assets/producten/marstek-venus-e-mini.webp",
       "maten": [
         {
           "kwh": 2,
@@ -3011,7 +3019,10 @@
           "kwh": 6,
           "opbouw": "6 kWh-uitvoering"
         }
-      ]
+      ],
+      "afbeelding_bron": "foto: Marstek",
+      "afbeelding_herkomst": "https://www.marstek.nl/wp-content/uploads/2026/11/marstek-venus-e-mini-thuisbatterij-foto-2.jpg",
+      "afbeelding_via": "https://www.marstek.nl/product/marstek-venus-e-mini-thuisbatterij/"
     },
     {
       "id": "zendure-solarflow-2400-ac",
@@ -4206,7 +4217,11 @@
           "kwh": 10.24,
           "opbouw": "5 modules"
         }
-      ]
+      ],
+      "afbeelding": "assets/producten/tsun-solartrunk-msu2000.webp",
+      "afbeelding_bron": "foto: TSUN, met twee uitbreidingen",
+      "afbeelding_herkomst": "https://images.exportstart.com/images/a1296/9-957.webp",
+      "afbeelding_via": "https://www.tsun-ess.com/solartrunk-msu2000.html"
     },
     {
       "id": "solaredge-home-battery-400v",
