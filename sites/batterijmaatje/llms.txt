@@ -28,7 +28,7 @@
 - [Regelgeving](https://batterijmaatje.nl/regelgeving.html): saldering, terugleverkosten en de regels voor 2026 en verder.
 
 ## Over de site
-- [Over Batterijmaatje](https://batterijmaatje.nl/over-ons.html): hoe we onafhankelijk blijven en hoe de Koppel-score werkt.
+- [Over Batterijmaatje](https://batterijmaatje.nl/over-ons.html): hoe ik onafhankelijk blijf en hoe de Koppel-score werkt.
 - [Contact](https://batterijmaatje.nl/contact.html)
 - [Steun deze site](https://batterijmaatje.nl/steun.html): waarom de site gratis is en hoe je hem met een kop koffie kunt steunen.
 
