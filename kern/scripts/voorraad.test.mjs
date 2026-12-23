@@ -55,15 +55,18 @@ test("een markering die een mens zette, blijft staan", () => {
   assert.equal(a.niet_leverbaar, true);
 });
 
-test("een verdwenen pagina wordt pas op de tweede dag gemarkeerd", () => {
+test("een verdwenen pagina wordt pas na drie dagen gemarkeerd", () => {
   const a = { winkel: "x", url: "https://x.nl/a" };
   assert.equal(verwerkBereikbaarheid(a, false, "2026-10-06"), "eerste keer");
   assert.equal(a.niet_leverbaar, undefined);
   assert.equal(verwerkBereikbaarheid(a, false, "2026-10-06"), "eerste keer");
-  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-07"), "weg");
+  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-07"), "eerste keer");
+  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-08"), "eerste keer");
+  assert.equal(a.niet_leverbaar, undefined);
+  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-09"), "weg");
   assert.equal(a.niet_leverbaar, true);
   assert.equal(a.niet_leverbaar_door, "pagina weg");
-  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-08"), "blijft");
+  assert.equal(verwerkBereikbaarheid(a, false, "2026-10-10"), "blijft");
 });
 
 test("één slechte dag gevolgd door een goede laat geen spoor na", () => {
@@ -102,8 +105,8 @@ test("alleen 404, 410 en geen antwoord tellen als verdwenen pagina", () => {
 test("meldBereikbaarheid doet hetzelfde als verwerkBereikbaarheid en geeft de uitkomst terug", () => {
   const a = { winkel: "Winkel", url: "https://example.nl/p", prijs_eur: 100, datum: "2026-10-01" };
   assert.equal(meldBereikbaarheid({ id: "x" }, a, false, "2026-10-07"), "eerste keer");
-  assert.equal(meldBereikbaarheid({ id: "x" }, a, false, "2026-10-08"), "weg");
+  assert.equal(meldBereikbaarheid({ id: "x" }, a, false, "2026-10-10"), "weg");
   assert.equal(a.niet_leverbaar_door, "pagina weg");
-  assert.equal(meldBereikbaarheid({ id: "x" }, a, true, "2026-10-09"), "terug");
+  assert.equal(meldBereikbaarheid({ id: "x" }, a, true, "2026-10-11"), "terug");
   assert.equal(a.niet_leverbaar, undefined);
 });

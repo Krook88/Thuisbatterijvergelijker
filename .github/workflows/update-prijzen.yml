@@ -251,9 +251,15 @@ jobs:
           exit 1
 
       # Alles hierboven is al weggeschreven en gepusht: een signaal mag de
-      # dagelijkse ronde niet tegenhouden. Maar groen blijven mag ook niet.
+      # dagelijkse ronde niet tegenhouden.
       #
-      # Deze stap wordt alleen rood van wat er nieuw is. De eerste versie werd
+      # Sinds 23 december 2026 geeft deze stap een waarschuwing en geen rood
+      # meer. Zeven van de acht rondes waren rood terwijl de prijzen gewoon
+      # bijgewerkt waren, en dan valt een echte storing niet op. Rood betekent
+      # nu dat er iets kapot is: een mislukt script, een mislukte push, een
+      # kapotte interne link of een site met verouderde gegevens.
+      #
+      # De stap meldt alleen wat er nieuw is. De eerste versie werd
       # rood zodra er íéts aandacht vroeg, en dat was elke dag: zevenentwintig
       # punten op batterijmaatje, waarvan drie winkels die bots weren en dat
       # blijven doen. Zo'n controle staat binnen een week permanent rood en
@@ -287,8 +293,7 @@ jobs:
             echo "Niets nieuws sinds de vorige run."
             exit 0
           fi
-          echo "Zie de samenvatting van deze run voor wat er nieuw is."
-          exit 1
+          echo "::warning title=Prijzen om na te kijken::${{ matrix.site }}: ${{ steps.prijzen.outputs.aandacht_kort }}. Zie de samenvatting van deze run."
 
   # De matrix hierboven kan groen zijn terwijl een site toch stilstaat: als een
   # site uit de matrix valt, als de workflow op de hoofdtak achterloopt, of als

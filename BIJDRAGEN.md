@@ -102,7 +102,7 @@ standaardtak en duwt daarnaar terug.
 | `vergelijkbaar.mjs` | - | - | als melding | - |
 | `controleer-links.mjs --zonder-winkels` | - | - | per site; een kapotte interne link maakt de run rood, maar pas na de commit van de prijzen | - |
 | `verse-data.mjs --streng` | - | - | faalt als data ouder dan 2 dagen | - |
-| *Prijzen die aandacht vragen* | - | - | faalt op nieuwe, bevestigde punten | - |
+| *Prijzen die aandacht vragen* | - | - | waarschuwt bij nieuwe, bevestigde punten | - |
 | `bronnen-nakijken.mjs` | - | - | - | zondag, als melding |
 
 CI draait sinds 7 oktober 2026 hetzelfde als `npm run controle`. Draai het toch
@@ -273,8 +273,8 @@ dezelfde tak wacht tot de eerste klaar is. Per site:
 8. `controleer-links.mjs --zonder-winkels` (meldend).
 9. Commit en push, met tot drie pogingen als iemand er net tussen duwde.
    Was er bij stap 8 een kapotte interne link, dan wordt de run hierna rood.
-10. *Prijzen die aandacht vragen*: rood als er een nieuw punt is dat ook de
-    vorige run al zag.
+10. *Prijzen die aandacht vragen*: een waarschuwing als er een nieuw punt is
+    dat ook de vorige run al zag. De run blijft groen; rood is voor storingen.
 
 Daarna, één keer voor alle sites: `zoekmachine.mjs`, `datumteksten.mjs` en
 `vergelijkbaar.mjs` als melding, en `verse-data.mjs --streng` per site, dat

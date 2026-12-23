@@ -34,16 +34,6 @@
       },
       "aanbiedingen": [
         {
-          "winkel": "Zonnige Winkel",
-          "prijs_eur": 109,
-          "url": "https://zonnigewinkel.nl/product/enphase-micro-omvormer-iq8hc/",
-          "datum": "2026-10-09",
-          "btw_inbegrepen": false,
-          "weg_sinds": "2026-12-21",
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "pagina weg"
-        },
-        {
           "winkel": "Winkelman Zonnepanelen",
           "prijs_eur": 109,
           "url": "https://www.winkelman-zonnepanelen.nl/enphase-iq8-hc-micro-omvormer.html",
@@ -174,9 +164,7 @@
           "url": "https://zonnigewinkel.nl/product/solaredge-home-wave-omvormer-se5000h/",
           "datum": "2026-10-09",
           "btw_inbegrepen": false,
-          "weg_sinds": "2026-12-21",
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "pagina weg"
+          "weg_sinds": "2026-12-21"
         }
       ],
       "samensteller": {
@@ -494,9 +482,7 @@
           "url": "https://zonnigewinkel.nl/product/solis-omvormer-hybride-s6-eh1p5klpl-1-fase/",
           "datum": "2026-10-09",
           "btw_inbegrepen": false,
-          "weg_sinds": "2026-12-21",
-          "niet_leverbaar": true,
-          "niet_leverbaar_door": "pagina weg"
+          "weg_sinds": "2026-12-21"
         }
       ],
       "prijs_datum": "2026-10-09",
