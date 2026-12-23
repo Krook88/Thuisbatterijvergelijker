@@ -1839,7 +1839,8 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 1999,
           "url": "https://www.zendure.nl/products/solarflow-3000-mix-ac",
-          "datum": "2026-12-23"
+          "datum": "2026-12-23",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-3000-mix-ac"
         },
         {
           "winkel": "Plugin-batterij.nl",
@@ -1911,7 +1912,8 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 2399,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-ac",
-          "datum": "2026-12-23"
+          "datum": "2026-12-23",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-ac"
         },
         {
           "winkel": "TechPunt",
@@ -1963,7 +1965,8 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 2899,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-pro",
-          "datum": "2026-12-23"
+          "datum": "2026-12-23",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-pro"
         }
       ],
       "totaalprijs_van_eur": 2899,
@@ -2682,7 +2685,8 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 969,
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-pro",
-          "datum": "2026-12-23"
+          "datum": "2026-12-23",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fzendure-solarflow-2400-pro"
         },
         {
           "winkel": "Voltbaas",
@@ -3044,7 +3048,8 @@
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac",
           "datum": "2026-12-21",
           "niet_leverbaar": true,
-          "niet_leverbaar_door": "voorraad"
+          "niet_leverbaar_door": "voorraad",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fzendure-solarflow-2400-ac"
         }
       ],
       "totaalprijs_van_eur": 969,
@@ -3119,7 +3124,8 @@
           "winkel": "Zendure (officieel)",
           "prijs_eur": 849,
           "url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus",
-          "datum": "2026-12-23"
+          "datum": "2026-12-23",
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fzendure-solarflow-2400-ac-plus"
         },
         {
           "winkel": "Voltbaas",
