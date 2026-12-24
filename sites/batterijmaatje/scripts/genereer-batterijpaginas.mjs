@@ -2053,7 +2053,8 @@ function contractenPagina() {
   const ct = (n) => `€ ${n.toLocaleString("nl-NL", { minimumFractionDigits: 3, maximumFractionDigits: 5 })}`;
   const peil = lijst.map((l) => l.dynamisch.peildatum).sort()[0];
   const peilTekst = new Date(`${peil}-15T12:00:00Z`).toLocaleDateString("nl-NL", { month: "long", year: "numeric", timeZone: "UTC" });
-  const commissie = lijst.some((l) => l.dynamisch.affiliate_url);
+  const metCommissie = lijst.filter((l) => l.dynamisch.affiliate_url).map((l) => l.naam);
+  const commissie = new Intl.ListFormat("nl", { type: "disjunction" }).format(metCommissie);
   // Voorbeelden om mee te beginnen; wie zijn jaarnota erbij heeft vult zelf in.
   const snel = [["Zonder zonnepanelen", 2500, 0], ["Met zonnepanelen", A, T], ["Panelen en een batterij", 1500, 1000, true]];
   const groot = (z) => z.charAt(0).toUpperCase() + z.slice(1);
@@ -2169,7 +2170,7 @@ ${NAV_HTML}
   <h2>Van goedkoop naar duur</h2>
   <p id="contractStatus" role="status">Bij ${kwh(A)} kWh afname en ${kwh(T)} kWh teruglevering is ${esc(eerste.l.naam)} de laagste, met ${Contracten.bedrag(eerste.kosten)} per jaar.</p>
   <div class="waarschuwing-kader" id="contractBatterij" hidden>Laadt je batterij ook uit het net en lever je die stroom later terug? Dan betaal je daar vanaf 2027 energiebelasting over, tenzij je leverancier dat corrigeert. Bij veel handelen kan dat zwaarder tellen dan het verschil in deze lijst. De toeslag van Zonneplan geldt niet voor stroom uit de Zonneplan-batterij, dus daar komt het jaarbedrag dan hoger uit.</div>
-  <p class="datum-stempel">Afsluiten doe je op de site van de leverancier. ${commissie ? `${esc(Kaart.DISCLOSURE)} <a href="/over-ons.html#commissie">Uitleg</a>` : "De volgorde is niet te koop en ik krijg nu niets voor deze links."}</p>
+  <p class="datum-stempel">Afsluiten doe je op de site van de leverancier. ${commissie ? `Word je via de knop klant bij ${esc(commissie)}, dan ontvang ik een vergoeding, zonder extra kosten voor jou. ${metCommissie.length < lijst.length ? "Voor de andere links krijg ik niets. " : ""}De volgorde is niet te koop. <a href="/over-ons.html#commissie">Uitleg</a>` : "De volgorde is niet te koop en ik krijg nu niets voor deze links."}</p>
   <ol class="contract-lijst" id="contractLijst">${rijen.map(kaart).join("")}
   </ol>
 

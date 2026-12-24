@@ -57,6 +57,7 @@ test("over-ons en privacy noemen elke winkel met een commissielink", () => {
   const data = JSON.parse(lees("data/batterijen.json"));
   const winkels = new Set(Object.entries(data.winkels).filter(([, w]) => w.affiliate).map(([n]) => n));
   for (const b of data.batterijen) for (const a of b.aanbiedingen || []) if (a.affiliate_url) winkels.add(a.winkel);
+  for (const l of lijst) if (l.dynamisch.affiliate_url) winkels.add(l.naam.replace(/\s*\(dynamisch\)$/, ""));
   for (const pagina of ["over-ons.html", "privacy.html"]) {
     const html = lees(pagina);
     for (const w of winkels) assert.ok(html.includes(w), `${pagina} noemt ${w} niet`);
