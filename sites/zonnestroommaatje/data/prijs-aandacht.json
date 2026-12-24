@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-23",
+  "bijgewerkt": "2026-12-24",
   "punten": {
     "btw wijkt af|huawei-sun2000|SolarNRG": {
       "sinds": "2026-11-03",
@@ -41,60 +41,60 @@
       "sinds": "2026-12-23",
       "soort": "onbereikbaar",
       "tekst": "trina-vertex-s-plus-450 @ Energiewaaier: doorgestuurd naar een overzicht (https://energiewaaier.nl/)",
-      "bevestigd": false
+      "bevestigd": true
     },
     "verouderd|astronergy-astro-n5s-440|richtprijs": {
       "sinds": "2026-08-17",
       "soort": "verouderd",
-      "tekst": "astronergy-astro-n5s-440 @ richtprijs: €55 (155 dagen)",
+      "tekst": "astronergy-astro-n5s-440 @ richtprijs: €55 (156 dagen)",
       "bevestigd": true
     },
     "verouderd|goodwe-et|richtprijs": {
       "sinds": "2026-10-31",
       "soort": "verouderd",
-      "tekst": "goodwe-et @ richtprijs: €1250 (75 dagen)",
+      "tekst": "goodwe-et @ richtprijs: €1250 (76 dagen)",
       "bevestigd": true
     },
     "verouderd|jinko-tiger-neo-455|richtprijs": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "jinko-tiger-neo-455 @ richtprijs: €100 (81 dagen)",
+      "tekst": "jinko-tiger-neo-455 @ richtprijs: €100 (82 dagen)",
       "bevestigd": true
     },
     "verouderd|maxeon-6-440|richtprijs": {
       "sinds": "2026-08-17",
       "soort": "verouderd",
-      "tekst": "maxeon-6-440 @ richtprijs: €230 (155 dagen)",
+      "tekst": "maxeon-6-440 @ richtprijs: €230 (156 dagen)",
       "bevestigd": true
     },
     "verouderd|solaredge-home-wave|richtprijs": {
       "sinds": "2026-12-22",
       "soort": "verouderd",
-      "tekst": "solaredge-home-wave @ richtprijs: €1250 (75 dagen)",
+      "tekst": "solaredge-home-wave @ richtprijs: €1250 (76 dagen)",
       "bevestigd": true
     },
     "verouderd|solis-s6-hybride|richtprijs": {
       "sinds": "2026-12-22",
       "soort": "verouderd",
-      "tekst": "solis-s6-hybride @ richtprijs: €900 (75 dagen)",
+      "tekst": "solis-s6-hybride @ richtprijs: €900 (76 dagen)",
       "bevestigd": true
     },
     "verouderd|sungrow-sh|richtprijs": {
       "sinds": "2026-12-16",
       "soort": "verouderd",
-      "tekst": "sungrow-sh @ richtprijs: €1450 (28 dagen)",
+      "tekst": "sungrow-sh @ richtprijs: €1450 (29 dagen)",
       "bevestigd": true
     },
     "verouderd|ulica-440-full-black|richtprijs": {
       "sinds": "2026-08-17",
       "soort": "verouderd",
-      "tekst": "ulica-440-full-black @ richtprijs: €55 (155 dagen)",
+      "tekst": "ulica-440-full-black @ richtprijs: €55 (156 dagen)",
       "bevestigd": true
     },
     "verouderd|victron-multiplus2|richtprijs": {
       "sinds": "2026-10-28",
       "soort": "verouderd",
-      "tekst": "victron-multiplus2 @ richtprijs: €1350 (77 dagen)",
+      "tekst": "victron-multiplus2 @ richtprijs: €1350 (78 dagen)",
       "bevestigd": true
     }
   }
