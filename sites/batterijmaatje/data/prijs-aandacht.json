@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-25",
+  "bijgewerkt": "2026-12-26",
   "punten": {
     "onbereikbaar|tsun-powertrunk-mau5000|Powerness": {
       "sinds": "2026-11-13",
@@ -22,37 +22,37 @@
     "verouderd|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-21",
       "soort": "verouderd",
-      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (77 dagen)",
+      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (78 dagen)",
       "bevestigd": true
     },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (41 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (42 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (40 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (41 dagen)",
       "bevestigd": true
     },
     "verouderd|enphase-iq-battery-5p|Vattenfall (incl. installatie via Feenstra)": {
       "sinds": "2026-12-22",
       "soort": "verouderd",
-      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (165 dagen)",
+      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (166 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (52 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (53 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (43 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (44 dagen)",
       "bevestigd": true
     },
     "zonder bron|ecoflow-stream-ac-pro|?": {
@@ -83,7 +83,7 @@
       "sinds": "2026-12-25",
       "soort": "zonder bedrag",
       "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: geen leesbaar bedrag",
-      "bevestigd": false
+      "bevestigd": true
     },
     "zonder prijs|jackery-solarvault-3-pro-max-ac@15,12kwh|Voltbaas": {
       "sinds": "2026-12-09",
