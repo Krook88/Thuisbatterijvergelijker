@@ -5271,7 +5271,7 @@
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (bij 25 °C)",
-      "opmerkingen": "Eén kast van 86 kg met 10 kWh aan cellen, ruim twee keer de Venus E 3.0, en 3,6 kW laden en ontladen. Dat vermogen haal je alleen op een eigen groep; in het stopcontact is het 800 W, net als bij de kleinere Venus-modellen. Marstek noemt 90% ontladingsdiepte, dus ik reken met 9 kWh bruikbaar. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus E ook de Max ondersteunen, vond ik nergens bevestigd. Marstek.nl meldde op 6 december 2026 levering begin januari 2027.",
+      "opmerkingen": "Eén kast van 86 kg met 10 kWh aan cellen, ruim twee keer de Venus E 3.0, en 3,6 kW laden en ontladen. Dat vermogen haal je alleen op een eigen groep; in het stopcontact is het 800 W, net als bij de kleinere Venus-modellen. Marstek noemt 90% ontladingsdiepte, dus ik reken met 9 kWh bruikbaar. Of de bestaande Homey- en Home Assistant-koppelingen voor de Venus E ook de Max ondersteunen, vond ik nergens bevestigd. Marstek.nl meldde op 6 december 2026 levering begin januari 2027. Voltbaas noemde op 28 december 2026 levering medio januari, met gratis bezorging.",
       "product_url": "https://www.marstek.nl/product/marstek-venus-e-max-thuisbatterij/",
       "aanbiedingen": [
         {
@@ -5287,6 +5287,19 @@
           "datum": "2026-12-28",
           "prijs_route": "bij variant",
           "prijs_variant": "10,05 kWh"
+        },
+        {
+          "winkel": "Voltbaas",
+          "prijs_eur": 2495,
+          "url": "https://voltbaas.nl/shop/marstek-venus-e-max.html",
+          "affiliate_url": "https://voltbaas.nl/shop/marstek-venus-e-max.html?ref=Batterijmaatje",
+          "datum": "2026-12-28",
+          "actie": {
+            "tekst": "Oud & Nieuw-actie: €250 korting met een persoonlijke code, t/m 3 januari 2027. Code krijg je door Voltbaas op Facebook te volgen, de actiepost te liken en te reageren met #Voltbaas.",
+            "link_tekst": "actiepost",
+            "link": "https://www.facebook.com/voltbaas/posts/pfbid02A4DGMiqnsAsMeMCEkCERUXJex3jZh1E9BGEtCd5Sqo1nphQMTECcNnYmpUdrHNAHl",
+            "tot": "2027-01-03"
+          }
         }
       ],
       "totaalprijs_van_eur": 2399,

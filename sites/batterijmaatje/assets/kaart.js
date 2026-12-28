@@ -141,6 +141,24 @@
     return basis + (basis.includes("?") ? (/[?&]$/.test(basis) ? "" : "&") : "?") + param + (anker !== undefined ? "#" + anker : "");
   }
 
+  /* Tijdelijke actie van een winkel (aanbieding.actie: tekst, tot, en een link
+     onder het woord link_tekst). Gewone tekst onder "Goed om te weten": geen
+     badge, en prijs en volgorde veranderen er niet door. `tot` is de laatste
+     dag, Nederlandse tijd; daarna geeft dit niets meer terug. */
+  function vandaagNL(nu) {
+    return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(nu || new Date());
+  }
+  function actieGeldig(a, vandaag) {
+    return !!(a && a.actie && a.actie.tekst && a.actie.tot && (vandaag || vandaagNL()) <= a.actie.tot);
+  }
+  function actieHtml(a, vandaag) {
+    if (!actieGeldig(a, vandaag)) return "";
+    const { tekst, link, link_tekst: woord } = a.actie;
+    const html = escapeHtml(tekst);
+    if (!link || !woord) return html;
+    return html.replace(escapeHtml(woord), () => `<a href="${escapeHtml(link)}" target="_blank" rel="nofollow noopener">${escapeHtml(woord)}</a>`);
+  }
+
   // Disclosure onder elk blok met winkellinks waarvan er minstens één een
   // commissielink is. Dezelfde tekst staat op over-ons.html.
   const DISCLOSURE = "batterijmaatje.nl is onafhankelijk. Sommige winkellinks zijn affiliate-links. Koop je via zo'n link, dan ontvang ik een kleine vergoeding, zonder extra kosten voor jou. Dit heeft geen invloed op de volgorde of op mijn advies. Winkels kunnen geen betere plek kopen.";
@@ -703,6 +721,7 @@
         <dt>Dynamisch contract</dt><dd>${escapeHtml(driewaardig(b.dynamisch_contract).tekst)}</dd>
         <dt>Noodstroom bij stroomuitval</dt><dd>${escapeHtml(b.noodstroom_uitleg || vierwaardig(b.noodstroom).tekst)}</dd>
         ${b.opmerkingen ? `<dt>Goed om te weten</dt><dd>${escapeHtml(b.opmerkingen)}</dd>` : ""}
+        ${(b.aanbiedingen || []).map((a) => actieHtml(a)).filter(Boolean).map((t) => `<dd>${t}</dd>`).join("")}
         ${b.cycli ? `<dt>Laadcycli (garantie)</dt><dd>${escapeHtml(cycliTekst(b))}</dd>` : ""}
         ${rendementHtml(b) ? `<dt>Rendement heen en terug</dt><dd>${rendementHtml(b)}</dd>` : ""}
         ${b.fase ? `<dt>Aansluiting</dt><dd>${escapeHtml(faseTekst(b))}</dd>` : ""}
@@ -751,6 +770,9 @@
     koopRel,
     zetWinkels,
     affiliateUrl,
+    vandaagNL,
+    actieGeldig,
+    actieHtml,
     opPrijs,
     DISCLOSURE,
     totaalprijsTekst,

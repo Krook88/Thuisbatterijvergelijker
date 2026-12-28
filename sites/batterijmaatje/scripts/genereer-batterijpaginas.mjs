@@ -143,6 +143,22 @@ for (const b of data.batterijen || []) {
   }
 }
 
+/* Een afgelopen winkelactie (aanbieding.actie, na `tot`) gaat er hier uit, dus
+   ook uit data/site/. In data/batterijen.json mag hij blijven staan. */
+for (const b of data.batterijen || []) {
+  for (const a of b.aanbiedingen || []) {
+    if (a && a.actie && !Kaart.actieGeldig(a, VANDAAG)) delete a.actie;
+  }
+}
+
+/* Het scriptje haalt de tekst ook weg als de pagina na de laatste dag nog niet
+   opnieuw gebouwd is, of uit een cache komt. */
+function actiesHtml(b) {
+  return (b.aanbiedingen || []).filter((a) => Kaart.actieGeldig(a, VANDAAG)).map((a) =>
+    `\n  <p data-actie-tot="${esc(a.actie.tot)}">${Kaart.actieHtml(a, VANDAAG)}</p><script>(function(s){var p=s.previousElementSibling;if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())>p.dataset.actieTot)p.remove()})(document.currentScript)</script>`,
+  ).join("");
+}
+
 /* Alleen batterijen met een prijs die in de afgelopen 14 weken bevestigd is
    staan op de site; zie kern/scripts/zichtbaar.mjs. Vanaf hier ziet het hele
    script alleen die lijst: de kaarten, de tellingen, de vergelijkingen en de
@@ -871,7 +887,7 @@ ${NAV_HTML}
        hij niet stil kan verouderen. -->
   <p class="datum-stempel">Volledig zelfvoorzienend (van het net af) is in Nederland vrijwel nooit haalbaar, want zonnepanelen leveren in de winter te weinig. Noodstroom is iets anders, want daarbij blijft een deel van je huis werken tijdens een storing. Van de ${noodstroomTelling.totaal} batterijen hier kunnen er ${noodstroomTelling.ja} dat uit zichzelf, ${noodstroomTelling.deels} alleen met extra hardware erbij en ${noodstroomTelling.nee} helemaal niet; bij ${noodstroomTelling.onbekend} heb ik het niet kunnen vaststellen.</p>
 
-  ${b.opmerkingen ? `<h2>Goed om te weten</h2><p>${esc(b.opmerkingen)}</p>` : ""}
+  ${b.opmerkingen ? `<h2>Goed om te weten</h2><p>${esc(b.opmerkingen)}</p>` : ""}${actiesHtml(b)}
 
   ${VERGELIJKINGEN.filter((v) => v.a === b.id || v.b === b.id).length ? `<h2>Vergelijk met alternatieven</h2>
   <ul>
