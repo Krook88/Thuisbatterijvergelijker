@@ -124,6 +124,38 @@ export async function browserBeschikbaar() {
 }
 
 /**
+ * Kwam een productadres uit op een overzicht of op de voorpagina?
+ *
+ * Een winkel die een product schrapt, geeft lang niet altijd een 404. Marstek.nl
+ * stuurde de pagina's van de Venus A en de Venus C in december 2026 door naar
+ * de categorie Thuisbatterijen. Daar stond 549 euro, voor een omvormermodule
+ * van een ander model, en dat bedrag stond zestien dagen als prijs van de
+ * Venus A op de site. Een doorverwijzing naar een ander productadres is geen
+ * probleem: winkels hernoemen hun pagina's.
+ */
+export function naarOverzicht(gevraagd, uitgekomen) {
+  const delen = (u) => new URL(u).pathname.split("/").filter(Boolean).map((d) => d.toLowerCase());
+  const overzicht = (d) =>
+    d.every((x) => /^[a-z]{2}(-[a-z]{2})?$/.test(x)) ||
+    d.some((x) => /^(product-)?(categorie|category|categories)$/.test(x)) ||
+    /^(collections|shop|winkel|products|producten)$/.test(d.at(-1)) ||
+    (d.at(-2) === "collections");
+  try {
+    return overzicht(delen(uitgekomen)) && !overzicht(delen(gevraagd));
+  } catch {
+    return false;
+  }
+}
+
+function weigerOverzicht(gevraagd, uitgekomen) {
+  if (!naarOverzicht(gevraagd, uitgekomen)) return;
+  const fout = new Error(`doorgestuurd naar een overzicht (${uitgekomen})`);
+  fout.definitief = true;
+  fout.paginaWeg = true;
+  throw fout;
+}
+
+/**
  * Haalt een pagina op met een echte browser. Geeft null als playwright er niet
  * is; gooit als de pagina zelf niet wil.
  */
@@ -139,6 +171,7 @@ export async function haalMetBrowser(url, { wachtMs = 2500 } = {}) {
     const pagina = await context.newPage();
     const antwoord = await pagina.goto(url, { waitUntil: "domcontentloaded", timeout: TIMEOUT_MS });
     if (antwoord && !antwoord.ok()) throw new Error(`HTTP ${antwoord.status()}`);
+    weigerOverzicht(url, pagina.url());
     // Even ademruimte: bij de winkels waar dit voor bedoeld is wordt de prijs
     // na het laden ingevuld. Netwerkstilte afwachten duurt bij winkels met
     // trackers eindeloos, dus een vaste korte pauze werkt hier beter.
@@ -164,7 +197,10 @@ export async function haalPagina(url, { pogingen = 2, accept, hostvormGeprobeerd
       const headers = browserHeaders(url);
       if (accept) headers.Accept = accept;
       const res = await fetch(url, { signal: controller.signal, redirect: "follow", headers });
-      if (res.ok) return await res.text();
+      if (res.ok) {
+        weigerOverzicht(url, res.url);
+        return await res.text();
+      }
       laatste = new Error(`HTTP ${res.status}`);
       // Definitief: een verdwenen pagina komt over drie seconden niet terug.
       // Zonder deze markering vangt de catch hieronder de fout op, ziet dat er

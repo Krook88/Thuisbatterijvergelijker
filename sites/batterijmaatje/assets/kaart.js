@@ -117,9 +117,9 @@
     return w && w.nofollow ? "nofollow noopener" : "noopener";
   }
 
-  // Gegevens per winkel (data/batterijen.json, "winkels"): een neutraal label
-  // en de retourvoorwaarden, die bij de winkel zichtbaar horen te staan. Het
-  // label is geen aanbeveling en beïnvloedt de volgorde niet.
+  // Gegevens per winkel (data/batterijen.json, "winkels"), voor de
+  // commissielink en de rel van de link. Verzending, levertijd en retour staan
+  // er ook in, maar de site toont ze niet.
   let winkels = {};
   function zetWinkels(w) {
     winkels = w && typeof w === "object" ? w : {};
@@ -141,27 +141,22 @@
     return basis + (basis.includes("?") ? (/[?&]$/.test(basis) ? "" : "&") : "?") + param + (anker !== undefined ? "#" + anker : "");
   }
 
-  /* Niet op de prijskaarten zelf (die tonen alleen winkel en prijs); wel op de
-     batterijpagina's, via de generator.
-     Wat er bij een winkel zichtbaar hoort te staan, als losse stukjes tekst:
-     het label en de retourvoorwaarden uit data.winkels, en de verzendkosten
-     en levertijd van deze aanbieding als die er per product bij staan (de
-     feed van Rebor levert ze). Verzendkosten tellen op deze site voor geen
-     enkele winkel mee in de prijs of de volgorde; daarom staan ze erbij. */
-  const centFmt = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function winkelInfoDelen(a) {
-    const w = (a && winkels[a.winkel]) || {};
-    return [
-      w.label || "",
-      a && typeof a.verzending_eur === "number" ? (a.verzending_eur === 0 ? "gratis verzending" : `verzending ${centFmt.format(a.verzending_eur)}`) : "",
-      a && a.levertijd ? `levertijd ${a.levertijd}` : "",
-      w.retour ? `retour: ${w.retour}` : "",
-    ].filter(Boolean);
+  /* Tijdelijke actie van een winkel (aanbieding.actie: tekst, tot, en een link
+     onder het woord link_tekst). Gewone tekst onder "Goed om te weten": geen
+     badge, en prijs en volgorde veranderen er niet door. `tot` is de laatste
+     dag, Nederlandse tijd; daarna geeft dit niets meer terug. */
+  function vandaagNL(nu) {
+    return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(nu || new Date());
   }
-
-  function winkelInfoHtml(a) {
-    const delen = winkelInfoDelen(a).map(escapeHtml);
-    return delen.length ? ` <small class="winkel-info">${delen.join(" · ")}</small>` : "";
+  function actieGeldig(a, vandaag) {
+    return !!(a && a.actie && a.actie.tekst && a.actie.tot && (vandaag || vandaagNL()) <= a.actie.tot);
+  }
+  function actieHtml(a, vandaag) {
+    if (!actieGeldig(a, vandaag)) return "";
+    const { tekst, link, link_tekst: woord } = a.actie;
+    const html = escapeHtml(tekst);
+    if (!link || !woord) return html;
+    return html.replace(escapeHtml(woord), () => `<a href="${escapeHtml(link)}" target="_blank" rel="nofollow noopener">${escapeHtml(woord)}</a>`);
   }
 
   // Disclosure onder elk blok met winkellinks waarvan er minstens één een
@@ -199,7 +194,7 @@
 
   // Koppel-score: unieke Batterijmaatje-score voor slim aansturen (0 tot 6 punten).
   // Homey, Home Assistant en dynamisch contract tellen elk: ja = 2, deels = 1, nee = 0.
-  // De formule staat uitgelegd op uitleg.html#koppel-score en over-ons.html.
+  // De formule staat uitgelegd op woordenlijst.html#koppel-score en over-ons.html.
   function koppelScore(b) {
     const punt = (v) => { const s = driewaardig(v).status; return s === "ja" ? 2 : s === "deels" ? 1 : 0; };
     return punt(b.homey) + punt(b.home_assistant) + punt(b.dynamisch_contract);
@@ -257,7 +252,7 @@
       <ul class="uitsplitsing-lijst">
       ${regels}
       </ul>
-      <p class="uitsplitsing-voet">Twee punten per volledige ondersteuning, één per gedeeltelijke, nul als het niet kan. Meer over de weging staat bij <a href="/uitleg.html#koppel-score">de uitleg</a>.</p>
+      <p class="uitsplitsing-voet">Twee punten per volledige ondersteuning, één per gedeeltelijke, nul als het niet kan. Meer over de weging staat bij <a href="/woordenlijst.html#koppel-score">de uitleg</a>.</p>
     </div>`;
   }
 
@@ -444,9 +439,17 @@
      eigen kleur omdat ze iets anders betekenen: groen is iets wat hij kan,
      amber is iets van de winkel op dit moment. Geen versiering: staat er
      niets bijzonders, dan staat er niets. */
-  function regelKenmerken(b, o) {
+  /* Komt er bij deze prijs nog een omvormer? Een losse module van € 125 per kWh
+     stond op plek 1, terwijl "laagste prijs per kWh" bij plek 5 stond (€ 217,
+     omdat modules niet meededen). Dat las als een fout. De volgorde laat de
+     laagste prijs al zien; dit label zegt wat er aan die prijs ontbreekt. */
+  function omvormerApart(b) {
+    return /alleen batterij|losse batterij|excl\. [^;,]*omvormer|omvormer[^;,]* apart/i.test(b.prijs_omvat || "");
+  }
+
+  function regelKenmerken(b) {
     const uit = [];
-    if (o.goedkoopstPerKwh && o.goedkoopstPerKwh === b.id) uit.push(`<span class="kenmerk kenmerk-prijs">laagste prijs per kWh</span>`);
+    if (omvormerApart(b)) uit.push(`<span class="kenmerk kenmerk-prijs" title="Dit is de prijs van de losse batterij. Er moet nog een hybride omvormer bij.">omvormer apart</span>`);
     if (Prijs.heeftKorting(b)) uit.push(`<span class="kenmerk kenmerk-actie">aanbieding</span>`);
     if (vierwaardig(b.noodstroom).status === "ja") uit.push(`<span class="kenmerk kenmerk-kan" title="${escapeHtml(b.noodstroom_uitleg || "Kan noodstroom leveren bij een stroomstoring")}">noodstroom</span>`);
     return uit.length ? `<span class="regel-kenmerken">${uit.join("")}</span>` : "";
@@ -530,7 +533,7 @@
         <div class="regel-naam-tekst">
         <h3><a class="kop-link" href="batterij/${encodeURIComponent(b.id)}.html">${b.model.toLowerCase().startsWith(b.merk.toLowerCase()) ? "" : `<span class="regel-merk">${escapeHtml(b.merk)}</span> `}${escapeHtml(b.model)}</a></h3>
         <div class="regel-onder">
-        ${regelKenmerken(b, o)}
+        ${regelKenmerken(b)}
         <label class="regel-vergelijk" title="Selecteer om te vergelijken (max. 4)">
           <input type="checkbox" class="vergelijk-check" data-id="${escapeHtml(b.id)}" ${geselecteerd ? "checked" : ""}> vergelijk
         </label>
@@ -622,19 +625,7 @@
         <span></span>${koppen.map((k) => `<span>${k}</span>`).join("")}
       </div>
       ${(() => {
-        // Welke batterij in deze lijst het goedkoopst opslaat. Over de lijst
-        // zoals hij nu gefilterd is, zodat het label klopt met wat je ziet.
-        // Alleen batterijen met een eigen omvormer (geen losse module voor een
-        // hybride omvormer) en een nagekeken bruikbare capaciteit dingen mee;
-        // anders won een module van 126 euro per kWh waar nog een omvormer
-        // van duizenden euro's bij moet.
-        let laagste = null;
-        for (const b of lijst) {
-          if (b.type === "hybride" || b.capaciteit_soort !== "bruikbaar" || Prijs.prijsAchteraan(b)) continue;
-          const p = Prijs.prijsPerKwh(b);
-          if (p && (!laagste || p < laagste.p)) laagste = { id: b.id, p };
-        }
-        const o = { ...(opties || {}), goedkoopstPerKwh: laagste && laagste.id };
+        const o = opties || {};
         // Bij de standaardvolgorde (Koppel-score) een tussenkop per score.
         // Zonder die koppen was het één doorlopend bord van 42 regels; met
         // ze zie je waar de 5'en ophouden en de 4'en beginnen, en hoeveel
@@ -700,14 +691,14 @@
         <div>
           <div class="merk">${merkHtml(b, o.merkLogos)}</div>
           <h3><a class="kop-link" href="batterij/${encodeURIComponent(b.id)}.html" title="Alle details van de ${escapeHtml(naamVan(b))}">${escapeHtml(b.model)}</a></h3>
-          <a class="term-link" href="uitleg.html#${escapeHtml(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst"><span class="type-badge type-${escapeHtml(b.type)}">${escapeHtml(typeLabel)}</span></a>
+          <a class="term-link" href="woordenlijst.html#${escapeHtml(b.type)}" title="Wat betekent dit? Lees de uitleg in de woordenlijst"><span class="type-badge type-${escapeHtml(b.type)}">${escapeHtml(typeLabel)}</span></a>
         </div>
         ${korting ? '<span class="aanbieding-vlag">Aanbieding</span>' : ""}
       </div>
       ${fotoHtml(b)}
       <div class="kaart-specs">
-        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</span></div>
-        <div class="spec"><span class="spec-label"><a class="term-link" href="uitleg.html#kw" title="Wat is vermogen (kW)? Lees de uitleg">Vermogen</a></span><span class="spec-waarde">${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" + Prijs.vermogenLabelHtml(b) : "Onbekend"}</span></div>
+        <div class="spec"><span class="spec-label"><a class="term-link" href="woordenlijst.html#capaciteit" title="Wat is capaciteit (kWh)? Lees de uitleg">Capaciteit</a></span><span class="spec-waarde">${capaciteit}${dagmaatHtml(k.kwh !== b.capaciteit_kwh ? { ...b, capaciteit_kwh: k.kwh } : b, o.verbruik)}</span></div>
+        <div class="spec"><span class="spec-label"><a class="term-link" href="woordenlijst.html#kw" title="Wat is vermogen (kW)? Lees de uitleg">Vermogen</a></span><span class="spec-waarde">${b.vermogen_kw ? String(b.vermogen_kw).replace(".", ",") + " kW" + Prijs.vermogenLabelHtml(b) : "Onbekend"}</span></div>
         <div class="spec"><span class="spec-label">Installatie</span><span class="spec-waarde">${b.installatie === "zelf" ? "Zelf (stopcontact)" : "Installateur"}</span></div>
         <div class="spec"><span class="spec-label">Garantie</span><span class="spec-waarde">${b.garantie_jaar ? b.garantie_jaar + " jaar" : "Onbekend"}</span></div>
       </div>
@@ -730,6 +721,7 @@
         <dt>Dynamisch contract</dt><dd>${escapeHtml(driewaardig(b.dynamisch_contract).tekst)}</dd>
         <dt>Noodstroom bij stroomuitval</dt><dd>${escapeHtml(b.noodstroom_uitleg || vierwaardig(b.noodstroom).tekst)}</dd>
         ${b.opmerkingen ? `<dt>Goed om te weten</dt><dd>${escapeHtml(b.opmerkingen)}</dd>` : ""}
+        ${(b.aanbiedingen || []).map((a) => actieHtml(a)).filter(Boolean).map((t) => `<dd>${t}</dd>`).join("")}
         ${b.cycli ? `<dt>Laadcycli (garantie)</dt><dd>${escapeHtml(cycliTekst(b))}</dd>` : ""}
         ${rendementHtml(b) ? `<dt>Rendement heen en terug</dt><dd>${rendementHtml(b)}</dd>` : ""}
         ${b.fase ? `<dt>Aansluiting</dt><dd>${escapeHtml(faseTekst(b))}</dd>` : ""}
@@ -777,9 +769,10 @@
     koopUrl,
     koopRel,
     zetWinkels,
-    winkelInfoHtml,
-    winkelInfoDelen,
     affiliateUrl,
+    vandaagNL,
+    actieGeldig,
+    actieHtml,
     opPrijs,
     DISCLOSURE,
     totaalprijsTekst,
@@ -807,5 +800,6 @@
     kaartHtml,
     regelHtml,
     lijstHtml,
+    omvormerApart,
   };
 });

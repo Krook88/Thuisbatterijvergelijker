@@ -51,7 +51,7 @@ GitHub, zie paragraaf 9. `npm run bronnen -- --tellen` en
 | tak | rol |
 | --- | --- |
 | `claude/home-battery-comparison-nl-qxolhe` | **Productie.** De standaardtak van de repository. Vercel publiceert elke push hierop naar de drie domeinen; alle drie de projecten bouwen bij elke push, ook als maar één site veranderde. De dagelijkse prijsupdate duwt hier elke ochtend drie commits op ("Dagelijkse prijsupdate <site> <datum>", auteur `prijsupdate-bot`). |
-| een eigen werktak, bijvoorbeeld `claude/websites-status-check-a9vguz` | Waar je werkt. Elke push krijgt per site een preview-URL op `*.vercel.app` (met `X-Robots-Tag: noindex`). |
+| een eigen werktak, bijvoorbeeld `claude/websites-status-check-a9vguz` | Waar je werkt. Vercel bouwt hier niets: `git.deploymentEnabled` in de drie `vercel.json`-bestanden laat alleen de productietak door. Elke push bouwde anders drie sites, en op 22 december 2026 liep daardoor de daglimiet vol en bleef een productiepush hangen. Toch een preview nodig? Zet je tak er tijdelijk bij met `true`. |
 | `claude/productfotos-<runnummer>` | Gemaakt door de werkstroom *Productfoto's ophalen*. Nooit rechtstreeks naar productie; eerst nakijken. |
 
 **Naar productie.** Zo gaat het in dit project: haal productie op, voeg die in
@@ -78,7 +78,8 @@ los samenvoegen is zinloos, want de generator overschrijft ze toch.
 
 **Let op bij een andere productietak.** De naam van de productietak staat
 hard in `.github/workflows/kern-gelijk.yml` (`on.push.branches`). Wie de
-standaardtak hernoemt, past die regel en Branch Tracking in Vercel mee aan.
+standaardtak hernoemt, past die regel, Branch Tracking in Vercel en
+`git.deploymentEnabled` in de drie `vercel.json`-bestanden mee aan.
 `update-prijzen.yml` noemt geen taknaam: een geplande run draait op de
 standaardtak en duwt daarnaar terug.
 
@@ -101,7 +102,7 @@ standaardtak en duwt daarnaar terug.
 | `vergelijkbaar.mjs` | - | - | als melding | - |
 | `controleer-links.mjs --zonder-winkels` | - | - | per site; een kapotte interne link maakt de run rood, maar pas na de commit van de prijzen | - |
 | `verse-data.mjs --streng` | - | - | faalt als data ouder dan 2 dagen | - |
-| *Prijzen die aandacht vragen* | - | - | faalt op nieuwe, bevestigde punten | - |
+| *Prijzen die aandacht vragen* | - | - | waarschuwt bij nieuwe, bevestigde punten | - |
 | `bronnen-nakijken.mjs` | - | - | - | zondag, als melding |
 
 CI draait sinds 7 oktober 2026 hetzelfde als `npm run controle`. Draai het toch
@@ -251,8 +252,10 @@ Alles onder `/assets/` ligt zeven dagen in de cache van de bezoeker.
 
 ## 8. De dagelijkse prijsupdate
 
-`.github/workflows/update-prijzen.yml`, elke dag om 05:30 UTC op de
-standaardtak. De drie sites draaien na elkaar (niet tegelijk, want ze duwen
+`.github/workflows/update-prijzen.yml`, één keer per dag op de standaardtak.
+GitHub start geplande werkstromen uren te laat, dus er is elke twee uur een
+kans; de baan `nodig` laat alleen sites door die vandaag (UTC) nog geen
+prijsupdate kregen. De drie sites draaien na elkaar (niet tegelijk, want ze duwen
 naar dezelfde tak), met 45 minuten per site als bovengrens. Een tweede run op
 dezelfde tak wacht tot de eerste klaar is. Per site:
 
@@ -270,8 +273,8 @@ dezelfde tak wacht tot de eerste klaar is. Per site:
 8. `controleer-links.mjs --zonder-winkels` (meldend).
 9. Commit en push, met tot drie pogingen als iemand er net tussen duwde.
    Was er bij stap 8 een kapotte interne link, dan wordt de run hierna rood.
-10. *Prijzen die aandacht vragen*: rood als er een nieuw punt is dat ook de
-    vorige run al zag.
+10. *Prijzen die aandacht vragen*: een waarschuwing als er een nieuw punt is
+    dat ook de vorige run al zag. De run blijft groen; rood is voor storingen.
 
 Daarna, één keer voor alle sites: `zoekmachine.mjs`, `datumteksten.mjs` en
 `vergelijkbaar.mjs` als melding, en `verse-data.mjs --streng` per site, dat
@@ -289,7 +292,7 @@ duwen). Draai je hem op een andere tak dan productie, dan duwt hij naar die tak.
 
 | werkstroom | bestand | wanneer | invoer | schrijft |
 | --- | --- | --- | --- | --- |
-| Dagelijkse prijsupdate | `update-prijzen.yml` | dagelijks 05:30 UTC, of met de hand | `site` (alle, of een site), `droog` (ja/nee) | commit op de tak waarop hij draait |
+| Dagelijkse prijsupdate | `update-prijzen.yml` | elke twee uur een kans, één ronde per dag; of met de hand | `site` (alle, of een site), `droog` (ja/nee) | commit op de tak waarop hij draait |
 | Kern en sites lopen gelijk | `kern-gelijk.yml` | pull request; push naar productie; met de hand | - | niets |
 | Bronnen nakijken | `bronnen.yml` | zondag 06:47 UTC, of met de hand | `site`, `alleen` (id's met komma's) | niets; uitkomst in de samenvatting |
 | Productfoto's ophalen | `productfotos.yml` | met de hand | `site`, `alleen`, `droog` (standaard aan), `beeld` (`id=adres` of `id=adres\|pagina`), `toon` (stuk adres, meerdere met \|), `tak` (standaard `claude/productfotos`) | eigen tak `<tak>-<runnummer>` |

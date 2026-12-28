@@ -82,6 +82,13 @@ export function verwerkVoorraad(aanbieding, leverbaar) {
   return null;
 }
 
+// Een latere datum was genoeg, tot twee rondes op 22 en 23 december 2026 maar
+// zes uur na elkaar draaiden: twee winkels met een storing van een avond gingen
+// als verdwenen de site op. Vandaar een echte wachttijd.
+export const WEG_NA_DAGEN = 3;
+
+const dagenTussen = (van, tot) => Math.round((Date.parse(tot) - Date.parse(van)) / 86_400_000);
+
 /**
  * Bestaat de winkelpagina nog?
  *
@@ -93,7 +100,7 @@ export function verwerkVoorraad(aanbieding, leverbaar) {
  *
  * Eén mislukte dag is nog geen verdwenen pagina: een winkel kan een uur plat
  * liggen of een verbouwing doen. Daarom eerst een notitie (weg_sinds), en pas
- * als de pagina op een latere dag nog steeds weg is de markering
+ * na WEG_NA_DAGEN dagen zonder één geslaagde poging de markering
  * niet_leverbaar met als bron "pagina weg". Dan toont de site de winkel zonder
  * link, net als bij uitverkocht. Komt de pagina terug, dan gaat de markering
  * er vanzelf weer af - maar alleen als deze functie hem zelf zette; een
@@ -119,7 +126,7 @@ export function verwerkBereikbaarheid(aanbieding, bereikbaar, vandaag) {
     aanbieding.weg_sinds = vandaag;
     return "eerste keer";
   }
-  if (aanbieding.weg_sinds < vandaag) {
+  if (dagenTussen(aanbieding.weg_sinds, vandaag) >= WEG_NA_DAGEN) {
     aanbieding.niet_leverbaar = true;
     aanbieding.niet_leverbaar_door = "pagina weg";
     return "weg";
@@ -140,6 +147,7 @@ export function meldBereikbaarheid(item, aanbieding, bereikbaar, vandaag) {
 
 /** Betekent deze fout dat de pagina weg is (en niet: dat de winkel ons weert)? */
 export function paginaWeg(err) {
+  if (err && err.paginaWeg) return true; // doorgestuurd naar een overzicht, zie naarOverzicht
   const status = (String(err && err.message).match(/HTTP (\d+)/) || [])[1];
   return status === "404" || status === "410" || (err && err.name === "TypeError");
 }

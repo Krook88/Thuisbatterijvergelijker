@@ -40,6 +40,8 @@ const AANBIEDING_VELDEN = new Set([
   "niet_leverbaar_reden", "weg_sinds", "afwijking", "prijs_route", "prijs_variant", "ean", "affiliate_url",
   // Alleen uit een productfeed (batterijmaatje, Rebor): zie sites/batterijmaatje/scripts/rebor-feed.mjs.
   "bron", "mpn", "verzending_eur", "levertijd",
+  // Alleen batterijmaatje: tijdelijke winkelactie, verdwijnt vanzelf na actie.tot.
+  "actie",
 ]);
 
 const ROUTES = new Set([
@@ -114,6 +116,14 @@ export function controleerAanbieding(o, site) {
   }
   if ("ean" in o && !(typeof o.ean === "string" && /^\d{13}$/.test(o.ean))) fout.push("ean is geen tekst van 13 cijfers");
   if ("affiliate_url" in o && !isHttps(o.affiliate_url)) fout.push("affiliate_url is geen https-adres");
+  if ("actie" in o) {
+    const a = o.actie || {};
+    if (site !== "batterijmaatje") fout.push("actie werkt alleen op batterijmaatje");
+    if (typeof a.tekst !== "string" || !a.tekst.trim()) fout.push("actie zonder tekst");
+    if (!isDatum(a.tot)) fout.push("actie.tot is geen JJJJ-MM-DD; zonder einddatum verdwijnt de tekst nooit");
+    if ("link" in a && !isHttps(a.link)) fout.push("actie.link is geen https-adres");
+    if ("link" in a && !(a.link_tekst && String(a.tekst).includes(a.link_tekst))) fout.push("actie.link_tekst staat niet in actie.tekst");
+  }
   return fout;
 }
 

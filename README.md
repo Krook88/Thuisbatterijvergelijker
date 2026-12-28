@@ -500,7 +500,7 @@ drie signalen voor, op oplopende afstand van de bezoeker:
 | na | wat er gebeurt |
 | --- | --- |
 | 14 dagen | de bezoeker ziet *prijs van 13 juli* onder het bedrag, op de kaart, in de regel en op de productpagina |
-| 21 dagen | `update-prices.mjs` telt hem mee en de dagelijkse run wordt rood |
+| 21 dagen | `update-prices.mjs` telt hem mee en de dagelijkse run geeft een waarschuwing |
 | 30 dagen | `verse-data.mjs` zet hem in het dagrapport, gegroepeerd naar wat eraan te doen valt |
 
 De bezoeker weet het dus eerder dan de beheerder, en dat is de bedoeling: hij
@@ -512,7 +512,11 @@ er nu iets veranderd is of niet. `--streng` beantwoordt de vraag "heeft de
 leiding gedraaid?"; de stap in de workflow beantwoordt "heeft de leiding iets
 opgeleverd?".
 
-### Alleen nieuws maakt de run rood
+### Alleen nieuws geeft een waarschuwing
+
+Sinds 23 december 2026 maakt deze stap de run niet meer rood. Rood is voor een
+storing: een mislukt script, een mislukte push, een kapotte interne link of
+verouderde gegevens. Hieronder staat hoe het daarvoor ging.
 
 De stap *Prijzen die aandacht vragen* werd eerst rood zodra er íéts aandacht
 vroeg. Dat was elke dag: zevenentwintig punten op batterijmaatje, waarvan drie

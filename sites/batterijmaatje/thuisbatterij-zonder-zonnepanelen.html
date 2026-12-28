@@ -42,14 +42,15 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/maatlat.css?v=20261221b" as="style">
-  <link rel="preload" href="/assets/vergelijker.css?v=20261221b" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20261221b">
+  <link rel="preload" href="/assets/maatlat.css?v=20261228a" as="style">
+  <link rel="preload" href="/assets/vergelijker.css?v=20261228a" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20261228a">
   <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <script>(function(){var K="va-disable",H=/^#(niet-tellen|wel-tellen|teller-stand)$/;function uit(){try{return!!localStorage.getItem(K)}catch(e){return false}}function toon(){var t=uit()?"Op dit moment tel je niet mee.":"Op dit moment tel je mee.";document.querySelectorAll("[data-teller-stand]").forEach(function(n){n.textContent=t})}function t(){var h=location.hash;try{if(h=="#niet-tellen")localStorage.setItem(K,"1");else if(h=="#wel-tellen")localStorage.removeItem(K)}catch(e){}if(H.test(h)&&window.opener){try{window.opener.postMessage({teller:uit()?"uit":"aan",site:location.hostname.replace(/^www\./,"")},"https://batterijmaatje.nl")}catch(e){}window.close()}if(document.readyState!="loading")toon()}t();addEventListener("hashchange",t);document.addEventListener("DOMContentLoaded",toon);window.maatjeTeltNiet=function(){return uit()||H.test(location.hash)};window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){return window.maatjeTeltNiet()?null:e})})()</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/assets/teller.js?v=20261221b"></script>
+  <script defer src="/assets/teller.js?v=20261228a"></script>
+  <script defer src="/assets/zoek.js?v=20261228a"></script>
   <script type="application/ld+json" id="kruimelpad">
 {
   "@context": "https://schema.org",
@@ -79,6 +80,7 @@
       <span class="logo-icoon"><svg class="icoon icoon-groot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg></span>
       <span>Batterij<b>maatje</b></span>
     </a>
+    <button class="zoek-knop" type="button" aria-haspopup="dialog" aria-label="Zoeken"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></button>
     <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdnav" aria-label="Menu openen"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg></button>
     <nav class="hoofdnav" id="hoofdnav">
       <a href="/">Thuisbatterijen</a>
@@ -89,6 +91,9 @@
       <details class="nav-meer">
         <summary>Meer ▾</summary>
         <div class="nav-meer-paneel">
+          <a href="/thuisbatterij-slim-laden.html">Slim laden</a>
+          <a href="/woordenlijst.html">Woordenlijst</a>
+          <a href="/dynamisch-energiecontract-vergelijken.html">Energiecontract vergelijken</a>
           <a href="/saldering-stopt.html">Saldering stopt</a>
           <a href="/regelgeving.html">Regels &amp; subsidies</a>
           <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a>
@@ -111,7 +116,7 @@
 <main class="container leespagina">
   <p class="datum-stempel"><a href="/"><svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg> Alle thuisbatterijen vergelijken</a></p>
   <h1>Thuisbatterij zonder zonnepanelen</h1>
-  <p class="datum-stempel">Dagelijks automatisch bijgewerkt · laatst gecontroleerd op 21 december 2026</p>
+  <p class="datum-stempel">Dagelijks automatisch bijgewerkt · laatst gecontroleerd op 28 december 2026</p>
 
   <p class="intro">Het kan, maar alleen met een dynamisch contract, en alleen met het goede soort batterij. Zonder panelen is er geen zonnestroom om op te slaan. Wat overblijft is het prijsverschil tussen goedkope en dure uren, en met de middenaannames van mijn rekenmodule verdienen 9 van de 34 geschikte batterijen zich daarmee binnen tien jaar terug.</p>
 
@@ -135,18 +140,18 @@
         <td class="niet-afbreken"><b>5,6 jaar</b></td>
       </tr>
       <tr>
-        <td><a href="/batterij/marstek-venus-e-3.html"><b>Marstek Venus E 3.0 (4,6 kWh bruikbaar)</b></a></td>
-        <td class="niet-afbreken">4,6 kWh</td>
-        <td class="niet-afbreken">€ 999</td>
-        <td class="niet-afbreken">€ 148</td>
-        <td class="niet-afbreken"><b>7,2 jaar</b></td>
-      </tr>
-      <tr>
         <td><a href="/batterij/zendure-solarflow-3000-mix-ac.html"><b>Zendure SolarFlow 3000 Mix AC+ (8 kWh)</b></a></td>
         <td class="niet-afbreken">8 kWh</td>
         <td class="niet-afbreken">€ 1.715</td>
         <td class="niet-afbreken">€ 233</td>
         <td class="niet-afbreken"><b>7,9 jaar</b></td>
+      </tr>
+      <tr>
+        <td><a href="/batterij/marstek-venus-e-3.html"><b>Marstek Venus E 3.0 (4,6 kWh bruikbaar)</b></a></td>
+        <td class="niet-afbreken">4,6 kWh</td>
+        <td class="niet-afbreken">€ 1.099</td>
+        <td class="niet-afbreken">€ 148</td>
+        <td class="niet-afbreken"><b>8,0 jaar</b></td>
       </tr>
       <tr>
         <td><a href="/batterij/mova-lumegret-a4000.html"><b>MOVA LumeGret A4000 (4 kWh)</b></a></td>
@@ -203,7 +208,7 @@
   <div class="noot">De opbrengsten op deze pagina zijn uitkomsten van een rekenmodel met vaste aannames, geen meting en geen voorspelling. Hoeveel prijsverschil er per dag echt is, wisselt per seizoen en per leverancier.</div>
   <h2>Bronnen</h2>
   <ul class="bron-lijst">
-    <li>Prijzen en specificaties komen uit mijn eigen <a href="/">vergelijker</a>, met de winkelprijzen van 21 december 2026. Per model staat op de productpagina wanneer de prijs voor het laatst bevestigd is.</li>
+    <li>Prijzen en specificaties komen uit mijn eigen <a href="/">vergelijker</a>, met de winkelprijzen van 28 december 2026. Per model staat op de productpagina wanneer de prijs voor het laatst bevestigd is.</li>
     <li><a href="https://www.eerstekamer.nl/wetsvoorstel/36611_wet_beeindiging" target="_blank" rel="noopener">Eerste Kamer, Wet beëindiging salderingsregeling (36.611)</a>, aangenomen 17 december 2024, en <a href="https://zoek.officielebekendmakingen.nl/stb-2025-17.html" target="_blank" rel="noopener">Staatsblad 2025, 17</a></li>
     <li><a href="https://www.acm.nl/system/files/documents/uitleg-over-volume-en-tijdsafhankelijke-nettarieven-voor-kleine-aansluitingen-acm.pdf" target="_blank" rel="noopener">ACM, uitleg bij het ontwerpbesluit over nieuwe nettarieven</a> (pdf), 8 oktober 2026</li>
     <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw" target="_blank" rel="noopener">Belastingdienst, btw en thuisbatterij</a></li>
@@ -215,11 +220,11 @@
   <div class="container">
     <b><svg class="icoon icoon-groot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /> <path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /> <path d="M22 14v-4" /> <path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg> Batterijmaatje</b>
     <p>Onafhankelijke vergelijking van thuisbatterijen voor Nederlandse huishoudens.</p>
-    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
+    <p><a href="/">Thuisbatterijen</a> · <a href="/uitleg.html">Uitleg</a> · <a href="/thuisbatterij-slim-laden.html">Slim laden</a> · <a href="/woordenlijst.html">Woordenlijst</a> · <a href="/advies.html">Keuzehulp</a> · <a href="/rekenmodule.html">Terugverdientijd</a> · <a href="/meterdata.html">Meterdata-check</a> · <a href="/regelgeving.html">Regels &amp; subsidies</a> · <a href="/saldering-stopt.html">Saldering stopt</a> · <a href="/#veelgestelde-vragen">Veelgestelde vragen</a> · <a href="/beste-thuisbatterij-home-assistant.html">Beste voor Home Assistant</a> · <a href="/beste-thuisbatterij-homey.html">Beste voor Homey</a> · <a href="/thuisbatterij-met-stekker.html">Batterij met stekker</a> · <a href="/thuisbatterij-met-installateur.html">Batterij met installateur</a> · <a href="/wat-kost-een-thuisbatterij.html">Wat kost er een?</a> · <a href="/nu-kopen-of-wachten.html">Nu kopen of wachten?</a> · <a href="/thuisbatterij-zonder-zonnepanelen.html">Zonder zonnepanelen</a> · <a href="/thuisbatterij-dynamisch-contract.html">Met dynamisch contract</a> · <a href="/dynamisch-energiecontract-vergelijken.html">Dynamische contracten</a> · <a href="/over-ons.html">Over mij</a> · <a href="/contact.html">Contact</a> · <a href="/steun.html">Steun deze site</a> · <a href="/privacy.html">Privacy &amp; disclaimer</a></p>
     <p class="disclaimer">Disclaimer: prijzen en specificaties veranderen regelmatig; er kunnen geen rechten aan worden ontleend. De prijs en voorwaarden op de website van de aanbieder zijn altijd leidend.</p>
   </div>
 </footer>
 
-<script src="/assets/nav.js?v=20261221b" defer></script>
+<script src="/assets/nav.js?v=20261228a" defer></script>
 </body>
 </html>

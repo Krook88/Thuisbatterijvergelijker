@@ -183,7 +183,7 @@
       tekst: "Zonnestroom piekt rond het middaguur. Je verbruik piekt tussen 17 en 21 uur, als je kookt, de warmtepomp draait en de auto aan de lader hangt.",
       beeld: DAG },
     { duur: 9, naam: "2027", label: "2 · Wat er verandert",
-      kop: "Op 1 januari 2027 stopt het salderen.",
+      kop: new Date() < new Date("2027-01-01") ? "Op 1 januari 2027 stopt het salderen." : "Sinds 1 januari 2027 kun je niet meer salderen.",
       tekst: "Een kWh die je zelf gebruikt, blijft zo'n 30 cent waard. Lever je hem terug, dan krijg je een paar cent, en veel leveranciers rekenen er terugleverkosten bij.",
       beeld: `<div class="bc-rijen">
         <div class="bc-rij"><span><b>Zelf gebruikt</b>, € 0,30 per kWh</span><div class="bc-spoor"><div class="bc-vul" style="--w:100%;background:var(--kleur-groen-donker)"></div></div></div>

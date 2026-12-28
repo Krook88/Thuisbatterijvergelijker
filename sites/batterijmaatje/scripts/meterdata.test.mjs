@@ -235,3 +235,78 @@ test("per maand: de maanden tellen op tot het geheel, en de zomer levert meer op
   const juni = M.opbrengst(sim.perMaand[5], tarief), december = M.opbrengst(sim.perMaand[11], tarief);
   assert.ok(juni > december * 2, `juni ${juni}, december ${december}`);
 });
+
+test("jaarverbruik voor de contractvergelijker: het verzonnen jaar, en geen gok bij een onleesbaar bestand", () => {
+  const v = M.jaarverbruik(M.voorbeeldCsv(2025));
+  const s = M.samenvatting(M.naarUren(M.leesCsv(M.voorbeeldCsv(2025)), M.herken(M.leesCsv(M.voorbeeldCsv(2025)))).uren);
+  assert.equal(v.maanden, 12);
+  assert.equal(v.heeftTerug, true);
+  assert.ok(Math.abs(v.afname - s.afname) < 2 && Math.abs(v.terug - s.terug) < 2);
+  assert.ok(M.jaarverbruik("naam;leeftijd\njan;4").fout);
+  // Een half jaar telt om naar een heel jaar.
+  const regels = M.voorbeeldCsv(2025).split("\n");
+  const half = M.jaarverbruik(regels.slice(0, 1 + 181 * 24).join("\n"));
+  assert.equal(half.maanden, 6);
+  assert.ok(half.afname > v.afname * 0.8 && half.afname < v.afname * 1.4);
+});
+
+test("uit een bestand van twee jaar telt alleen het laatste jaar", () => {
+  const oud = M.voorbeeldCsv(2024).split("\n").map((r, i) => i ? r.replace(/;[^;]+;/, ";9,000;") : r);
+  const v = M.jaarverbruik([...oud, ...M.voorbeeldCsv(2025).split("\n").slice(1)].join("\n"));
+  assert.equal(new Date(v.uren[0].uur).getFullYear(), 2025);
+  assert.ok(Math.abs(v.afname - M.jaarverbruik(M.voorbeeldCsv(2025)).afname) < 2);
+});
+test("het verzonnen jaar loopt tot en met gisteren en is een heel jaar", () => {
+  const regels = M.recentVoorbeeldCsv(new Date(2026, 11, 22, 15).getTime()).split("\n");
+  assert.equal(regels.length, 1 + 365 * 24);
+  assert.match(regels[1], /^2025-12-22 00:00/);
+  assert.match(regels.at(-1), /^2026-12-21 23:00/);
+  assert.equal(M.jaarverbruik(regels.join("\n")).maanden, 12);
+});
+
+/* Op uurprijzen. Dertig dagen, elke dag hetzelfde: 1 kWh afname om 18 uur en
+   de nacht (tot 6 uur) is goedkoop. */
+const PRIJS = { btw: 1.21, opslag: 0.02, belasting: 0.1065 };
+const uurlijst = (dagen, f) => Array.from({ length: dagen * 24 }, (_, i) => {
+  const ms = new Date(2026, 0, 5 + Math.floor(i / 24), i % 24).getTime();
+  return { uur: ms, afname: 0, terug: 0, beurs: 0.1, ...f(i % 24) };
+});
+const BAT = { bruikbaarKwh: 2, vermogenKw: 1, rendement: 0.81 };
+
+test("goedkope uren: 's nachts laden voor de dure avond, met verlies en belasting over de lading", () => {
+  const d = M.dagprijzen(uurlijst(30, (u) => ({ afname: u === 18 ? 0.9 : 0, beurs: u < 6 ? 0.02 : 0.2 })), PRIJS);
+  const s = M.simuleerUurprijzen(d, BAT, { standbyWatt: 0 });
+  const koop = (b) => b * 1.21 + 0.02 + 0.1065;
+  // Per avond 0,9 kWh, waarvoor 0,9 / 0,81 kWh de batterij in moet.
+  const perDag = 0.9 * koop(0.2) - (0.9 / 0.81) * koop(0.02);
+  assert.ok(s.euro > perDag * 26 && s.euro <= perDag * 30 + 0.05, `${s.euro} tegen ${perDag * 30}`);
+  // Het plan rekent in stappen; een restje dat over is, mag terug naar het net.
+  assert.ok(s.terugNet < 0.05 * s.ontladen, `${s.terugNet} van ${s.ontladen}`);
+  assert.equal(M.simuleerUurprijzen(d, BAT, { standbyWatt: 0, handelt: false }).euro, 0);
+});
+test("goedkope uren: bij een vlakke prijs doet de batterij niets, en zon opvangen blijft lonen", () => {
+  const vlak = M.dagprijzen(uurlijst(30, (u) => ({ afname: u === 18 ? 0.9 : 0 })), PRIJS);
+  assert.equal(M.simuleerUurprijzen(vlak, BAT, { standbyWatt: 0 }).ontladen, 0);
+  const zon = M.dagprijzen(uurlijst(30, (u) => ({ afname: u === 18 ? 0.9 : 0, terug: u === 12 ? 2 : 0 })), PRIJS);
+  const slim = M.simuleerUurprijzen(zon, BAT), gewoon = M.simuleerUurprijzen(zon, BAT, { handelt: false });
+  assert.ok(gewoon.euro > 0 && slim.euro >= gewoon.euro - 0.01);
+});
+test("zonder handel rekent de uurversie hetzelfde als de gewone doorrekening bij een vaste prijs", () => {
+  const uren = M.jaarverbruik(M.voorbeeldCsv(2025)).uren.map((u) => ({ ...u, beurs: 0.1 }));
+  const b = { bruikbaarKwh: 5, vermogenKw: 2.5, rendement: 0.9 };
+  const oud = M.simuleer(uren, b), nieuw = M.simuleerUurprijzen(M.dagprijzen(uren, PRIJS), b, { handelt: false });
+  bijna(nieuw.ontladen, oud.ontladen, 1e-6);
+  bijna(nieuw.euro, M.opbrengst(oud, { stroomprijs: 0.1 * 1.21 + 0.02 + 0.1065, terugleverVergoeding: 0.1 }), 1e-6);
+  bijna(nieuw.perMaand.reduce((s, m) => s + m.euro, 0), nieuw.euro, 1e-6);
+});
+test("goedkope uren: met een echt jaar verdient sturen meer dan alleen zon opvangen, en nooit meer dan vooraf alles weten", () => {
+  const P = createRequire(import.meta.url)("../data/uurprijzen.json");
+  const uren = M.jaarverbruik(M.voorbeeldCsv(2025)).uren.map((u) => ({ ...u, beurs: P.prijzen[Math.round(u.uur / M.UUR) - P.start] }))
+    .filter((u) => u.beurs != null).map((u) => ({ ...u, beurs: u.beurs / 1000 }));
+  const b = { bruikbaarKwh: 5, vermogenKw: 2.5, rendement: 0.9 };
+  const d = M.dagprijzen(uren, PRIJS);
+  const slim = M.simuleerUurprijzen(d, b).euro, gewoon = M.simuleerUurprijzen(d, b, { handelt: false }).euro;
+  const weet = M.simuleerUurprijzen({ ...d, va: d.a, vt: d.t }, b).euro;
+  assert.ok(slim > gewoon + 20, `${slim} tegen ${gewoon}`);
+  assert.ok(weet > slim, `${weet} tegen ${slim}`);
+});

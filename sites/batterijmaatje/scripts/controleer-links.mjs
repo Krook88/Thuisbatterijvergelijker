@@ -63,6 +63,14 @@ function htmlBestanden(map = ROOT, gevonden = []) {
 
 const VERWIJZING = /(?:href|src)="([^"]+)"/g;
 
+/* Commissielinks nooit openen: elk bezoek telt bij de winkel als een klik. Op
+   22 december 2026 waren dat er 7 per dag, ruim 200 per maand, en een netwerk
+   als Daisycon kan zulke kliks als nep aanmerken. De gewone productlink van
+   dezelfde aanbieding wordt wel nagekeken. */
+export function zonderCommissielinks(html) {
+  return html.replace(/<a\b[^>]*\brel="[^"]*\bsponsored\b[^"]*"[^>]*>/gi, "");
+}
+
 function verwijzingen(html) {
   const uit = [];
   let m;
@@ -109,7 +117,7 @@ function controleerIntern() {
    Externe links
    ------------------------------------------------------------------ */
 
-function externeLinks() {
+export function externeLinks() {
   const bronnen = new Map(); // url -> waar hij vandaan komt
 
   const noteer = (url, herkomst) => {
@@ -126,10 +134,9 @@ function externeLinks() {
   for (const b of batterijen.batterijen || []) {
     if (b.product_url) noteer(b.product_url, `${b.id} (fabrikant)`);
     for (const a of b.aanbiedingen || []) {
-      for (const url of [a.url, a.affiliate_url].filter(Boolean)) {
-        if (ZONDER_WINKELS) { winkelUrls.add(url); continue; } // de prijsupdate bezoekt deze al dagelijks
-        noteer(url, `${b.id} @ ${a.winkel}${url === a.affiliate_url ? " (commissielink)" : ""}`);
-      }
+      if (!a.url) continue;
+      if (ZONDER_WINKELS) { winkelUrls.add(a.url); continue; } // de prijsupdate bezoekt deze al dagelijks
+      noteer(a.url, `${b.id} @ ${a.winkel}`);
     }
   }
 
@@ -140,7 +147,7 @@ function externeLinks() {
 
   for (const bestand of htmlBestanden()) {
     const kort = bestand.replace(ROOT + "/", "");
-    for (const ruw of verwijzingen(readFileSync(bestand, "utf8"))) {
+    for (const ruw of verwijzingen(zonderCommissielinks(readFileSync(bestand, "utf8")))) {
       if (/^https?:/i.test(ruw) && !winkelUrls.has(ruw)) noteer(ruw, kort);
     }
   }
@@ -173,7 +180,9 @@ async function main() {
   if (STRENG && stuk.length) process.exit(1);
 }
 
-main().catch((fout) => {
-  console.error("Onverwachte fout:", fout);
-  process.exit(1);
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((fout) => {
+    console.error("Onverwachte fout:", fout);
+    process.exit(1);
+  });
+}

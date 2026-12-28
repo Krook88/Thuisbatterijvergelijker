@@ -75,6 +75,51 @@ export function verdeel(lijst, vandaag) {
   return { zichtbaar, verborgen };
 }
 
+/** Na zoveel dagen zonder bevestiging gaat een winkelprijs van de site. */
+export const WINKELPRIJS_DAGEN = 30;
+
+/**
+ * Haalt winkelprijzen weg die langer dan een maand niet bevestigd zijn, zolang
+ * er bij hetzelfde product nog een verse winkelprijs overblijft. NKON weigert
+ * de prijscontrole en stond met een bedrag van 38 dagen oud tussen de prijzen
+ * van vandaag. Is de oude prijs de enige, dan blijft hij staan met zijn datum
+ * erbij, want anders verdwijnt het hele product; daar gaat beoordeel() over.
+ *
+ * In de databestanden blijft alles staan, dus zodra een controle weer lukt,
+ * is de winkel vanzelf terug. Geeft per weggehaalde prijs { id, winkel, datum }.
+ */
+export function zonderOudeWinkelprijzen(lijst, vandaag = new Date().toISOString().slice(0, 10)) {
+  const weg = [];
+  const teKoop = (a) => a && typeof a.prijs_eur === "number" && a.niet_leverbaar !== true;
+  const oud = (a) => isDatum(a.datum) && dagenTussen(a.datum, vandaag) > WINKELPRIJS_DAGEN;
+  const vers = (a) => teKoop(a) && isDatum(a.datum) && !oud(a);
+  for (const p of lijst || []) {
+    for (const houder of [p, ...(p.maten || [])]) {
+      if (!houder || !Array.isArray(houder.aanbiedingen) || !houder.aanbiedingen.some(vers)) continue;
+      houder.aanbiedingen = houder.aanbiedingen.filter((a) => {
+        if (!teKoop(a) || !oud(a)) return true;
+        weg.push({ id: p.id, winkel: a.winkel, datum: a.datum });
+        return false;
+      });
+    }
+  }
+  return weg;
+}
+
+/**
+ * Zonder dit zou de winkeltabel zo'n winkel uit de prijsgeschiedenis alsnog
+ * tonen, als "niet meer gevolgd".
+ */
+export function vergeetWinkels(verloop, lijst, weg) {
+  for (const { id, winkel } of weg) {
+    const p = (lijst || []).find((x) => x.id === id);
+    if (p && (p.aanbiedingen || []).some((a) => a.winkel === winkel)) continue;
+    const winkels = verloop && verloop.winkels && verloop.winkels[id];
+    if (winkels) delete winkels[winkel];
+  }
+  return verloop;
+}
+
 /**
  * Bij hoeveel winkels de prijzen van deze producten worden nagelopen, geteld
  * per webadres. De winkelnamen in de gegevens lopen uiteen ("Techpunt" en

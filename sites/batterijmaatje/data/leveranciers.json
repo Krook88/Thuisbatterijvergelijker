@@ -159,13 +159,26 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten; teruglevering tegen uurprijs (gemiddeld ca. € 0,04 per kWh over een jaar)",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "uurprijs; vaste kosten ca. € 5,50 tot € 8,50/mnd (bronnen verschillen), opslag € 0,022 per kWh",
-      "vanaf_2027": null,
+      "terugleververgoeding_omschrijving": "uurprijs; vaste kosten € 8,50/mnd, opslag € 0,018 per kWh",
+      "vanaf_2027": "aangekondigd: opslag naar € 0,017 per kWh, of € 0,015 zonder teruglevering",
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Geen eigen batterij-aansturing gevonden.",
+      "kanttekening": "Geen eigen batterij-aansturing gevonden. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://www.anwb.nl/energie/dynamisch-energiecontract-zonnepanelen",
-      "peildatum": "2026-05"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 8.5,
+        "opslag_per_kwh": 0.017,
+        "opslag_zonder_terug_per_kwh": 0.015,
+        "teruglever_plus_per_kwh": 0,
+        "bonus": null,
+        "batterij": "geen eigen aansturing gevonden",
+        "opzeggen": "hooguit 30 dagen, zonder boete",
+        "kanttekening": "De opslag daalt op 1 januari 2027 van € 0,018 naar € 0,017 per kWh, of € 0,015 als je niets teruglevert. De ene ANWB-pagina zegt dagelijks opzegbaar, de andere 30 dagen.",
+        "bron": "https://www.anwb.nl/energie/hoe-werkt-anwb-energie",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.anwb.nl/energie"
+      }
     },
     {
       "id": "easyenergy",
@@ -174,13 +187,26 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten; teruglevering tegen kale spotprijs (bij negatieve prijzen betaal je)",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "spotprijs; vaste kosten € 7,00/mnd, opslag € 0,02178 per kWh",
+      "terugleververgoeding_omschrijving": "beursprijs; vaste kosten € 7,00/mnd, opslag € 0,02178 per kWh",
       "vanaf_2027": null,
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Geen eigen batterij-aansturing; eigen systeem (Homey, Home Assistant of fabrikant-app) nodig.",
+      "kanttekening": "Geen eigen batterij-aansturing; eigen systeem (Homey, Home Assistant of fabrikant-app) nodig. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://www.easyenergy.com/dynamische-energie/prijzen",
-      "peildatum": "2026-07"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 7,
+        "opslag_per_kwh": 0.02178,
+        "teruglever_plus_per_kwh": 0,
+        "bonus": null,
+        "batterij": "geen eigen aansturing gevonden",
+        "opzeggen": "altijd, zonder boete",
+        "kanttekening": "Nu geldt de opslag over het maandsaldo van afname en teruglevering. Hoe dat na 1 januari 2027 gaat, zegt easyEnergy niet; ik reken over alle afname. Concurrent Zonneplan meldt dat easyEnergy de € 0,0218 ook over teruglevering rekent. Klopt dat, dan komt er bij 2.000 kWh ongeveer € 44 per jaar bij.",
+        "bron": "https://www.easyenergy.com/klantenservice/onze-tarieven",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.easyenergy.com/",
+        "affiliate_url": "https://glp8.net/c/?si=19921&li=1848248&wi=464249&ws=&dl="
+      }
     },
     {
       "id": "frank",
@@ -189,13 +215,31 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten; met 'Slim Terugleveren' juist marktprijs plus ca. € 0,018 per kWh",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "uurprijs, met bonus bij slim terugleveren; vaste kosten ca. € 4,99 tot € 7,00/mnd (bronnen verschillen)",
+      "terugleververgoeding_omschrijving": "uurprijs plus € 0,0182 per kWh, met ongeveer 15% bonus overdag bij Slim Terugleveren; vaste kosten € 7,25/mnd, opslag € 0,0182 per kWh",
       "vanaf_2027": null,
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Batterij-aansturing 'Slim Handelen': winstdeling 85% klant / 15% Frank, geen servicekosten.",
+      "kanttekening": "Batterij-aansturing 'Slim Handelen': winstdeling 85% klant / 15% Frank, geen servicekosten. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://www.frankenergie.nl/nl/terugleverkosten",
-      "peildatum": "2026-06"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 7.25,
+        "opslag_per_kwh": 0.0182,
+        "teruglever_plus_per_kwh": 0.0182,
+        "bonus": "ongeveer 15% overdag, met de dienst Slim Terugleveren",
+        "batterij": "stuurt thuisbatterijen aan van onder meer AlphaESS, Sessy en Sigenergy",
+        "opzeggen": null,
+        "kanttekening": "Tarieven uit de vergelijkingstabel van Frank van april 2026; de toeslag bij terugleveren noemt Frank ook op peildatum 16 augustus 2026. Of die toeslag inclusief btw is en na 1 januari 2027 gelijk blijft, staat er niet bij. Exclusief btw komt het jaarbedrag bij 2.000 kWh teruglevering € 6 hoger uit.",
+        "bron": "https://www.frankenergie.nl/nl/dynamisch-energiecontract/dynamisch-energiecontract-vergelijken",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.frankenergie.nl/nl/aanmelden/samenstellen",
+        "bonus_kort": "ongeveer 15% overdag met Slim Terugleveren",
+        "dubbele_belasting": "wordt over 2027 gecorrigeerd zodra de methode met de Belastingdienst rond is",
+        "bonus_som": {
+          "deel": 0.15,
+          "venster": "zon"
+        }
+      }
     },
     {
       "id": "nextenergy",
@@ -204,13 +248,36 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten; sinds april 2026 ook geen verkoopvergoeding meer bij teruglevering",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "beursprijs; met NextSolar-zonnebonus 1,5x de beursprijs (max. 6.000 kWh/jaar, tussen 6:00 en 22:00). Vaste kosten € 5,99/mnd, opslag € 0,021 per kWh",
+      "terugleververgoeding_omschrijving": "beursprijs, met 50% zonnebonus tussen 6:00 en 22:00 (hooguit € 75 per jaar, zonder thuisbatterij); vaste kosten € 7,99/mnd, opslag € 0,021 per kWh",
       "vanaf_2027": null,
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Slimme batterij-aansturing met opbrengstverdeling 85% klant / 15% NextEnergy.",
+      "kanttekening": "Slimme batterij-aansturing met opbrengstverdeling 85% klant / 15% NextEnergy. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://www.nextenergy.nl/zonnepanelen",
-      "peildatum": "2026-07"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 7.99,
+        "opslag_per_kwh": 0.021,
+        "teruglever_plus_per_kwh": 0,
+        "bonus": "50% tussen 6:00 en 22:00, hooguit € 75 per jaar, alleen voor klanten zonder thuisbatterij",
+        "batterij": "stuurt batterijen van gangbare merken aan; je model laat je bij de aanvraag controleren",
+        "opzeggen": "geen opzegtermijn",
+        "kanttekening": "Dat de bonus met een thuisbatterij vervalt en hooguit € 75 is, staat op de NextSolar-pagina; de pagina over de Zonnebonus noemt juist een grens van 6.000 kWh en zegt dat je met een batterij blijft profiteren. Vraag dit na. Een rekenvoorbeeld van NextEnergy gaat nog uit van € 5,99 per maand; ik houd het hogere bedrag aan.",
+        "bron": "https://www.nextenergy.nl/dynamisch-energiecontracten-vergelijken",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.nextenergy.nl/",
+        "bonus_kort": "50% van 6:00 tot 22:00, hooguit € 75 per jaar en alleen zonder thuisbatterij",
+        "dubbele_belasting": "wordt vanaf 1 januari 2027 voorkomen",
+        "bonus_som": {
+          "deel": 0.5,
+          "venster": [
+            6,
+            22
+          ],
+          "max_eur": 75,
+          "niet_met_batterij": true
+        }
+      }
     },
     {
       "id": "tibber",
@@ -219,13 +286,25 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "kwartierprijs (beursprijs); vaste leverkosten € 6,99/mnd, verkoopvergoeding € 0,018 per kWh",
-      "vanaf_2027": null,
+      "terugleververgoeding_omschrijving": "kwartierprijs (beursprijs); vaste kosten € 6,99/mnd, verkoopvergoeding € 0,018 per kWh",
+      "vanaf_2027": "aangekondigd: beursprijs, de verkoopvergoeding vervalt",
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Eigen Homevolt-batterij met aansturing binnen het abonnement; Grid Rewards-opbrengsten wisselen.",
+      "kanttekening": "Eigen Homevolt-batterij met aansturing binnen het abonnement; Grid Rewards-opbrengsten wisselen. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://tibber.com/nl/stroomprijs",
-      "peildatum": "2026-10"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 6.99,
+        "opslag_per_kwh": 0.018,
+        "teruglever_plus_per_kwh": 0,
+        "bonus": null,
+        "batterij": "stuurt onder meer Homevolt, Goodwe, Huawei, Sigenergy, SolaX en Sungrow aan, AlphaESS als proef",
+        "opzeggen": "geen opzegtermijn, zonder boete",
+        "kanttekening": "De verkoopvergoeding van € 0,018 per teruggeleverde kWh vervalt op 1 januari 2027.",
+        "bron": "https://tibber.com/nl/energiecontract",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://tibber.com/nl/energiecontract"
+      }
     },
     {
       "id": "zonneplan",
@@ -234,13 +313,36 @@
       "terugleverkosten_model": "geen",
       "terugleverkosten_omschrijving": "geen terugleverkosten; 'zonnebonus' bij teruglevering (marktprijs + € 0,02 per kWh + 10%)",
       "terugleverkosten_per_kwh_indicatie": 0,
-      "terugleververgoeding_omschrijving": "uurprijs met bonus; vaste kosten ca. € 5,75 tot € 6,25/mnd (bronnen verschillen), opslag € 0,019 per kWh",
-      "vanaf_2027": null,
+      "terugleververgoeding_omschrijving": "beursprijs plus inkoopvergoeding, met 10% zonnebonus overdag; vaste kosten € 6,25/mnd, opslag € 0,02 per kWh",
+      "vanaf_2027": "aangekondigd: beursprijs plus € 0,0165 per kWh en 10% bonus overdag, tot 7.500 kWh per jaar",
       "terugleververgoeding_2027_per_kwh": null,
       "terugleverkosten_2027_per_kwh": null,
-      "kanttekening": "Powerplay-batterijsturing vereist Zonneplan als leverancier; ingehouden marge niet openbaar.",
+      "kanttekening": "Powerplay-batterijsturing vereist Zonneplan als leverancier; ingehouden marge niet openbaar. De batterij-aansturing is in juli 2026 nagekeken.",
       "bron": "https://www.zonneplan.nl/energie/zonnepanelen/terugleverkosten-dynamisch-contract",
-      "peildatum": "2026-07"
+      "peildatum": "2026-12",
+      "dynamisch": {
+        "vaste_kosten_maand": 6.25,
+        "opslag_per_kwh": 0.02,
+        "teruglever_plus_per_kwh": 0.0165,
+        "teruglever_plus_max_kwh": 7500,
+        "bonus": "10% overdag, tot 7.500 kWh per jaar",
+        "batterij": "stuurt de eigen Zonneplan-batterij aan",
+        "opzeggen": "5 werkdagen, zonder boete",
+        "kanttekening": "De € 0,0165 per teruggeleverde kWh is exclusief btw, geldt alleen tussen zonsopkomst en zonsondergang en niet voor stroom uit de Zonneplan-batterij. Het vaste bedrag komt uit een tabel van Zonneplan van mei 2026.",
+        "bron": "https://www.zonneplan.nl/energie/zonnebonus",
+        "peildatum": "2026-12",
+        "afsluit_url": "https://www.zonneplan.nl/energie/dynamisch-energiecontract",
+        "teruglever_plus_excl_btw": true,
+        "bonus_kort": "10% overdag, niet over stroom uit de Zonneplan-batterij",
+        "dubbele_belasting": "wordt in 2027 voorkomen met de Zonneplan-batterij, aan andere merken wordt gewerkt",
+        "teruglever_plus_alleen_zon": true,
+        "bonus_som": {
+          "deel": 0.1,
+          "over_plus": true,
+          "venster": "zon",
+          "max_kwh": 7500
+        }
+      }
     }
   ]
 }

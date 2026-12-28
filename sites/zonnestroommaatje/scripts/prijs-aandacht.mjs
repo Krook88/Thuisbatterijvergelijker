@@ -15,6 +15,9 @@
  *
  * Dat gold ook hier, en daar heb ik overheen gelezen toen ik die stap bouwde.
  *
+ * Sinds 23 december 2026 geeft de workflow op dit signaal een waarschuwing en
+ * geen rode run meer; waar hieronder "rood" staat, lees "gemeld".
+ *
  * Wat er nu gebeurt: er ligt een lijst met wat we al weten. Alleen wat daar
  * niet in staat is nieuws, en alleen daarvan wordt de run rood. Wat eraf gaat
  * is goed nieuws en wordt gemeld. Wat er ongewijzigd in blijft staan telt mee

@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "claude/home-battery-comparison-nl-qxolhe": true
+    }
+  },
   "framework": null,
   "buildCommand": "node scripts/css-zonder-commentaar.mjs && rm -rf scripts",
   "outputDirectory": ".",
@@ -11,6 +17,7 @@
   ],
   "functions": {
     "api/vergelijkkaart.js": { "includeFiles": "api/fonts/**" },
+    "api/statistieken.js": { "includeFiles": "data/{site/batterijen,leveranciers}.json" },
     "api/prijsalarm.js": { "includeFiles": "{data/site/batterijen.json,assets/prijs.js}" },
     "api/prijsalarm-check.js": { "includeFiles": "{data/site/batterijen.json,assets/prijs.js}" }
   },

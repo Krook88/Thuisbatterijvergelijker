@@ -35,7 +35,9 @@
   };
   // Koop je na 2026, dan daalt de ISDE voor lucht-water pompen van 225 naar
   // 120 euro per kW (RVO, voorlopige bedragen). Dat staat in het advies.
-  const ISDE_2027_ZIN = " De subsidie geldt voor aankoop tot en met 31 december 2026; daarna daalt het bedrag per kW bijna met de helft.";
+  const ISDE_2027_ZIN = new Date() < new Date("2027-01-01")
+    ? " De subsidie geldt voor aankoop tot en met 31 december 2026; daarna daalt het bedrag per kW bijna met de helft."
+    : " Het subsidiebedrag is het tarief van 2026; in 2027 is het bedrag per kW bijna gehalveerd.";
   // Zonnepanelen (zelfde schatting als onze rekenmodule)
   const WP_PANEEL = 440;            // wattpiek per paneel
   const OPBRENGST_FACTOR = 0.9;     // kWh per Wp per jaar (zuidoost/zuidwest)
@@ -231,7 +233,7 @@
         advies: `Je betaalt dan de uurprijs van de stroombeurs in plaats van één ${s.contract === "vast" ? "vaste" : "variabele"} prijs. Zonder flexibiliteit is dat een gok, maar na dit plan heb je die flexibiliteit juist wél: ${flex}. Slimme sturing verschuift je verbruik automatisch naar goedkope uren; de winst daarvan zit nog níet in de bedragen hierboven, het is dus een bonus. Vergelijk wel de opslag per kWh en de vaste kosten per leverancier.`,
         bedragen: null,
         knoppen: [
-          { tekst: `Uitleg met grafiek en rekenvoorbeeld ${Iconen.svg("pijl-rechts")}`, url: "https://batterijmaatje.nl/uitleg.html#vast-of-dynamisch", extern: true },
+          { tekst: `Uitleg met grafiek en rekenvoorbeeld ${Iconen.svg("pijl-rechts")}`, url: "https://batterijmaatje.nl/thuisbatterij-slim-laden.html#vast-of-dynamisch", extern: true },
           { tekst: `Onafhankelijke uitleg (Milieu Centraal) ${Iconen.svg("pijl-rechts")}`, url: "https://www.milieucentraal.nl/energie-besparen/inzicht-in-je-energierekening/dynamisch-energiecontract/", extern: true },
         ],
       });

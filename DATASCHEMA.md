@@ -41,7 +41,7 @@ hoogste niveau en één lijst met producten:
 | `laatst_bijgewerkt` | `"JJJJ-MM-DD"` | Wordt door `update-prices.mjs` op vandaag gezet als er die dag minstens één aanbieding bevestigd is (en op batterijmaatje niet bij `--alleen`). `verse-data.mjs --streng` faalt als deze datum meer dan 2 dagen oud is. |
 | `toelichting` | tekst | Uitleg die op de site onder de lijst verschijnt. |
 | `merk_logos` | object `{merknaam: pad}` | Alleen bij batterijen en panelen; nu leeg. Zie `assets/logos/MERKBELEID.md` van die site voordat hier iets in komt. |
-| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `vestiging`, `logo` (pad of `null`, nog niet getoond; zonder logo staat de naam als tekst), `affiliate` (bool), `affiliate_platform`, `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `affiliate_param` is de enige plek van de referralcode: heeft een aanbieding van zo'n winkel geen eigen `affiliate_url`, dan zet de generator `url` + `?`/`&` + `affiliate_param` erin (`Kaart.affiliateUrl`), in de pagina's en in `data/site/`. `label` en `retour` staan op de site bij de winkel (`Kaart.winkelInfoHtml`); ze beïnvloeden de volgorde niet. Verder: `bedrijf`, `nofollow` (bool: links krijgen `rel="nofollow noopener"` zonder commissie), `feed` (adres van een productfeed, gelezen door `scripts/rebor-feed.mjs` binnen de prijsupdate) en `verberg_na_dagen` (getal: een aanbieding van deze winkel die zo lang niet bevestigd is, laat de generator weg). |
+| `winkels` | object `{winkelnaam: {...}}` | Alleen bij batterijmaatje. Sleutel = `winkel` zoals in de aanbiedingen. Velden: `id`, `url`, `vestiging`, `logo` (pad of `null`, nog niet getoond; zonder logo staat de naam als tekst), `affiliate` (bool), `affiliate_platform`, `affiliate_param`, `verzending`, `levertijd`, `retour`, `label`, `proef_tot` (datum, alleen metadata: niets haalt de winkel daarna weg). `affiliate_param` is de enige plek van de referralcode: heeft een aanbieding van zo'n winkel geen eigen `affiliate_url`, dan zet de generator `url` + `?`/`&` + `affiliate_param` erin (`Kaart.affiliateUrl`), in de pagina's en in `data/site/`. `label`, `verzending`, `levertijd` en `retour` staan alleen in de data: de site toont ze sinds 21 december 2026 niet meer. Verder: `bedrijf`, `nofollow` (bool: links krijgen `rel="nofollow noopener"` zonder commissie), `feed` (adres van een productfeed, gelezen door `scripts/rebor-feed.mjs` binnen de prijsupdate) en `verberg_na_dagen` (getal: een aanbieding van deze winkel die zo lang niet bevestigd is, laat de generator weg). |
 | `batterijen` / `warmtepompen` / `panelen` / `omvormers` | lijst | De producten. |
 
 **`id`.** Kleine letters, cijfers en koppeltekens (`marstek-venus-e-3`). Het
@@ -103,12 +103,13 @@ wel in welke velden ze lezen (zie de laatste kolom).
 | `niet_leverbaar_door` | `"voorraad"`, `"pagina weg"`, `"prijs wijkt af"`, `"feed"` | nee | Wie de markering zette. `"voorraad"`: de Shopify-voorraadcontrole (`kern/scripts/voorraad.mjs`). `"pagina weg"`: twee dagen na elkaar 404/410/geen antwoord. `"prijs wijkt af"`: drie runs hetzelfde bedrag dat meer dan een kwart afwijkt van de vorige prijs en ook van de andere winkels (`kern/scripts/prijs-sprong.mjs`). Alle drie halen de markering zelf weer weg als het artikel of de prijs terugkomt. Zonder dit veld is de markering met de hand gezet en blijft hij staan. | alle |
 | `niet_leverbaar_reden` | tekst | nee | Toelichting bij een met de hand gezette markering. | `voorraad.mjs` |
 | `afwijking` | `{ prijs, sinds, laatst, runs }` | nee | Gezet door de prijsupdate zolang een winkel een bedrag toont dat te ver van de vorige prijs ligt: welk bedrag, sinds wanneer en in hoeveel runs. Na drie runs neemt `kern/scripts/prijs-sprong.mjs` het bedrag over of zet de aanbieding op niet leverbaar. Niet met de hand invullen. | `prijs-sprong.mjs` |
-| `weg_sinds` | datum | nee | Gezet door de prijsupdate bij de eerste dag dat de pagina weg is; de dag erna volgt `niet_leverbaar` met `"pagina weg"`. Niet met de hand invullen. | `voorraad.mjs` |
+| `weg_sinds` | datum | nee | Gezet door de prijsupdate bij de eerste dag dat de pagina weg is; is hij dat na drie dagen nog steeds, dan volgt `niet_leverbaar` met `"pagina weg"`. Niet met de hand invullen. | `voorraad.mjs` |
 | `prijs_route` | `"gekozen variant"`, `"bij variant"`, of een naam uit de vaste volgorde (`"structured data"`, `"json in de pagina"`, `"meta-tag"`, `"prijsveld in de pagina"`, `"zichtbare tekst"`) | nee | Dwingt één uitleesroute af voor deze winkel. Alleen nodig als de vaste volgorde aantoonbaar het verkeerde bedrag pakt. **Werkt nu alleen op batterijmaatje**: de prijsscripts van de andere twee sites geven dit veld niet door. | batterijmaatje |
 | `prijs_variant` | tekst | bij `"bij variant"` | De tekst die op de pagina vlak vóór het juiste bedrag staat ("9,2 kWh", "Powerness Express"). Het eerste bedrag binnen 60 tekens erna is de prijs. | batterijmaatje |
 | `ean` | tekst (13 cijfers) | nee | Alleen bij bol.com. Wordt door de prijsupdate één keer opgezocht en bewaard; niet met de hand invullen. | alle (`kern/scripts/bol.mjs`), nieuwe-modellen |
 | `bron` | `"feed"` | nee | De prijs komt uit een productfeed (Rebor), niet van de winkelpagina. `update-prices.mjs` bezoekt de pagina dan niet; `scripts/rebor-feed.mjs` zet `prijs_eur`, `url`, `datum`, `mpn`, `verzending_eur` en `levertijd`, en `niet_leverbaar` met `niet_leverbaar_door: "feed"` als het product niet op voorraad is, uit de feed verdwijnt of de feed langer dan `verberg_na_dagen` niet te lezen is. Niet met de hand invullen; koppelen gaat via `data/rebor-koppeling.json`. | batterijmaatje |
-| `mpn`, `verzending_eur`, `levertijd` | tekst, getal (euro's met centen), tekst | nee | Alleen bij `bron: "feed"`. Verzendkosten en levertijd staan zichtbaar bij de winkel; ze tellen niet mee in de prijs of de volgorde (dat doen verzendkosten voor geen enkele winkel). | batterijmaatje |
+| `mpn`, `verzending_eur`, `levertijd` | tekst, getal (euro's met centen), tekst | nee | Alleen bij `bron: "feed"`. De site toont ze niet, en ze tellen niet mee in de prijs of de volgorde (dat doen verzendkosten voor geen enkele winkel). | batterijmaatje |
+| `actie` | `{ tekst, tot, link, link_tekst }` | nee | Tijdelijke actie van deze winkel. Staat als gewone tekst onder "Goed om te weten", zonder badge; telt niet mee in de prijs of de volgorde. `tot` = laatste dag (Nederlandse tijd), daarna verdwijnt de tekst vanzelf. `link` komt onder het woord `link_tekst`, dat in `tekst` moet staan. | batterijmaatje |
 | `affiliate_url` | tekst | nee | Commissielink. De knop gebruikt deze; de prijscontrole altijd `url`. Mag ontbreken als de winkel in `winkels` een `affiliate_param` heeft: dan maakt de generator hem uit `url`. | batterijmaatje |
 
 **Uitleesroutes.** `kern/scripts/prijs-uitlezen.mjs` probeert zonder
@@ -287,6 +288,26 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `kanttekening` | tekst of `null` | |
 | `bron` | URL | ook in de linkcontrole |
 | `peildatum` | `"JJJJ"` of `"JJJJ-MM"` | |
+| `dynamisch` | object | alleen bij `contract: "dynamisch"`; voor `dynamisch-energiecontract-vergelijken.html`, zie hieronder |
+
+`dynamisch` bevat de tarieven die vanaf 1 januari 2027 gelden, alleen uit de site van de leverancier zelf:
+
+| veld | type | betekenis |
+| --- | --- | --- |
+| `vaste_kosten_maand` | getal of `null` | euro per maand voor stroom, incl. btw; `null` = niet gepubliceerd, dan geen jaarbedrag |
+| `opslag_per_kwh` | getal of `null` | euro per afgenomen kWh, incl. btw |
+| `opslag_zonder_terug_per_kwh` | getal | alleen als de opslag lager is zonder teruglevering |
+| `teruglever_plus_per_kwh` | getal of `null` | vast bedrag per teruggeleverde kWh boven op de beursprijs; 0 = kale beursprijs |
+| `teruglever_plus_max_kwh` | getal | tot hoeveel kWh per jaar die toeslag geldt |
+| `teruglever_plus_excl_btw` | `true` | de leverancier noemt die toeslag exclusief btw; staat dan op de kaart |
+| `bonus_kort` | tekst | de bonus in één regel, voor op de kaart |
+| `teruglever_plus_alleen_zon` | `true` | de toeslag geldt alleen tussen zonsopkomst en zonsondergang |
+| `bonus_som` | object | de bonus om mee te rekenen bij een meterbestand: `deel` (0,5 = 50% van de beursprijs), `over_plus` (ook over de toeslag), `venster` (`"zon"` of `[6, 22]`), `max_eur` en `max_kwh` per jaar, `niet_met_batterij` |
+| `dubbele_belasting` | tekst | wat de leverancier zelf toezegt over dubbele energiebelasting op batterijstroom; ontbreekt = niets gevonden |
+| `bonus`, `batterij`, `opzeggen`, `kanttekening` | tekst of `null` | een procentuele bonus staat alleen in de tekst en telt niet mee in de som |
+| `bron`, `peildatum` | URL, `"JJJJ-MM"` | |
+| `afsluit_url` | URL | waar je het contract bekijkt of afsluit; de knop op de kaart gaat hierheen |
+| `affiliate_url` | URL | commissielink, vervangt `afsluit_url` op de knop; heeft geen invloed op de volgorde. Noem de leverancier dan ook op `over-ons.html` en `privacy.html` |
 
 ---
 
@@ -397,6 +418,7 @@ Niet met de hand bewerken, behalve waar het erbij staat.
 | bestand | geschreven door | vorm |
 | --- | --- | --- |
 | `sites/<site>/data/prijsverloop.json` | `npm run prijsverloop` (dagelijks) | `{toelichting, bijgewerkt, producten: {id: [[datum, prijs\|null], ...]}, winkels: {id: {winkel: [[datum, prijs\|null]]}}}`. Alleen wijzigingspunten; `null` = die dag geen winkelprijs. Opnieuw op te bouwen met `--uit-git`. |
+| `sites/batterijmaatje/data/uurprijzen.json` | `npm run uurprijzen` (dagelijks) | `{bron, licentie, eenheid, start, prijzen}`: Nederlandse beursprijzen vanaf 2025, hele euro's per MWh zonder btw. `start` is het aantal uren sinds 1970 (UTC) van de eerste prijs, daarna één getal per uur, `null` = ontbreekt. |
 | `sites/<site>/data/prijs-aandacht.json` | `update-prices.mjs` via `kern/scripts/prijs-aandacht.mjs` | `{bijgewerkt, punten: {"<familie>\|<id>\|<winkel>": {sinds, soort, tekst, bevestigd}}}`. Soorten: `verouderd`, `onbereikbaar`, `te controleren`, `geweigerd` en `zonder bedrag` (die twee delen de familie `zonder prijs`). Een punt verwijderen = het vergeten. |
 | `sites/<site>/data/nieuwe-modellen.json` | `npm run nieuwe-modellen` (dagelijks) | `{toelichting, kandidaten: [{titel, bron, url, ean, prijs_eur, lijkt_op, maat_uit_titel, eerst_gezien}]}`. |
 | `sites/<site>/data/site/*.json` | de generator (`npm run genereer`) | Dezelfde vorm als het productbestand, met alleen de producten die op de site staan (zie paragraaf 1). Dit is wat `assets/*.js` ophaalt en wat de tellingproeven lezen; met de hand bewerken heeft geen zin, de volgende generatie overschrijft het. |

@@ -36,6 +36,7 @@
   const fmtLang = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const onthoud = (fmt) => { const m = new Map(); return (d) => { let w = m.get(d); if (w === undefined) { w = fmt.format(new Date(`${d}T12:00:00Z`)); m.set(d, w); } return w; }; };
   const datumKort = onthoud(fmtKort);
+  const fmtDagMaand = onthoud(new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", timeZone: "UTC" }));
   const datumLang = onthoud(fmtLang);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -374,6 +375,23 @@
    * Een winkel die alleen nog in het verloop staat, komt er onderaan bij met
    * de prijs die hij het laatst vroeg.
    */
+  /* Vanaf wanneer een bedrag in de winkeltabel niet meer als "prijs nu" telt.
+     Hetzelfde aantal dagen als PRIJS_OUD_NA_DAGEN in prijs.js. */
+  const OUD_NA_DAGEN = 14;
+  // Eén gemiste ronde kan een storing bij de winkel zijn; vanaf drie dagen meld ik het.
+  const GEMIST_NA_DAGEN = 3;
+  const ouderdom = (r) => (tot && r.datum && r.leverbaar !== false && typeof r.prijs === "number" ? dagNr(tot) - dagNr(r.datum) : 0);
+
+  /* Onder de tabel stond "prijzen worden dagelijks automatisch gecontroleerd",
+     ook als er een winkel tussen stond die de controle weigert. NKON stond zo
+     38 dagen stil onder die belofte. Nu noemt de regel wie er achterloopt. */
+  function controleZin(rijen) {
+    const gemist = rijen.filter((r) => ouderdom(r) >= GEMIST_NA_DAGEN);
+    const wie = gemist.map((r) => `${r.winkel.replace(/\s*\(.*\)$/, "")} (laatste keer ${fmtDagMaand(r.datum)})`);
+    const lijst = wie.length > 1 ? `${wie.slice(0, -1).join(", ")} en ${wie[wie.length - 1]}` : wie[0];
+    return `Bedragen incl. btw. Ik controleer ze elke dag automatisch${lijst ? `, maar dat lukt nu niet bij ${lijst}` : ""}.`;
+  }
+
   function winkelTabel(id, rijen) {
     const historie = perWinkel[id] || {};
     const alle = (rijen || []).map((r) => Object.assign({}, r));
@@ -389,8 +407,8 @@
       const eind = reeks[reeks.length - 1];
       if (r.leverbaar === false && eind && eind[1] === null) r.wegSinds = eind[0];
     }
-    // Eerst wat te koop is, op prijs; dan winkels zonder bedrag; dan wat weg is.
-    const groep = (r) => (r.leverbaar === false ? 2 : r.prijs === null ? 1 : 0);
+    // Eerst wat te koop is, op prijs; dan bedragen die al lang niet bevestigd zijn; dan winkels zonder bedrag; dan wat weg is.
+    const groep = (r) => (r.leverbaar === false ? 3 : r.prijs === null ? 2 : ouderdom(r) >= OUD_NA_DAGEN ? 1 : 0);
     alle.sort((a, b) => groep(a) - groep(b) || (a.prijs || a.laatst || 0) - (b.prijs || b.laatst || 0) || a.winkel.localeCompare(b.winkel, "nl"));
 
     const schijn = new Map(schijnkortingen(id).map((x) => [x.winkel, x]));
@@ -402,16 +420,19 @@
       if (r.leverbaar === false) {
         nu = `${r.weg ? "niet meer gevolgd" : "niet leverbaar"}${r.wegSinds ? ` sinds ${esc(datumKort(r.wegSinds))}` : ""}${typeof r.laatst === "number" ? `<small>laatst ${esc(eur.format(r.laatst))}</small>` : ""}`;
       } else {
-        nu = r.prijs !== null ? `<b>${esc(eur.format(r.prijs))}</b>` : "prijs bij de winkel";
+        const dagen = ouderdom(r);
+        nu = r.prijs === null ? "prijs bij de winkel"
+          : dagen >= OUD_NA_DAGEN ? `${esc(eur.format(r.prijs))}<small>${dagen} dagen oud</small>`
+          : `<b>${esc(eur.format(r.prijs))}</b>`;
       }
       // Bij een winkel die het niet meer heeft, zegt de controledatum niets meer: "sinds" staat al bij de prijs.
       const gecontroleerd = r.leverbaar === false ? "" : r.datum ? esc(datumKort(r.datum)) : "indicatie";
       const sk = r.leverbaar === false ? null : schijn.get(r.winkel);
       const label = sk ? ` <span class="wt-schijn">schijnkorting</span><small>Verlaagd op ${esc(datumKort(sk.sinds))} van ${esc(eur.format(sk.vorige))}, maar deze winkel vroeg in de 30 dagen daarvoor al ${esc(eur.format(sk.ref))}. Volgens de 30-dagenregel is dat geen korting.</small>` : "";
-      return `<tr${r.leverbaar === false ? ' class="wt-niet"' : ""}><td>${naam}${label}${r.toelichting ? `<small>${esc(r.toelichting)}</small>` : ""}</td><td class="cijfer" data-naam="Prijs nu">${nu}</td><td data-naam="Gecontroleerd">${gecontroleerd}</td></tr>`;
+      return `<tr${r.leverbaar === false ? ' class="wt-niet"' : ""}><td>${naam}${label}${r.toelichting ? `<small>${esc(r.toelichting)}</small>` : ""}</td><td class="cijfer" data-naam="${ouderdom(r) >= OUD_NA_DAGEN ? "Laatst bekende prijs" : "Prijs nu"}">${nu}</td><td data-naam="Gecontroleerd">${gecontroleerd}</td></tr>`;
     }).join("");
     return `<div class="wt-blok"><table class="wt-tabel">
-      <caption>Bedragen incl. btw.</caption>
+      <caption>${esc(controleZin(alle))}</caption>
       <thead><tr><th scope="col">Winkel</th><th scope="col">Prijs nu</th><th scope="col">Gecontroleerd</th></tr></thead>
       <tbody>${regels}</tbody>
     </table></div>`;

@@ -6,12 +6,13 @@
    ========================================================================== */
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { opDatum, OVERGANG, WISSELS_PER_PAGINA } from "./na-2026.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { paginaStand, lastmodMaker } from "./sitemap-datum.mjs";
 import { houdbaarTot } from "./prijs-houdbaarheid.mjs";
-import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrijs } from "./zichtbaar.mjs";
+import { verdeel, verborgenPagina, aantalWinkels, zonderPrijsHtml, zetZonderPrijs, zonderOudeWinkelprijzen, vergeetWinkels } from "./zichtbaar.mjs";
 import { zetStatistiekOveral } from "./statistiek.mjs";
 import { zetVoorladenOveral } from "./voorladen.mjs";
 import * as Uitleg from "./uitleg.mjs";
@@ -105,7 +106,8 @@ function assetVersie() {
 }
 
 const ASSET_VERSIE = assetVersie();
-const VANDAAG = new Date().toISOString().slice(0, 10);
+// MAATJE_VANDAAG=2027-01-02 laat de generator rekenen alsof het die dag is.
+const VANDAAG = process.env.MAATJE_VANDAAG || new Date().toISOString().slice(0, 10);
 
 const data = JSON.parse(readFileSync(join(ROOT, "data", "warmtepompen.json"), "utf8"));
 
@@ -114,6 +116,14 @@ const data = JSON.parse(readFileSync(join(ROOT, "data", "warmtepompen.json"), "u
    alleen die lijst, en de browser krijgt hem via data/site/warmtepompen.json. */
 const { zichtbaar: ZICHTBAAR, verborgen: VERBORGEN } = verdeel(data.warmtepompen || [], VANDAAG);
 data.warmtepompen = ZICHTBAAR;
+
+/* Een winkelprijs die langer dan een maand niet bevestigd is gaat eruit zolang
+   een andere winkel wel een verse heeft; zie kern/scripts/zichtbaar.mjs. */
+{
+  const weg = zonderOudeWinkelprijzen(data.warmtepompen, VANDAAG);
+  for (const w of weg) console.log(`  ~ ${w.id} @ ${w.winkel}: prijs van ${w.datum} ouder dan een maand, niet getoond`);
+  PrijsGrafiek.laad(vergeetWinkels(JSON.parse(readFileSync(new URL("../data/prijsverloop.json", import.meta.url), "utf8")), data.warmtepompen, weg));
+}
 for (const { product, reden } of VERBORGEN) console.log(`  ~ ${product.id} staat er niet op: ${reden}`);
 
 /* De stand van de pagina's vóór dit script ze overschrijft. Daarmee kan de
@@ -930,7 +940,7 @@ ${kop("index", true)}
               voorwaarde erbij. Bij een deel van de merken hangt de termijn ergens
               aan (de pomp online koppelen, binnen een jaar registreren), en dat
               is precies wat je wilt weten voor je tekent. */ specRij("Garantie", w.garantie_jaar ? `${w.garantie_jaar} jaar${w.garantie_toelichting ? ` <small>(${esc(w.garantie_toelichting)})</small>` : ""}` : null)}
-        ${specRij("ISDE-subsidie", w.isde_indicatie_eur ? `${eur(w.isde_indicatie_eur)} <small>${w.isde_meldcode ? `bij meldcode ${esc(w.isde_meldcode)} op de <a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten/warmtepompen" target="_blank" rel="noopener">meldcodelijst van RVO</a>` : `(check de meldcode bij <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO</a>)`}</small>` : null)}
+        ${specRij("ISDE-subsidie", w.isde_indicatie_eur ? `${eur(w.isde_indicatie_eur)} <small>${VANDAAG < OVERGANG ? "" : `tarief van 2026, in 2027 lager; `}${w.isde_meldcode ? `bij meldcode ${esc(w.isde_meldcode)} op de <a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten/warmtepompen" target="_blank" rel="noopener">meldcodelijst van RVO</a>` : `(check de meldcode bij <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO</a>)`}</small>` : null)}
       </table>
 
       <div class="blok los">
@@ -1334,7 +1344,7 @@ ${[
     { id: "cijfer-aantal", label: "Warmtepompen in de vergelijker", getal: String(pompen.length), toelichting: `${hybride.length} hybride, ${allEl.length} all-electric` },
     { id: "cijfer-prijs-hybride", label: "Hybride kost", getal: bereik(hybride), toelichting: "laagste prijs per model, incl. btw, excl. installatie" },
     { id: "cijfer-prijs-allel", label: "All-electric kost", getal: bereik(allEl), toelichting: "laagste prijs per model, incl. btw, excl. installatie" },
-    { id: "cijfer-isde", label: "ISDE-subsidie", getal: `${eur(Math.min(...isde))} tot ${eur(Math.max(...isde))}`, toelichting: "indicatie per model, uit de meldcodelijst van RVO" },
+    { id: "cijfer-isde", label: "ISDE-subsidie", getal: `${eur(Math.min(...isde))} tot ${eur(Math.max(...isde))}`, toelichting: VANDAAG < OVERGANG ? "indicatie per model, uit de meldcodelijst van RVO" : "tarief van 2026 per model, in 2027 lager" },
     { id: "cijfer-scop", label: "Mediaan SCOP", getal: nlGetal(Uitleg.mediaan(scops), 2), toelichting: `bij 35 °C aanvoer, over ${scops.length} modellen met een opgave` },
     stilste && { id: "cijfer-stilste", label: "Stilste buitenunit", getal: `${stilste.geluid_db} dB(A)`, toelichting: `<a href="pomp/${esc(stilste.id)}.html">${esc(volledigeNaam(stilste))}</a>, geluidsvermogen` },
     { id: "cijfer-r290", label: "Op R290 (propaan)", getal: `${r290} van ${pompen.length}`, toelichting: "het natuurlijke koudemiddel" },
@@ -1373,9 +1383,16 @@ ${[
 for (const bestand of ["index.html", "over-ons.html", "steun.html", "rekenmodule.html"]) {
   const pad = join(ROOT, bestand);
   const oud = readFileSync(pad, "utf8");
-  let nieuw = Uitleg.vulCijfers(oud, CIJFERS, bestand);
+  let nieuw = Uitleg.vulCijfers(opDatum(oud, VANDAAG, bestand), CIJFERS, bestand);
   if (bestand === "rekenmodule.html") nieuw = Uitleg.vervangBlok(nieuw, "rekenvoorbeeld", REKENVOORBEELD);
   nieuw = Uitleg.faqVolgensTekst(nieuw);
+  if (nieuw !== oud) writeFileSync(pad, nieuw, "utf8");
+}
+// De overige pagina's met zinnen over 2027; zie scripts/na-2026.mjs.
+for (const bestand of Object.keys(WISSELS_PER_PAGINA)) {
+  const pad = join(ROOT, bestand);
+  const oud = readFileSync(pad, "utf8");
+  const nieuw = opDatum(oud, VANDAAG, bestand);
   if (nieuw !== oud) writeFileSync(pad, nieuw, "utf8");
 }
 

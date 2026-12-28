@@ -102,3 +102,11 @@ test("leest zowel de compacte als de uitgevouwen sitemapvorm", () => {
 test("een sitemap die er nog niet is levert een lege lijst, geen fout", () => {
   assert.equal(vorigeDatums(join(tmpdir(), "bestaat-niet-", String(Date.now()), "sitemap.xml")).size, 0);
 });
+
+test("een nieuwe cachestempel of een knop in de kop is geen wijziging van de pagina", () => {
+  const pagina = (v, kop, extra) => `<head>${extra}\n</head><link href="/a.css?v=${v}"><header class="site-header">${kop}</header><p>€ 999</p>`;
+  assert.equal(
+    vergelijkbaar(pagina("20261222a", "", "")),
+    vergelijkbaar(pagina("20261222b", "<button>", '\n  <script defer src="/assets/zoek.js?v=20261222b"></script>')),
+  );
+});

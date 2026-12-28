@@ -64,21 +64,48 @@ export function bedrag(tekst) {
   return Number.isFinite(n) ? n : null;
 }
 
+// Leeg is onbekend, niet nul: Number("") is 0, en dan stond er "0 werkdagen".
 function geheel(tekst) {
-  const n = Number(String(tekst || "").trim());
+  const kaal = String(tekst ?? "").trim();
+  if (!kaal) return null;
+  const n = Number(kaal);
   return Number.isInteger(n) && n >= 0 ? n : null;
 }
 
 /* Verzending: g:shipping kan meer dan eens voorkomen (per land of dienst).
-   Nederland gaat voor, anders de eerste. De transittijd staat volgens Google
+   Alleen Nederland telt, of een regel zonder land: de kosten van een ander
+   land zeggen niets over een bezoeker hier. De transittijd staat volgens Google
    binnen g:shipping; staat hij los in het item, dan telt dat ook. */
 function verzendingUit(itemXml) {
   const blokken = alle(itemXml, "g:shipping");
-  const nl = blokken.find((b) => /^nl$/i.test(veld(b, "g:country") || "")) || blokken[0] || null;
+  const nl = blokken.find((b) => /^nl$/i.test(veld(b, "g:country") || "")) || blokken.find((b) => !veld(b, "g:country")) || null;
   const prijs = nl ? bedrag(veld(nl, "g:price")) : null;
   const min = geheel((nl && veld(nl, "g:min_transit_time")) ?? veld(itemXml, "g:min_transit_time"));
   const max = geheel((nl && veld(nl, "g:max_transit_time")) ?? veld(itemXml, "g:max_transit_time"));
   return { verzending_eur: prijs, transit_min: min, transit_max: max };
+}
+
+/* De prijs die nu geldt. Een actieprijs telt alleen binnen zijn looptijd
+   (g:sale_price_effective_date, "begin/einde"); een looptijd die niet te lezen
+   is, telt niet. Zonder looptijd geldt de actieprijs gewoon. */
+function geldendePrijs(itemXml, nu) {
+  const gewoon = bedrag(veld(itemXml, "g:price"));
+  const actie = bedrag(veld(itemXml, "g:sale_price"));
+  if (actie === null) return gewoon;
+  const looptijd = veld(itemXml, "g:sale_price_effective_date");
+  if (!looptijd) return actie;
+  const [van, tot] = looptijd.split("/").map((d) => new Date(d.trim().replace(/([+-]\d{2})(\d{2})$/, "$1:$2")).getTime());
+  return van <= nu.getTime() && nu.getTime() <= tot ? actie : gewoon;
+}
+
+// Alleen een https-adres op het domein van Rebor mag als link op de site.
+export function geldigeLink(link) {
+  try {
+    const u = new URL(link);
+    return u.protocol === "https:" && /^(www\.)?shop-rebor\.com$/.test(u.hostname);
+  } catch {
+    return false;
+  }
 }
 
 export function levertijdTekst(min, max) {
@@ -94,7 +121,7 @@ export function levertijdTekst(min, max) {
  * geen items, of geen enkel item met een prijs): dan blijven de oude prijzen
  * staan en meldt de prijsupdate het.
  */
-export function leesFeed(xml) {
+export function leesFeed(xml, nu = new Date()) {
   if (typeof xml !== "string" || !xml.trim()) throw new Error("feed is leeg");
   if (!/<rss[\s>]/i.test(xml) || !/<channel[\s>]/i.test(xml)) throw new Error("geen RSS-feed");
   const items = [];
@@ -104,7 +131,7 @@ export function leesFeed(xml) {
       id: veld(ruw, "g:id"),
       titel: veld(ruw, "g:title") ?? veld(ruw, "title"),
       link: veld(ruw, "g:link") ?? veld(ruw, "link"),
-      prijs_eur: bedrag(veld(ruw, "g:sale_price")) ?? bedrag(veld(ruw, "g:price")),
+      prijs_eur: geldendePrijs(ruw, nu),
       beschikbaarheid: (veld(ruw, "g:availability") || "").toLowerCase().replace(/[\s-]+/g, "_"),
       merk: veld(ruw, "g:brand"),
       mpn: veld(ruw, "g:mpn"),
@@ -144,17 +171,23 @@ export function leesKoppeling(pad) {
   return uit;
 }
 
-// Alle EAN's die al bij een batterij staan (aanbiedingen, maten), per batterij.
+// De basismaat heet altijd null, ook als hij met zijn kWh genoemd wordt.
+function maatVan(batterij, kwh) {
+  return typeof kwh === "number" && kwh !== batterij.capaciteit_kwh ? kwh : null;
+}
+
+// Alle EAN's die al in de data staan, met het model én de maat waar ze bij horen.
 function eansPerBatterij(batterijen) {
   const kaart = new Map();
   for (const b of batterijen) {
-    const lijst = [...(b.aanbiedingen || []), ...(b.maten || []).flatMap((m) => (m && m.aanbiedingen) || [])];
-    for (const a of lijst) {
+    const zet = (a, maatKwh) => {
       const e = normGtin(a && a.ean);
-      if (!e) continue;
-      if (!kaart.has(e)) kaart.set(e, new Set());
-      kaart.get(e).add(b.id);
-    }
+      if (!e) return;
+      if (!kaart.has(e)) kaart.set(e, new Map());
+      kaart.get(e).set(`${b.id}@${maatKwh ?? ""}`, { id: b.id, maat_kwh: maatKwh });
+    };
+    for (const a of b.aanbiedingen || []) zet(a, null);
+    for (const m of b.maten || []) for (const a of (m && m.aanbiedingen) || []) zet(a, maatVan(b, m.kwh));
   }
   return kaart;
 }
@@ -171,16 +204,16 @@ export function koppel(items, batterijen, koppeling) {
   for (const item of items) {
     const viaMpn = item.mpn ? koppeling.get(normMpn(item.mpn)) : null;
     const g = normGtin(item.gtin);
-    const viaGtin = g && eans.has(g) ? [...eans.get(g)] : [];
+    const viaGtin = g && eans.has(g) ? [...eans.get(g).values()] : [];
     if (viaGtin.length > 1) {
-      zonderMatch.push({ item, reden: `GTIN past bij meer dan één model (${viaGtin.join(", ")})` });
+      zonderMatch.push({ item, reden: `GTIN past bij meer dan één model of maat (${[...eans.get(g).keys()].join(", ")})` });
       continue;
     }
-    if (viaMpn && viaGtin.length && viaGtin[0] !== viaMpn.id) {
-      zonderMatch.push({ item, reden: `MPN wijst naar ${viaMpn.id}, GTIN naar ${viaGtin[0]}` });
+    if (viaMpn && viaGtin.length && viaGtin[0].id !== viaMpn.id) {
+      zonderMatch.push({ item, reden: `MPN wijst naar ${viaMpn.id}, GTIN naar ${viaGtin[0].id}` });
       continue;
     }
-    const id = viaMpn ? viaMpn.id : viaGtin[0];
+    const id = viaMpn ? viaMpn.id : viaGtin[0]?.id;
     if (!id) {
       zonderMatch.push({ item, reden: item.mpn ? "MPN niet in de koppeltabel" : "geen MPN of GTIN" });
       continue;
@@ -190,7 +223,12 @@ export function koppel(items, batterijen, koppeling) {
       zonderMatch.push({ item, reden: `koppeltabel noemt ${id}, maar dat model staat niet in de data` });
       continue;
     }
-    gekoppeld.push({ item, batterij, maat_kwh: viaMpn && typeof viaMpn.maat_kwh === "number" ? viaMpn.maat_kwh : null, via: viaMpn ? "MPN" : "GTIN" });
+    const maatKwh = maatVan(batterij, (viaMpn || viaGtin[0]).maat_kwh);
+    if (viaMpn && viaGtin.length && viaGtin[0].maat_kwh !== maatKwh) {
+      zonderMatch.push({ item, reden: `MPN en GTIN wijzen naar een andere maat van ${id}` });
+      continue;
+    }
+    gekoppeld.push({ item, batterij, maat_kwh: maatKwh, via: viaMpn ? "MPN" : "GTIN" });
   }
   // Twee feeditems op dezelfde plek: niet raden welke de juiste is.
   const plek = (k) => `${k.batterij.id}@${k.maat_kwh ?? ""}`;
@@ -264,14 +302,15 @@ export function verbergVerouderd(batterijen, winkels, vandaag) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Zet de feed in de data. `beslis(aanbieding, nieuw, batterij)` is de
- * prijssprongregel van de prijsupdate: geeft true als het bedrag over mag.
+ * Zet de feed in de data. `beslis(aanbieding, nieuw, batterij, { lijst, maat_kwh, item })`
+ * is de prijscontrole van de prijsupdate: geeft true als het bedrag over mag.
+ * Een aanbieding die er nog niet stond, komt daar zonder prijs_eur langs.
  * Geeft een verslag terug; schrijft alleen als droog false is.
  */
 export function verwerkFeed(data, items, koppeling, { vandaag, droog = false, beslis = () => true } = {}) {
   const batterijen = data.batterijen || [];
   const { gekoppeld, zonderMatch } = koppel(items, batterijen, koppeling);
-  const verslag = { bijgewerkt: [], nieuw: [], nietOpVoorraad: [], overgeslagen: [], zonderMatch, uitFeed: [], zonderRebor: [] };
+  const verslag = { gewijzigd: 0, bijgewerkt: [], nieuw: [], nietOpVoorraad: [], overgeslagen: [], zonderMatch, uitFeed: [], zonderRebor: [] };
   const geraakt = new Set();
 
   for (const { item, batterij, maat_kwh: maatKwh, via } of gekoppeld) {
@@ -280,21 +319,30 @@ export function verwerkFeed(data, items, koppeling, { vandaag, droog = false, be
       zonderMatch.push({ item, reden: `maat ${maatKwh} kWh bestaat niet bij ${batterij.id}` });
       continue;
     }
-    if (typeof item.prijs_eur !== "number" || !item.link) {
-      verslag.overgeslagen.push({ id: batterij.id, item, reden: "geen prijs of link in de feed" });
-      continue;
-    }
     // Hele euro's, zoals de andere prijzen op de site (€ 1.924,95 staat er als 1925).
-    const prijs = Math.round(item.prijs_eur);
     let a = lijst.find((x) => x && x.winkel === WINKEL);
     const isNieuw = !a;
     if (!a) a = { winkel: WINKEL };
     geraakt.add(a);
 
-    if (!isNieuw && typeof a.prijs_eur === "number" && !beslis(a, prijs, batterij)) {
-      verslag.overgeslagen.push({ id: batterij.id, item, reden: `prijssprong €${a.prijs_eur} → €${prijs}` });
+    /* Uitverkocht staat los van de prijs: ook als het bedrag hieronder
+       geweigerd wordt, mag een uitverkocht product niet leverbaar blijven. */
+    if (!droog && !isNieuw && !opVoorraad(item) && !a.niet_leverbaar) {
+      a.niet_leverbaar = true;
+      a.niet_leverbaar_door = DOOR;
+    }
+    const mis = typeof item.prijs_eur !== "number" ? "geen prijs in de feed"
+      : !geldigeLink(item.link) ? "link is geen https-adres op shop-rebor.com" : null;
+    if (mis) {
+      verslag.overgeslagen.push({ id: batterij.id, item, reden: mis });
       continue;
     }
+    const prijs = Math.round(item.prijs_eur);
+    if (!beslis(a, prijs, batterij, { lijst, maat_kwh: maatKwh, item })) {
+      verslag.overgeslagen.push({ id: batterij.id, item, reden: "prijs wijkt te ver af", prijscontrole: true });
+      continue;
+    }
+    if (a.prijs_eur !== prijs) verslag.gewijzigd += 1;
     const velden = {
       winkel: WINKEL,
       prijs_eur: prijs,

@@ -1,8 +1,14 @@
 {
-  "bijgewerkt": "2026-12-21",
+  "bijgewerkt": "2026-12-28",
   "punten": {
+    "onbereikbaar|intergas-xtend|123Klimaatshop": {
+      "sinds": "2026-12-23",
+      "soort": "onbereikbaar",
+      "tekst": "intergas-xtend @ 123Klimaatshop: doorgestuurd naar een overzicht (https://www.123klimaatshop.nl/categorie/warmtepomp/warmtepomp-hybride)",
+      "bevestigd": true
+    },
     "onbereikbaar|itho-amber-95|Installmat": {
-      "sinds": "2026-12-03",
+      "sinds": "2026-12-25",
       "soort": "onbereikbaar",
       "tekst": "itho-amber-95 @ Installmat: fetch failed",
       "bevestigd": true
@@ -13,52 +19,34 @@
       "tekst": "panasonic-aquarea-l @ 123Klimaatshop: HTTP 404",
       "bevestigd": true
     },
+    "onbereikbaar|remeha-elga-ace|123Klimaatshop": {
+      "sinds": "2026-12-23",
+      "soort": "onbereikbaar",
+      "tekst": "remeha-elga-ace @ 123Klimaatshop: doorgestuurd naar een overzicht (https://www.123klimaatshop.nl/categorie/warmtepomp/warmtepomp-lucht-water/warmtepomp-lucht-water-split/warmtepomp-lucht-water-split-hydrobox)",
+      "bevestigd": true
+    },
     "onbereikbaar|vaillant-arotherm-plus|Woon op Stroom": {
       "sinds": "2026-12-07",
       "soort": "onbereikbaar",
       "tekst": "vaillant-arotherm-plus @ Woon op Stroom: HTTP 402",
       "bevestigd": true
     },
-    "te controleren|intergas-xtend|123Klimaatshop": {
-      "sinds": "2026-12-19",
-      "soort": "te controleren",
-      "tekst": "intergas-xtend @ 123Klimaatshop: €2076 is 67% van de richtprijs (€3100) en is niet overgenomen - controleer of deze prijs hetzelfde dekt; klopt het verschil, zet dan \"omvat\" op deze aanbieding (https://www.123klimaatshop.nl/product/intergas-hybride-xtend-lucht-water-warmtepomp-50-kw/)",
-      "bevestigd": true
-    },
-    "te controleren|remeha-elga-ace|123Klimaatshop": {
-      "sinds": "2026-12-19",
-      "soort": "te controleren",
-      "tekst": "remeha-elga-ace @ 123Klimaatshop: €2058 is 62% van de richtprijs (€3299) en is niet overgenomen - controleer of deze prijs hetzelfde dekt; klopt het verschil, zet dan \"omvat\" op deze aanbieding (https://www.123klimaatshop.nl/product/remeha-elga-ace-hybride-warmtepomp-40-kw/)",
-      "bevestigd": true
-    },
     "verouderd|daikin-altherma-3|KliMate": {
       "sinds": "2026-09-22",
       "soort": "verouderd",
-      "tekst": "daikin-altherma-3 @ KliMate: €5414 (111 dagen)",
-      "bevestigd": true
-    },
-    "verouderd|toshiba-estia-r290|Intercool": {
-      "sinds": "2026-10-24",
-      "soort": "verouderd",
-      "tekst": "toshiba-estia-r290 @ Intercool: €8107 (79 dagen)",
+      "tekst": "daikin-altherma-3 @ KliMate: €5414 (118 dagen)",
       "bevestigd": true
     },
     "verouderd|vaillant-arotherm-plus|richtprijs": {
       "sinds": "2026-10-24",
       "soort": "verouderd",
-      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (79 dagen)",
+      "tekst": "vaillant-arotherm-plus @ richtprijs: €7300 (86 dagen)",
       "bevestigd": true
     },
     "zonder prijs|daikin-altherma-3|KliMate": {
       "sinds": "2026-09-02",
       "soort": "geweigerd",
       "tekst": "daikin-altherma-3 @ KliMate: HTTP 403",
-      "bevestigd": true
-    },
-    "zonder prijs|toshiba-estia-r290|Intercool": {
-      "sinds": "2026-10-04",
-      "soort": "zonder bedrag",
-      "tekst": "toshiba-estia-r290 @ Intercool: geen leesbaar bedrag",
       "bevestigd": true
     },
     "zonder prijs|weheat-blackbird|Weheat": {

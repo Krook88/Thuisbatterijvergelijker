@@ -23,11 +23,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
+import { paginaWeg } from "./voorraad.mjs";
 import {
   andereHostvorm,
   andereRoute,
   ankerWoorden,
   haalPagina,
+  naarOverzicht,
   parsePrijsWaarde,
   prijsUitJsonLd,
   prijsUitScriptJson,
@@ -578,4 +580,28 @@ test("de btw-controle van de prijsscripts: alleen een eenduidige pagina, heffing
   assert.equal(btwVolgensPagina("<p>€ 1.299 incl. btw.</p><p>Bebat-bijdrage per kg excl. btw.</p>"), true);
   // NKON: een bijschrift excl. btw onder een prijs incl. btw.
   assert.equal(btwVolgensPagina("<p>€ 1.924,95</p><p>excl. btw: € 1.590,87</p>"), null);
+});
+
+test("een geschrapt product dat doorstuurt naar een overzicht levert geen prijs", async () => {
+  const w = "https://www.marstek.nl";
+  assert.ok(naarOverzicht(`${w}/product/marstek-venus-a/`, `${w}/categorie/thuisbatterijen/`));
+  assert.ok(naarOverzicht(`${w}/product/marstek-venus-a/`, `${w}/`));
+  assert.ok(naarOverzicht("https://a.nl/products/x", "https://a.nl/collections/batterijen"));
+  assert.ok(!naarOverzicht(`${w}/product/marstek-venus-d-oud/`, `${w}/product/marstek-venus-d-thuisbatterij/`));
+  assert.ok(!naarOverzicht("https://a.nl/products/x", "https://a.nl/collections/batterijen/products/x"));
+  assert.ok(!naarOverzicht(`${w}/categorie/thuisbatterijen`, `${w}/categorie/thuisbatterijen/`));
+
+  let verzoeken = 0;
+  const server = createServer((req, res) => {
+    verzoeken++;
+    if (req.url.startsWith("/product/")) return res.writeHead(302, { Location: "/categorie/batterijen/" }).end();
+    res.writeHead(200, { "Content-Type": "text/html" }).end("<p>549 euro</p>");
+  });
+  await new Promise((klaar) => server.listen(0, "127.0.0.1", klaar));
+  try {
+    await assert.rejects(haalPagina(`http://127.0.0.1:${server.address().port}/product/venus-a/`), (err) => paginaWeg(err));
+    assert.equal(verzoeken, 2, "geen herkansing: de uitkomst staat vast");
+  } finally {
+    server.close();
+  }
 });

@@ -120,21 +120,26 @@
     vink("checkAanbieding", state.filters.aanbieding);
   }
 
-  // Zoeken gaat over merk en model samen, zodat zowel "marstek" als
-  // "venus e 4" en "marstek venus" iets opleveren. Losse woorden mogen in
-  // willekeurige volgorde staan: iemand die zijn offerte overtypt, doet dat
-  // zelden precies zoals wij het noteren.
-  function komtOvereen(b, zoekterm) {
-    const woorden = zoekterm.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!woorden.length) return true;
-    const hooiberg = `${b.merk} ${b.model}`.toLowerCase();
-    return woorden.every((w) => hooiberg.includes(w));
+  // Zoeken gaat over merk, model en wat de batterij kan, zodat naast "marstek"
+  // en "venus e3" ook "noodstroom" en "stekker" iets opleveren. Het
+  // vergelijken zelf, met de typefouten, staat in assets/zoek.js.
+  function zoektekst(b) {
+    const kan = (v) => ["ja", "deels"].includes(v.status);
+    return [
+      b.merk, b.model, "thuisbatterij",
+      b.type === "plug-in" ? "stekker stekkerbatterij stopcontact plug-in" : b.type,
+      b.installatie === "installateur" ? "installateur" : "",
+      b.fase === "beide" ? "1-fase 3-fase" : b.fase,
+      kan(vierwaardig(b.noodstroom)) ? "noodstroom" : "",
+      kan(driewaardig(b.homey)) ? "homey" : "",
+      kan(driewaardig(b.home_assistant)) ? "home assistant" : "",
+      kan(driewaardig(b.dynamisch_contract)) ? "dynamisch contract" : "",
+    ].join(" ");
   }
 
   function gefilterd() {
     const f = state.filters;
-    return state.batterijen.filter((b) => {
-      if (!komtOvereen(b, f.zoek)) return false;
+    return Zoek.filter(f.zoek, state.batterijen, zoektekst).filter((b) => {
       if (f.type !== "alle" && b.type !== f.type) return false;
       if (f.merk !== "alle" && b.merk !== f.merk) return false;
       // "beide" past op allebei; een onbekende aansluiting laat ik staan.
@@ -340,7 +345,7 @@
 
     const doel = el("resultaten");
     if (!lijst.length) {
-      doel.innerHTML = '<div class="leeg-melding">Geen batterijen gevonden met deze filters. Probeer een filter uit te zetten.</div>';
+      doel.innerHTML = '<div class="leeg-melding">Geen batterijen gevonden met deze filters. Probeer een filter uit te zetten, of zoek in de uitleg met het vergrootglas bovenaan.</div>';
     } else if (state.weergave === "lijst") {
       doel.innerHTML = Kaart.lijstHtml(lijst, { capaciteitFilter: state.filters.capaciteit, snel: true, alles: state.alles, selectie: state.vergelijkSelectie, verbruik: state.verbruik, groepeer: state.sortering === "koppel-score", maatKeuze: state.maatKeuze });
     } else if (state.weergave === "kaarten") {

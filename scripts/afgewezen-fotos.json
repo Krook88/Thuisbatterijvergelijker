@@ -120,6 +120,34 @@
     {
       "url": "https://nl.jackery.com/cdn/shop/files/Siegel_IMTEST_PreisleistungsSieger_SolarVault3Pro_Jackery_0426.webp?v=1779707659&width=144",
       "waarom": "testkeurmerk van IMTEST, geen productfoto"
+    },
+    {
+      "url": "https://zonneplan-site.s3.amazonaws.com/uploads/2025/12/10-kWh-nieuwe-omvormer-2-e1768392235697.png",
+      "waarom": "het juiste product, maar na bijsnijden 179 pixels breed en op een grijs vlak (23 december 2026)"
+    },
+    {
+      "url": "https://zonneplan-site.s3.amazonaws.com/uploads/2026/05/batterij-product.png",
+      "waarom": "zelfde garagebeeld met fiets als eerder afgekeurd (23 december 2026)"
+    },
+    {
+      "url": "https://www.marstek.nl/wp-content/uploads/2026/11/Venus-E-mini-1-stuk-label-CT003-oud.png",
+      "waarom": "badge \"Compactste ontwerp\" in het beeld (23 december 2026)"
+    },
+    {
+      "url": "https://www.saj-electric.com/hubfs/Product%20images%E2%9C%85/HS2-Serie.png",
+      "waarom": "de HS2, een ander model dan de H2-5K-S2 (23 december 2026)"
+    },
+    {
+      "url": "https://www.saj-electric.com/hubfs/2.0%20product%20residential/H2%20Series%E5%8D%96%E7%82%B9%E5%9B%BE%E7%BB%88%E6%9E%81%E7%89%88.png",
+      "waarom": "drie omvormers uit de H2-serie, de batterij staat er niet op (23 december 2026)"
+    },
+    {
+      "url": "https://primary.jwwb.nl/public/x/r/e/temp-pcuplocozbkihcryhpve/chatgpt-image-25-aug-2026-14_50_28-high.png",
+      "waarom": "beeld gemaakt met AI, geen foto van de PEGO (23 december 2026)"
+    },
+    {
+      "url": "https://thuisbatterijnederland.nl/wp-content/uploads/2024/02/ChatGPT-Image-7-mei-2026-11_47_05-1.png",
+      "waarom": "beeld gemaakt met AI op de winkelpagina van de Powerwall 3 (23 december 2026)"
     }
   ]
 }
