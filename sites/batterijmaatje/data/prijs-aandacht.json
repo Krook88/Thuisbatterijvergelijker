@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-28",
+  "bijgewerkt": "2026-12-29",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-27",
@@ -22,49 +22,43 @@
     "verouderd|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-21",
       "soort": "verouderd",
-      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (80 dagen)",
+      "tekst": "dyness-powerbox-g2 @ Zonnige Winkel: €1495 (81 dagen)",
       "bevestigd": true
     },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (44 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (45 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (43 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (44 dagen)",
       "bevestigd": true
     },
     "verouderd|enphase-iq-battery-5p|Vattenfall (incl. installatie via Feenstra)": {
       "sinds": "2026-12-22",
       "soort": "verouderd",
-      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (168 dagen)",
+      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (169 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (55 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (56 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (46 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (47 dagen)",
       "bevestigd": true
     },
     "zonder bron|ecoflow-stream-ac-pro|?": {
       "sinds": "2026-12-23",
       "soort": "zonder bron",
       "tekst": "ecoflow-stream-ac-pro: €700 van ?, geen bron-URL",
-      "bevestigd": true
-    },
-    "zonder bron|hoymiles-hibattery-4020-x|?": {
-      "sinds": "2026-12-16",
-      "soort": "zonder bron",
-      "tekst": "hoymiles-hibattery-4020-x: €1149 van ?, geen bron-URL",
       "bevestigd": true
     },
     "zonder bron|jackery-homepower-2000-ultra|?": {
@@ -84,6 +78,12 @@
       "soort": "zonder bedrag",
       "tekst": "jackery-solarvault-3-pro-max-ac@15,12kwh @ Voltbaas: geen leesbaar bedrag",
       "bevestigd": true
+    },
+    "zonder prijs|jackery-solarvault-3-pro-max@15,12kwh|Voltbaas": {
+      "sinds": "2026-12-29",
+      "soort": "zonder bedrag",
+      "tekst": "jackery-solarvault-3-pro-max@15,12kwh @ Voltbaas: geen leesbaar bedrag",
+      "bevestigd": false
     },
     "zonder prijs|marstek-venus-d@10,24kwh|Multi Solar": {
       "sinds": "2026-12-11",
@@ -114,6 +114,18 @@
       "soort": "zonder bedrag",
       "tekst": "marstek-venus-d@7,68kwh @ Multi Solar: geen leesbaar bedrag",
       "bevestigd": true
+    },
+    "zonder prijs|zendure-solarflow-2400-ac-plus@16,8kwh|Voltbaas": {
+      "sinds": "2026-12-29",
+      "soort": "zonder bedrag",
+      "tekst": "zendure-solarflow-2400-ac-plus@16,8kwh @ Voltbaas: geen leesbaar bedrag",
+      "bevestigd": false
+    },
+    "zonder prijs|zendure-solarflow-2400-pro@16,8kwh|Voltbaas": {
+      "sinds": "2026-12-29",
+      "soort": "zonder bedrag",
+      "tekst": "zendure-solarflow-2400-pro@16,8kwh @ Voltbaas: geen leesbaar bedrag",
+      "bevestigd": false
     }
   }
 }
