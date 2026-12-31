@@ -143,7 +143,7 @@ for (const b of data.batterijen || []) {
   }
 }
 
-/* Een afgelopen winkelactie (aanbieding.actie, na `tot`) gaat er hier uit, dus
+/* Een winkelactie buiten zijn dagen (aanbieding.actie, voor `van` of na `tot`) gaat er hier uit, dus
    ook uit data/site/. In data/batterijen.json mag hij blijven staan. */
 for (const b of data.batterijen || []) {
   for (const a of b.aanbiedingen || []) {

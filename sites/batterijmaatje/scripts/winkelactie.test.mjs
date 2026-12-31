@@ -22,6 +22,13 @@ test("de actie staat er tot en met de laatste dag, en daarna niet meer", () => {
   assert.equal(Kaart.actieHtml(A, "2027-01-04"), "");
 });
 
+test("met een begindatum staat de actie er pas vanaf die dag", () => {
+  const vanaf = { actie: { ...A.actie, van: "2027-01-01" } };
+  assert.equal(Kaart.actieHtml(vanaf, "2026-12-31"), "");
+  assert.ok(Kaart.actieHtml(vanaf, "2027-01-01"));
+  assert.equal(Kaart.actieHtml(vanaf, "2027-01-04"), "");
+});
+
 test("de dag wisselt om middernacht Nederlandse tijd, niet UTC", () => {
   assert.equal(Kaart.vandaagNL(new Date("2027-01-03T22:59:00Z")), "2027-01-03");
   assert.equal(Kaart.vandaagNL(new Date("2027-01-03T23:00:00Z")), "2027-01-04");

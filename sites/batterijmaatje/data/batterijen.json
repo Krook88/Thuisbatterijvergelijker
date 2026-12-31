@@ -2235,7 +2235,12 @@
           "prijs_eur": 1999,
           "url": "https://www.zendure.nl/products/solarflow-3000-mix-ac",
           "datum": "2026-12-31",
-          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-3000-mix-ac"
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-3000-mix-ac",
+          "actie": {
+            "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
+            "van": "2027-01-01",
+            "tot": "2027-01-04"
+          }
         },
         {
           "winkel": "Plugin-batterij.nl",
@@ -2307,7 +2312,12 @@
           "prijs_eur": 2399,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-ac",
           "datum": "2026-12-31",
-          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-ac"
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-ac",
+          "actie": {
+            "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
+            "van": "2027-01-01",
+            "tot": "2027-01-04"
+          }
         },
         {
           "winkel": "TechPunt",
@@ -2360,7 +2370,12 @@
           "prijs_eur": 2899,
           "url": "https://www.zendure.nl/products/solarflow-4000-mix-pro",
           "datum": "2026-12-31",
-          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-pro"
+          "affiliate_url": "https://glp8.net/c/?si=20779&li=1881195&wi=464249&ws=&dl=products%2Fsolarflow-4000-mix-pro",
+          "actie": {
+            "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
+            "van": "2027-01-01",
+            "tot": "2027-01-04"
+          }
         }
       ],
       "totaalprijs_van_eur": 2899,

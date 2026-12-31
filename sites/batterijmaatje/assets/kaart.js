@@ -143,13 +143,15 @@
 
   /* Tijdelijke actie van een winkel (aanbieding.actie: tekst, tot, en een link
      onder het woord link_tekst). Gewone tekst onder "Goed om te weten": geen
-     badge, en prijs en volgorde veranderen er niet door. `tot` is de laatste
-     dag, Nederlandse tijd; daarna geeft dit niets meer terug. */
+     badge, en prijs en volgorde veranderen er niet door. `van` (mag
+     ontbreken) is de eerste dag en `tot` de laatste, Nederlandse tijd; daarbuiten
+     geeft dit niets terug. */
   function vandaagNL(nu) {
     return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(nu || new Date());
   }
   function actieGeldig(a, vandaag) {
-    return !!(a && a.actie && a.actie.tekst && a.actie.tot && (vandaag || vandaagNL()) <= a.actie.tot);
+    const dag = vandaag || vandaagNL();
+    return !!(a && a.actie && a.actie.tekst && a.actie.tot && dag <= a.actie.tot && dag >= (a.actie.van || ""));
   }
   function actieHtml(a, vandaag) {
     if (!actieGeldig(a, vandaag)) return "";
