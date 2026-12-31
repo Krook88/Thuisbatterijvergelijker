@@ -2152,6 +2152,12 @@
       "product_url": "https://www.marstek.nl/product/marstek-venus-d-thuisbatterij/",
       "aanbiedingen": [
         {
+          "winkel": "Marstek (officieel)",
+          "prijs_eur": 1074,
+          "url": "https://www.marstek.nl/product/marstek-venus-d-thuisbatterij/",
+          "datum": "2026-12-31"
+        },
+        {
           "winkel": "Multi Solar",
           "prijs_eur": 1070,
           "url": "https://multi-solar.nl/products/marstek-venus-d-plug-and-play-thuisbatterij-2-56-tot-15-36-kwh",
@@ -2601,7 +2607,7 @@
       "aanbiedingen": [
         {
           "winkel": "Stekker-batterij.nl",
-          "prijs_eur": 1699,
+          "prijs_eur": 1599,
           "url": "https://stekker-batterij.nl/product/samduo-nex-e6000-6kwh/",
           "datum": "2026-12-31"
         },
