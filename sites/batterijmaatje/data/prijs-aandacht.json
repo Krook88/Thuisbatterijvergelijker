@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-30",
+  "bijgewerkt": "2026-12-31",
   "punten": {
     "onbereikbaar|dyness-powerbox-g2|Zonnige Winkel": {
       "sinds": "2026-12-27",
@@ -22,37 +22,37 @@
     "te controleren|tsun-solartrunk-msu2000|MediaMarkt": {
       "sinds": "2026-12-30",
       "soort": "te controleren",
-      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €549 → €799 (+46%)",
-      "bevestigd": false
+      "tekst": "tsun-solartrunk-msu2000 @ MediaMarkt: €549 → €1299 (+137%)",
+      "bevestigd": true
     },
     "verouderd|dyness-powerbrick-plus|NKON": {
       "sinds": "2026-12-05",
       "soort": "verouderd",
-      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (46 dagen)",
+      "tekst": "dyness-powerbrick-plus @ NKON: €1925 (47 dagen)",
       "bevestigd": true
     },
     "verouderd|ecoflow-stream-ac-pro|richtprijs": {
       "sinds": "2026-12-06",
       "soort": "verouderd",
-      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (45 dagen)",
+      "tekst": "ecoflow-stream-ac-pro @ richtprijs: €700 (46 dagen)",
       "bevestigd": true
     },
     "verouderd|enphase-iq-battery-5p|Vattenfall (incl. installatie via Feenstra)": {
       "sinds": "2026-12-22",
       "soort": "verouderd",
-      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (170 dagen)",
+      "tekst": "enphase-iq-battery-5p @ Vattenfall (incl. installatie via Feenstra): €5426 (171 dagen)",
       "bevestigd": true
     },
     "verouderd|jackery-homepower-2000-ultra|richtprijs": {
       "sinds": "2026-11-24",
       "soort": "verouderd",
-      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (57 dagen)",
+      "tekst": "jackery-homepower-2000-ultra @ richtprijs: €669 (58 dagen)",
       "bevestigd": true
     },
     "verouderd|tsun-powertrunk-mau5000|Powerness (oktober 2026)": {
       "sinds": "2026-12-03",
       "soort": "verouderd",
-      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (48 dagen)",
+      "tekst": "tsun-powertrunk-mau5000 @ Powerness (oktober 2026): €899 (49 dagen)",
       "bevestigd": true
     },
     "zonder bron|ecoflow-stream-ac-pro|?": {
