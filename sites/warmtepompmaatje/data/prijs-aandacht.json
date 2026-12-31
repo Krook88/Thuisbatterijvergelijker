@@ -49,6 +49,12 @@
       "tekst": "daikin-altherma-3 @ KliMate: HTTP 403",
       "bevestigd": true
     },
+    "zonder prijs|panasonic-aquarea-wxg|Multi-Import": {
+      "sinds": "2026-12-31",
+      "soort": "zonder bedrag",
+      "tekst": "panasonic-aquarea-wxg @ Multi-Import: geen leesbaar bedrag",
+      "bevestigd": false
+    },
     "zonder prijs|weheat-blackbird|Weheat": {
       "sinds": "2026-08-21",
       "soort": "zonder bedrag",
