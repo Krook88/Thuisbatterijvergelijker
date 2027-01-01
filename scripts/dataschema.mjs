@@ -122,6 +122,7 @@ export function controleerAanbieding(o, site) {
     if (typeof a.tekst !== "string" || !a.tekst.trim()) fout.push("actie zonder tekst");
     if (!isDatum(a.tot)) fout.push("actie.tot is geen JJJJ-MM-DD; zonder einddatum verdwijnt de tekst nooit");
     if ("van" in a && !(isDatum(a.van) && a.van <= a.tot)) fout.push("actie.van is geen JJJJ-MM-DD op of voor actie.tot");
+    if (("code" in a || "korting_procent" in a) && !(typeof a.code === "string" && a.code.trim() && a.korting_procent > 0 && a.korting_procent < 100)) fout.push("actie.code en actie.korting_procent horen bij elkaar");
     if ("link" in a && !isHttps(a.link)) fout.push("actie.link is geen https-adres");
     if ("link" in a && !(a.link_tekst && String(a.tekst).includes(a.link_tekst))) fout.push("actie.link_tekst staat niet in actie.tekst");
   }

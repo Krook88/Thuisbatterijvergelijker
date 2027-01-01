@@ -2236,7 +2236,9 @@
           "actie": {
             "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
             "van": "2027-01-01",
-            "tot": "2027-01-04"
+            "tot": "2027-01-04",
+            "code": "KQ135",
+            "korting_procent": 8
           }
         },
         {
@@ -2313,7 +2315,9 @@
           "actie": {
             "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
             "van": "2027-01-01",
-            "tot": "2027-01-04"
+            "tot": "2027-01-04",
+            "code": "KQ135",
+            "korting_procent": 8
           }
         },
         {
@@ -2371,7 +2375,9 @@
           "actie": {
             "tekst": "Nieuwjaarsactie: met code KQ135 krijg je 8% extra korting bij Zendure, t/m 4 januari 2027.",
             "van": "2027-01-01",
-            "tot": "2027-01-04"
+            "tot": "2027-01-04",
+            "code": "KQ135",
+            "korting_procent": 8
           }
         }
       ],

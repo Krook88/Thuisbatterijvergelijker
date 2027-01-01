@@ -476,6 +476,8 @@ a.regel-bedrag:hover { text-decoration-thickness: 2px; }
 .wt-tabel .wt-niet td { color: var(--kleur-tekst-licht); }
 /* Schijnkorting is iets wat één winkel doet; het label staat dus bij die winkel. */
 .wt-schijn { display: inline-block; margin-left: var(--ruimte-6); padding: 0 var(--ruimte-6); border-radius: var(--radius); background: var(--kleur-rood-licht); color: var(--kleur-tekst); font-size: var(--tekst-12); font-weight: 600; white-space: nowrap; }
+/* Kortingscode die voor iedereen geldt, bij de winkel zelf. */
+.wt-code { display: block; width: fit-content; margin-top: var(--ruimte-4); padding: var(--ruimte-4) var(--ruimte-10); border: 1px dashed var(--kleur-accent); border-radius: var(--radius); font-size: var(--tekst-15); color: var(--kleur-tekst); }
 /* Op een telefoon passen de kolommen niet naast elkaar. Elke winkel wordt
    dan een blokje: de naam over de volle breedte, de twee waarden eronder met
    hun eigen label, zodat er niets opzij hoeft te schuiven. */

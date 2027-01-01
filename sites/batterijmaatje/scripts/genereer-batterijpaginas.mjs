@@ -154,7 +154,7 @@ for (const b of data.batterijen || []) {
 /* Het scriptje haalt de tekst ook weg als de pagina na de laatste dag nog niet
    opnieuw gebouwd is, of uit een cache komt. */
 function actiesHtml(b) {
-  return (b.aanbiedingen || []).filter((a) => Kaart.actieGeldig(a, VANDAAG)).map((a) =>
+  return (b.aanbiedingen || []).filter((a) => Kaart.actieGeldig(a, VANDAAG) && !a.actie.code).map((a) =>
     `\n  <p data-actie-tot="${esc(a.actie.tot)}">${Kaart.actieHtml(a, VANDAAG)}</p><script>(function(s){var p=s.previousElementSibling;if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())>p.dataset.actieTot)p.remove()})(document.currentScript)</script>`,
   ).join("");
 }
@@ -533,6 +533,7 @@ function winkelRijen(product) {
     leverbaar: !Prijs.nietLeverbaar(a),
     prijs: Prijs.nietLeverbaar(a) ? null : Prijs.vergelijkPrijs(a),
     datum: a.datum,
+    code: Kaart.actieCode(a, VANDAAG),
     toelichting: [a.omvat, Prijs.isOmgerekend(a) ? `de winkel noemt ${eur(a.prijs_eur)} excl. btw` : ""].filter(Boolean).join("; "),
   }));
 }

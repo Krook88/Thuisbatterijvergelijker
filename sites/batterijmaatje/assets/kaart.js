@@ -153,6 +153,12 @@
     const dag = vandaag || vandaagNL();
     return !!(a && a.actie && a.actie.tekst && a.actie.tot && dag <= a.actie.tot && dag >= (a.actie.van || ""));
   }
+  /* Een code die voor iedereen geldt (actie.code en actie.korting_procent) staat
+     bij de winkel zelf in plaats van onder "Goed om te weten". */
+  function actieCode(a, vandaag) {
+    return actieGeldig(a, vandaag) && a.actie.code ? { code: a.actie.code, procent: a.actie.korting_procent, tot: a.actie.tot } : null;
+  }
+  const codeTekst = (a) => { const c = actieCode(a); return c ? `code <b>${escapeHtml(c.code)}</b>: ${c.procent}% extra korting` : ""; };
   function actieHtml(a, vandaag) {
     if (!actieGeldig(a, vandaag)) return "";
     const { tekst, link, link_tekst: woord } = a.actie;
@@ -564,7 +570,7 @@
           : `<span class="regel-bedrag cijfer${vergelijk !== null ? "" : " bedrag-onbekend"}">${vergelijk !== null ? eurFmt.format(vergelijk) : "Op aanvraag"}</span>`}
         ${perKwh ? `<span class="regel-per cijfer">${eurFmt.format(perKwh)} per kWh opslag</span>` : ""}
         ${k.winkelHtml === null && perOpgeslagenKwhTekst(b) ? `<span class="regel-per cijfer" title="Wat de batterij zelf kost voor elke kWh die je erin opslaat: de prijs gedeeld door het aantal laadcycli maal de capaciteit">${perOpgeslagenKwhTekst(b)}</span>` : ""}
-        ${k.winkelHtml !== null ? (k.winkelHtml ? `<span class="regel-winkel">${k.winkelHtml}</span>` : "") : beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}</span>` : ""}
+        ${k.winkelHtml !== null ? (k.winkelHtml ? `<span class="regel-winkel">${k.winkelHtml}</span>` : "") : beste && beste.url && beste.winkel ? `<span class="regel-winkel">${/^richtprijs/i.test(beste.winkel) ? "" : "bij "}${escapeHtml(winkelNaam(beste))}</span>${codeTekst(beste) ? `<span class="regel-winkel actie-code">${codeTekst(beste)}</span>` : ""}` : ""}
         ${ouderdomHtml(b)}
         ${beste && beste.url ? "" : `<a class="regel-details" href="batterij/${encodeURIComponent(b.id)}.html" aria-label="Alle details van de ${escapeHtml(naamVan(b))}">details</a>`}
       </div>
@@ -723,12 +729,12 @@
         <dt>Dynamisch contract</dt><dd>${escapeHtml(driewaardig(b.dynamisch_contract).tekst)}</dd>
         <dt>Noodstroom bij stroomuitval</dt><dd>${escapeHtml(b.noodstroom_uitleg || vierwaardig(b.noodstroom).tekst)}</dd>
         ${b.opmerkingen ? `<dt>Goed om te weten</dt><dd>${escapeHtml(b.opmerkingen)}</dd>` : ""}
-        ${(b.aanbiedingen || []).map((a) => actieHtml(a)).filter(Boolean).map((t) => `<dd>${t}</dd>`).join("")}
+        ${(b.aanbiedingen || []).filter((a) => !actieCode(a)).map((a) => actieHtml(a)).filter(Boolean).map((t) => `<dd>${t}</dd>`).join("")}
         ${b.cycli ? `<dt>Laadcycli (garantie)</dt><dd>${escapeHtml(cycliTekst(b))}</dd>` : ""}
         ${rendementHtml(b) ? `<dt>Rendement heen en terug</dt><dd>${rendementHtml(b)}</dd>` : ""}
         ${b.fase ? `<dt>Aansluiting</dt><dd>${escapeHtml(faseTekst(b))}</dd>` : ""}
         ${b.app ? `<dt>App</dt><dd>${escapeHtml(b.app)}</dd>` : ""}
-        ${(b.aanbiedingen || []).length ? `<dt>Verkrijgbaar bij</dt><dd><ul class="winkel-lijst">${opPrijs(b.aanbiedingen).map((a) => `<li><span>${escapeHtml(winkelNaam(a))}</span><span>${typeof a.prijs_eur === "number" ? `<b>${eurFmt.format(a.prijs_eur)}</b>` : "prijs bij de winkel"}${Prijs.isOmgerekend(a) ? " <small>excl. btw</small>" : ""}${a.omvat ? ` <small>${escapeHtml(a.omvat)}</small>` : ""} &nbsp;<a href="${escapeHtml(koopUrl(a))}" target="_blank" rel="${koopRel(a)}">bekijk</a></span></li>`).join("")}</ul></dd>` : ""}
+        ${(b.aanbiedingen || []).length ? `<dt>Verkrijgbaar bij</dt><dd><ul class="winkel-lijst">${opPrijs(b.aanbiedingen).map((a) => `<li><span>${escapeHtml(winkelNaam(a))}</span><span>${typeof a.prijs_eur === "number" ? `<b>${eurFmt.format(a.prijs_eur)}</b>` : "prijs bij de winkel"}${Prijs.isOmgerekend(a) ? " <small>excl. btw</small>" : ""}${codeTekst(a) ? ` <small class="actie-code">${codeTekst(a)}</small>` : ""}${a.omvat ? ` <small>${escapeHtml(a.omvat)}</small>` : ""} &nbsp;<a href="${escapeHtml(koopUrl(a))}" target="_blank" rel="${koopRel(a)}">bekijk</a></span></li>`).join("")}</ul></dd>` : ""}
         ${b.product_url ? `<dt>Productinformatie</dt><dd><a href="${escapeHtml(b.product_url)}" target="_blank" rel="noopener">${escapeHtml(productpaginaTekst(b))}</a></dd>` : ""}
         ${b.prijs_datum ? `<dd class="datum-stempel prijs-gecontroleerd">Prijs gecontroleerd: ${escapeHtml(datumNL(b.prijs_datum))}</dd>` : ""}
       </div>
@@ -775,6 +781,7 @@
     vandaagNL,
     actieGeldig,
     actieHtml,
+    actieCode,
     opPrijs,
     DISCLOSURE,
     totaalprijsTekst,

@@ -2,8 +2,8 @@
    Thuisbatterijvergelijker.nl - stijlen
    ========================================================================== */
 
-@import url("maatlat.css?v=20270101a");
-@import url("vergelijker.css?v=20270101a");
+@import url("maatlat.css?v=20270101b");
+@import url("vergelijker.css?v=20270101b");
 
 :root {
   --kleur-primair: #0f766e;
@@ -2438,3 +2438,6 @@ details.lees-meer.klopt summary { padding: var(--ruimte-10) 0; }
 @media (max-width: 359px) {
   .resultaat-lijst .resultaat-regel { grid-template-columns: 1fr 1fr; }
 }
+
+/* Kortingscode naast de winkel, in de lijst en in de details; zie Kaart.actieCode. */
+.actie-code { color: var(--kleur-accent-donker); }

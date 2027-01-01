@@ -29,6 +29,18 @@ test("met een begindatum staat de actie er pas vanaf die dag", () => {
   assert.equal(Kaart.actieHtml(vanaf, "2027-01-04"), "");
 });
 
+test("een code die voor iedereen geldt staat bij de winkel, alleen tijdens de actie", () => {
+  const G = createRequire(import.meta.url)("../assets/prijsgrafiek.js");
+  const a = { actie: { tekst: "Met code X", code: "X1", korting_procent: 8, van: "2027-01-01", tot: "2027-01-04" } };
+  assert.deepEqual(Kaart.actieCode(a, "2027-01-04"), { code: "X1", procent: 8, tot: "2027-01-04" });
+  assert.equal(Kaart.actieCode(a, "2027-01-05"), null);
+  assert.equal(Kaart.actieCode(A, "2026-12-28"), null);
+  const t = G.winkelTabel("x", [{ winkel: "A", prijs: 2899, leverbaar: true, code: Kaart.actieCode(a, "2027-01-02") }, { winkel: "B", prijs: 2700, leverbaar: true, code: null }]);
+  assert.match(t, /Code <b>X1<\/b>: 8% extra korting/);
+  assert.match(t, /met code ca\. €\s*2\.667/);
+  assert.ok(t.indexOf(">B<") < t.indexOf(">A<"), "de code verandert de volgorde niet");
+});
+
 test("de dag wisselt om middernacht Nederlandse tijd, niet UTC", () => {
   assert.equal(Kaart.vandaagNL(new Date("2027-01-03T22:59:00Z")), "2027-01-03");
   assert.equal(Kaart.vandaagNL(new Date("2027-01-03T23:00:00Z")), "2027-01-04");

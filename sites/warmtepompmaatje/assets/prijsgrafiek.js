@@ -392,6 +392,20 @@
     return `Bedragen incl. btw. Ik controleer ze elke dag automatisch${lijst ? `, maar dat lukt nu niet bij ${lijst}` : ""}.`;
   }
 
+  /* Een kortingscode die voor iedereen geldt (rij.code: { code, procent, tot }),
+     bij de winkel zelf. Het bedrag met code is zelf uitgerekend en telt niet
+     mee in de volgorde. */
+  const codeHtml = (r) => (r.code && r.leverbaar !== false
+    ? `<span class="wt-code" data-actie-tot="${esc(r.code.tot)}">Code <b>${esc(r.code.code)}</b>: ${esc(r.code.procent)}% extra korting, t/m ${esc(fmtDagMaand(r.code.tot))}</span>` : "");
+  const codePrijs = (r) => (r.code && typeof r.prijs === "number"
+    ? `<small data-actie-tot="${esc(r.code.tot)}">met code ca. ${esc(eur.format(Math.round(r.prijs * (1 - r.code.procent / 100))))}</small>` : "");
+
+  /* Na de laatste dag weg, ook als de pagina nog niet opnieuw gebouwd is. */
+  function verlopenCodesWeg() {
+    const dag = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    document.querySelectorAll(".wt-tabel [data-actie-tot]").forEach((n) => { if (dag > n.dataset.actieTot) n.remove(); });
+  }
+
   function winkelTabel(id, rijen) {
     const historie = perWinkel[id] || {};
     const alle = (rijen || []).map((r) => Object.assign({}, r));
@@ -423,13 +437,13 @@
         const dagen = ouderdom(r);
         nu = r.prijs === null ? "prijs bij de winkel"
           : dagen >= OUD_NA_DAGEN ? `${esc(eur.format(r.prijs))}<small>${dagen} dagen oud</small>`
-          : `<b>${esc(eur.format(r.prijs))}</b>`;
+          : `<b>${esc(eur.format(r.prijs))}</b>${codePrijs(r)}`;
       }
       // Bij een winkel die het niet meer heeft, zegt de controledatum niets meer: "sinds" staat al bij de prijs.
       const gecontroleerd = r.leverbaar === false ? "" : r.datum ? esc(datumKort(r.datum)) : "indicatie";
       const sk = r.leverbaar === false ? null : schijn.get(r.winkel);
       const label = sk ? ` <span class="wt-schijn">schijnkorting</span><small>Verlaagd op ${esc(datumKort(sk.sinds))} van ${esc(eur.format(sk.vorige))}, maar deze winkel vroeg in de 30 dagen daarvoor al ${esc(eur.format(sk.ref))}. Volgens de 30-dagenregel is dat geen korting.</small>` : "";
-      return `<tr${r.leverbaar === false ? ' class="wt-niet"' : ""}><td>${naam}${label}${r.toelichting ? `<small>${esc(r.toelichting)}</small>` : ""}</td><td class="cijfer" data-naam="${ouderdom(r) >= OUD_NA_DAGEN ? "Laatst bekende prijs" : "Prijs nu"}">${nu}</td><td data-naam="Gecontroleerd">${gecontroleerd}</td></tr>`;
+      return `<tr${r.leverbaar === false ? ' class="wt-niet"' : ""}><td>${naam}${label}${codeHtml(r)}${r.toelichting ? `<small>${esc(r.toelichting)}</small>` : ""}</td><td class="cijfer" data-naam="${ouderdom(r) >= OUD_NA_DAGEN ? "Laatst bekende prijs" : "Prijs nu"}">${nu}</td><td data-naam="Gecontroleerd">${gecontroleerd}</td></tr>`;
     }).join("");
     return `<div class="wt-blok"><table class="wt-tabel">
       <caption>${esc(controleZin(alle))}</caption>
@@ -470,8 +484,8 @@
   }
 
   if (typeof document !== "undefined") {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => koppel());
-    else koppel();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { koppel(); verlopenCodesWeg(); });
+    else { koppel(); verlopenCodesWeg(); }
   }
 
   return { laad, dagen, samenvatting, regelGrafiek, grafiekHtml, winkelTabel, koppel, dealcheck, dealZin, dealHtml, schijnkortingen, DEAL_DREMPEL: DREMPEL };
