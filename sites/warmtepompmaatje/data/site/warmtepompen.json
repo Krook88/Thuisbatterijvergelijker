@@ -19,7 +19,7 @@
       "max_aanvoer_c": 55,
       "richtprijs_eur": 3299,
       "prijs_toelichting": "buitenunit + binnenmodule, excl. installatie en cv-ketel. De 4,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 3 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 1700,
+      "isde_indicatie_eur": 1385,
       "sturing": {
         "status": "deels",
         "tekst": "OpenTherm-aansturing samen met de cv-ketel; geen open lokale API of Modbus voor derden."
@@ -52,12 +52,12 @@
       "varianten": [
         {
           "vermogen_kw": 3,
-          "isde_eur": 1700,
+          "isde_eur": 1385,
           "meldcode": "KA17438"
         },
         {
           "vermogen_kw": 5,
-          "isde_eur": 2150,
+          "isde_eur": 1625,
           "meldcode": "KA17439"
         }
       ],
@@ -86,7 +86,7 @@
       "max_aanvoer_c": 55,
       "richtprijs_eur": 3800,
       "prijs_toelichting": "los toestel, excl. installatie en cv-ketel. De 4,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 3 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 1700,
+      "isde_indicatie_eur": 1385,
       "sturing": {
         "status": "deels",
         "tekst": "Aansturing via de Daikin-regelaar en Onecta-cloud; Madoka-thermostaat, geen open Modbus voor derden."
@@ -135,7 +135,7 @@
       "max_aanvoer_c": 55,
       "richtprijs_eur": 3500,
       "prijs_toelichting": "indicatie toestel; Quatt verkoopt vooral compleet geïnstalleerd (circa € 4.500 tot € 6.500 incl. montage, vóór subsidie)",
-      "isde_indicatie_eur": 2125,
+      "isde_indicatie_eur": 1755,
       "sturing": {
         "status": "deels",
         "tekst": "Slimme aansturing via de eigen Quatt CIC (internet vereist); geen open lokale API, wel een lokaal uitleesbare statuspagina."
@@ -183,7 +183,7 @@
       "max_aanvoer_c": 55,
       "richtprijs_eur": 3100,
       "prijs_toelichting": "los toestel, excl. installatie; het voordeligst in combinatie met een Intergas-ketel. Mijn varianttekst noemde eerder 4,5 kW, maar de meldcode KA22154 hoort bij de Xtend 5. Naam en meldcode wijzen nu naar hetzelfde toestel; RVO geeft er 4 kW voor bij de ontwerpbuitentemperatuur.",
-      "isde_indicatie_eur": 1925,
+      "isde_indicatie_eur": 1505,
       "sturing": {
         "status": "deels",
         "tekst": "OpenTherm-regeling met de (Intergas-)ketel; geen open lokale API voor derden."
@@ -236,7 +236,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 7300,
       "prijs_toelichting": "toestel met binnenmodule, excl. boiler en installatie. De 5,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 4 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 2125,
+      "isde_indicatie_eur": 1755,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready en via de eBUS volledig lokaal aan te sturen (ebusd); uitgebreide regelaar (sensoCOMFORT)."
@@ -269,37 +269,37 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA17542"
         },
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA32102"
         },
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA32104"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA32105"
         },
         {
           "vermogen_kw": 9,
-          "isde_eur": 3250,
+          "isde_eur": 2355,
           "meldcode": "KA17541"
         },
         {
           "vermogen_kw": 11,
-          "isde_eur": 3700,
+          "isde_eur": 2595,
           "meldcode": "KA32099"
         },
         {
           "vermogen_kw": 12,
-          "isde_eur": 3925,
+          "isde_eur": 2715,
           "meldcode": "KA32101"
         }
       ],
@@ -328,7 +328,7 @@
       "max_aanvoer_c": 70,
       "richtprijs_eur": 8500,
       "prijs_toelichting": "toestel met binnenunit, excl. boiler en installatie",
-      "isde_indicatie_eur": 2575,
+      "isde_indicatie_eur": 1995,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready; uitgebreide regeling via de Vitocal-regelaar en ViCare-platform."
@@ -366,17 +366,17 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA28431"
         },
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA28432"
         },
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA28388"
         }
       ],
@@ -401,7 +401,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 9500,
       "prijs_toelichting": "buitenunit + binnenunit, excl. installatie",
-      "isde_indicatie_eur": 2350,
+      "isde_indicatie_eur": 1875,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready en Modbus; uitgebreide eigen regelaar met weersafhankelijke regeling."
@@ -430,22 +430,22 @@
       "varianten": [
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA20867"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA20866"
         },
         {
           "vermogen_kw": 10,
-          "isde_eur": 3475,
+          "isde_eur": 2475,
           "meldcode": "KA30934"
         },
         {
           "vermogen_kw": 11,
-          "isde_eur": 3700,
+          "isde_eur": 2595,
           "meldcode": "KA30935"
         }
       ],
@@ -471,7 +471,7 @@
       "max_aanvoer_c": 70,
       "richtprijs_eur": 8000,
       "prijs_toelichting": "buitenunit + hydrobox, excl. installatie. De 6,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 5 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 2350,
+      "isde_indicatie_eur": 1875,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready en Modbus via interface; MELCloud-regeling standaard."
@@ -506,17 +506,17 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA27326"
         },
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA27330"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA27334"
         }
       ],
@@ -541,7 +541,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 7800,
       "prijs_toelichting": "compleet toestel, excl. boiler en installatie. De 5,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 6 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 2375,
+      "isde_indicatie_eur": 1745,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready en EEBUS; energiemanagers van derden kunnen hem aansturen."
@@ -572,17 +572,17 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA28184"
         },
         {
           "vermogen_kw": 6,
-          "isde_eur": 2375,
+          "isde_eur": 1745,
           "meldcode": "KA28185"
         },
         {
           "vermogen_kw": 9,
-          "isde_eur": 3050,
+          "isde_eur": 2105,
           "meldcode": "KA30141"
         }
       ],
@@ -611,7 +611,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 7200,
       "prijs_toelichting": "buitenunit + binnenunit, excl. boiler en installatie",
-      "isde_indicatie_eur": 2350,
+      "isde_indicatie_eur": 1875,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready; via de CZ-TAW1-module op de Aquarea-cloud, of volledig lokaal via HeishaMon."
@@ -643,17 +643,17 @@
       "varianten": [
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA26158"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA26159"
         },
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA26160"
         }
       ],
@@ -682,7 +682,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 6500,
       "prijs_toelichting": "buitenunit + binnenunit, excl. boiler en installatie",
-      "isde_indicatie_eur": 2800,
+      "isde_indicatie_eur": 2115,
       "sturing": {
         "status": "deels",
         "tekst": "SG-ready contact; verdere regeling via de LG-regelaar en ThinQ-cloud, Modbus via interface."
@@ -731,7 +731,7 @@
       "max_aanvoer_c": 70,
       "richtprijs_eur": 6800,
       "prijs_toelichting": "buitenunit + regelset, excl. boiler en installatie",
-      "isde_indicatie_eur": 3025,
+      "isde_indicatie_eur": 2235,
       "sturing": {
         "status": "ja",
         "tekst": "SG-ready en Modbus (MIM-modules); daardoor goed in energiemanagementsystemen op te nemen."
@@ -761,17 +761,17 @@
       "varianten": [
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA23536"
         },
         {
           "vermogen_kw": 11,
-          "isde_eur": 3700,
+          "isde_eur": 2595,
           "meldcode": "KA23546"
         },
         {
           "vermogen_kw": 12,
-          "isde_eur": 3925,
+          "isde_eur": 2715,
           "meldcode": "KA23553"
         }
       ],
@@ -799,7 +799,7 @@
       "max_aanvoer_c": 70,
       "richtprijs_eur": 7000,
       "prijs_toelichting": "toestel, excl. boiler en installatie. Mijn varianttekst noemde eerder 5 kW, maar de meldcode KA28196 hoort bij de Blackbird P60. Naam en meldcode wijzen nu naar hetzelfde toestel; RVO geeft er 6 kW voor bij de ontwerpbuitentemperatuur.",
-      "isde_indicatie_eur": 2575,
+      "isde_indicatie_eur": 1995,
       "sturing": {
         "status": "ja",
         "tekst": "Open instelling: SG-ready en een gedocumenteerde koppeling voor energiemanagement."
@@ -827,12 +827,12 @@
       "varianten": [
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA28196"
         },
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA25415"
         }
       ],
@@ -858,7 +858,7 @@
       "max_aanvoer_c": 75,
       "richtprijs_eur": 8500,
       "prijs_toelichting": "monoblock met hydraulische module, excl. installatie en boiler",
-      "isde_indicatie_eur": 2800,
+      "isde_indicatie_eur": 2115,
       "product_url": "https://www.stiebel-eltron.nl/nl/producten/duurzame_energie/warmtepomp/lucht-water-warmtepompen/wpl-a-05-07-hk-premium/wpl-a-07-hk-230-premium.html",
       "sturing": {
         "status": "ja",
@@ -886,22 +886,22 @@
       "varianten": [
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA19405"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA19406"
         },
         {
           "vermogen_kw": 10,
-          "isde_eur": 3275,
+          "isde_eur": 2225,
           "meldcode": "KA31157"
         },
         {
           "vermogen_kw": 13,
-          "isde_eur": 3950,
+          "isde_eur": 2585,
           "meldcode": "KA29827"
         }
       ],
@@ -936,7 +936,7 @@
       "max_aanvoer_c": 70,
       "richtprijs_eur": 6900,
       "prijs_toelichting": "losse buitenunit met regelmodule, excl. installatie en boiler. De 7,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 6 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 2575,
+      "isde_indicatie_eur": 1995,
       "product_url": "https://www.wolf.eu/monobloc-cha",
       "sturing": {
         "status": "deels",
@@ -970,12 +970,12 @@
       "varianten": [
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA15251"
         },
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA15252"
         }
       ],
@@ -1004,7 +1004,7 @@
       "max_aanvoer_c": 65,
       "richtprijs_eur": 5450,
       "prijs_toelichting": "losse buitenunit, excl. installatie en boiler. De 9,5 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 6 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 2575,
+      "isde_indicatie_eur": 1995,
       "product_url": "https://www.ithodaalderop.nl/amber",
       "sturing": {
         "status": "deels",
@@ -1049,17 +1049,17 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA24520"
         },
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA24521"
         },
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA24522"
         }
       ],
@@ -1087,7 +1087,7 @@
       "max_aanvoer_c": 55,
       "richtprijs_eur": 2900,
       "prijs_toelichting": "toestel met boilervat, excl. installatie; werkt samen met de cv-ketel",
-      "isde_indicatie_eur": 1675,
+      "isde_indicatie_eur": 1515,
       "product_url": "https://www.inventum.com/ecolution-combi-50/62010050",
       "sturing": {
         "status": "deels",
@@ -1137,7 +1137,7 @@
       "max_aanvoer_c": 60,
       "richtprijs_eur": 3500,
       "prijs_toelichting": "losse monoblock; het budgetsegment onder de A-merken. De 10,0 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 9 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 3050,
+      "isde_indicatie_eur": 2105,
       "product_url": "https://www.gree.nl/gree-versati-warmtepompen",
       "sturing": {
         "status": "deels",
@@ -1167,27 +1167,27 @@
       "varianten": [
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA26333"
         },
         {
           "vermogen_kw": 9,
-          "isde_eur": 3050,
+          "isde_eur": 2105,
           "meldcode": "KA22405"
         },
         {
           "vermogen_kw": 10,
-          "isde_eur": 3275,
+          "isde_eur": 2225,
           "meldcode": "KA26336"
         },
         {
           "vermogen_kw": 11,
-          "isde_eur": 3700,
+          "isde_eur": 2595,
           "meldcode": "KA22406"
         },
         {
           "vermogen_kw": 12,
-          "isde_eur": 3925,
+          "isde_eur": 2715,
           "meldcode": "KA22407"
         }
       ],
@@ -1210,7 +1210,7 @@
       "koudemiddel": "R32",
       "tapwater": "via de cv-ketel",
       "prijs_toelichting": "los toestel, excl. installatie; werkt samen met de cv-ketel",
-      "isde_indicatie_eur": 2350,
+      "isde_indicatie_eur": 1875,
       "isde_meldcode": "KA21380",
       "sturing": {
         "status": "deels",
@@ -1238,22 +1238,22 @@
       "varianten": [
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA21379"
         },
         {
           "vermogen_kw": 7,
-          "isde_eur": 2800,
+          "isde_eur": 2115,
           "meldcode": "KA21381"
         },
         {
           "vermogen_kw": 10,
-          "isde_eur": 3475,
+          "isde_eur": 2475,
           "meldcode": "KA21382"
         },
         {
           "vermogen_kw": 11,
-          "isde_eur": 3700,
+          "isde_eur": 2595,
           "meldcode": "KA21383"
         }
       ],
@@ -1276,7 +1276,7 @@
       "koudemiddel": "R290",
       "tapwater": "via de cv-ketel",
       "prijs_toelichting": "los toestel voor binnenopstelling, excl. installatie; werkt samen met de cv-ketel. De 4,5 kW in de naam is de typeaanduiding van de fabrikant; bij de ontwerpbuitentemperatuur levert dit toestel 4 kW volgens de ISDE-meldcodelijst.",
-      "isde_indicatie_eur": 1925,
+      "isde_indicatie_eur": 1505,
       "isde_meldcode": "KA20994",
       "garantie_jaar": 5,
       "garantie_toelichting": "2 jaar fabrieksgarantie, plus 3 jaar op onderdelen als je de pomp registreert, volgens ithodaalderop.nl",
@@ -1330,7 +1330,7 @@
       "geluid_toelichting": "Geluidsvermogen buitenunit volgens de typetabel van Atlantic, gemeten conform EN 12102. In nachtverlaging 55 dB(A). De 33 dB(A) die Atlantic elders noemt is geluidsdruk op afstand en niet vergelijkbaar met de labelwaarde die hier staat.",
       "koudemiddel": "R32",
       "tapwater": "via de DUO-uitvoering met ingebouwde boiler",
-      "isde_indicatie_eur": 2350,
+      "isde_indicatie_eur": 1875,
       "isde_meldcode": "KA18006",
       "garantie_jaar": 3,
       "garantie_toelichting": "2 jaar vanaf installatie, plus 1 jaar als Groupe Atlantic de pomp zelf in bedrijf stelt, volgens de garantievoorwaarden van Atlantic",
@@ -1360,22 +1360,22 @@
       "varianten": [
         {
           "vermogen_kw": 4,
-          "isde_eur": 2125,
+          "isde_eur": 1755,
           "meldcode": "KA17817"
         },
         {
           "vermogen_kw": 5,
-          "isde_eur": 2350,
+          "isde_eur": 1875,
           "meldcode": "KA18006"
         },
         {
           "vermogen_kw": 6,
-          "isde_eur": 2575,
+          "isde_eur": 1995,
           "meldcode": "KA17840"
         },
         {
           "vermogen_kw": 8,
-          "isde_eur": 3025,
+          "isde_eur": 2235,
           "meldcode": "KA20245"
         }
       ],
@@ -1402,7 +1402,7 @@
       "geluid_toelichting": "geluidsvermogen nog niet vastgesteld; DeWarmte noemt 45 dB zonder de grootheid erbij, en hun grotere Pomp MP staat op 53 dB geluidsvermogen - die 45 is dus niet zonder meer vergelijkbaar",
       "koudemiddel": "R32",
       "tapwater": "via de cv-ketel of een aparte boiler",
-      "isde_indicatie_eur": 2375,
+      "isde_indicatie_eur": 1745,
       "isde_meldcode": "KA22291",
       "sturing": {
         "status": "onbekend",
@@ -1451,7 +1451,7 @@
       "geluid_toelichting": "Geluidsvermogen van de buitenunit volgens de specificatietabel van Multi-Import bij de WH-WXG12ME8.",
       "koudemiddel": "R290 (natuurlijk)",
       "tapwater": "via een aparte boiler of hydromodule",
-      "isde_indicatie_eur": 3925,
+      "isde_indicatie_eur": 2715,
       "isde_meldcode": "KA28403",
       "sturing": {
         "status": "ja",
@@ -1470,32 +1470,32 @@
       "varianten": [
         {
           "vermogen_kw": 9,
-          "isde_eur": 3250,
+          "isde_eur": 2355,
           "meldcode": "KA28402"
         },
         {
           "vermogen_kw": 12,
-          "isde_eur": 3925,
+          "isde_eur": 2715,
           "meldcode": "KA28403"
         },
         {
           "vermogen_kw": 16,
-          "isde_eur": 4825,
+          "isde_eur": 3195,
           "meldcode": "KA28404"
         },
         {
           "vermogen_kw": 22,
-          "isde_eur": 5975,
+          "isde_eur": 3665,
           "meldcode": "KA29283"
         },
         {
           "vermogen_kw": 27,
-          "isde_eur": 7100,
+          "isde_eur": 4265,
           "meldcode": "KA29284"
         },
         {
           "vermogen_kw": 30,
-          "isde_eur": 7775,
+          "isde_eur": 4625,
           "meldcode": "KA29285"
         }
       ],
@@ -1534,7 +1534,7 @@
       "koudemiddel": "R290 (natuurlijk)",
       "tapwater": "via een aparte boiler",
       "max_aanvoer_c": 75,
-      "isde_indicatie_eur": 3925,
+      "isde_indicatie_eur": 2715,
       "isde_meldcode": "KA28183",
       "sturing": {
         "status": "ja",
@@ -1553,12 +1553,12 @@
       "varianten": [
         {
           "vermogen_kw": 9,
-          "isde_eur": 3250,
+          "isde_eur": 2355,
           "meldcode": "KA28182"
         },
         {
           "vermogen_kw": 12,
-          "isde_eur": 3925,
+          "isde_eur": 2715,
           "meldcode": "KA28183"
         }
       ],

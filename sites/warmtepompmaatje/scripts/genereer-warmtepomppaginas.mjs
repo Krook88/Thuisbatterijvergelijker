@@ -6,7 +6,7 @@
    ========================================================================== */
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { opDatum, OVERGANG, WISSELS_PER_PAGINA } from "./na-2026.mjs";
+import { opDatum, WISSELS_PER_PAGINA } from "./na-2026.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -162,7 +162,7 @@ function variantenBlok(w) {
   if (v.length < 2) return "";
   return `
   <h2>Ook in andere maten</h2>
-  <p>Deze reeks staat in ${v.length} uitvoeringen op de meldcodelijst van RVO. Het vermogen hieronder is het opgegeven vermogen volgens EU 811/2013, zoals RVO dat hanteert; dat ligt vaak een stap lager dan de maat in de modelnaam.</p>
+  <p>Deze reeks staat in ${v.length} uitvoeringen op de meldcodelijst van RVO. Het vermogen hieronder is het opgegeven vermogen volgens EU 811/2013, zoals RVO dat hanteert; dat ligt vaak een stap lager dan de maat in de modelnaam. De bedragen heb ik uitgerekend met het tarief van 2027.</p>
   <div class="tabel-wrap">
     <table class="vergelijk-tabel compact">
       <thead><tr><th>Vermogen (ISDE-lijst)</th><th>ISDE-subsidie</th><th>Meldcode</th></tr></thead>
@@ -780,7 +780,7 @@ ${vragen.map((v) => `  <h2>${esc(v.vraag)}</h2>
       </tr>`).join("")}</tbody>
   </table>
   </div>
-  <p class="datum-stempel">Richtprijzen incl. btw uit de dagelijkse prijscontrole, zonder installatie. Het ISDE-bedrag is een indicatie op basis van de meldcode bij RVO.</p>
+  <p class="datum-stempel">Richtprijzen incl. btw uit de dagelijkse prijscontrole, zonder installatie. Het ISDE-bedrag heb ik uitgerekend met het tarief van 2027, zonder de bonus voor slimme pompen.</p>
 
   <h2>Wanneer een airco wél de slimme keuze is</h2>
   <ul>
@@ -940,7 +940,7 @@ ${kop("index", true)}
               voorwaarde erbij. Bij een deel van de merken hangt de termijn ergens
               aan (de pomp online koppelen, binnen een jaar registreren), en dat
               is precies wat je wilt weten voor je tekent. */ specRij("Garantie", w.garantie_jaar ? `${w.garantie_jaar} jaar${w.garantie_toelichting ? ` <small>(${esc(w.garantie_toelichting)})</small>` : ""}` : null)}
-        ${specRij("ISDE-subsidie", w.isde_indicatie_eur ? `${eur(w.isde_indicatie_eur)} <small>${VANDAAG < OVERGANG ? "" : `tarief van 2026, in 2027 lager; `}${w.isde_meldcode ? `bij meldcode ${esc(w.isde_meldcode)} op de <a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten/warmtepompen" target="_blank" rel="noopener">meldcodelijst van RVO</a>` : `(check de meldcode bij <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO</a>)`}</small>` : null)}
+        ${specRij("ISDE-subsidie", w.isde_indicatie_eur ? `${eur(w.isde_indicatie_eur)} <small>tarief van 2027, mijn berekening; ${w.isde_meldcode ? `meldcode ${esc(w.isde_meldcode)} op de <a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten/warmtepompen" target="_blank" rel="noopener">meldcodelijst van RVO</a>` : `(check de meldcode bij <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO</a>)`}</small>` : null)}
       </table>
 
       <div class="blok los">
@@ -1344,7 +1344,7 @@ ${[
     { id: "cijfer-aantal", label: "Warmtepompen in de vergelijker", getal: String(pompen.length), toelichting: `${hybride.length} hybride, ${allEl.length} all-electric` },
     { id: "cijfer-prijs-hybride", label: "Hybride kost", getal: bereik(hybride), toelichting: "laagste prijs per model, incl. btw, excl. installatie" },
     { id: "cijfer-prijs-allel", label: "All-electric kost", getal: bereik(allEl), toelichting: "laagste prijs per model, incl. btw, excl. installatie" },
-    { id: "cijfer-isde", label: "ISDE-subsidie", getal: `${eur(Math.min(...isde))} tot ${eur(Math.max(...isde))}`, toelichting: VANDAAG < OVERGANG ? "indicatie per model, uit de meldcodelijst van RVO" : "tarief van 2026 per model, in 2027 lager" },
+    { id: "cijfer-isde", label: "ISDE-subsidie", getal: `${eur(Math.min(...isde))} tot ${eur(Math.max(...isde))}`, toelichting: "tarief van 2027 per model, mijn berekening" },
     { id: "cijfer-scop", label: "Mediaan SCOP", getal: nlGetal(Uitleg.mediaan(scops), 2), toelichting: `bij 35 °C aanvoer, over ${scops.length} modellen met een opgave` },
     stilste && { id: "cijfer-stilste", label: "Stilste buitenunit", getal: `${stilste.geluid_db} dB(A)`, toelichting: `<a href="pomp/${esc(stilste.id)}.html">${esc(volledigeNaam(stilste))}</a>, geluidsvermogen` },
     { id: "cijfer-r290", label: "Op R290 (propaan)", getal: `${r290} van ${pompen.length}`, toelichting: "het natuurlijke koudemiddel" },

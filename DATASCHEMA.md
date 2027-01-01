@@ -336,8 +336,8 @@ bijgewerkt. Het aantal staat ook in lopende tekst en wordt door
 | `tapwater` | tekst | 33/33 | |
 | `buitenunit` | `false` | 3/33 | Pompen zonder buitenunit (ventilatiewarmtepomp). |
 | `isde_meldcode` | tekst | 33/33 | Code uit de RVO-meldcodelijst (`KA12345`). |
-| `isde_indicatie_eur` | geheel getal | 33/33 | Subsidiebedrag bij die meldcode. Gevuld door `node scripts/isde-meldcodes.mjs --schrijf`. |
-| `varianten` | lijst | 26/33 | Andere maten in dezelfde reeks: `{vermogen_kw, isde_eur, meldcode}`. Gevuld door `node scripts/varianten.mjs --schrijf`. |
+| `isde_indicatie_eur` | geheel getal | 33/33 | Subsidiebedrag bij die meldcode, met het tarief van 2027 (omgerekend in `scripts/isde-tarief.mjs`, zonder de bonus voor slimme pompen). Gevuld door `node scripts/isde-meldcodes.mjs --schrijf`. |
+| `varianten` | lijst | 26/33 | Andere maten in dezelfde reeks: `{vermogen_kw, isde_eur, meldcode}`, ook met het tarief van 2027. Gevuld door `node scripts/varianten.mjs --schrijf`. |
 | `sturing`, `home_assistant`, `homey` | object `{status, tekst}` | 33/33 | `status`: `"ja"`, `"deels"`, `"nee"`, `"onbekend"`. Vormen de Koppel-score. |
 | `app` | tekst | 18/33 | |
 | `garantie_jaar` | geheel getal | 22/33 | |

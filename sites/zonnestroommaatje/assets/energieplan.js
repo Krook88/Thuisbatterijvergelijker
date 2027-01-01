@@ -26,18 +26,14 @@
   // installatie, de afsluitkosten en de som zelf komen uit de rekenkern van
   // warmtepompmaatje (assets/rekenkern-warmtepomp.js), zodat "Bereken exact"
   // op hetzelfde bedrag uitkomt.
-  // De ISDE is de mediaan van de indicaties op warmtepompmaatje (oktober
-  // 2026: 7 hybride en 26 all-electric pompen). Hier stond 2.100 en 3.000,
-  // hoger dan wat die site per pomp noemt.
+  // De ISDE is de mediaan van de indicaties op warmtepompmaatje (januari
+  // 2027: 7 hybride en 26 all-electric pompen), met het tarief van 2027 en
+  // zonder de bonus voor slimme pompen.
   const WP = {
-    hybride: { toestel: 3300, isde: 1925, label: "hybride warmtepomp" },
-    allel: { toestel: 7300, isde: 2575, label: "all-electric warmtepomp" },
+    hybride: { toestel: 3300, isde: 1505, label: "hybride warmtepomp" },
+    allel: { toestel: 7300, isde: 1995, label: "all-electric warmtepomp" },
   };
-  // Koop je na 2026, dan daalt de ISDE voor lucht-water pompen van 225 naar
-  // 120 euro per kW (RVO, voorlopige bedragen). Dat staat in het advies.
-  const ISDE_2027_ZIN = new Date() < new Date("2027-01-01")
-    ? " De subsidie geldt voor aankoop tot en met 31 december 2026; daarna daalt het bedrag per kW bijna met de helft."
-    : " Het subsidiebedrag is het tarief van 2026; in 2027 is het bedrag per kW bijna gehalveerd.";
+  const ISDE_2027_ZIN = " De subsidie is berekend met het tarief van 2027.";
   // Zonnepanelen (zelfde schatting als onze rekenmodule)
   const WP_PANEEL = 440;            // wattpiek per paneel
   const OPBRENGST_FACTOR = 0.9;     // kWh per Wp per jaar (zuidoost/zuidwest)

@@ -24,6 +24,7 @@
  *   node scripts/varianten.mjs --schrijf  neemt de gevonden reeksen over
  */
 
+import { isde2027 } from "./isde-tarief.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,7 +60,7 @@ function leesMeldcodes() {
       meldcode, merk,
       model: String(model || "").replace(/^"+|"+$/g, "").trim(),
       vermogen_kw: Number(vermogen_kw) || null,
-      subsidie_eur: Number(subsidie_eur) || null,
+      subsidie_eur: isde2027(Number(subsidie_eur) || null, Number(vermogen_kw)),
     };
   });
 }

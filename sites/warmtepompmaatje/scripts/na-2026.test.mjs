@@ -16,5 +16,5 @@ for (const [bestand, wissels] of Object.entries(WISSELS_PER_PAGINA)) {
   });
 }
 test("een met de hand herschreven zin geeft een fout", () => {
-  assert.throws(() => opDatum("<p>iets anders</p>", "2027-01-01", "index.html"), /geen van beide vormen/);
+  assert.throws(() => opDatum("<p>iets anders</p>", "2027-01-01", "rekenmodule.html"), /geen van beide vormen/);
 });

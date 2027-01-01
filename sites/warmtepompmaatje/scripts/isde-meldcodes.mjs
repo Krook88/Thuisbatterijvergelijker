@@ -29,6 +29,7 @@
  * "beste" gok overnemen is precies hoe er verkeerde bedragen in komen.
  */
 
+import { isde2027 } from "./isde-tarief.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,7 +105,7 @@ function leesMeldcodes() {
       model: String(model || "").replace(/^"+|"+$/g, "").trim(),
       koudemiddel,
       vermogen_kw: Number(vermogen_kw) || null,
-      subsidie_eur: Number(subsidie_eur) || null,
+      subsidie_eur: isde2027(Number(subsidie_eur) || null, Number(vermogen_kw)),
       subsidie_2e_eur: Number(subsidie_2e_eur) || null,
     };
   });
