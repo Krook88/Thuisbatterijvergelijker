@@ -90,6 +90,11 @@
       "a": "aeg-solarcube-48",
       "b": "sessy-5kwh",
       "sinds": "2026-12-11"
+    },
+    {
+      "a": "aeg-solarcube-48",
+      "b": "sunpura-s4800",
+      "sinds": "2027-01-01"
     }
   ]
 }

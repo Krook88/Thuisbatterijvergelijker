@@ -944,7 +944,7 @@ const OVERZICHTEN = [
     naam: "Home Assistant",
     anker: "home-assistant",
     intro: "Home Assistant is het populairste gratis smart-home-platform voor wie zijn huis zelf wil automatiseren. Een thuisbatterij die je in Home Assistant kunt uitlezen en aansturen, kun je laten samenwerken met je zonnepanelen, dynamische stroomprijzen en de rest van je slimme huis. De ondersteuning verschilt enorm per merk.",
-    jaUitleg: "Bij deze batterijen zit de koppeling in Home Assistant zelf. Per batterij staat erbij wat je ermee kunt.",
+    jaUitleg: "Hier zit de koppeling in Home Assistant zelf, of maakt de fabrikant hem. Die tweede soort installeer je via HACS, een extra downloadwinkel.",
     telling: (n) => `Van de ${n.alle} batterijen hier hebben er ${n.ja} een officiële integratie, werken er ${n.deels} via een omweg en doen er ${n.neeEcht} helemaal niets${n.onbekend ? `; van ${n.onbekend} heb ik het niet kunnen nagaan` : ""}.`,
     deelsUitleg: "Bij deze batterijen loopt de koppeling via een omweg, zoals een community-integratie (HACS), een lokale API of Modbus. Dat werkt vaak prima, maar vraagt wat meer handigheid en kan na een firmware-update van de fabrikant haperen.",
   },

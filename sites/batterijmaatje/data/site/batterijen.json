@@ -56,8 +56,11 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Je hoeft aan je bestaande panelen en omvormer niets te veranderen: de meegeleverde P1-meter ziet je overschot en de batterij laadt daarop. Via het stopcontact levert hij maximaal 800 W terug; wil je meer, dan moet hij vast op een aparte groep, en dan kan er 2,5 kW uit.",
       "koppeling_gemak": 5,
-      "homey": "Via community-app 'Marstek Energy Storage' (Homey Pro)",
-      "home_assistant": "Via HACS: lokale API-integratie of Modbus (LAN), geen extra hardware nodig",
+      "homey": "Via community-apps 'Marstek Battery Connector' en 'Marstek Energy Storage' (lokaal, met sturing)",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Marstek via HACS (lokaal); daarnaast community-integraties via lokale API of Modbus"
+      },
       "dynamisch_contract": true,
       "app": "Marstek app",
       "garantie_jaar": 10,
@@ -226,7 +229,7 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "De HomeWizard P1-meter leest je slimme meter uit, waarna de batterij op nul-op-de-meter stuurt en het overschot van je bestaande panelen opvangt. Stekker in het stopcontact en je bent klaar.",
       "koppeling_gemak": 5,
-      "homey": true,
+      "homey": "Via community-app 'HomeWizard' (lokaal), incl. batterijmodi",
       "home_assistant": {
         "status": "ja",
         "tekst": "Officiële integratie in Home Assistant core (lokale API), incl. batterijmodi"
@@ -297,7 +300,7 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Stekker in het stopcontact, en samen met je slimme meter houdt hij je huisverbruik in de gaten; terugleveren doet hij tot 800 W. Je bestaande zonnepanelen blijven ongemoeid, maar panelen rechtstreeks aansluiten kan op dit model niet.",
       "koppeling_gemak": 4,
-      "homey": "Officiële EcoFlow-app op Homey bestaat; ondersteuning van de STREAM-serie is niet bevestigd",
+      "homey": "Via community-app 'EcoFlow STREAM Series' (Homey Pro, cloud); EcoFlows eigen app is er alleen voor PowerOcean en Ocean 2",
       "home_assistant": "Via community-integratie 'EcoFlow Cloud' (HACS, cloud-API)",
       "dynamisch_contract": "Ja, AI-TOU modus op dynamische prijzen; volgens reviews vereist de AI-functie een abonnement",
       "app": "EcoFlow app",
@@ -381,7 +384,7 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Twee manieren tegelijk: 4 MPPT-ingangen (tot 3.600 W) voor panelen die je er rechtstreeks op hangt, bijvoorbeeld op een balkon of klein dak, én tot 800 W AC-teruglevering via het stopcontact naast je bestaande systeem. Sturen doet hij op je slimme meter, gekoppeld in de app.",
       "koppeling_gemak": 4,
-      "homey": "Community-app 'Anker Solix' (cloud); ondersteuning van Solarbank 3 niet bevestigd",
+      "homey": "Via community-app 'Anker Solix' (cloud), ook enkele instellingen",
       "home_assistant": "Via community-integratie 'anker-solix' (HACS, cloud-API)",
       "dynamisch_contract": "Ja, automatische koppeling met dynamische stroomprijzen (in NL o.a. Tibber, Eneco, Essent)",
       "app": "Anker app",
@@ -532,8 +535,11 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "AC-gekoppeld in de meterkast, dus je huidige panelen en omvormer blijven zoals ze zijn. De aansturing loopt volledig via het Zonneplan Powerplay-platform, met een eigen 4G-verbinding.",
       "koppeling_gemak": 3,
-      "homey": false,
-      "home_assistant": "Alleen monitoring via community-integratie 'Zonneplan ONE' (HACS); de batterij is niet extern aanstuurbaar",
+      "homey": "Via community-app 'Zonneplan' (cloud), vooral uitlezen",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Ingebouwd sinds november 2026 (cloud); uitlezen en de regelmodus kiezen, rechtstreeks laden of ontladen kan niet"
+      },
       "dynamisch_contract": "Ja, maar uitsluitend met een dynamisch contract van Zonneplan zelf (Powerplay handelt op day-ahead en onbalansmarkt)",
       "app": "Zonneplan app",
       "garantie_jaar": 10,
@@ -781,7 +787,7 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "De omvormer zit erin, dus nieuwe panelen kun je er rechtstreeks (DC) op aansluiten. Heb je al een systeem, dan kan dat AC-zijdig naast de Powerwall blijven draaien. Plaatsen gaat altijd via een Tesla Certified Installer.",
       "koppeling_gemak": 2,
-      "homey": false,
+      "homey": "Officiële app 'Tesla Energy' leest alleen uit en is al jaren niet bijgewerkt; ondersteuning van de Powerwall 3 is niet bevestigd",
       "home_assistant": "Officiële 'Tesla Powerwall' integratie werkt, maar de Powerwall 3 heeft een beperkte lokale API; volledige sturing vereist de (betaalde) Fleet API",
       "dynamisch_contract": "Beperkt: de Tesla-app stuurt zelf op variabele tarieven (time-based control), maar aansturing door Nederlandse leveranciers of onbalanshandel is niet beschikbaar",
       "app": "Tesla app",
@@ -843,7 +849,10 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Een hybride omvormer met MPPT's: nieuwe of bestaande panelen kunnen er DC op, en een bestaand AC-systeem mag ernaast blijven draaien. Plaatsen doet een erkend installateur.",
       "koppeling_gemak": 2,
-      "homey": false,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële AlphaESS-app (cloud), met laden, ontladen en laadtijden; community-apps werken ook lokaal"
+      },
       "home_assistant": "Via HACS 'homeassistant-alphaESS' (officiële Open API, cloud, monitoring en deels sturing); lokaal Modbus ook mogelijk",
       "dynamisch_contract": "Ja, sterk in NL: Frank Energie 'Slim Handelen' stuurt AlphaESS-batterijen automatisch aan op day-ahead en onbalansmarkt",
       "app": "AlphaESS app",
@@ -936,7 +945,7 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "DC-gekoppeld en alleen te combineren met een Sungrow SH-hybride omvormer (SH-RS voor 1-fase, SH-RT voor 3-fase). Heb je een ander merk, dan moet de omvormer vervangen worden.",
       "koppeling_gemak": 2,
-      "homey": "Officiële Homey-app 'Sungrow' (cloud via iSolarCloud, vooral monitoring)",
+      "homey": "Officiële Sungrow-app (cloud, of lokaal via Modbus TCP met een WiNet-S-dongle), vooral uitlezen",
       "home_assistant": "Via 'Sungrow SHx Modbus' (lokaal via LAN/WiNet-S, incl. batterijsturing)",
       "dynamisch_contract": {
         "status": "nee",
@@ -1012,8 +1021,14 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen te combineren met een SolarEdge Home Hub- of StorEdge-omvormer, DC-gekoppeld. Heb je panelen van een ander merk, dan moet de omvormer eruit. Let op: ook een oudere SolarEdge-omvormer zonder batterij-interface volstaat niet.",
       "koppeling_gemak": 2,
-      "homey": true,
-      "home_assistant": "Officiële SolarEdge core-integratie (cloud-monitoring); lokaal Modbus TCP via community-integraties",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële SolarEdge-app (cloud, of lokaal via Modbus TCP op Homey Pro); lokaal stuur je ook het laden van de batterij"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Ingebouwd, lokaal via Modbus TCP, met keuze hoe de batterij laadt; daarnaast een cloudkoppeling om uit te lezen"
+      },
       "dynamisch_contract": "Ja, native en gratis: 'SolarEdge ONE Dynamisch Tarief' stuurt de batterij automatisch op dynamische uurprijzen, incl. bescherming tegen negatieve prijzen (vereist recente omvormer-firmware)",
       "app": "mySolarEdge / SolarEdge ONE",
       "garantie_jaar": 10,
@@ -1091,7 +1106,7 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen te combineren met een Huawei SUN2000-omvormer, 1- of 3-fase, DC-gekoppeld. Bij panelen van een ander merk moet je zo'n SUN2000-omvormer toevoegen of ervoor in de plaats zetten. Mooi detail: de capaciteit is 100% bruikbaar (DoD).",
       "koppeling_gemak": 2,
-      "homey": true,
+      "homey": "Via community-apps 'Huawei Solar' (cloud) en 'Huawei FusionSolar Manager' (ook lokaal via Modbus TCP)",
       "home_assistant": "Via HACS 'Huawei Solar' (lokaal via Modbus TCP, incl. actieve batterijsturing zoals geforceerd laden/ontladen)",
       "dynamisch_contract": "Gedeeltelijk: FusionSolar biedt tijdsblok-modi en AI-energiebeheer; volautomatische sturing op Nederlandse uurprijzen loopt in de praktijk via Home Assistant of een extern EMS",
       "app": "Huawei FusionSolar",
@@ -1594,12 +1609,12 @@
       "zonnepanelen_koppeling": "Je krijgt hem als compleet systeem met een Dura-i hybride omvormer (3,6 tot 5 kW), geplaatst door een erkende installateur. Hij kan naast je bestaande zonnepanelensysteem werken of ervoor in de plaats komen.",
       "koppeling_gemak": 3,
       "homey": false,
-      "home_assistant": false,
+      "home_assistant": "Via community-integratie met een extra RS485-kastje; gebruikers melden dat het werkt, Duracell ondersteunt het niet",
       "dynamisch_contract": true,
       "app": "Duracell Energy App",
       "garantie_jaar": 10,
       "cycli": 8000,
-      "opmerkingen": "Een merknaam die iedereen kent, hier verkocht als compleet geïnstalleerd pakket: 5 kWh voor 5.000 euro, 10 kWh voor 9.000 euro en tot 25 kWh voor 17.500 euro bij Batterijenhuis. Hij handelt op dynamische contracten, onder meer via een samenwerking met easyEnergy. Ben je een sleutelaar, dan is dit niets voor jou: een koppeling met Homey of Home Assistant is niet bekend, je bent aangewezen op de eigen app. Eind juli 2026 was hij bij sommige webwinkels uitverkocht, maar via installateurs nog gewoon te krijgen.",
+      "opmerkingen": "Een merknaam die iedereen kent, hier verkocht als compleet geïnstalleerd pakket: 5 kWh voor 5.000 euro, 10 kWh voor 9.000 euro en tot 25 kWh voor 17.500 euro bij Batterijenhuis. Hij handelt op dynamische contracten, onder meer via een samenwerking met easyEnergy. Koppelen met Home Assistant lukt alleen met een extra RS485-kastje, voor Homey vond ik niets. Eind juli 2026 was hij bij sommige webwinkels uitverkocht, maar via installateurs nog gewoon te krijgen.",
       "product_url": "https://duracellenergy.com/nl-be/products/dura5-solar-battery/",
       "aanbiedingen": [
         {
@@ -1666,14 +1681,20 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-meter: aan je bestaande panelen en omvormer verandert er niets.",
       "koppeling_gemak": 5,
-      "homey": false,
-      "home_assistant": false,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Anker SOLIX-app voor Homey Pro (lokaal via Modbus TCP), met sturing"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Anker via HACS (lokaal via Modbus TCP), met sturing"
+      },
       "dynamisch_contract": "Via de Anker-app met P1-meter (dynamische tarieven)",
       "app": "Anker app",
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "10.000 (fabrieksopgave)",
-      "opmerkingen": "Sinds 2 juli 2026 op de markt en volgens vakmedia de eerste plug-in batterij die 7 kWh in een enkele kast stopt. Uitbreiden doe je met modules van 7 kWh (circa 1.999 euro per stuk) tot 42 kWh. Eind juli 2026 zag ik hem bij meerdere winkels rond 2.099 euro liggen, tegen een adviesprijs van 2.499 euro, en met kortingscodes soms nog lager. Er bestaat een community-integratie voor Home Assistant (via HACS, cloud-gebaseerd), maar of dit model daardoor ondersteund wordt is nog niet bevestigd. Homey-ondersteuning en IP-klasse waren in juli 2026 nog onbekend.",
+      "opmerkingen": "Sinds 2 juli 2026 op de markt en volgens vakmedia de eerste plug-in batterij die 7 kWh in een enkele kast stopt. Uitbreiden doe je met modules van 7 kWh (circa 1.999 euro per stuk) tot 42 kWh. Eind juli 2026 zag ik hem bij meerdere winkels rond 2.099 euro liggen, tegen een adviesprijs van 2.499 euro, en met kortingscodes soms nog lager. De IP-klasse was in juli 2026 nog onbekend.",
       "product_url": "https://www.ankersolix.com/nl/plug-and-play-thuisbatterij/thuisbatterij-a17e2",
       "aanbiedingen": [
         {
@@ -1827,7 +1848,7 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, dus je huidige zonnepanelensysteem blijft precies zoals het is.",
       "koppeling_gemak": 5,
-      "homey": false,
+      "homey": "Via community-apps 'Zendure Local' en 'Zendure LAN' (lokaal, met sturing); de officiële Zendure-app noemt dit model niet",
       "home_assistant": "Lokaal via de community-integratie zenSDK (ondersteunt de Mix-serie expliciet); geen officiële integratie",
       "dynamisch_contract": true,
       "app": "Zendure app (HEMS 2.0)",
@@ -1836,7 +1857,7 @@
       "rendement_pct": 90,
       "rendement_soort": "zonzijde",
       "rendement_bron": "Zendure, gemeten in eigen lab als 95% laden maal 95% ontladen",
-      "opmerkingen": "Nieuw in Q2 2026. Let op het verschil met de 4000-modellen: dit is een gesloten systeem zonder uitbreidingspoort, dus 8 kWh is en blijft 8 kWh. De belofte van uitbreiding tot 50+ kWh die Zendure bij de Mix-serie noemt, geldt alleen voor de 4000 Mix AC+ en de 4000 Mix Pro. Wil je hier later meer opslag, dan koop je een tweede unit en laat je ze samenwerken via HEMS 2.0. Homey-ondersteuning was in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Nieuw in Q2 2026. Let op het verschil met de 4000-modellen: dit is een gesloten systeem zonder uitbreidingspoort, dus 8 kWh is en blijft 8 kWh. De belofte van uitbreiding tot 50+ kWh die Zendure bij de Mix-serie noemt, geldt alleen voor de 4000 Mix AC+ en de 4000 Mix Pro. Wil je hier later meer opslag, dan koop je een tweede unit en laat je ze samenwerken via HEMS 2.0.",
       "product_url": "https://www.zendure.nl/products/solarflow-3000-mix-ac",
       "aanbiedingen": [
         {
@@ -1906,7 +1927,10 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld: je bestaande omvormer en panelen blijven staan zoals ze zijn. Er is een PV-IN AC-ingang tot 5 kW voor je huidige systeem; panelen rechtstreeks op de batterij (DC, via MPPT) kan bij dit model niet.",
       "koppeling_gemak": 5,
-      "homey": false,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Zendure-app (cloud); lokaal sturen kan met de community-apps 'Zendure Local' en 'Zendure LAN'"
+      },
       "home_assistant": "Lokaal via de community-integratie zenSDK (ondersteunt de Mix-serie expliciet); geen officiële integratie",
       "dynamisch_contract": true,
       "app": "Zendure app (HEMS 2.0)",
@@ -1916,7 +1940,7 @@
       "rendement_pct": 90,
       "rendement_soort": "zonzijde",
       "rendement_bron": "Zendure, gemeten in eigen lab als 95% laden maal 95% ontladen",
-      "opmerkingen": "Let op: Zendure verkocht dit model in augustus 2026 nog als pre-order, met levering binnen negentig dagen. Je koopt hem dus wel, maar je hebt hem niet meteen. Reken ook op een installateur als je het volle vermogen wilt. De handleiding zet hem in een gewoon stopcontact op 800 W en op een eigen groep op 3 kW; de 4 kW haalt hij pas met een vaste aansluiting. Over de capaciteit: de app zet de ondergrens standaard op 10%, een instelling die de cellen spaart. De handleiding zelf noemt een ontlaadgrens van 5%. Van de 8 kWh gebruik je in de praktijk dus ongeveer 7,2 kWh, meldde een eigenaar mij. Je kunt die ondergrens in de app verlagen, al waarschuwt Zendure er zelf bij dat dat ten koste kan gaan van de levensduur. In de vergelijking hierboven reken ik voorlopig met 8 kWh, omdat nog niet vaststaat of diezelfde fabrieksinstelling ook voor de 3000 Mix AC+ en de 4000 Mix Pro geldt. Zou ik alleen dit model op de praktijkmaat zetten terwijl de andere twee op de papieren maat blijven staan, dan wordt de prijs per kWh onvergelijkbaar. Zodra het duidelijk is pas ik de drie samen aan. Verder is dit dezelfde batterij als de 4000 Mix Pro, maar zonder de MPPT-ingangen om zonnepanelen rechtstreeks aan te sluiten, en daarmee een paar honderd euro goedkoper. Heb je al zonnepanelen op een eigen omvormer of op micro-omvormers, dan gebruik je die ingangen toch niet en is dit het model dat bij je past. Ten opzichte van de 3000 Mix AC+ laadt en ontlaadt hij met een vaste aansluiting 4 in plaats van 3 kW, en is hij wel uitbreidbaar: de fabrikant noemt uitbreiding met accu's van 7 kWh tot ongeveer 50 kWh. Die modules waren voor eind 2026 aangekondigd, maar op 1 januari 2027 vond ik ze nog nergens te koop. Daarom laat ik uitbreidbaarheid voorlopig leeg: wat je nu koopt is 8 kWh. Zendure rekent met vijftien jaar levensduur bij tien jaar garantie. Homey-ondersteuning was in augustus 2026 nog niet vastgesteld.",
+      "opmerkingen": "Let op: Zendure verkocht dit model in augustus 2026 nog als pre-order, met levering binnen negentig dagen. Je koopt hem dus wel, maar je hebt hem niet meteen. Reken ook op een installateur als je het volle vermogen wilt. De handleiding zet hem in een gewoon stopcontact op 800 W en op een eigen groep op 3 kW; de 4 kW haalt hij pas met een vaste aansluiting. Over de capaciteit: de app zet de ondergrens standaard op 10%, een instelling die de cellen spaart. De handleiding zelf noemt een ontlaadgrens van 5%. Van de 8 kWh gebruik je in de praktijk dus ongeveer 7,2 kWh, meldde een eigenaar mij. Je kunt die ondergrens in de app verlagen, al waarschuwt Zendure er zelf bij dat dat ten koste kan gaan van de levensduur. In de vergelijking hierboven reken ik voorlopig met 8 kWh, omdat nog niet vaststaat of diezelfde fabrieksinstelling ook voor de 3000 Mix AC+ en de 4000 Mix Pro geldt. Zou ik alleen dit model op de praktijkmaat zetten terwijl de andere twee op de papieren maat blijven staan, dan wordt de prijs per kWh onvergelijkbaar. Zodra het duidelijk is pas ik de drie samen aan. Verder is dit dezelfde batterij als de 4000 Mix Pro, maar zonder de MPPT-ingangen om zonnepanelen rechtstreeks aan te sluiten, en daarmee een paar honderd euro goedkoper. Heb je al zonnepanelen op een eigen omvormer of op micro-omvormers, dan gebruik je die ingangen toch niet en is dit het model dat bij je past. Ten opzichte van de 3000 Mix AC+ laadt en ontlaadt hij met een vaste aansluiting 4 in plaats van 3 kW, en is hij wel uitbreidbaar: de fabrikant noemt uitbreiding met accu's van 7 kWh tot ongeveer 50 kWh. Die modules waren voor eind 2026 aangekondigd, maar op 1 januari 2027 vond ik ze nog nergens te koop. Daarom laat ik uitbreidbaarheid voorlopig leeg: wat je nu koopt is 8 kWh. Zendure rekent met vijftien jaar levensduur bij tien jaar garantie.",
       "product_url": "https://www.zendure.nl/products/solarflow-4000-mix-ac",
       "aanbiedingen": [
         {
@@ -1966,7 +1990,10 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: naast AC-koppeling kun je er ook zonnepanelen rechtstreeks op aansluiten (MPPT, tot ongeveer 13 kW PV-invoer inclusief de AC-PV-ingang).",
       "koppeling_gemak": 4,
-      "homey": false,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Zendure-app (cloud); lokaal sturen kan met de community-apps 'Zendure Local' en 'Zendure LAN'"
+      },
       "home_assistant": "Lokaal via de community-integratie zenSDK (ondersteunt de Mix-serie expliciet); geen officiële integratie",
       "dynamisch_contract": true,
       "app": "Zendure app (HEMS 2.0)",
@@ -1976,7 +2003,7 @@
       "rendement_pct": 90,
       "rendement_soort": "zonzijde",
       "rendement_bron": "Zendure, gemeten in eigen lab als 95% laden maal 95% ontladen",
-      "opmerkingen": "Nieuw in Q2 2026 en het hybride topmodel van de Mix-serie. Voor de volle 4 kW laat je een installateur een vaste aansluiting maken; in een gewoon stopcontact staat hij op 800 W en op een eigen groep op 3 kW. Net als bij de 4000 Mix AC+ waren de uitbreidingsmodules voor eind 2026 aangekondigd. Op 1 januari 2027 vond ik ze nog nergens te koop. Gebruik je geen zonnepanelen rechtstreeks op de batterij - bijvoorbeeld omdat je micro-omvormers hebt - dan betaal je hier voor MPPT-ingangen die je niet aanspreekt; de 4000 Mix AC+ is dan hetzelfde apparaat voor een paar honderd euro minder. Homey-ondersteuning was in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Nieuw in Q2 2026 en het hybride topmodel van de Mix-serie. Voor de volle 4 kW laat je een installateur een vaste aansluiting maken; in een gewoon stopcontact staat hij op 800 W en op een eigen groep op 3 kW. Net als bij de 4000 Mix AC+ waren de uitbreidingsmodules voor eind 2026 aangekondigd. Op 1 januari 2027 vond ik ze nog nergens te koop. Gebruik je geen zonnepanelen rechtstreeks op de batterij - bijvoorbeeld omdat je micro-omvormers hebt - dan betaal je hier voor MPPT-ingangen die je niet aanspreekt; de 4000 Mix AC+ is dan hetzelfde apparaat voor een paar honderd euro minder.",
       "product_url": "https://www.zendure.nl/products/solarflow-4000-mix-pro",
       "aanbiedingen": [
         {
@@ -2023,13 +2050,13 @@
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen, zodat je tot ongeveer 3.600 W aan panelen rechtstreeks kunt aansluiten.",
       "koppeling_gemak": 4,
       "homey": false,
-      "home_assistant": false,
+      "home_assistant": "Via community-integratie (cloud), alleen uitlezen",
       "dynamisch_contract": "AI-energiemanagement in de app; werking met dynamische contracten niet in detail geverifieerd",
       "app": "MOVA app",
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "10.000 (fabrieksopgave)",
-      "opmerkingen": "Een nieuw merk sinds juli 2026, van moederbedrijf Dreame, met een reparatiecentrum in 's-Hertogenbosch. Dat laatste scheelt als er ooit iets stuk gaat. Eind juli 2026 stond hij op 1.190 euro bij Thuisbatterij.io, terwijl de adviesprijs per bron verschilt van 1.399 tot 1.699 euro. Een open koppeling met Home Assistant of Homey is er niet: je stuurt hem via de MOVA-app, die wel overweg kan met Shelly-meters en slimme stekkers. De fabriek geeft 10 jaar garantie en 10.000 cycli op.",
+      "opmerkingen": "Een nieuw merk sinds juli 2026, van moederbedrijf Dreame, met een reparatiecentrum in 's-Hertogenbosch. Dat laatste scheelt als er ooit iets stuk gaat. Eind juli 2026 stond hij op 1.190 euro bij Thuisbatterij.io, terwijl de adviesprijs per bron verschilt van 1.399 tot 1.699 euro. Sturen doe je via de MOVA-app, die wel overweg kan met Shelly-meters en slimme stekkers. De fabriek geeft 10 jaar garantie en 10.000 cycli op.",
       "product_url": "https://www.mova.tech/products/lumegret-a4000-solar-power-system",
       "aanbiedingen": [
         {
@@ -2098,10 +2125,10 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, met een P1- of CT-meter. Je bestaande zonnepanelensysteem blijft ongemoeid.",
       "koppeling_gemak": 5,
-      "homey": false,
+      "homey": "Via community-app 'Indevolt Home Battery' (lokaal), die de SolidFlex 3000 noemt, met sturing",
       "home_assistant": {
         "status": "ja",
-        "tekst": "Officiële integratie met Platinum-niveau, lokaal uitgelezen (volgens Indevolt)"
+        "tekst": "Ingebouwd (lokaal), met werkmodus en rechtstreeks laden en ontladen"
       },
       "dynamisch_contract": "Sturing via eigen app; werking met dynamische contracten niet in detail geverifieerd",
       "app": "Indevolt app",
@@ -2153,14 +2180,17 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen, goed voor ongeveer 4.000 W aan panelen die je er rechtstreeks op hangt.",
       "koppeling_gemak": 4,
-      "homey": false,
-      "home_assistant": "Lokaal via Modbus met de community-integratie Marstek Venus Energy Manager (ondersteunt Venus D expliciet, incl. prijssturing); geen officiële integratie",
+      "homey": "Via community-apps 'Marstek Battery Connector' en 'Marstek Energy Storage' (lokaal, met sturing)",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Marstek via HACS (lokaal); daarnaast community-integraties via lokale API of Modbus"
+      },
       "dynamisch_contract": true,
       "app": "Marstek app",
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "6.000 (tot 80% restcapaciteit)",
-      "opmerkingen": "Sinds juli 2026 breed leverbaar in Nederland, eerder dan de aangekondigde Q3. Je bouwt hem op per module van 2,56 kWh tot maximaal 6 modules (15,36 kWh); bij Multi Solar loopt dat van circa 1.000 euro voor 2,56 kWh tot 3.650 euro voor 15,36 kWh. Twee dingen om te weten: teruglevering aan het net is in sommige configuraties beperkt tot 800 W, en de garantie geldt alleen als je bij een officiële dealer koopt. Homey-ondersteuning is niet vastgesteld.",
+      "opmerkingen": "Sinds juli 2026 breed leverbaar in Nederland, eerder dan de aangekondigde Q3. Je bouwt hem op per module van 2,56 kWh tot maximaal 6 modules (15,36 kWh); bij Multi Solar loopt dat van circa 1.000 euro voor 2,56 kWh tot 3.650 euro voor 15,36 kWh. Twee dingen om te weten: teruglevering aan het net is in sommige configuraties beperkt tot 800 W, en de garantie geldt alleen als je bij een officiële dealer koopt.",
       "product_url": "https://www.marstek.nl/product/marstek-venus-d-thuisbatterij/",
       "aanbiedingen": [
         {
@@ -2333,14 +2363,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, met P1-meterintegratie. Aan je bestaande zonnepanelen hoef je niets te doen.",
       "koppeling_gemak": 5,
-      "homey": false,
-      "home_assistant": false,
+      "homey": "Via community-app 'AECC Plug-and-Play Battery' van StekkerDeal (lokaal), met sturing",
+      "home_assistant": "Via de AECC-integratie van StekkerDeal (HACS, lokaal), met sturing",
       "dynamisch_contract": true,
       "app": "AEG/SolarCube app",
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "ca. 6.000",
-      "opmerkingen": "Je kunt hem tegenwoordig zelfs bij de Albert Heijn Voordeelshop bestellen: 1.449 euro voor 4,8 kWh, 2.549 euro voor 9,6 kWh en 3.649 euro voor 14,4 kWh, waarvan die laatste eind juli bijna uitverkocht was. Onder de AEG-naam zit hardware van Sunpura/NOVGEN, gedistribueerd door Apex Power Supplies B.V. Over Home Assistant spreken de bronnen elkaar tegen, van 'native, lezen en schrijven' tot 'alleen uitlezen, lokale API komt nog'. Zolang dat niet duidelijk is, markeer ik het hier niet als ondersteund. De garantie is 10 jaar of 6.000 laadcycli, wat het eerst komt.",
+      "opmerkingen": "Je kunt hem tegenwoordig zelfs bij de Albert Heijn Voordeelshop bestellen: 1.449 euro voor 4,8 kWh, 2.549 euro voor 9,6 kWh en 3.649 euro voor 14,4 kWh, waarvan die laatste eind juli bijna uitverkocht was. Onder de AEG-naam zit hardware van Sunpura/NOVGEN, gedistribueerd door Apex Power Supplies B.V. Zolang dat niet duidelijk is, markeer ik het hier niet als ondersteund. De garantie is 10 jaar of 6.000 laadcycli, wat het eerst komt.",
       "product_url": "https://aegthuisbatterij.nl/products/aeg-as-bbl09/",
       "aanbiedingen": [
         {
@@ -2433,14 +2463,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, en hij werkt samen met onder meer de HomeWizard P1 en de Shelly 3EM Pro.",
       "koppeling_gemak": 5,
-      "homey": false,
-      "home_assistant": "Via community-integratie (HACS, 100% lokaal via TCP); sinds eind 2025 ook aansturing, niet alleen uitlezen",
+      "homey": "Via community-app 'AECC Plug-and-Play Battery' van StekkerDeal (lokaal), met sturing; getest met de kleinere S2400",
+      "home_assistant": "Via de AECC-integratie van StekkerDeal (HACS, lokaal), met sturing; getest met de kleinere S2400",
       "dynamisch_contract": "Via de eigen app met P1-meter; werking met dynamische contracten niet in detail geverifieerd",
       "app": "Sunpura app",
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "6.000 (bij 90% ontlaaddiepte, tot 70% restcapaciteit)",
-      "opmerkingen": "Een nieuw merk in Nederland, sub-merk van NOVGEN/Jiawei, met dezelfde hardwarebasis als de AEG SolarCube: dezelfde doos, een andere naam. Eind juli 2026 lag hij bij meerdere webwinkels tussen circa 1.330 en 1.439 euro. Let op de teruglevering, die is beperkt tot 800 W; alleen de noodstroomuitgang levert meer (2.400 W, piek 3.600 W). De garantie is 10 jaar. Homey-ondersteuning en IP-klasse waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Een nieuw merk in Nederland, sub-merk van NOVGEN/Jiawei, met dezelfde hardwarebasis als de AEG SolarCube: dezelfde doos, een andere naam. Eind juli 2026 lag hij bij meerdere webwinkels tussen circa 1.330 en 1.439 euro. Let op de teruglevering, die is beperkt tot 800 W; alleen de noodstroomuitgang levert meer (2.400 W, piek 3.600 W). De garantie is 10 jaar. De IP-klasse was in juli 2026 nog niet vastgesteld.",
       "product_url": "https://sunpuraenergy.nl/en",
       "aanbiedingen": [
         {
@@ -2540,8 +2570,11 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, dus je bestaande panelen en omvormer blijven zoals ze zijn. Panelen rechtstreeks aansluiten kan op dit model niet.",
       "koppeling_gemak": 5,
-      "homey": "Officiële EcoFlow-app op Homey bestaat; ondersteuning van de STREAM-serie is niet bevestigd",
-      "home_assistant": "Via community-integratie 'EcoFlow Cloud' (HACS, cloud-API); ondersteuning voor dit nieuwe model nog niet bevestigd",
+      "homey": "Via community-app 'EcoFlow STREAM Series' (Homey Pro, cloud), alleen uitlezen",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van EcoFlow via HACS (lokaal via Modbus TCP), sinds november 2026"
+      },
       "dynamisch_contract": "Zelfde EcoFlow-app als de STREAM AC Pro (AI-TOU op dynamische prijzen); werking op dit model niet apart geverifieerd",
       "app": "EcoFlow app",
       "garantie_jaar": 10,
@@ -2608,8 +2641,8 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een AC-gekoppelde plug-in batterij: je bestaande zonnepanelensysteem blijft ongemoeid.",
       "koppeling_gemak": 5,
-      "homey": null,
-      "home_assistant": null,
+      "homey": "Officiële SAMDUO-app (cloud) leest alleen uit; lokaal sturen kan op Homey Pro met een eigen script",
+      "home_assistant": "Via community-integratie (HACS, lokaal), met laadstrategieën en dynamische prijzen",
       "dynamisch_contract": null,
       "app": "SAMDUO app",
       "garantie_jaar": 10,
@@ -2662,14 +2695,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een AC-gekoppelde plug-in batterij met P1-meter, naast je bestaande zonnepanelensysteem. Aan je huidige installatie verandert er niets.",
       "koppeling_gemak": 5,
-      "homey": null,
-      "home_assistant": null,
+      "homey": "Via community-app 'AECC Plug-and-Play Battery' van StekkerDeal (lokaal), met sturing",
+      "home_assistant": "Via de AECC-integratie van StekkerDeal (HACS, lokaal), met sturing",
       "dynamisch_contract": null,
       "app": "Voltdeer app",
       "garantie_jaar": 10,
       "cycli": 6000,
       "cycli_toelichting": "6.000 (bij 90% ontlaaddiepte, fabrieksopgave)",
-      "opmerkingen": "Achter dit consumentenmerk zit batterijfabrikant Pylontech, een naam die je in dit overzicht ook bij de Victron-opstelling tegenkomt. Sinds begin 2026 in Nederland te koop, onder meer via Plugin-Batterij.nl. Naar het net levert hij 800 W; laden gaat met 2.400 W, en bij stroomuitval levert hij dat ook (volgens StekkerDeal). Winkelprijzen lopen van circa 1.295 tot 1.799 euro, en er is ook een SR5000 AC Pro-variant (2,5 kW, circa 1.299 euro). Homey- en Home Assistant-ondersteuning en hoe hij met dynamische contracten omgaat, waren in juli 2026 nog niet vastgesteld.",
+      "opmerkingen": "Achter dit consumentenmerk zit batterijfabrikant Pylontech, een naam die je in dit overzicht ook bij de Victron-opstelling tegenkomt. Sinds begin 2026 in Nederland te koop, onder meer via Plugin-Batterij.nl. Naar het net levert hij 800 W; laden gaat met 2.400 W, en bij stroomuitval levert hij dat ook (volgens StekkerDeal). Winkelprijzen lopen van circa 1.295 tot 1.799 euro, en er is ook een SR5000 AC Pro-variant (2,5 kW, circa 1.299 euro). Hoe hij met dynamische contracten omgaat, was in juli 2026 nog niet vastgesteld.",
       "product_url": "https://stekkerdeal.nl/products/voltdeer-sr5000/",
       "aanbiedingen": [],
       "totaalprijs_van_eur": 1295,
@@ -2703,13 +2736,19 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride plug-in: AC-gekoppeld én met 4 MPPT-ingangen om panelen rechtstreeks aan te sluiten, tot ongeveer 3.000 W PV.",
       "koppeling_gemak": 4,
-      "homey": null,
-      "home_assistant": "Community-integraties via HACS (o.a. zenSDK, lokaal); ondersteuning van de 2400 Pro niet in detail geverifieerd",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Zendure-app (cloud); lokaal sturen kan met de community-apps 'Zendure Local' en 'Zendure LAN'"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Zendure via HACS (cloud); volledig lokaal kan met de community-integratie zenSDK"
+      },
       "dynamisch_contract": "Ingebouwd energiemanagement (HEMS 2.0) met sturing op dynamische tarieven (fabrieksopgave)",
       "app": "Zendure app",
       "garantie_jaar": 10,
       "cycli": null,
-      "opmerkingen": "Sinds het voorjaar van 2026 leverbaar via zendure.nl en meerdere Nederlandse webshops. Over de capaciteit bestond verwarring: winkels noemen 2,88 kWh en de fabrikant 2,4 kWh. Zendure geeft op zijn productpagina 2.400 Wh als nominale energie van de ingebouwde accu; de 2,88 kWh hoort bij de losse AB3000L-uitbreidingsaccu, waarvan je er tot vijf bijzet (samen 16,8 kWh). Hoeveel van die 2,4 kWh bruikbaar is, publiceert Zendure niet. Op 4 oktober 2026 kostte hij bij Zendure zelf 969 euro, tegen een normale prijs van 1.339 euro. Of hij met Homey werkt, heb ik nog niet kunnen vaststellen.",
+      "opmerkingen": "Sinds het voorjaar van 2026 leverbaar via zendure.nl en meerdere Nederlandse webshops. Over de capaciteit bestond verwarring: winkels noemen 2,88 kWh en de fabrikant 2,4 kWh. Zendure geeft op zijn productpagina 2.400 Wh als nominale energie van de ingebouwde accu; de 2,88 kWh hoort bij de losse AB3000L-uitbreidingsaccu, waarvan je er tot vijf bijzet (samen 16,8 kWh). Hoeveel van die 2,4 kWh bruikbaar is, publiceert Zendure niet. Op 4 oktober 2026 kostte hij bij Zendure zelf 969 euro, tegen een normale prijs van 1.339 euro.",
       "product_url": "https://www.zendure.nl/products/zendure-solarflow-2400-pro",
       "aanbiedingen": [
         {
@@ -2867,8 +2906,11 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Een hybride stekkerbatterij. Panelen sluit je rechtstreeks aan op vier MPPT-ingangen (tot 60 V), en via de P1-meter werkt hij ook naast een bestaand systeem.",
       "koppeling_gemak": 4,
-      "homey": null,
-      "home_assistant": "Marstek publiceert zelf een API-beschrijving voor Home Assistant, en er is een lokale community-integratie die de Venus A ondersteunt; geen officiële integratie in Home Assistant zelf",
+      "homey": "Via community-app 'Marstek Battery Connector' (lokaal of via de cloud)",
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Marstek via HACS (lokaal); daarnaast community-integraties via lokale API of Modbus"
+      },
       "dynamisch_contract": "Via de Marstek-app (fabrieksopgave)",
       "app": "Marstek app",
       "garantie_jaar": 10,
@@ -2988,13 +3030,13 @@
       "zonnepanelen_koppeling": "AC-gekoppeld. Een P1-meter ziet je overschot en de batterij laadt daarop via het stopcontact. Aan je zonnepanelen verandert niets.",
       "koppeling_gemak": 5,
       "homey": null,
-      "home_assistant": null,
+      "home_assistant": "Via community-integratie (HACS, lokale API) die de E Mini met naam noemt; de eigen integratie van Marstek doet dat nog niet",
       "dynamisch_contract": "Via de Marstek-app, die laden en ontladen op dynamische prijzen afstemt (fabrieksopgave)",
       "app": "Marstek app",
       "garantie_jaar": 10,
       "cycli": 10000,
       "cycli_toelichting": "meer dan 10.000 (fabrieksopgave)",
-      "opmerkingen": "Een plat wandmodel van 86 mm diep en zo’n 20 kg, dus iets voor wie geen ruimte op de vloer heeft. Je kiest bij het bestellen 2, 4 of 6 kWh; Marstek.nl vroeg op 7 oktober 2026 674 euro voor 2 kWh en tot 1.999 euro voor de grootste uitvoering met meter, en noemde toen levering begin november 2026. Of het bij 2 kWh om de bruto of de bruikbare maat gaat, staat er niet bij. Homey en Home Assistant noemt Marstek voor dit model niet.",
+      "opmerkingen": "Een plat wandmodel van 86 mm diep en zo’n 20 kg, dus iets voor wie geen ruimte op de vloer heeft. Je kiest bij het bestellen 2, 4 of 6 kWh; Marstek.nl vroeg op 7 oktober 2026 674 euro voor 2 kWh en tot 1.999 euro voor de grootste uitvoering met meter, en noemde toen levering begin november 2026. Of het bij 2 kWh om de bruto of de bruikbare maat gaat, staat er niet bij. Een Homey-app die dit model noemt, vond ik niet.",
       "product_url": "https://www.marstek.nl/product/marstek-venus-e-mini-thuisbatterij/",
       "aanbiedingen": [
         {
@@ -3067,8 +3109,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Alleen AC-gekoppeld. Hij hangt aan het stopcontact en stuurt op een slimme meter. Je bestaande panelen en omvormer blijven zoals ze zijn.",
       "koppeling_gemak": 5,
-      "homey": null,
-      "home_assistant": null,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Zendure-app (cloud); lokaal sturen kan met de community-apps 'Zendure Local' en 'Zendure LAN'"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Zendure via HACS (cloud); volledig lokaal kan met de community-integratie zenSDK"
+      },
       "dynamisch_contract": "Ingebouwd energiemanagement (HEMS) met dynamische tarieven van meer dan 840 Europese leveranciers (fabrieksopgave)",
       "app": "Zendure app",
       "garantie_jaar": null,
@@ -3077,7 +3125,7 @@
       "rendement_pct": 93,
       "rendement_soort": "ac",
       "rendement_bron": "Zendure-lab noemt \"maximaal 93%\", een bovengrens",
-      "opmerkingen": "Let op de naam, want de 2400 AC zelf heeft geen accu. Het is een omvormer met besturing waar je AB3000X-accu’s van 2,88 kWh onder zet, tot zes stuks (17,28 kWh); de prijs hier is voor de kleinste set. Dat is een andere accu dan de AB3000L van de 2400 Pro en de 2400 AC+, ze passen niet op elkaar. Zendure noemt 800 W via het stopcontact en 2.400 W bij laden, ontladen en off-grid; boven de 2.400 W of 15 kWh raadt Zendure een elektricien aan. Garantie en Home Assistant-ondersteuning noemt de productpagina niet.",
+      "opmerkingen": "Let op de naam, want de 2400 AC zelf heeft geen accu. Het is een omvormer met besturing waar je AB3000X-accu’s van 2,88 kWh onder zet, tot zes stuks (17,28 kWh); de prijs hier is voor de kleinste set. Dat is een andere accu dan de AB3000L van de 2400 Pro en de 2400 AC+, ze passen niet op elkaar. Zendure noemt 800 W via het stopcontact en 2.400 W bij laden, ontladen en off-grid; boven de 2.400 W of 15 kWh raadt Zendure een elektricien aan. Garantie noemt de productpagina niet.",
       "product_url": "https://www.zendure.nl/products/zendure-solarflow-2400-ac",
       "aanbiedingen": [
         {
@@ -3149,8 +3197,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld voor een bestaande installatie. Hij hangt aan het stopcontact en stuurt op je slimme meter.",
       "koppeling_gemak": 5,
-      "homey": "Via MQTT; Zendure schrijft dat hij \"integreert met Home Assistant, Homey en meer\", maar een Homey-app noemt het niet",
-      "home_assistant": "Lokaal via MQTT (fabrieksopgave); geen officiële integratie in Home Assistant zelf",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Zendure-app (cloud); lokaal sturen kan met de community-apps 'Zendure Local' en 'Zendure LAN'"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Zendure via HACS (cloud); volledig lokaal kan met de community-integratie zenSDK"
+      },
       "dynamisch_contract": "Laadt bij lage prijzen en ontlaadt bij piekprijzen (fabrieksopgave)",
       "app": "Zendure app",
       "garantie_jaar": 10,
@@ -3319,13 +3373,19 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact en een P1-uitlezer; geschikt om naast een bestaande installatie te zetten.",
       "koppeling_gemak": 5,
-      "homey": false,
-      "home_assistant": "Via een integratie uit HACS (de community-winkel van Home Assistant), waar Jackery zelf naar verwijst; geen officiële integratie",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Jackery-app (cloud), uitlezen en sturen"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Jackery via HACS (lokaal via MQTT); gebruikers melden fouten en maakten een verbeterde versie"
+      },
       "dynamisch_contract": "Laadt op goedkope uren en ontlaadt bij hoge prijzen via de Jackery-app (fabrieksopgave)",
       "app": "Jackery app",
       "garantie_jaar": 10,
       "cycli": null,
-      "opmerkingen": "De AC-uitvoering van de SolarVault 3, zonder zonnepaneelingangen en dus voor wie al panelen heeft. Je stapelt er tot vijf BP2500-accu’s van 2,52 kWh onder (15,12 kWh), en tot drie units naast elkaar. Jackery verkoopt hem vaak als set; met één BP2500 erbij (5,04 kWh) kostte dat op 7 oktober 2026 1.398 euro. Homey kan Jackery alleen als bron gebruiken via de Homey Energy Dongle als P1-meter, de batterij zelf stuur je er niet mee. Hij is 1-fase; op een 3-fasige aansluiting levert hij alleen op de fase waar hij aan hangt.",
+      "opmerkingen": "De AC-uitvoering van de SolarVault 3, zonder zonnepaneelingangen en dus voor wie al panelen heeft. Je stapelt er tot vijf BP2500-accu’s van 2,52 kWh onder (15,12 kWh), en tot drie units naast elkaar. Jackery verkoopt hem vaak als set; met één BP2500 erbij (5,04 kWh) kostte dat op 7 oktober 2026 1.398 euro. Hij is 1-fase; op een 3-fasige aansluiting levert hij alleen op de fase waar hij aan hangt.",
       "product_url": "https://nl.jackery.com/products/solarvault-3-pro-max-ac",
       "aanbiedingen": [
         {
@@ -3486,8 +3546,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride. Panelen sluit je rechtstreeks aan, en via het stopcontact en een P1-uitlezer werkt hij ook naast een bestaande installatie.",
       "koppeling_gemak": 4,
-      "homey": false,
-      "home_assistant": "Via een integratie uit HACS (de community-winkel van Home Assistant), waar Jackery zelf naar verwijst; geen officiële integratie",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Jackery-app (cloud), uitlezen en sturen"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Jackery via HACS (lokaal via MQTT); gebruikers melden fouten en maakten een verbeterde versie"
+      },
       "dynamisch_contract": "Laadt op goedkope uren en ontlaadt bij hoge prijzen via de Jackery-app (fabrieksopgave)",
       "app": "Jackery app",
       "garantie_jaar": 10,
@@ -3667,8 +3733,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride met vier MPPT-ingangen voor 4 tot 12 panelen (tot 5.000 W), en via een P1-meter ook naast een bestaand systeem.",
       "koppeling_gemak": 4,
-      "homey": null,
-      "home_assistant": null,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Anker SOLIX-app voor Homey Pro (lokaal via Modbus TCP), met sturing"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Anker via HACS (lokaal via Modbus TCP), met sturing"
+      },
       "dynamisch_contract": "AI-energiebeheer dat op stroomprijzen stuurt (fabrieksopgave)",
       "app": "Anker app",
       "garantie_jaar": 10,
@@ -3831,8 +3903,8 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld via het stopcontact, naast je bestaande zonnepanelen.",
       "koppeling_gemak": 5,
-      "homey": null,
-      "home_assistant": "Community-integratie via de cloud (ha-hyxi-cloud); geen officiële integratie",
+      "homey": "Via community-app 'HYXI Cloud' (cloud), alleen uitlezen",
+      "home_assistant": "Via community-integraties, lokaal of via de cloud (ha-hyxi-cloud)",
       "dynamisch_contract": null,
       "app": "HYXi app",
       "garantie_jaar": 10,
@@ -3953,8 +4025,8 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "AC-gekoppeld. Hij werkt naast micro-omvormers of een string-omvormer, zonder de bestaande installatie aan te passen.",
       "koppeling_gemak": 5,
-      "homey": null,
-      "home_assistant": "Community-integratie via HACS (aecc-battery-local, lokaal); TSUN zelf noemt geen integratie",
+      "homey": "Via community-app 'AECC Plug-and-Play Battery' van StekkerDeal (lokaal), met sturing",
+      "home_assistant": "Via de AECC-integratie van StekkerDeal (HACS, lokaal), met sturing",
       "dynamisch_contract": "Stuurt op tijdsafhankelijke tarieven (fabrieksopgave)",
       "app": "TSUN app",
       "garantie_jaar": null,
@@ -4264,8 +4336,14 @@
       "installatie": "installateur",
       "zonnepanelen_koppeling": "Alleen met een 1-fase SolarEdge-omvormer, DC-gekoppeld; batterij en omvormer praten draadloos met elkaar. Heb je een omvormer van een ander merk, dan is deze batterij geen optie.",
       "koppeling_gemak": 2,
-      "homey": null,
-      "home_assistant": null,
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële SolarEdge-app (cloud, of lokaal via Modbus TCP op Homey Pro); lokaal stuur je ook het laden van de batterij"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Ingebouwd, lokaal via Modbus TCP, met keuze hoe de batterij laadt; daarnaast een cloudkoppeling om uit te lezen"
+      },
       "dynamisch_contract": null,
       "app": "mySolarEdge / SolarEdge ONE",
       "garantie_jaar": 10,
@@ -4533,7 +4611,10 @@
       "zonnepanelen_koppeling": "AC-gekoppeld: hij gaat in het stopcontact naast je bestaande omvormer, van welk merk ook, en stuurt op een P1-meter (die van Hoymiles, of een Shelly of everHome EcoTracker). Panelen rechtstreeks aansluiten kan niet.",
       "koppeling_gemak": 5,
       "homey": null,
-      "home_assistant": null,
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Hoymiles via HACS (lokaal via MQTT), met laadschema's"
+      },
       "dynamisch_contract": "De Hoymiles-app stuurt op weer en stroomprijzen (winkelopgave bij Homees en AboutWatt); welke leveranciers worden ondersteund, heb ik niet kunnen vaststellen",
       "app": "Hoymiles S-Miles Home",
       "garantie_jaar": 10,
@@ -4696,7 +4777,10 @@
       "zonnepanelen_koppeling": "Een hybride plug-in: hij gaat in het stopcontact en heeft zelf 4 MPPT-ingangen voor samen tot 4.000 W aan panelen, dus een aparte omvormer is niet nodig. Heb je al panelen met een eigen omvormer, dan is de 4020 AC de logischere keus.",
       "koppeling_gemak": 4,
       "homey": null,
-      "home_assistant": null,
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Hoymiles via HACS (lokaal via MQTT), met laadschema's"
+      },
       "dynamisch_contract": "De Hoymiles-app stuurt op weer en stroomprijzen, net als bij de 4020 AC; welke leveranciers worden ondersteund, heb ik niet kunnen vaststellen",
       "app": "Hoymiles S-Miles Home",
       "garantie_jaar": 10,
@@ -4770,7 +4854,10 @@
       "zonnepanelen_koppeling": "AC-gekoppeld: hij gaat in het stopcontact naast je bestaande omvormer, van welk merk ook. Panelen rechtstreeks aansluiten kan niet.",
       "koppeling_gemak": 5,
       "homey": null,
-      "home_assistant": null,
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Hoymiles via HACS (lokaal via MQTT), met laadschema's"
+      },
       "dynamisch_contract": "Zelfverbruik- en tijdsafhankelijke (TOU) modus volgens winkelopgaven; welke leveranciers worden ondersteund, heb ik niet kunnen vaststellen",
       "app": "Hoymiles S-Miles Home",
       "garantie_jaar": 10,
@@ -4823,8 +4910,14 @@
       "installatie": "zelf",
       "zonnepanelen_koppeling": "Hybride. Tot 4.000 W aan panelen sluit je rechtstreeks aan op vier MPPT-ingangen; via het stopcontact en een P1-uitlezer werkt hij ook naast een bestaande installatie.",
       "koppeling_gemak": 4,
-      "homey": false,
-      "home_assistant": "Via de Jackery-integratie uit HACS (de community-winkel van Home Assistant), waar Jackery zelf naar verwijst; geen officiële integratie",
+      "homey": {
+        "status": "ja",
+        "tekst": "Officiële Jackery-app (cloud), uitlezen en sturen"
+      },
+      "home_assistant": {
+        "status": "ja",
+        "tekst": "Eigen integratie van Jackery via HACS (lokaal via MQTT); gebruikers melden fouten en maakten een verbeterde versie"
+      },
       "dynamisch_contract": "Laadt op goedkope uren en ontlaadt bij hoge prijzen via de Jackery-app (fabrieksopgave)",
       "app": "Jackery app",
       "garantie_jaar": 10,
@@ -5029,7 +5122,7 @@
       "zonnepanelen_koppeling": "Hybride. Vier MPPT-ingangen voor samen 4.000 W aan panelen; naast een bestaande installatie werkt hij via het stopcontact en een slimme meter.",
       "koppeling_gemak": 4,
       "homey": null,
-      "home_assistant": null,
+      "home_assistant": "Via community-integratie 'Sigenergy Local Modbus' (HACS, lokaal)",
       "dynamisch_contract": null,
       "app": "mySigen app",
       "garantie_jaar": 10,
