@@ -3216,7 +3216,7 @@ let CIJFERS = null;
     writeFileSync(resolve(ROOT, p.bestand), uit.html, "utf8");
     console.log(`${p.bestand}: ${uit.veranderd ? "bijgewerkt" : "ongewijzigd sinds"} ${uit.iso}`);
   }
-  CIJFERS = cijfers;
+  CIJFERS = { ...cijfers, jaar: VANDAAG.slice(0, 4) };
 }
 
 /* De met de hand geschreven pagina's met aantallen erin. Die tellen de

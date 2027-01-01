@@ -1311,7 +1311,7 @@ let CIJFERS = null;
     }));
   });
   writeFileSync(pad, uit.html, "utf8");
-  CIJFERS = cijfers;
+  CIJFERS = { ...cijfers, jaar: VANDAAG.slice(0, 4) };
   console.log(`uitleg.html: ${marktCijfers.length} marktcijfers, ${Uitleg.begrippen(uit.html).length} begrippen, ${uit.veranderd ? "bijgewerkt" : "ongewijzigd sinds"} ${uit.iso}`);
 }
 

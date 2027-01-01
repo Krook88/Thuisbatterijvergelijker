@@ -81,12 +81,12 @@ function bestandenIn(map, uit = []) {
    volgend jaar hoort bij een wet ("stopt in 2027") en gaat over een feit, dus
    dat blijft buiten schot zolang het nog niet voorbij is. */
 const HUIDIG_JAAR = NU.getFullYear();
-const KOP_MET_JAAR = /<(title|h1)\b[^>]*>([^<]*\b(20\d{2})\b[^<]*)<\/\1>/gi;
+const KOP_MET_JAAR = /<(title|h1)\b[^>]*>([^<]*\b(20\d{2})\b[^<]*)<\/\1>|<meta property="(og:title)" content="([^"]*\b(20\d{2})\b[^"]*)"/gi;
 
 function verouderdeKoppen(inhoud) {
   const uit = [];
   for (const m of inhoud.matchAll(KOP_MET_JAAR)) {
-    const jaar = Number(m[3]);
+    const jaar = Number(m[3] || m[6]);
     if (jaar >= HUIDIG_JAAR) continue;
     // Niet elk viercijferig getal dat op 20 begint is een jaartal. "Jackery
     // HomePower 2000 Ultra" en "Zendure SolarFlow Hyper 2000" zijn modelnamen,
@@ -94,7 +94,7 @@ function verouderdeKoppen(inhoud) {
     // jaartal dat als verskeurmerk achterloopt ligt altijd vlak achter ons;
     // drie jaar terug is ruim genoeg en houdt modelnummers erbuiten.
     if (jaar < HUIDIG_JAAR - 3) continue;
-    uit.push({ tag: m[1].toLowerCase(), jaar, tekst: m[2].trim() });
+    uit.push({ tag: m[1]?.toLowerCase() || m[4], jaar, tekst: (m[2] || m[5]).trim() });
   }
   return uit;
 }
