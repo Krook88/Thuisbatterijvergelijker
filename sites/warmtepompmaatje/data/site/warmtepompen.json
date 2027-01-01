@@ -22,15 +22,15 @@
       "isde_indicatie_eur": 1385,
       "sturing": {
         "status": "deels",
-        "tekst": "OpenTherm-aansturing samen met de cv-ketel; geen open lokale API of Modbus voor derden."
+        "tekst": "OpenTherm-aansturing samen met de cv-ketel; lokaal sturen via Modbus kan met een losse GTW-08-gateway."
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Geen officiële integratie; uit te lezen en te sturen via een OpenTherm Gateway of de slimme thermostaat die de installatie aanstuurt."
+        "tekst": "Community-integraties via HACS: Remeha Home (cloud) of remeha-modbus (lokaal, met een losse gateway); geen officiële integratie."
       },
       "homey": {
         "status": "deels",
-        "tekst": "Geen eigen app; aansturing loopt via de (OpenTherm-)thermostaat, en het verbruik is zichtbaar via de Homey Energy Dongle (P1)."
+        "tekst": "Community-app 'Remeha Heat Pump' (lokaal, met een losse GTW-08-gateway) of 'Remeha Home' (cloud, met de eTwist-thermostaat)."
       },
       "app": "eTwist / Remeha Home",
       "garantie_jaar": 5,
@@ -96,8 +96,8 @@
         "tekst": "Veelgebruikte community-integratie (Daikin Onecta via HACS, cloud); lokaal kan het via het P1/P2-busproject voor gevorderden."
       },
       "homey": {
-        "status": "deels",
-        "tekst": "Community-app voor Daikin (Onecta-cloud) in de Homey App Store."
+        "status": "ja",
+        "tekst": "Officiële Daikin ONECTA-app (cloud) voor Altherma-warmtepompen en het warmwatervat, uitlezen en sturen."
       },
       "app": "Daikin Onecta",
       "garantie_jaar": 5,
@@ -145,12 +145,12 @@
         "tekst": "Populaire community-integratie (HACS) die de Quatt CIC lokaal uitleest; geen officiële integratie."
       },
       "homey": {
-        "status": "ja",
-        "tekst": "Quatt-app in de Homey App Store: zie wanneer de warmtepomp draait en gebruik dat in flows."
+        "status": "deels",
+        "tekst": "Community-app 'Quatt': zie wanneer de warmtepomp draait en gebruik dat in flows; van Quatt zelf is er geen app."
       },
       "app": "Quatt-app",
       "garantie_jaar": 7,
-      "opmerkingen": "De Nederlandse uitdager die het anders aanpakt, want je koopt geen toestel maar een pakket, met vaste prijs, installatie, monitoring en app. Dat maakt vergelijken lastig - de € 4.449 hiernaast is inclusief basisinstallatie, terwijl de richtprijs van een los toestel rond € 3.500 ligt. Als enige hybride hier heeft hij een eigen Homey-app. Voor grotere woningen bestaat een Duo met twee buitenunits.",
+      "opmerkingen": "De Nederlandse uitdager die het anders aanpakt, want je koopt geen toestel maar een pakket, met vaste prijs, installatie, monitoring en app. Dat maakt vergelijken lastig - de € 4.449 hiernaast is inclusief basisinstallatie, terwijl de richtprijs van een los toestel rond € 3.500 ligt. Voor grotere woningen bestaat een Duo met twee buitenunits.",
       "product_url": "https://www.quatt.io/",
       "isde_meldcode": "KA21789",
       "aanbiedingen": [
@@ -246,12 +246,12 @@
         "tekst": "Sterke community-routes: myVAILLANT-integratie (cloud, HACS) of volledig lokaal via ebusd; geen officiële integratie."
       },
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; verbruik zichtbaar via de Homey Energy Dongle (P1)."
+        "status": "deels",
+        "tekst": "Community-app 'myVaillant': zones, warm water en temperaturen in flows."
       },
       "app": "myVAILLANT",
       "garantie_jaar": 10,
-      "opmerkingen": "Kan tot 75 graden aanvoeren, en dat is precies waarom hij zo populair is bij renovatie. Je bestaande radiatoren kunnen vaak gewoon blijven hangen. Draait op propaan en is met 54 dB(A) aan de stille kant. De koppeling is minder open dan het merk doet vermoeden - Home Assistant lukt alleen via een omweg en een Homey-app is er niet.",
+      "opmerkingen": "Kan tot 75 graden aanvoeren, en dat is precies waarom hij zo populair is bij renovatie. Je bestaande radiatoren kunnen vaak gewoon blijven hangen. Draait op propaan en is met 54 dB(A) aan de stille kant. De koppeling is minder open dan het merk doet vermoeden - met Home Assistant en Homey lukt het alleen via community-projecten.",
       "product_url": "https://www.vaillant.nl/producten/arothermplus/",
       "aanbiedingen": [
         {
@@ -335,11 +335,11 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "Officiële ViCare-integratie in Home Assistant (cloud-API): temperaturen, bedrijfsmodus en tapwater."
+        "tekst": "Officiële ViCare-integratie in Home Assistant (cloud) voor de Vitocal-lijn: temperaturen, bedrijfsmodus en tapwater."
       },
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor ViCare in de Homey App Store (cloud)."
+        "tekst": "Community-apps voor ViCare (cloud), uitlezen en sturen."
       },
       "app": "ViCare",
       "garantie_jaar": 5,
@@ -412,7 +412,7 @@
       },
       "homey": {
         "status": "ja",
-        "tekst": "Meerdere NIBE/myUplink-apps in de Homey App Store voor uitlezen en flows."
+        "tekst": "Officiële myUplink-app (cloud); daarnaast community-apps zoals 'Nibe Live', dat lokaal werkt."
       },
       "app": "myUplink",
       "garantie_jaar": 5,
@@ -478,11 +478,11 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "MELCloud-integratie in Home Assistant (cloud); ook lokale routes via de CN105-aansluiting bekend uit de community."
+        "tekst": "Ingebouwde integraties voor MELCloud en MELCloud Home (cloud): zones, warm water en modus; lokaal kan via de CN105-aansluiting."
       },
       "homey": {
-        "status": "ja",
-        "tekst": "MELCloud-app in de Homey App Store, plus een MELCloud Optimizer die op dynamische stroomprijzen stuurt."
+        "status": "deels",
+        "tekst": "Community-app 'MELCloud & MELCloud Home', plus de MELCloud Optimizer die op dynamische stroomprijzen stuurt; geen app van Mitsubishi zelf."
       },
       "app": "MELCloud",
       "garantie_jaar": 5,
@@ -490,7 +490,7 @@
       "afbeelding_bron": "foto: Mitsubishi Electric",
       "afbeelding_herkomst": "https://alklima.nl/library/content/landers/propaan-r290/id/5375/PUZ-WZ60VAA_Front_935x800.jpg?timestamp=1706705309",
       "afbeelding_via": "https://alklima.nl/ecodan",
-      "opmerkingen": "Ook 6 van de 6 op koppelbaarheid, want hij is officieel ondersteund in Home Assistant én Homey, met open aansturing erbij. Draait op propaan, kan 70 graden aanvoeren en heeft een van de breedste installateursnetwerken van Nederland - handig als er over tien jaar iets stukgaat.",
+      "opmerkingen": "Scoort 5 van de 6 op koppelbaarheid: ingebouwd in Home Assistant, met open aansturing, en voor Homey is er een community-app. Draait op propaan, kan 70 graden aanvoeren en heeft een van de breedste installateursnetwerken van Nederland - handig als er over tien jaar iets stukgaat.",
       "product_url": "https://alklima.nl/ecodan",
       "aanbiedingen": [
         {
@@ -548,7 +548,7 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Via de community: EMS-ESP leest de Bosch/Nefit EMS-bus volledig lokaal uit; officiële integratie ontbreekt (wel HomeCom-cloud)."
+        "tekst": "Via HACS met de HomeCom Easy-integratie (cloud), of volledig lokaal met EMS-ESP; geen officiële integratie."
       },
       "homey": {
         "status": "nee",
@@ -689,7 +689,7 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Via de officiële LG ThinQ-integratie (beperkte warmtepompfuncties) of lokaal via Modbus; community-ervaring wisselend per model."
+        "tekst": "Lokaal via Modbus met de HACS-integratie lg_heatpump, gemaakt voor de Therma V; de ingebouwde LG ThinQ-integratie kan minder."
       },
       "homey": {
         "status": "deels",
@@ -737,16 +737,16 @@
         "tekst": "SG-ready en Modbus (MIM-modules); daardoor goed in energiemanagementsystemen op te nemen."
       },
       "home_assistant": {
-        "status": "deels",
-        "tekst": "Geen officiële integratie; sterke community-routes via Modbus en het EHS-Sentinel-project (lokaal)."
+        "status": "ja",
+        "tekst": "Ingebouwde SmartThings-integratie (cloud) met ondersteuning voor EHS-warmtepompen; lokaal kan via Modbus of EHS-Sentinel."
       },
       "homey": {
         "status": "nee",
-        "tekst": "Geen bekende Homey-app voor de EHS-lijn; verbruik zichtbaar via de Homey Energy Dongle (P1)."
+        "tekst": "De SmartThings-app voor Homey noemt geen warmtepompen; verbruik zichtbaar via de Homey Energy Dongle (P1)."
       },
       "app": "SmartThings",
       "garantie_jaar": 5,
-      "opmerkingen": "Haalt een aanvoertemperatuur tot 70 graden, dus bestaande radiatoren kunnen meestal blijven zitten. De Quiet-uitvoering mikt op rijtjeshuizen: 54 dB(A) is netjes voor dit vermogen. Slim aansturen kan, maar Home Assistant vraagt een omweg en een Homey-app is er niet.",
+      "opmerkingen": "Haalt een aanvoertemperatuur tot 70 graden, dus bestaande radiatoren kunnen meestal blijven zitten. De Quiet-uitvoering mikt op rijtjeshuizen: 54 dB(A) is netjes voor dit vermogen. Home Assistant herkent hem via SmartThings; een Homey-app is er niet.",
       "product_url": "https://www.samsung.com/nl/business/climate/",
       "isde_meldcode": "KA23536",
       "aanbiedingen": [
@@ -806,15 +806,15 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "Officiële Weheat-integratie in Home Assistant (sinds eind 2024): temperaturen, vermogen en COP direct zichtbaar."
+        "tekst": "Officiële Weheat-integratie in Home Assistant (sinds eind 2024): temperaturen, energieverbruik en status uitlezen."
       },
       "homey": {
-        "status": "nee",
-        "tekst": "Geen eigen Homey-app; community vraagt erom, verbruik zichtbaar via de Homey Energy Dongle (P1)."
+        "status": "deels",
+        "tekst": "Community-app 'Weheat', die de Blackbird noemt: uitlezen van temperaturen, waterstroom en COP."
       },
       "app": "Weheat-app",
       "garantie_jaar": 7,
-      "opmerkingen": "Uit Delft, en gebouwd met een plat dak in gedachten. Het liggende model valt nauwelijks op boven een dakkapel of carport. Met een opgegeven SCOP van 5 en 54 dB(A) staat hij bij de zuinigste en stilste van deze lijst. Officiële Home Assistant-ondersteuning is zeldzaam in deze markt en Weheat heeft het sinds eind 2024 wel. Homey ontbreekt vooralsnog.",
+      "opmerkingen": "Uit Delft, en gebouwd met een plat dak in gedachten. Het liggende model valt nauwelijks op boven een dakkapel of carport. Met een opgegeven SCOP van 5 en 54 dB(A) staat hij bij de zuinigste en stilste van deze lijst. Officiële Home Assistant-ondersteuning is zeldzaam in deze markt en Weheat heeft het sinds eind 2024 wel. Voor Homey is er een community-app.",
       "product_url": "https://www.weheat.nl/",
       "isde_meldcode": "KA28196",
       "aanbiedingen": [
@@ -870,7 +870,7 @@
       },
       "homey": {
         "status": "deels",
-        "tekst": "Geen officiële app; community-oplossingen via de ISG-gateway en Modbus."
+        "tekst": "Community-app 'Stiebel Eltron Heat Pumps' via de ISG-gateway met Modbus: modus en temperaturen instellen."
       },
       "aanbiedingen": [
         {
@@ -944,11 +944,11 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Community-route via ebusd (eBUS) of de ISM8i-module; geen officiële integratie."
+        "tekst": "De ingebouwde Wolf SmartSet-integratie leest uit en vraagt een ISM7 of Link Home-module; lokaal kan via de ISM8i."
       },
       "homey": {
-        "status": "nee",
-        "tekst": "Geen app bekend."
+        "status": "deels",
+        "tekst": "Community-app 'Wolf SmartSet' (cloud): temperaturen, verbruik en rendement uitlezen, en warm water en verwarming bijstellen."
       },
       "aanbiedingen": [
         {
@@ -966,7 +966,7 @@
       ],
       "prijs_datum": "2027-01-01",
       "isde_meldcode": "KA15251",
-      "opmerkingen": "Propaan en 70 graden aanvoer voor een nette prijs. De koppeling is het zwakke punt. Er is geen officiële integratie met Home Assistant of Homey, en aansturen loopt via de thermostaat. Prima pomp als slimme sturing voor jou geen eis is.",
+      "opmerkingen": "Propaan en 70 graden aanvoer voor een nette prijs. De koppeling is het zwakke punt. Home Assistant en Homey lezen hem uit via Wolf SmartSet, maar je hebt er een extra module voor nodig. Prima pomp als slimme sturing voor jou geen eis is.",
       "varianten": [
         {
           "vermogen_kw": 6,
@@ -1012,11 +1012,11 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Community-integratie via de Spider-thermostaat; geen officiële integratie."
+        "tekst": "Community-integratie itho_amber via HACS; geen officiële integratie."
       },
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor de Spider-thermostaat; geen officiële app."
+        "tekst": "Community-app 'Itho Daalderop Amber' (lokaal), met een losse regelmodule van een andere maker."
       },
       "aanbiedingen": [
         {
@@ -1343,8 +1343,8 @@
         "tekst": "Geen betrouwbare bron gevonden over een integratie voor deze warmtepomp."
       },
       "homey": {
-        "status": "onbekend",
-        "tekst": "Geen betrouwbare bron gevonden over een integratie voor deze warmtepomp."
+        "status": "deels",
+        "tekst": "Community-app 'Cozytouch' (cloud) noemt de Alfea Extensa Duo A.I., maar deze uitvoering niet met naam."
       },
       "opmerkingen": "Franse fabrikant die in Nederland ruim verkrijgbaar is, met een SCOP van 4,46 bij 35 graden aanvoer en maten van 4 tot 8 kW. Let op de uitvoering die je koopt. De DUO heeft de boiler ingebouwd, de gewone versie vraagt er een aparte bij - dat scheelt zowel in prijs als in de ruimte die je nodig hebt.",
       "product_url": "https://atlanticclimate.nl/product/alfea-warmtepompen-r32/",
@@ -1409,12 +1409,12 @@
         "tekst": "Niet vastgesteld welke open aansturing deze unit biedt."
       },
       "home_assistant": {
-        "status": "onbekend",
-        "tekst": "Geen betrouwbare bron gevonden over een integratie voor deze warmtepomp."
+        "status": "deels",
+        "tekst": "Community-integratie via HACS (dewarmte-homeassistant); geen officiële integratie."
       },
       "homey": {
-        "status": "onbekend",
-        "tekst": "Geen betrouwbare bron gevonden over een integratie voor deze warmtepomp."
+        "status": "deels",
+        "tekst": "Community-app 'DeWarmte' (cloud), die de Pomp AO noemt; alleen uitlezen."
       },
       "opmerkingen": "Nederlands merk uit Delft dat snel groeit, met een opgegeven SCOP van 4,9 en uitvoeringen van 2 tot 8 kW. Het toestel is gemaakt om aan te sluiten op je bestaande cv-net, dus je hoeft je radiatoren niet eerst te vervangen, en je kunt hem flexibel rond de woning plaatsen.",
       "product_url": "https://www.dewarmte.nl/",
@@ -1542,7 +1542,7 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Via de community: EMS-ESP leest de Bosch/Nefit EMS-bus volledig lokaal uit; officiële integratie ontbreekt (wel HomeCom-cloud)."
+        "tekst": "Via HACS met de HomeCom Easy-integratie (cloud), of volledig lokaal met EMS-ESP; geen officiële integratie."
       },
       "homey": {
         "status": "nee",
