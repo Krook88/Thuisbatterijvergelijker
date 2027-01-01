@@ -29,8 +29,8 @@
       "opmerkingen": "Geen enkel punt van uitval (geen centrale omvormer), stille werking en 25 jaar garantie. Duurder per Wp dan een string-omvormer; vervanging zit wél op het dak.",
       "product_url": "https://enphase.com/nl-nl",
       "homey": {
-        "status": "deels",
-        "tekst": "Community-app voor Enphase (Envoy) in de Homey App Store; opwek ook zichtbaar via de Homey Energy Dongle (P1)."
+        "status": "ja",
+        "tekst": "Officiële Enphase-app (cloud) om de opwek uit te lezen; lokaal kan met de community-app 'Enphase Controller', die ook de teruglevering begrenst."
       },
       "aanbiedingen": [
         {
@@ -91,7 +91,7 @@
       },
       "home_assistant": {
         "status": "deels",
-        "tekst": "Via community-integraties (lokaal via de ECU of de APsystems EZ1-API); geen officiële integratie voor de DS3-lijn."
+        "tekst": "Community-integraties via HACS die de ECU lokaal uitlezen; de ingebouwde APsystems-integratie is alleen voor de EZ1."
       },
       "schaduw": {
         "status": "ja",
@@ -102,8 +102,8 @@
       "opmerkingen": "Scherper geprijsd dan Enphase doordat één micro twee panelen bedient. Garantie vaak uit te breiden tot 20/25 jaar via registratie.",
       "product_url": "https://emea.apsystems.com/nl/",
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; de opwek is wel zichtbaar in Homey Energy via de Homey Energy Dongle op de slimme meter (P1)."
+        "status": "deels",
+        "tekst": "Community-app 'APsystems Solar Panels': uitlezen via de ECU-R of de web-API."
       },
       "aanbiedingen": [
         {
@@ -153,7 +153,7 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "Officiële Home Assistant-integratie via de SolarEdge cloud-API; lokaal uitlezen kan via Modbus TCP (instelling aanzetten)."
+        "tekst": "Twee ingebouwde integraties: via de cloud, of lokaal via Modbus TCP. Die laatste stuurt ook de teruglevering en het laden van een batterij."
       },
       "schaduw": {
         "status": "ja",
@@ -165,7 +165,7 @@
       "product_url": "https://www.solaredge.com/nl/",
       "homey": {
         "status": "ja",
-        "tekst": "SolarEdge-app in de Homey App Store (koppelt via de cloud-API)."
+        "tekst": "Officiële SolarEdge-app (cloud, of lokaal via Modbus TCP op Homey Pro); lokaal kun je ook vermogen en teruglevering sturen."
       },
       "aanbiedingen": [
         {
@@ -219,7 +219,7 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "Officiële Home Assistant-integratie (SMA Solar), lokaal via Modbus/Speedwire."
+        "tekst": "Ingebouwde SMA Solar-integratie, lokaal via de webinterface van de omvormer; vooral uitlezen."
       },
       "schaduw": {
         "status": "deels",
@@ -231,7 +231,7 @@
       "product_url": "https://www.sma.de/en/products/hybrid-inverters/sunny-tripower-smart-energy",
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor SMA in de Homey App Store (lokaal via het netwerk)."
+        "tekst": "Community-app 'SMA Energy' (lokaal), ook voor hybride omvormers."
       },
       "aanbiedingen": [],
       "samensteller": {
@@ -282,7 +282,7 @@
       "product_url": "https://www.fronius.com/nl-nl/netherlands",
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor Fronius in de Homey App Store (lokale Solar API)."
+        "tekst": "Community-apps 'Fronius GEN24 (Local)' om uit te lezen en 'Fronius Control' om te sturen, beide lokaal."
       },
       "aanbiedingen": [
         {
@@ -340,7 +340,7 @@
       "product_url": "https://nl.goodwe.com/",
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor GoodWe (SEMS) in de Homey App Store."
+        "tekst": "Community-app 'GoodWe Inverter' (cloud, of lokaal via Modbus met een eigen stand voor de ET-serie)."
       },
       "aanbiedingen": [
         {
@@ -395,8 +395,8 @@
       "opmerkingen": "Scherp geprijsd hybride-ecosysteem met optionele optimizers per paneel. Grote speler; controleer wel de beschikbaarheid van service in Nederland.",
       "product_url": "https://solar.huawei.com/nl",
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; de opwek is wel zichtbaar in Homey Energy via de Homey Energy Dongle op de slimme meter (P1)."
+        "status": "deels",
+        "tekst": "Community-app 'Huawei FusionSolar Manager' (cloud, of lokaal via Modbus TCP), met sturing op je zonoverschot."
       },
       "aanbiedingen": [
         {
@@ -456,8 +456,8 @@
         "tekst": "Hybride-ready: eigen Growatt ARK XH-batterijen aan te sluiten (soms extra module nodig); werkt niet met batterijen van andere merken aan DC-zijde."
       },
       "home_assistant": {
-        "status": "deels",
-        "tekst": "Via community-oplossingen (Grott of lokaal Modbus); de cloud-koppeling is beperkt en veranderde in het verleden regelmatig."
+        "status": "ja",
+        "tekst": "Ingebouwde Growatt-integratie (cloud) die de MIN TL-XH met naam ondersteunt, ook voor laadtijden; lokaal kan via Grott of Modbus."
       },
       "schaduw": {
         "status": "deels",
@@ -468,8 +468,8 @@
       "opmerkingen": "De budgetkoning onder de omvormers, zeer veel verkocht in Nederland. Eenvoudig en degelijk; de software en cloud zijn minder verfijnd dan bij de premiummerken.",
       "product_url": "https://nl.growatt.com/",
       "homey": {
-        "status": "deels",
-        "tekst": "Community-app voor Growatt in de Homey App Store (via de cloud)."
+        "status": "ja",
+        "tekst": "Officiële Growatt-app (cloud); lokaal alleen met een ShineWiLan-X2-datalogger."
       },
       "aanbiedingen": [
         {
@@ -535,8 +535,8 @@
       "opmerkingen": "Interessant voor wie batterijvrijheid wil: geen gedwongen eigen batterijlijn. Populair bij installateurs en zelfbouwers.",
       "product_url": "https://www.solisinverters.com/",
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; de opwek is wel zichtbaar in Homey Energy via de Homey Energy Dongle op de slimme meter (P1)."
+        "status": "ja",
+        "tekst": "Officiële app 'Solis Cloud Inverter' (cloud) om uit te lezen; lokaal sturen kan met de community-app 'Solis Local Hybrid Inverter' en een RS485-kastje."
       },
       "aanbiedingen": [
         {
@@ -597,8 +597,8 @@
       "opmerkingen": "Een van de grootste omvormerfabrikanten ter wereld; degelijk hybride-ecosysteem met stapelbare batterijmodules.",
       "product_url": "https://en.sungrowpower.com/",
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; de opwek is wel zichtbaar in Homey Energy via de Homey Energy Dongle op de slimme meter (P1)."
+        "status": "ja",
+        "tekst": "Officiële Sungrow-app (cloud, of lokaal via Modbus TCP met een WiNet-S-dongle), ook voor de SH-serie."
       },
       "aanbiedingen": [
         {
@@ -665,8 +665,8 @@
       "opmerkingen": "Favoriet bij zelfbouwers vanwege batterijvrijheid, noodstroom en prijs; wordt ook onder andere merknamen verkocht. Kwaliteit is prima, maar support loopt via de verkoper. Garantie verschilt per verkoopkanaal.",
       "product_url": "https://www.deyeinverter.com/",
       "homey": {
-        "status": "nee",
-        "tekst": "Geen bekende Homey-app; de opwek is wel zichtbaar in Homey Energy via de Homey Energy Dongle op de slimme meter (P1)."
+        "status": "deels",
+        "tekst": "Community-apps 'Deye Solar Systems' (cloud) en 'Deye Inverter (Local)' (lokaal via de datalogger)."
       },
       "aanbiedingen": [],
       "prijs_datum": "2026-08-27",
@@ -704,7 +704,7 @@
       },
       "home_assistant": {
         "status": "ja",
-        "tekst": "Uitstekend te integreren: Venus OS praat lokaal via MQTT/Modbus en er zijn volwassen community-integraties."
+        "tekst": "Ingebouwde Victron GX-integratie (lokaal via MQTT), uitlezen en sturen; vraagt een GX-apparaat met Venus OS."
       },
       "schaduw": {
         "status": "deels",
@@ -716,7 +716,7 @@
       "product_url": "https://www.victronenergy.nl/",
       "homey": {
         "status": "deels",
-        "tekst": "Community-app voor Victron (GX) in de Homey App Store, lokaal via het netwerk."
+        "tekst": "Community-app 'Victron Energy' (lokaal via het GX-apparaat), inclusief sturing van het energiesysteem."
       },
       "aanbiedingen": [
         {
